@@ -74,29 +74,67 @@
     window.nwNote && window.nwNote("бұрын/кейін: " + W[cur].name);
   });
 
-  /* Сырғытпа */
+  /* Сырғытпа: саусақпен/тышқанмен көлденең сүйреу, басқан жерге сызық келеді.
+     Тігінен сүйреу бетті айналдырады (телефонда скролл бұзылмайды). Пернетақта — range арқылы. */
   const phone = $("baPhone"), range = $("baRange");
+  const MIN = 6, MAX = 94;
   const set = (v) => {
+    v = Math.max(MIN, Math.min(MAX, v));
     phone.style.setProperty("--p", v + "%");
     range.value = v;
   };
+  range.min = MIN;
+  range.max = MAX;
   range.addEventListener("input", () => set(+range.value));
-  let used = false;
-  range.addEventListener("pointerdown", () => {
+  let used = false, touched = false, drag = null;
+  const pct = (e) => {
+    const r = phone.getBoundingClientRect();
+    return ((e.clientX - r.left) / r.width) * 100;
+  };
+  const mark = () => {
     used = true;
+    phone.classList.remove("ba-auto");
     if (!touched) {
       touched = true;
       window.nwNote && window.nwNote("бұрын/кейін сырғытты");
     }
+  };
+  phone.addEventListener("pointerdown", (e) => {
+    drag = { x: e.clientX, y: e.clientY, on: e.pointerType === "mouse", id: e.pointerId };
+    if (drag.on) {
+      mark();
+      set(pct(e));
+      phone.setPointerCapture(e.pointerId);
+    }
   });
-  let touched = false;
+  phone.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.on) {
+      const dx = Math.abs(e.clientX - drag.x), dy = Math.abs(e.clientY - drag.y);
+      if (dx < 6 && dy < 6) return;
+      if (dy > dx) return (drag = null); // тігінен — бет айналады
+      drag.on = true;
+      mark();
+      try { phone.setPointerCapture(e.pointerId); } catch (x) {}
+    }
+    set(pct(e));
+  });
+  const end = (e) => {
+    if (drag && !drag.on && e.type === "pointerup" && Math.abs(e.clientX - drag.x) < 6) {
+      mark();
+      set(pct(e)); // жай басу — сызық сол жерге келеді
+    }
+    drag = null;
+  };
+  phone.addEventListener("pointerup", end);
+  phone.addEventListener("pointercancel", () => (drag = null));
 
   /* Бөлімге жеткенде сызық өзі бір рет жүріп көрсетеді */
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
-      const seq = [50, 82, 18, 50];
+      const seq = [50, 80, 20, 50];
       let k = 0;
       const step = () => {
         if (used || k >= seq.length) return;

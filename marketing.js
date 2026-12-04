@@ -192,7 +192,18 @@ const REVIEWS = [
   fab.onclick = () => open("батырма");
   /* өтінім формасының үстінде батырма кедергі жасамасын */
   if ("IntersectionObserver" in window && $("#contact"))
-    new IntersectionObserver(([e]) => fab.classList.toggle("nw-off", e.isIntersecting), { threshold: 0.15 }).observe($("#contact"));
+    {
+      const over = new Set();
+      const fio = new IntersectionObserver((es) => {
+        es.forEach((e) => (e.isIntersecting ? over.add(e.target) : over.delete(e.target)));
+        fab.classList.toggle("nw-off", over.size > 0);
+      }, { threshold: 0.15 });
+      ["#contact", "#baPhone", ".try-r"].forEach((q) => $(q) && fio.observe($(q)));
+      /* бірінші экранда (hero) батырма жасырын: онда өз батырмалары бар */
+      const topCheck = () => fab.classList.toggle("nw-top", scrollY < innerHeight * 0.7);
+      addEventListener("scroll", topCheck, { passive: true });
+      topCheck();
+    }
   cb.addEventListener("click", (e) => (e.target === cb || e.target.closest(".nw-cb-x")) && close());
   addEventListener("keydown", (e) => e.key === "Escape" && close());
   /* бір рет өзі шығады: уақыт өткенде не сайттан кетпек болғанда */

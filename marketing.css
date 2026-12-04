@@ -12,7 +12,7 @@
 .nw-fab span { font-size: 1.15rem; }
 .nw-fab em { font-style: normal; }
 .nw-fab { transition: opacity 0.3s, transform 0.3s; }
-.nw-fab.nw-off { opacity: 0; transform: translateY(20px); pointer-events: none; }
+.nw-fab.nw-off, .nw-fab.nw-top { opacity: 0; transform: translateY(20px); pointer-events: none; }
 @keyframes nwPulse {
   0%, 100% { box-shadow: 0 14px 34px -10px rgba(34, 184, 255, 0.75), 0 0 0 0 rgba(46, 230, 214, 0.45); }
   50% { box-shadow: 0 14px 34px -10px rgba(34, 184, 255, 0.75), 0 0 0 12px rgba(46, 230, 214, 0); }
@@ -188,18 +188,18 @@
 .ba-r { display: grid; justify-items: center; gap: 12px; }
 .ba-phone {
   --p: 50%;
-  position: relative; width: min(300px, 80vw); aspect-ratio: 300 / 650; border-radius: 40px; overflow: hidden;
+  position: relative; width: min(300px, 74vw); aspect-ratio: 300 / 650; border-radius: 40px; overflow: hidden;
   border: 10px solid #1b1a24; box-shadow: 0 50px 90px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px #34333f, 0 0 80px -20px rgba(46, 230, 214, 0.35);
-  user-select: none; touch-action: pan-y; background: #000;
+  user-select: none; -webkit-user-select: none; touch-action: pan-y; background: #000;
 }
 .ba-after, .ba-before { position: absolute; inset: 0; }
-.ba-after img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.ba-after img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; pointer-events: none; }
 .ba-before {
   clip-path: inset(0 calc(100% - var(--p)) 0 0);
   background: #fff; color: #111; display: flex; flex-direction: column; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 .ba-phone.ba-auto .ba-before, .ba-phone.ba-auto .ba-line { transition: clip-path 0.8s cubic-bezier(0.6, 0, 0.3, 1), left 0.8s cubic-bezier(0.6, 0, 0.3, 1); }
-.ig-top { display: flex; align-items: center; gap: 10px; padding: 34px 14px 12px; border-bottom: 1px solid #eee; }
+.ig-top { display: flex; align-items: center; gap: 10px; padding: 44px 14px 12px; border-bottom: 1px solid #eee; }
 .ig-back { font-size: 1.6rem; line-height: 1; color: #111; }
 .ig-ava { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf); flex: none; }
 .ig-top b { font-size: 0.85rem; display: block; }
@@ -220,13 +220,38 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 .ba-tag {
-  position: absolute; bottom: 14px; z-index: 4; padding: 5px 10px; border-radius: 999px; font: 700 0.7rem var(--body);
+  position: absolute; top: 12px; z-index: 4; padding: 5px 10px; border-radius: 999px; font: 700 0.7rem var(--body);
   background: rgba(0, 0, 0, 0.65); color: #fff; backdrop-filter: blur(4px); pointer-events: none;
 }
 .ba-tag-b { left: 12px; } .ba-tag-a { right: 12px; background: rgba(46, 230, 214, 0.9); color: #04121a; }
-#baRange { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 5; margin: 0; }
+#baRange { position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; opacity: 0; margin: 0; pointer-events: none; }
+.ba-phone { cursor: ew-resize; }
+.ba-phone:has(#baRange:focus-visible) { outline: 3px solid var(--accent); outline-offset: 4px; }
 .ba-note { color: var(--muted); font-size: 0.8rem; text-align: center; max-width: 34ch; }
 
 @media (max-width: 860px) {
   .ba { grid-template-columns: 1fr; gap: 30px; }
 }
+
+@media (max-width: 400px) {
+  .ba-line span { width: 38px; height: 38px; }
+  .ba-tabs button { padding: 9px 13px; font-size: 0.88rem; }
+}
+
+/* Кішкентай телефондар (320–380px): шапка сыйсын */
+@media (max-width: 380px) {
+  header .nav { gap: 8px; }
+  header .logo { font-size: 1.02rem; gap: 4px; }
+  header .logo .wv { width: 26px; }
+  .navr { gap: 5px !important; }
+  .navr .btn.sm { padding: 8px 11px !important; font-size: 0.78rem !important; }
+  .navr .lang button { padding: 6px 7px !important; font-size: 0.74rem !important; }
+}
+@media (max-width: 340px) {
+  header .logo { font-size: 0.92rem; }
+  header .logo .wv { display: none; }
+  .navr .btn.sm { padding: 7px 9px !important; font-size: 0.72rem !important; }
+}
+.try > *, .ba > *, .try-f, .try-f input { min-width: 0; }
+.try-f input { width: 100%; }
+#contact .wrap > *, #contact form, #contact .ways { min-width: 0; max-width: 100%; }
