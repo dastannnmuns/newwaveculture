@@ -1,0 +1,159 @@
+/* Batyr Barber — «вау» қабаты (newwave). Негізгі стильдерден кейін қосылады. */
+
+/* ───── Интро: айналатын барбер-бағана ───── */
+#bwIntro {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center; align-content: center; gap: 22px;
+  background: #0b0b0b;
+  transition: clip-path 0.9s cubic-bezier(0.77, 0, 0.18, 1);
+  clip-path: inset(0 0 0 0);
+}
+#bwIntro.out { clip-path: inset(0 0 100% 0); }
+.bw-pole {
+  width: 34px; height: 150px; border-radius: 17px; position: relative; overflow: hidden;
+  border: 3px solid var(--gold);
+  background: repeating-linear-gradient(-45deg, #f0eee9 0 14px, #b3262d 14px 28px, #f0eee9 28px 42px, #1f3a6b 42px 56px);
+  background-size: 100% 158px;
+  animation: bwPole 0.9s linear infinite;
+  box-shadow: 0 0 40px -6px rgba(201, 164, 106, 0.55), inset 0 0 12px rgba(0, 0, 0, 0.5);
+}
+.bw-pole::before, .bw-pole::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 10px; background: var(--gold);
+}
+.bw-pole::before { top: 0; } .bw-pole::after { bottom: 0; }
+@keyframes bwPole { to { background-position: 0 158px; } }
+.bw-intro-word {
+  font-family: var(--display); font-weight: 800; letter-spacing: 0.32em; font-size: 0.95rem;
+  color: var(--muted); overflow: hidden;
+}
+.bw-intro-word span { display: inline-block; transform: translateY(110%); animation: bwUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+@keyframes bwUp { to { transform: none; } }
+
+/* ───── Скролл прогрессі: тік барбер-бағана ───── */
+#bwProgress {
+  position: fixed; top: 0; left: 0; z-index: 40; height: 4px; width: 100%;
+  transform-origin: 0 50%; transform: scaleX(0);
+  background: repeating-linear-gradient(-45deg, #f0eee9 0 8px, #b3262d 8px 16px, #f0eee9 16px 24px, #1f3a6b 24px 32px);
+  background-size: 46px 100%;
+  animation: bwStripe 1.2s linear infinite;
+}
+@keyframes bwStripe { to { background-position: 46px 0; } }
+
+/* ───── Курсор ───── */
+.bw-cursor-on, .bw-cursor-on a, .bw-cursor-on button { cursor: none; }
+#bwDot, #bwRing {
+  position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; border-radius: 50%;
+  translate: -50% -50%;
+}
+#bwDot { width: 6px; height: 6px; background: var(--gold); }
+#bwRing {
+  width: 38px; height: 38px; border: 1.5px solid rgba(201, 164, 106, 0.7);
+  display: grid; place-items: center; font-size: 15px; color: #111;
+  transition: width 0.3s, height 0.3s, background 0.3s, border-color 0.3s;
+}
+#bwRing.big { width: 64px; height: 64px; background: var(--gold); border-color: var(--gold); }
+#bwRing.big::after { content: "✂"; font-size: 22px; animation: bwSnip 0.5s ease-in-out infinite alternate; }
+@keyframes bwSnip { from { transform: rotate(-18deg); } to { transform: rotate(12deg); } }
+
+/* ───── Hero ───── */
+.hero { position: relative; overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; inset: -20%; pointer-events: none;
+  background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 40%), rgba(201, 164, 106, 0.14), transparent 60%);
+  transition: background 0.2s;
+}
+.hero h1 .bw-ch { display: inline-block; transform: translateY(105%) rotate(6deg); opacity: 0; }
+.hero h1.bw-go .bw-ch {
+  animation: bwChar 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: calc(var(--i) * 45ms + 0.15s);
+}
+@keyframes bwChar { to { transform: none; opacity: 1; } }
+.hero h1 em {
+  background: linear-gradient(100deg, var(--gold) 0%, #f3dca8 45%, var(--gold) 55%, #a8834b 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: bwShine 5s ease-in-out infinite;
+}
+.hero h1 em.bw-ch { padding-right: 0.04em; }
+@keyframes bwShine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+
+.hero-pics { perspective: 900px; }
+.hero-pics img {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.1s cubic-bezier(0.77, 0, 0.18, 1), transform 0.25s ease-out, filter 0.4s;
+  will-change: transform;
+}
+.hero-pics.bw-in img { clip-path: inset(0 0 0 0); }
+.hero-pics.bw-in img:nth-child(2) { transition-delay: 0.15s, 0s, 0s; }
+.hero-pics.bw-in img:nth-child(3) { transition-delay: 0.3s, 0s, 0s; }
+.hero-pics img:hover { filter: grayscale(0) contrast(1.1); }
+
+/* ───── Жүгірме жол ───── */
+.bw-marquee {
+  overflow: hidden; border-block: 1px solid var(--line); background: var(--gold); color: #111;
+  transform: rotate(-1.6deg) scale(1.02); margin-block: 10px -10px; position: relative; z-index: 2;
+}
+.bw-marquee-track { display: flex; width: max-content; animation: bwRun 26s linear infinite; }
+.bw-marquee:hover .bw-marquee-track { animation-play-state: paused; }
+.bw-marquee span {
+  font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+  font-size: clamp(1rem, 2.4vw, 1.5rem); padding: 14px 0; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 22px; padding-right: 22px;
+}
+.bw-marquee span i { font-style: normal; font-size: 1.1em; }
+@keyframes bwRun { to { transform: translateX(-50%); } }
+
+/* ───── Пайда болу анимациясы ───── */
+.bw-rv { opacity: 0; transform: translateY(34px); transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.bw-rv.bw-vis { opacity: 1; transform: none; }
+.prow.bw-rv { transform: translateX(-24px); transition: opacity 0.7s, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), padding-left 0.3s; transition-delay: calc(var(--i, 0) * 35ms), calc(var(--i, 0) * 35ms), 0s; }
+.prow.bw-rv.bw-vis { transform: none; }
+
+/* баға жолы: hover-де алтын сызық */
+.prow { position: relative; transition: padding-left 0.3s, color 0.3s; }
+.prow:not(.phead)::before {
+  content: "✂"; position: absolute; left: -4px; top: 50%; translate: 0 -50%;
+  color: var(--gold); opacity: 0; transition: opacity 0.3s, left 0.3s;
+}
+.prow:not(.phead)::after {
+  content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%;
+  background: var(--gold); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.45s;
+}
+.prow:not(.phead):hover { padding-left: 26px; }
+.prow:not(.phead):hover::before { opacity: 1; left: 4px; }
+.prow:not(.phead):hover::after { transform: scaleX(1); }
+.prow:not(.phead):hover b { color: var(--gold); }
+
+/* ───── Шеберлер карточкасы: 3D + жарқырау ───── */
+.team { perspective: 1100px; }
+.team .card {
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out, border-color 0.3s, box-shadow 0.3s, opacity 0.8s;
+  position: relative;
+}
+.team .card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.14), transparent 45%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.team .card:hover { border-color: rgba(201, 164, 106, 0.6); box-shadow: 0 30px 60px -30px rgba(201, 164, 106, 0.45); }
+.team .card:hover::after { opacity: 1; }
+.team .card .ph img { filter: grayscale(1) contrast(1.05); transition: filter 0.6s, transform 0.8s; }
+.team .card:hover .ph img { filter: grayscale(0) contrast(1.05); transform: scale(1.06); }
+
+/* батырмалар: магнит + жарқыл */
+.btn { position: relative; overflow: hidden; }
+.btn::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg); transition: left 0.7s;
+}
+.btn:hover::after { left: 130%; }
+
+/* сандар */
+.facts b { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  #bwIntro, #bwProgress, .bw-marquee-track, .hero h1 em { animation: none !important; }
+  .bw-rv, .hero-pics img, .hero h1 .bw-ch { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+}
