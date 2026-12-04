@@ -85,7 +85,7 @@
 }
 .try-chips button:hover { transform: translateY(-2px); border-color: rgba(46, 230, 214, 0.5); }
 .try-chips button[aria-pressed="true"] { background: rgba(46, 230, 214, 0.14); border-color: var(--accent); }
-.try-sw { display: flex; gap: 10px; }
+.try-sw { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .try-sw button {
   width: 38px; height: 38px; border-radius: 50%; border: 2px solid transparent; cursor: pointer;
   background: linear-gradient(135deg, var(--a), var(--b)); box-shadow: 0 0 0 1px var(--line);
@@ -93,6 +93,18 @@
 }
 .try-sw button:hover { transform: scale(1.1); }
 .try-sw button[aria-pressed="true"] { border-color: var(--ink); transform: scale(1.1); }
+.try-own {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 5px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font: 600 0.88rem var(--body);
+  transition: border-color 0.2s;
+}
+.try-own:hover, .try-own.on { border-color: var(--ink); }
+.try-own input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; border: 0; padding: 0; }
+.try-own-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--own, conic-gradient(from 0deg, #ff4d4d, #ffb347, #f6f06a, #4cd964, #2ee6d6, #3b5bff, #9b5cff, #ff5fa2, #ff4d4d));
+}
+.try-own em { font-style: normal; }
 .try-cta { display: grid; gap: 8px; margin-top: 8px; justify-items: start; }
 .try-cta small { color: var(--muted); }
 
