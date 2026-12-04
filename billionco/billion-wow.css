@@ -1,0 +1,101 @@
+/* Billion Co — «вау» қабаты (newwave). style.css-тен кейін қосылады. */
+:root { --gold: #d6b46a; --gold-2: #f4e3b5; }
+
+/* ───── Интро ───── */
+#bcIntro {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; align-content: center; gap: 26px;
+  background: radial-gradient(70% 60% at 50% 45%, #2a3a63 0%, var(--navy) 55%, var(--navy-dark) 100%);
+  transition: transform 1s cubic-bezier(0.77, 0, 0.18, 1);
+}
+#bcIntro.out { transform: translateY(-100%); }
+#bcIntro img {
+  height: min(34vh, 260px); width: auto; opacity: 0; transform: scale(0.82); filter: blur(10px);
+  animation: bcLogoIn 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s forwards;
+}
+@keyframes bcLogoIn { to { opacity: 1; transform: none; filter: none; } }
+.bc-intro-line { width: 0; height: 1px; background: var(--gold); animation: bcLine 1s 0.5s cubic-bezier(0.77, 0, 0.18, 1) forwards; }
+@keyframes bcLine { to { width: min(320px, 60vw); } }
+.bc-intro-tag {
+  font: 500 12px/1 var(--font); letter-spacing: 0.9em; color: var(--gold-2); text-transform: uppercase;
+  opacity: 0; animation: bcTag 1s 0.8s forwards;
+}
+@keyframes bcTag { to { opacity: 0.9; letter-spacing: 0.42em; } }
+
+/* ───── Hero: логотип жарқырауы + параллакс ───── */
+.hero { perspective: 1200px; }
+.bc-logo {
+  position: relative; flex: none; margin: auto; padding: 24px 0; display: block;
+  transform-style: preserve-3d; transition: transform 0.25s ease-out; will-change: transform;
+}
+.bc-logo .hero-logo { margin: 0; padding: 0; display: block; }
+.bc-logo::after {
+  content: ""; position: absolute; inset: 24px 0; pointer-events: none;
+  -webkit-mask: var(--bc-logo-src) center / contain no-repeat; mask: var(--bc-logo-src) center / contain no-repeat;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 236, 190, 0.95) 48%, #fff 50%, rgba(255, 236, 190, 0.95) 52%, transparent 65%);
+  background-size: 300% 100%; background-position: 120% 0;
+  animation: bcSweep 4.5s cubic-bezier(0.6, 0, 0.3, 1) 1.2s infinite;
+  mix-blend-mode: screen;
+}
+@keyframes bcSweep { 0% { background-position: 120% 0; } 45%, 100% { background-position: -20% 0; } }
+.hero-wall { transition: transform 0.4s ease-out; }
+#bcDust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.hero h1 .bc-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; }
+.hero h1 .bc-w > span { display: inline-block; transform: translateY(110%); }
+.hero h1.bc-go .bc-w > span { animation: bcRise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-delay: calc(var(--i) * 90ms); }
+@keyframes bcRise { to { transform: none; } }
+
+/* ───── Скролл прогрессі ───── */
+#bcProgress {
+  position: fixed; left: 0; top: 0; z-index: 150; height: 2px; width: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-2), var(--gold));
+  transform-origin: 0 50%; transform: scaleX(0); pointer-events: none;
+}
+
+/* ───── Беттер арасындағы перде ───── */
+#bcCurtain {
+  position: fixed; inset: 0; z-index: 180; pointer-events: none; background: var(--navy);
+  transform: translateY(100%); display: grid; place-items: center;
+}
+#bcCurtain img { height: 64px; opacity: 0.9; }
+#bcCurtain.go { animation: bcCurtain 0.85s cubic-bezier(0.77, 0, 0.18, 1) forwards; }
+@keyframes bcCurtain { 0% { transform: translateY(100%); } 45%, 55% { transform: none; } 100% { transform: translateY(-100%); } }
+
+/* ───── Курсор ───── */
+.bc-cursor-on, .bc-cursor-on a, .bc-cursor-on button { cursor: none; }
+#bcCursor {
+  position: fixed; left: 0; top: 0; z-index: 170; pointer-events: none;
+  width: 14px; height: 14px; border-radius: 50%; background: #fff; mix-blend-mode: difference;
+  translate: -50% -50%; display: grid; place-items: center;
+  transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s;
+}
+#bcCursor b {
+  font: 600 11px/1 var(--font); letter-spacing: 0.18em; color: #000; text-transform: uppercase;
+  opacity: 0; transition: opacity 0.2s;
+}
+#bcCursor.link { width: 44px; height: 44px; }
+#bcCursor.view { width: 96px; height: 96px; mix-blend-mode: normal; background: var(--gold-2); }
+#bcCursor.view b { opacity: 1; color: var(--navy-dark); }
+
+/* ───── Тауар карточкасы: 3D + жарқыл ───── */
+.grid, .cards-flat { perspective: 1200px; }
+.card .card-top { transform-style: preserve-3d; transition: transform 0.25s ease-out; will-change: transform; }
+.card .card-img { position: relative; overflow: hidden; }
+.card .card-img::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.38) 48%, transparent 62%);
+  transform: translateX(-120%); transition: transform 0s;
+}
+.card:hover .card-img::after { transform: translateX(120%); transition: transform 0.9s ease; }
+.card h3 a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.4s; }
+.card:hover h3 a { background-size: 100% 1px; }
+.card .price { transition: color 0.3s; }
+.card:hover .price { color: #a9873f; }
+
+/* батырмалар */
+.btn { transition: transform 0.25s ease-out, background 0.3s, color 0.3s, border-color 0.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  #bcIntro, .bc-logo::after, #bcCurtain { display: none !important; }
+  .hero h1 .bc-w > span { transform: none !important; }
+}

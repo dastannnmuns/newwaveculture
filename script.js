@@ -572,18 +572,17 @@ const DEMOS = [
   { f: "lux-zhk", tier: 5, kz: "Alatau Residence ТҮК", ru: "ЖК Alatau Residence", tagKz: "Пәтер таңдау · жоба · көру", tagRu: "Выбор квартиры · проект · просмотр" },
 ];
 const demoName = (d) => (lang === "ru" ? d.ru : d.kz);
-/* Нақты клиенттер: сайт файлдары мұнда жоқ, тек скриншот (код ұрланбауы үшін).
-   url — клиенттің сайты интернетке шыққанда соның мекенжайын жазыңыз. */
+/* Нақты клиенттер: url — сайттың мекенжайы (осы реподағы папка немесе клиенттің домені). */
 const WORKS = [
-  { img: "neon", tier: 4, name: "Neon Õmir", url: "", ig: "https://www.instagram.com/neon.omir/",
+  { img: "neon", tier: 4, name: "Neon Õmir", url: "neon-omir/", ig: "https://www.instagram.com/neon.omir/",
     kz: "Неон вывескалар · Алматы", ru: "Неоновые вывески · Алматы",
     dKz: "Түнгі неон режим, неон-конструктор, каталог, WhatsApp-қа тапсырыс",
     dRu: "Ночной неон-режим, неон-конструктор, каталог, заказ в WhatsApp" },
-  { img: "billionco", tier: 3, name: "Billion Co.", url: "", ig: "https://instagram.com/billion.co.official",
+  { img: "billionco", tier: 3, name: "Billion Co.", url: "billionco/", ig: "https://instagram.com/billion.co.official",
     kz: "Киім бренді · онлайн-дүкен", ru: "Бренд одежды · интернет-магазин",
     dKz: "Каталог, корзина, Kaspi төлем, лукбук, екі тіл",
     dRu: "Каталог, корзина, оплата Kaspi, лукбук, два языка" },
-  { img: "batyr", tier: 0, name: "Batyr Barber", url: "", ig: "https://www.instagram.com/batyrbarber",
+  { img: "batyr", tier: 0, name: "Batyr Barber", url: "batyr-barber/batyr-barber.html", ig: "https://www.instagram.com/batyrbarber",
     kz: "Барбершоп · Қарағанды", ru: "Барбершоп · Караганда",
     dKz: "Прайс, шеберлер, WhatsApp арқылы жазылу",
     dRu: "Прайс, мастера, запись через WhatsApp" },
@@ -798,10 +797,11 @@ function renderWorks() {
   const ru = lang === "ru";
   box.innerHTML = WORKS.map(
     (w) => `<article class="work">
-      <div class="work-shots">
+      <a class="work-shots" href="${w.url || w.ig}" target="_blank" rel="noopener" aria-label="${w.name}: ${tr("workSite")}">
         <img class="work-d" src="img/works/${w.img}.jpg" alt="${w.name}" loading="lazy" draggable="false" />
         <img class="work-m" src="img/works/${w.img}-m.jpg" alt="" loading="lazy" draggable="false" />
-      </div>
+        <i class="work-open">${tr("workSite")} ↗</i>
+      </a>
       <div class="work-info">
         <span class="work-tag">${ru ? w.ru : w.kz}</span>
         <h3>${w.name}</h3>
