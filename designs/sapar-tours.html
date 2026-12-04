@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sapar Tours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тыныш сән, саяхат арманы. IDEA: Қазақстан таулары түнде, алтын жұлдыздар. PICTURE: қабат-қабат SVG таулар, scroll-да параллакс.
+   COLOUR: түнгі көк #0d1730, терең #1b2a4a, алтын #f6d58e, ақ #f4efe6. TYPE: Cormorant Garamond + Montserrat */
+:root{--n:#0d1730;--n2:#1b2a4a;--g:#f6d58e;--w:#f4efe6;--mut:#a9b3c9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--n);color:var(--w);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.w{max-width:1200px;margin:auto;padding:0 max(4vw,16px)}
+.top{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px max(4vw,16px)}
+.logo{font:700 28px "Cormorant Garamond",serif;letter-spacing:.06em}
+.logo i{color:var(--g);font-style:normal}
+.nav{display:flex;gap:28px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.lang button{border:1px solid #f6d58e66;background:none;color:var(--w);font:600 12px Montserrat;padding:7px 11px;cursor:pointer;letter-spacing:.1em}
+.lang button.on{background:var(--g);color:var(--n)}
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:linear-gradient(#0a1226 0%,#1b2a4a 55%,#3b3a5a 80%,#c98f6a 100%)}
+.hero svg{position:absolute;left:0;width:100%;bottom:0;will-change:transform}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.moon{position:absolute;right:16%;top:16%;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8e6,#f6d58e);box-shadow:0 0 80px #f6d58e88}
+.hc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 max(4vw,16px);max-width:1200px;margin:auto;z-index:3}
+.kick{color:var(--g);letter-spacing:.3em;text-transform:uppercase;font-size:13px;font-weight:600}
+h1{font:700 clamp(52px,9vw,132px)/.9 "Cormorant Garamond",serif;margin:18px 0 22px;letter-spacing:-.02em}
+h1 em{color:var(--g);font-weight:600}
+.lead{font-size:18px;color:#dfe4ef;max-width:40ch;margin:0 0 30px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--g);color:var(--n);font-weight:700;padding:17px 30px;letter-spacing:.08em;text-transform:uppercase;font-size:13px;border:0;cursor:pointer;transition:gap .3s}
+.btn:hover{gap:20px}
+.hc .btn{align-self:flex-start}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:4;font-size:12px;letter-spacing:.3em;color:var(--g)}
+section{padding:110px 0}
+.lbl{color:var(--g);letter-spacing:.3em;text-transform:uppercase;font-size:12px;font-weight:600;margin:0 0 16px}
+h2{font:700 clamp(40px,6vw,80px)/.95 "Cormorant Garamond",serif;margin:0 0 40px}
+h2 em{color:var(--g);font-weight:600}
+.find{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px;align-items:center}
+.find button{border:1px solid #f6d58e55;background:none;color:var(--w);font:500 14px Montserrat;padding:11px 18px;cursor:pointer;border-radius:999px}
+.find button.on{background:var(--g);color:var(--n);border-color:var(--g)}
+.find .sep{width:1px;height:26px;background:#f6d58e44}
+.tours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tour{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:3/4;display:flex;align-items:flex-end;cursor:pointer;transition:opacity .4s}
+.tour.off{opacity:.18;pointer-events:none}
+.tour svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1s}
+.tour:hover svg{transform:scale(1.08)}
+.tour .tx{position:relative;padding:22px;background:linear-gradient(transparent,#0d1730ee 45%);width:100%}
+.tour small{color:var(--g);letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:600}
+.tour h3{font:700 32px/1 "Cormorant Garamond",serif;margin:8px 0}
+.tour .m{display:flex;justify-content:space-between;font-size:14px;color:#dfe4ef}
+.tour .m b{color:var(--g);white-space:nowrap}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid #f6d58e33}
+.why div{padding:30px 24px 30px 0;border-right:1px solid #f6d58e22}
+.why div:last-child{border:0}
+.why b{font:700 54px/1 "Cormorant Garamond",serif;color:var(--g);display:block}
+.why span{color:var(--mut);font-size:14px}
+.bk{background:var(--n2);padding:clamp(30px,6vw,70px);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+form{display:grid;gap:12px}
+form input,form select{font:inherit;background:transparent;border:0;border-bottom:1px solid #f6d58e66;color:var(--w);padding:14px 2px}
+form select option{color:#111}
+.ok{display:none;color:var(--g);font-weight:600}
+footer{padding:40px 0 60px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--mut);font-size:13px;border-top:1px solid #f6d58e22}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.nav{display:none}.tours{grid-template-columns:1fr}.tour{aspect-ratio:4/3.4}.why{grid-template-columns:repeat(2,minmax(0,1fr))}.why div{border-right:0}.bk{grid-template-columns:1fr}.moon{width:60px;height:60px;right:10%;top:12%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><span class="logo">SAPAR<i>·</i>TOURS</span><nav class="nav"><a href="#tours" data-t="n1">Турлар</a><a href="#why" data-t="n2">Біз туралы</a><a href="#book" data-t="n3">Брондау</a></nav><div class="lang"><button data-l="kk" class="on">ҚАЗ</button><button data-l="ru">РУС</button></div></header>
+<div class="hero" id="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>
+  <svg data-s=".15" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 500V260l120-90 110 70 160-170 150 140 120-60 180 150 140-120 170 130 130-90 160 110v170z" fill="#2a3a63"/></svg>
+  <svg data-s=".3" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 500V330l180-110 140 90 200-150 160 140 140-70 220 160 160-110 240 140v110z" fill="#1d2b4f"/></svg>
+  <svg data-s=".5" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 500V400c120-40 260-60 400-30s300 40 440 10 340-40 600 20v100z" fill="#12203d"/><g fill="#0d1730"><path d="M1060 430l18-60 18 60zM1100 440l14-46 14 46zM300 420l16-54 16 54zM330 432l12-40 12 40z"/></g><g transform="translate(860 360)"><path d="M0 50c0-30 20-50 46-50s46 20 46 50z" fill="#f4efe6"/><path d="M0 50h92v8H0z" fill="#c98f6a"/><path d="M40 50h12v-22H40z" fill="#c98f6a"/><circle cx="46" cy="6" r="4" fill="#f6d58e"/></g></svg>
+  <div class="hc"><div class="kick" data-t="kick">Қазақстан · авторлық турлар</div><h1 data-t="h1" data-html>Қазақстанды <em>жаңадан</em> ашыңыз</h1><p class="lead" data-t="lead">Шарын, Көлсай, Алтай, Маңғыстау — шағын топ, жайлы көлік, жергілікті гид. Бәрін біз ойластырамыз.</p><a class="btn" href="#tours" data-t="b1">Тур таңдау →</a></div>
+  <div class="scroll" aria-hidden="true">SCROLL ↓</div>
+</div>
+<main class="w">
+<section id="tours"><p class="lbl rv" data-t="l1">2026 маусымы</p><h2 class="rv" data-t="h2a" data-html>Сапарыңызды <em>таңдаңыз</em></h2>
+<div class="find rv" id="find"></div><div class="tours" id="tg"></div></section>
+<section id="why"><p class="lbl rv" data-t="l2">Неге біз</p><div class="why rv" id="wy"></div></section>
+<section id="book"><div class="bk rv"><div><p class="lbl" data-t="l3">Брондау</p><h2 data-t="h2b" data-html>Орныңызды <em>сақтаңыз</em></h2><p style="color:var(--mut)" data-t="bp">Алдын ала төлем — 20%. 14 күн бұрын тегін бас тартуға болады.</p></div>
+<form id="f"><select id="ts"></select><input required data-ph="ph1" placeholder="Атыңыз"><input required type="tel" placeholder="+7 ___ ___ __ __"><input type="number" min="1" max="12" value="2" aria-label="people"><button class="btn" data-t="b2">Сұрау жіберу →</button><div class="ok" id="ok"></div></form></div></section>
+</main>
+<div class="w"><footer><span>© Sapar Tours · Алматы</span><span data-t="foot">Мысал сайт · newwave «Lux» пакеті</span></footer></div>
+<script>
+{
+const T={kk:{n1:"Турлар",n2:"Біз туралы",n3:"Брондау",kick:"Қазақстан · авторлық турлар",h1:"Қазақстанды <em>жаңадан</em> ашыңыз",lead:"Шарын, Көлсай, Алтай, Маңғыстау — шағын топ, жайлы көлік, жергілікті гид. Бәрін біз ойластырамыз.",b1:"Тур таңдау →",l1:"2026 маусымы",h2a:"Сапарыңызды <em>таңдаңыз</em>",l2:"Неге біз",l3:"Брондау",h2b:"Орныңызды <em>сақтаңыз</em>",bp:"Алдын ала төлем — 20%. 14 күн бұрын тегін бас тартуға болады.",ph1:"Атыңыз",b2:"Сұрау жіберу →",foot:"Мысал сайт · newwave «Lux» пакеті",ok:"Рақмет! Менеджер бір сағатта хабарласады.",
+f:["Барлығы","Жаз","Қыс","1 күн","3+ күн"],d:"күн",from:"бастап",
+tours:[["Шарын шатқалы","Бір күндік сапар",1,"s",29000],["Көлсай көлдері","Тау, орман, жылқы",3,"s",145000],["Маңғыстау","Шөл мен ақ жартастар",4,"s",260000],["Шымбұлақ","Тау шаңғысы, спа",2,"w",120000],["Алтай","Белуха етегіне экспедиция",7,"s",480000],["Бурабай","Қысқы ертегі, баня",3,"w",98000]],
+why:[["12","жыл турларда"],["8","адамнан аспайтын топ"],["4.9","орташа баға"],["0","жасырын төлем"]]},
+ru:{n1:"Туры",n2:"О нас",n3:"Бронь",kick:"Казахстан · авторские туры",h1:"Откройте Казахстан <em>заново</em>",lead:"Чарын, Кольсай, Алтай, Мангистау — малые группы, комфортный транспорт, местный гид. Всё продумаем мы.",b1:"Выбрать тур →",l1:"Сезон 2026",h2a:"Выберите <em>путешествие</em>",l2:"Почему мы",l3:"Бронь",h2b:"Забронируйте <em>место</em>",bp:"Предоплата — 20%. Бесплатная отмена за 14 дней.",ph1:"Ваше имя",b2:"Отправить запрос →",foot:"Пример сайта · пакет newwave «Lux»",ok:"Спасибо! Менеджер свяжется в течение часа.",
+f:["Все","Лето","Зима","1 день","3+ дней"],d:"дн.",from:"от",
+tours:[["Чарынский каньон","Поездка на один день",1,"s",29000],["Озёра Кольсай","Горы, лес, лошади",3,"s",145000],["Мангистау","Пустыня и белые скалы",4,"s",260000],["Шымбулак","Горные лыжи, спа",2,"w",120000],["Алтай","Экспедиция к Белухе",7,"s",480000],["Бурабай","Зимняя сказка, баня",3,"w",98000]],
+why:[["12","лет в турах"],["8","человек максимум в группе"],["4.9","средняя оценка"],["0","скрытых платежей"]]}};
+const ART=[["#c9573a","#8a2f22","#f2a65a"],["#2f6f73","#1d4a5a","#7fc6b8"],["#d9c7a3","#a4875e","#f4efe6"],["#e9ecf5","#8ea2c9","#ffffff"],["#3d5a4a","#22352c","#b8d3c0"],["#c7d3e6","#6d7fa8","#f4efe6"]];
+const art=(i)=>{const [a,b,c]=ART[i];return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1730"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="300" height="400" fill="url(#sk${i})"/><circle cx="220" cy="90" r="26" fill="${c}" opacity=".85"/><path d="M0 400V220l70-60 60 50 70-90 100 110v170z" fill="${b}"/><path d="M0 400V280l90-50 80 40 130-60v190z" fill="${a}"/><path d="M0 400V340c80-20 160-20 300 0v60z" fill="#0d1730" opacity=".7"/></svg>`};
+let L="kk",F=0;try{L=localStorage.getItem("sp-lang")||"kk"}catch(e){}
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString("ru-RU").replace(/,/g," ")+" ₸";
+const ok=(t)=>F===0||(F===1&&t[3]==="s")||(F===2&&t[3]==="w")||(F===3&&t[2]===1)||(F===4&&t[2]>=3);
+function tours(){const t=T[L];$("#find").innerHTML=t.f.map((x,i)=>(i===3?'<span class="sep"></span>':"")+`<button class="${i===F?"on":""}" data-i="${i}">${x}</button>`).join("");
+$("#tg").innerHTML=t.tours.map((x,i)=>`<a class="tour${ok(x)?"":" off"}" href="#book" data-k="${i}">${art(i)}<div class="tx"><small>${x[2]} ${t.d}</small><h3>${x[0]}</h3><div class="m"><span>${x[1]}</span><b>${t.from} ${fmt(x[4])}</b></div></div></a>`).join("")}
+function render(){const t=T[L];document.documentElement.lang=L;
+document.querySelectorAll("[data-t]").forEach(e=>{const v=t[e.dataset.t];if(v)e[e.hasAttribute("data-html")?"innerHTML":"textContent"]=v});
+document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t[e.dataset.ph]);
+$("#wy").innerHTML=t.why.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
+$("#ts").innerHTML=t.tours.map(x=>`<option>${x[0]} · ${fmt(x[4])}</option>`).join("");
+document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));tours();obs()}
+function obs(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -5% 0px"});document.querySelectorAll(".rv:not(.in)").forEach(e=>io.observe(e))}
+let s=7;const st=$("#stars");st.innerHTML=Array.from({length:70},()=>{s=s*16807%2147483647;const x=s%1000/10;s=s*16807%2147483647;const y=s%600/10;s=s*16807%2147483647;return `<i style="left:${x}%;top:${y}%;animation-delay:-${s%3000}ms;opacity:${.3+(s%70)/100}"></i>`}).join("");
+const lay=[...document.querySelectorAll("#hero svg")];
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)addEventListener("scroll",()=>{const y=scrollY;if(y>innerHeight)return;lay.forEach(l=>l.style.transform=`translateY(${y*l.dataset.s}px)`)},{passive:true});
+$("#find").onclick=e=>{const b=e.target.closest("[data-i]");if(b){F=+b.dataset.i;tours()}};
+$("#tg").onclick=e=>{const a=e.target.closest("[data-k]");if(a)$("#ts").selectedIndex=+a.dataset.k};
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("sp-lang",L)}catch(e){}render()});
+$("#f").onsubmit=e=>{e.preventDefault();$("#ok").textContent=T[L].ok;$("#ok").style.display="block"};
+render();
+}
+</script>
+</body>
+</html>

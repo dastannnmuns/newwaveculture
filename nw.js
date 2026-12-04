@@ -10,6 +10,8 @@
       hSt4: "өтінім Telegram-ға",
       hP1: "Жаңа өтінім · Telegram",
       hP2: "Kaspi төлем түсті",
+      hNewB: "Жаңа",
+      hNews: "4 жаңа дизайн үлгісі қосылды",
     },
     ru: {
       hKick: "newwave · веб-студия · Казахстан",
@@ -20,6 +22,8 @@
       hSt4: "заявки в Telegram",
       hP1: "Новая заявка · Telegram",
       hP2: "Оплата Kaspi получена",
+      hNewB: "Новое",
+      hNews: "Добавили 4 новых дизайна",
     },
   };
   if (typeof texts === "object") {
@@ -71,6 +75,14 @@
     draw(0);
     setInterval(tick, 120);
   })();
+
+  // «Жаңа» белгісі: басқанда галерея «Жаңа» сүзгісімен ашылады
+  document.getElementById("h2news")?.addEventListener("click", () => {
+    try {
+      demoF = "new";
+      renderDemos();
+    } catch (e) {}
+  });
 
   // Жарық бөлімдер
   const LIGHT = ["picker", "works", "demos", "addons", "process", "faq"];

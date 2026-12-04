@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KÓK Burger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ашық, көңілді, аш қарынға. IDEA: көше фудтрак постері. PICTURE: SVG үлкен бургер, қабаттары бөлек қозғалады.
+   COLOUR: сары #ffd21f, қызыл #d8261b, қою #1a0f0a, ақ. TYPE: Rubik 900 */
+:root{--y:#ffd21f;--r:#d8261b;--k:#1a0f0a;--w:#fff8e8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--y);color:var(--k);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.w{max-width:1200px;margin:auto;padding:0 max(4vw,16px)}
+.bar{background:var(--k);color:var(--y);text-align:center;font-weight:700;padding:10px 16px;font-size:15px}
+.bar b{color:#fff;font-variant-numeric:tabular-nums}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:900;font-size:30px;letter-spacing:-.04em;color:var(--r)}
+.r{display:flex;gap:10px;align-items:center}
+.lang{display:flex;border:3px solid var(--k);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;font:800 13px Rubik;padding:7px 11px;cursor:pointer}
+.lang button.on{background:var(--k);color:var(--y)}
+.cartb{position:relative;background:var(--r);color:#fff;border:3px solid var(--k);border-radius:999px;font:800 15px Rubik;padding:10px 18px;cursor:pointer;box-shadow:4px 4px 0 var(--k)}
+.cartb span{position:absolute;top:-10px;right:-8px;background:var(--k);color:var(--y);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px}
+.cartb.bump{animation:bp .4s}
+@keyframes bp{40%{transform:scale(1.15)}}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;padding:20px 0 60px}
+h1{font-weight:900;font-size:clamp(56px,10vw,150px);line-height:.82;letter-spacing:-.06em;margin:0 0 24px;color:var(--r);text-transform:uppercase;text-shadow:5px 5px 0 var(--k)}
+.lead{font-size:20px;font-weight:500;max-width:28ch;margin:0 0 28px}
+.btn{display:inline-block;background:var(--k);color:var(--y);font-weight:900;font-size:18px;padding:18px 30px;border-radius:999px;border:0;cursor:pointer;box-shadow:5px 5px 0 var(--r);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--r)}
+.burg{position:relative}
+.burg svg{width:100%;overflow:visible}
+.burg g{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.burg:hover .l1{transform:translateY(-30px)}.burg:hover .l2{transform:translateY(-18px)}.burg:hover .l3{transform:translateY(-8px)}.burg:hover .l5{transform:translateY(10px)}
+.sticker{position:absolute;right:2%;top:4%;width:130px;height:130px;border-radius:50%;background:var(--r);color:#fff;display:grid;place-items:center;text-align:center;font-weight:900;line-height:1;transform:rotate(12deg);border:4px solid var(--k);animation:sp 12s linear infinite}
+.sticker b{font-size:34px;display:block}
+@keyframes sp{to{transform:rotate(372deg)}}
+.tape{background:var(--r);color:#fff;font-weight:900;font-size:clamp(28px,4vw,48px);text-transform:uppercase;white-space:nowrap;overflow:hidden;padding:14px 0;border-block:4px solid var(--k)}
+.tape div{display:inline-block;animation:mq 20s linear infinite}
+.tape span{margin:0 28px}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:80px 0}
+h2{font-weight:900;font-size:clamp(40px,6vw,84px);line-height:.9;letter-spacing:-.05em;margin:0 0 30px;text-transform:uppercase}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{border:3px solid var(--k);background:var(--w);font:800 16px Rubik;padding:10px 20px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--k);color:var(--y)}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.it{background:var(--w);border:3px solid var(--k);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:8px;box-shadow:6px 6px 0 var(--k);transition:transform .2s}
+.it:hover{transform:rotate(-1deg) translateY(-4px)}
+.it .ph{height:150px;border-radius:18px;display:grid;place-items:center;font-size:84px;line-height:1}
+.it h3{margin:6px 0 0;font-size:24px;font-weight:900;letter-spacing:-.02em}
+.it p{margin:0;color:#5a4a40;font-size:15px}
+.it .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.it .pr{font-weight:900;font-size:22px;white-space:nowrap}
+.add{width:48px;height:48px;border-radius:50%;border:3px solid var(--k);background:var(--y);font:900 26px Rubik;cursor:pointer;line-height:1}
+.add:active{transform:scale(.9)}
+.it{position:relative}.hot{position:absolute;top:30px;left:30px;z-index:1;background:var(--r);color:#fff;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px}
+.deal{background:var(--k);color:var(--y);border-radius:36px;padding:clamp(28px,5vw,60px);display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.deal h2{color:#fff;margin:0 0 12px}
+.timer{display:flex;gap:10px}
+.timer div{background:var(--y);color:var(--k);border-radius:18px;padding:14px 10px;text-align:center;min-width:80px}
+.timer b{display:block;font-size:44px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.timer small{font-weight:700;font-size:13px}
+.drawer{position:fixed;inset:auto 16px 16px auto;width:min(380px,calc(100% - 32px));background:var(--w);border:3px solid var(--k);border-radius:28px;padding:20px;box-shadow:8px 8px 0 var(--k);z-index:20;transform:translateY(130%);visibility:hidden;transition:transform .4s cubic-bezier(.3,1.4,.5,1),visibility .4s}
+.drawer.on{transform:none;visibility:visible}
+.drawer h3{margin:0 0 10px;font-size:24px;font-weight:900;display:flex;justify-content:space-between}
+.drawer h3 button{border:0;background:none;font:900 22px Rubik;cursor:pointer}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:2px dashed #e4cfa6}
+.ln b{white-space:nowrap}
+.q{display:flex;gap:6px;align-items:center}
+.q button{width:28px;height:28px;border-radius:50%;border:2px solid var(--k);background:#fff;font-weight:900;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:22px;margin:14px 0}
+.empty{color:#5a4a40;padding:10px 0}
+.drawer .btn{width:100%}
+.done{display:none;background:var(--y);border-radius:14px;padding:12px;font-weight:800;margin-top:10px}
+footer{padding:30px 0 60px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-weight:600;font-size:14px}
+@media(max-width:860px){.hero,.deal{grid-template-columns:1fr}.menu{grid-template-columns:1fr}.burg{max-width:440px;margin:auto;width:100%}.sticker{width:96px;height:96px}.sticker b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><span data-t="bar">Бүгін ғана: екінші бургер −50% · аяқталуына</span> <b id="bt">00:00:00</b></div>
+<div class="w">
+<header class="top"><span class="logo">KÓK BURGER</span><div class="r"><div class="lang"><button data-l="kk" class="on">ҚАЗ</button><button data-l="ru">РУС</button></div><button class="cartb" id="cb"><span id="cn">0</span><b data-t="cart">Себет</b></button></div></header>
+<div class="hero">
+  <div><h1 data-t="h1" data-html>Шырынды.<br>Ыстық.<br>Үлкен.</h1><p class="lead" data-t="lead">Алматыдағы ең шырынды смэш-бургерлер. 30 минутта есігіңізге жеткіземіз.</p><a class="btn" href="#menu" data-t="b1">Мәзірді ашу →</a></div>
+  <div class="burg" aria-hidden="true"><svg viewBox="0 0 400 380">
+    <g class="l5"><path d="M60 300h280c0 30-30 50-60 50H120c-30 0-60-20-60-50z" fill="#e8a33d" stroke="#1a0f0a" stroke-width="6"/></g>
+    <g class="l4"><rect x="48" y="256" width="304" height="46" rx="22" fill="#5a2a14" stroke="#1a0f0a" stroke-width="6"/></g>
+    <g class="l3"><path d="M44 250l30 26 26-22 30 26 30-24 30 24 30-24 30 24 30-24 30 22 26-26-10-14H54z" fill="#ffb800" stroke="#1a0f0a" stroke-width="6" stroke-linejoin="round"/></g>
+    <g class="l2"><path d="M40 228c40-26 80 10 120-10s80 12 120-6 60 6 80 10l-8 16H48z" fill="#5fbf3a" stroke="#1a0f0a" stroke-width="6" stroke-linejoin="round"/><ellipse cx="130" cy="218" rx="40" ry="12" fill="#d8261b" stroke="#1a0f0a" stroke-width="5"/><ellipse cx="260" cy="216" rx="40" ry="12" fill="#d8261b" stroke="#1a0f0a" stroke-width="5"/></g>
+    <g class="l1"><path d="M50 200c0-90 70-130 150-130s150 40 150 130z" fill="#f0a537" stroke="#1a0f0a" stroke-width="6"/><g fill="#fff8e8" stroke="#1a0f0a" stroke-width="2">
+      <ellipse cx="140" cy="120" rx="8" ry="5" transform="rotate(-20 140 120)"/><ellipse cx="200" cy="100" rx="8" ry="5"/><ellipse cx="255" cy="125" rx="8" ry="5" transform="rotate(25 255 125)"/><ellipse cx="170" cy="150" rx="8" ry="5" transform="rotate(10 170 150)"/><ellipse cx="235" cy="160" rx="8" ry="5" transform="rotate(-15 235 160)"/><ellipse cx="110" cy="165" rx="8" ry="5"/><ellipse cx="290" cy="170" rx="8" ry="5" transform="rotate(30 290 170)"/></g>
+      <path d="M90 140c10-30 40-50 70-56" fill="none" stroke="#fff8e8" stroke-width="10" stroke-linecap="round" opacity=".6"/></g>
+  </svg><div class="sticker"><div><b>−50%</b><span data-t="st">2-ші бургер</span></div></div></div>
+</div>
+</div>
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+<main class="w">
+<section id="menu"><h2 data-t="h2a">Мәзір</h2><div class="tabs" id="tabs"></div><div class="menu" id="mn"></div></section>
+<section><div class="deal"><div><h2 data-t="h2b">Комбо күні</h2><p data-t="dp">Бургер + фри + сусын = 3 990 ₸. Тек бүгін түн жарымына дейін.</p></div><div class="timer" id="tm"></div></div></section>
+</main>
+<div class="w"><footer><span>© KÓK Burger · Алматы</span><span data-t="foot">Мысал сайт · newwave «Premium» пакеті</span></footer></div>
+<aside class="drawer" id="dr" aria-live="polite"><h3><span data-t="cart">Себет</span><button id="dx" aria-label="close">×</button></h3><div id="ls"></div><div class="tot"><span data-t="sum">Барлығы</span><span id="tt">0 ₸</span></div><button class="btn" id="ord" data-t="ord">Тапсырыс беру</button><div class="done" id="dn"></div></aside>
+<script>
+{
+const T={kk:{bar:"Бүгін ғана: екінші бургер −50% · аяқталуына",cart:"Себет",h1:"Шырынды.<br>Ыстық.<br>Үлкен.",lead:"Алматыдағы ең шырынды смэш-бургерлер. 30 минутта есігіңізге жеткіземіз.",b1:"Мәзірді ашу →",st:"2-ші бургер",h2a:"Мәзір",h2b:"Комбо күні",dp:"Бургер + фри + сусын = 3 990 ₸. Тек бүгін түн жарымына дейін.",foot:"Мысал сайт · newwave «Premium» пакеті",sum:"Барлығы",ord:"Тапсырыс беру",empty:"Себет бос — бургер қосыңыз",done:"Тапсырыс қабылданды! 30 минутта жеткіземіз.",hot:"Хит",tu:["сағ","мин","сек"],
+tabs:["Бургерлер","Қосымша","Сусындар"],tape:["Смэш-бургер","30 мин жеткізу","Kaspi QR","Түнгі 2-ге дейін"],
+m:[[["Классик KÓK","Екі смэш-котлет, чеддер, тұздалған қияр",2490,"🍔",1],["Чили Бомба","Халапеньо, ащы соус, бекон",2890,"🌶️",0],["Тауық Кранч","Қытырлақ тауық, коулсло, бал-горчица",2290,"🐔",0]],[["Фри","Теңіз тұзымен, қытырлақ",990,"🍟",1],["Пияз сақиналары","Ірімшік соусымен",1190,"🧅",0],["Наггетс 9 дана","Үш соус таңдауға",1490,"🍗",0]],[["Лимонад","Жалбыз + лайм, 0.5 л",890,"🍋",0],["Милкшейк","Ваниль, шоколад немесе құлпынай",1290,"🥤",1],["Кола","0.5 л, мұздай",590,"🧊",0]]]},
+ru:{bar:"Только сегодня: второй бургер −50% · до конца",cart:"Корзина",h1:"Сочно.<br>Горячо.<br>Много.",lead:"Самые сочные смэш-бургеры Алматы. Доставим за 30 минут.",b1:"Открыть меню →",st:"на 2-й бургер",h2a:"Меню",h2b:"День комбо",dp:"Бургер + фри + напиток = 3 990 ₸. Только сегодня до полуночи.",foot:"Пример сайта · пакет newwave «Premium»",sum:"Итого",ord:"Оформить заказ",empty:"Корзина пуста — добавьте бургер",done:"Заказ принят! Доставим за 30 минут.",hot:"Хит",tu:["час","мин","сек"],
+tabs:["Бургеры","Закуски","Напитки"],tape:["Смэш-бургер","Доставка 30 мин","Kaspi QR","До 2 ночи"],
+m:[[["Классик KÓK","Две смэш-котлеты, чеддер, маринованный огурец",2490,"🍔",1],["Чили Бомба","Халапеньо, острый соус, бекон",2890,"🌶️",0],["Чикен Кранч","Хрустящая курица, коулсло, медовая горчица",2290,"🐔",0]],[["Фри","С морской солью, хрустящая",990,"🍟",1],["Луковые кольца","С сырным соусом",1190,"🧅",0],["Наггетсы 9 шт","Три соуса на выбор",1490,"🍗",0]],[["Лимонад","Мята + лайм, 0.5 л",890,"🍋",0],["Милкшейк","Ваниль, шоколад или клубника",1290,"🥤",1],["Кола","0.5 л, ледяная",590,"🧊",0]]]}};
+const BG=["#ffe9a8","#ffd6c9","#d8f0c4"];
+let L="kk",TAB=0;const C={};try{L=localStorage.getItem("kb-lang")||"kk"}catch(e){}
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString("ru-RU").replace(/,/g," ")+" ₸";
+const all=()=>T[L].m.flat();
+function menu(){const t=T[L];$("#tabs").innerHTML=t.tabs.map((x,i)=>`<button class="${i===TAB?"on":""}" data-i="${i}">${x}</button>`).join("");
+$("#mn").innerHTML=t.m[TAB].map(([n,d,p,e,h],i)=>`<div class="it">${h?`<span class="hot">${t.hot}</span>`:""}<div class="ph" style="background:${BG[TAB]}">${e}</div><h3>${n}</h3><p>${d}</p><div class="row"><span class="pr">${fmt(p)}</span><button class="add" data-k="${TAB*3+i}" aria-label="+">+</button></div></div>`).join("")}
+function cart(){const t=T[L],a=all();let n=0,s=0;const rows=Object.entries(C).filter(([,q])=>q>0).map(([k,q])=>{n+=q;s+=a[k][2]*q;return `<div class="ln"><span>${a[k][0]}</span><div class="q"><button data-m="${k}">−</button><b>${q}</b><button data-p="${k}">+</button></div><b>${fmt(a[k][2]*q)}</b></div>`});
+$("#ls").innerHTML=rows.join("")||`<div class="empty">${t.empty}</div>`;$("#tt").textContent=fmt(s);$("#cn").textContent=n}
+function render(){const t=T[L];document.documentElement.lang=L;
+document.querySelectorAll("[data-t]").forEach(e=>{const v=t[e.dataset.t];if(v)e[e.hasAttribute("data-html")?"innerHTML":"textContent"]=v});
+const tp=t.tape.map(x=>`<span>★ ${x}</span>`).join("");$("#tape").innerHTML=tp+tp+tp;
+document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));menu();cart();tick()}
+function tick(){const now=new Date(),end=new Date(now);end.setHours(24,0,0,0);let d=Math.max(0,Math.floor((end-now)/1000));const h=Math.floor(d/3600),m=Math.floor(d%3600/60),s=d%60,p=x=>String(x).padStart(2,"0");
+$("#bt").textContent=`${p(h)}:${p(m)}:${p(s)}`;const u=T[L].tu;$("#tm").innerHTML=[h,m,s].map((v,i)=>`<div><b>${p(v)}</b><small>${u[i]}</small></div>`).join("")}
+setInterval(tick,1000);
+$("#tabs").onclick=e=>{const b=e.target.closest("[data-i]");if(b){TAB=+b.dataset.i;menu()}};
+$("#mn").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;C[b.dataset.k]=(C[b.dataset.k]||0)+1;cart();$("#dr").classList.add("on");const cb=$("#cb");cb.classList.remove("bump");void cb.offsetWidth;cb.classList.add("bump")};
+$("#ls").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.p||b.dataset.m;C[k]=Math.max(0,(C[k]||0)+(b.dataset.p?1:-1));cart()};
+$("#cb").onclick=()=>$("#dr").classList.toggle("on");$("#dx").onclick=()=>$("#dr").classList.remove("on");
+$("#ord").onclick=()=>{if(!Object.values(C).some(q=>q>0))return;$("#dn").textContent=T[L].done;$("#dn").style.display="block";for(const k in C)C[k]=0;cart()};
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("kb-lang",L)}catch(e){}render()});
+render();
+}
+</script>
+</body>
+</html>

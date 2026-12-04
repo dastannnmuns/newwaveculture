@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aq Tis стоматология</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: таза, сенімді, ауырмайды. IDEA: ақ тіс + жалт еткен жарық.
+   COLOUR: ақ #fbfdfd, жалбыз #0fb7a4, қою #0c2a33, лайм-акцент #d9ff5b. TYPE: Onest 900. */
+:root{--bg:#f4f8f8;--ink:#0c2a33;--mint:#0fb7a4;--mint2:#d6f5f0;--lime:#d9ff5b;--card:#fff;--muted:#577078}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.w{max-width:1180px;margin:auto;padding:0 max(4vw,16px)}
+.top{position:sticky;top:12px;z-index:9;margin:12px max(4vw,16px) 0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;border-radius:999px;background:#ffffffcc;backdrop-filter:blur(14px);box-shadow:0 10px 30px #0c2a3314}
+.logo{font-weight:900;font-size:20px;letter-spacing:-.04em;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:9px;background:var(--mint);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.nav{display:flex;gap:22px;font-weight:600;font-size:15px}
+.r{display:flex;gap:8px;align-items:center}
+.lang{display:flex;background:var(--mint2);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;font:700 13px Onest;padding:7px 11px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.lang button.on{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-weight:700;padding:14px 22px;border-radius:999px;border:0;cursor:pointer;font-size:15px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--mint)}
+.btn.l{background:var(--lime);color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:70px 0 40px}
+.tag{display:inline-flex;gap:8px;align-items:center;background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;box-shadow:0 4px 14px #0c2a330f}
+.tag b{width:8px;height:8px;border-radius:50%;background:var(--mint)}
+h1{font-weight:900;font-size:clamp(44px,7vw,96px);line-height:.92;letter-spacing:-.055em;margin:22px 0}
+h1 span{color:var(--mint)}
+.lead{font-size:19px;color:var(--muted);max-width:30ch;margin:0 0 30px}
+.stats{display:flex;gap:30px;margin-top:40px;flex-wrap:wrap}
+.stats b{display:block;font-size:34px;font-weight:900;letter-spacing:-.04em}
+.stats small{color:var(--muted)}
+.vis{position:relative;aspect-ratio:1;border-radius:48px;background:radial-gradient(circle at 30% 25%,#fff 0,#c9f1ea 45%,#0fb7a4 100%);overflow:hidden;box-shadow:0 40px 80px -30px #0fb7a477}
+.vis svg.tooth{position:absolute;left:20%;top:12%;width:60%;filter:drop-shadow(0 30px 30px #0c2a3333);animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px) rotate(-3deg)}}
+.spark{position:absolute;width:40px;height:40px;animation:tw 2.6s ease-in-out infinite}
+.spark.a{top:18%;right:20%}.spark.b{bottom:26%;left:14%;animation-delay:-1.2s;width:28px}
+@keyframes tw{50%{transform:scale(.4) rotate(45deg);opacity:.4}}
+.chip{position:absolute;background:#fff;border-radius:18px;padding:12px 16px;font-weight:700;font-size:14px;box-shadow:0 16px 30px #0c2a3322;display:flex;gap:10px;align-items:center}
+.chip i{font-style:normal;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--lime)}
+.chip.c1{left:-4%;top:58%}.chip.c2{right:6%;bottom:8%}
+section{padding:80px 0}
+h2{font-weight:900;font-size:clamp(34px,5vw,60px);letter-spacing:-.05em;line-height:1;margin:0 0 34px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sv{background:var(--card);border-radius:28px;padding:28px;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.sv:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px #0c2a3355}
+.sv .n{font-size:13px;font-weight:700;color:var(--mint)}
+.sv h3{font-size:24px;letter-spacing:-.03em;margin:10px 0 8px}
+.sv p{color:var(--muted);margin:0 0 18px}
+.sv .p{font-weight:800;font-size:20px}
+.sv.dark{background:var(--ink);color:#fff}.sv.dark p{color:#a7c0c6}
+.calc{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.opts{background:#fff;border-radius:28px;padding:16px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-radius:18px;cursor:pointer;transition:background .2s}
+.opt:hover{background:var(--bg)}
+.opt input{width:22px;height:22px;accent-color:var(--mint)}
+.opt span{flex:1;font-weight:600}
+.opt b{white-space:nowrap}
+.sum{background:var(--ink);color:#fff;border-radius:28px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.sum .big{font-size:clamp(40px,5vw,64px);font-weight:900;letter-spacing:-.05em;color:var(--lime);line-height:1}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.doc{background:#fff;border-radius:28px;overflow:hidden}
+.doc .ph{aspect-ratio:4/3.4;display:grid;place-items:end center;background:linear-gradient(160deg,var(--mint2),#9fe3d8)}
+.doc .ph svg{width:62%}
+.doc div.t{padding:20px}
+.doc b{font-size:19px;display:block}
+.doc small{color:var(--muted)}
+.cta{background:var(--mint);border-radius:40px;padding:clamp(30px,6vw,70px);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.cta h2{margin:0}
+form{display:grid;gap:10px}
+input.f,select.f{font:inherit;padding:16px 18px;border-radius:16px;border:0;background:#ffffffee;color:var(--ink)}
+.ok{display:none;background:var(--lime);color:var(--ink);padding:14px;border-radius:14px;font-weight:700}
+footer{padding:30px 0 60px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.nav{display:none}.hero,.calc,.cta{grid-template-columns:1fr}.grid,.docs{grid-template-columns:1fr}.hero{padding-top:40px}.chip.c1{left:4%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#"><i>✦</i>Aq Tis</a>
+<nav class="nav"><a href="#srv" data-t="n1">Қызметтер</a><a href="#calc" data-t="n2">Есептеу</a><a href="#docs" data-t="n3">Дәрігерлер</a></nav>
+<div class="r"><div class="lang"><button data-l="kk" class="on">ҚАЗ</button><button data-l="ru">РУС</button></div><a class="btn" href="#book" data-t="b1">Жазылу</a></div></header>
+
+<main class="w">
+<div class="hero">
+  <div>
+    <span class="tag"><b></b><span data-t="tag">Астана · күн сайын 9:00–21:00</span></span>
+    <h1 data-t="h1" data-html>Ауырмай емдейміз. <span>Жарқырап</span> күлесіз.</h1>
+    <p class="lead" data-t="lead">Заманауи стоматология: емдеу, ағарту, имплант. Бірінші кеңес — тегін.</p>
+    <a class="btn l" href="#book" data-t="b2">Тегін кеңеске жазылу →</a>
+    <div class="stats"><div><b>12</b><small data-t="s1">жыл тәжірибе</small></div><div><b>8 400+</b><small data-t="s2">күлімсіреу</small></div><div><b>4.9★</b><small data-t="s3">2ГИС рейтингі</small></div></div>
+  </div>
+  <div class="vis" aria-hidden="true">
+    <svg class="tooth" viewBox="0 0 200 220"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dff3f0"/></linearGradient></defs>
+      <path d="M100 30c-22-18-74-22-78 32-3 40 14 56 20 96 5 34 12 52 26 52 16 0 14-46 32-46s16 46 32 46c14 0 21-18 26-52 6-40 23-56 20-96-4-54-56-50-78-32z" fill="url(#tg)" stroke="#0c2a33" stroke-width="5"/>
+      <path d="M58 60c4-14 22-18 30-10" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>
+    <svg class="spark a" viewBox="0 0 40 40"><path d="M20 0l4 16 16 4-16 4-4 16-4-16L0 20l16-4z" fill="#fff"/></svg>
+    <svg class="spark b" viewBox="0 0 40 40"><path d="M20 0l4 16 16 4-16 4-4 16-4-16L0 20l16-4z" fill="#d9ff5b"/></svg>
+    <div class="chip c1"><i>✓</i><span data-t="c1">Ауырсынусыз анестезия</span></div>
+    <div class="chip c2"><i>⏱</i><span data-t="c2">Кезексіз · 15 мин ішінде</span></div>
+  </div>
+</div>
+
+<section id="srv"><h2 class="rv" data-t="h2a">Қызметтер мен бағалар</h2>
+<div class="grid" id="srvg"></div></section>
+
+<section id="calc"><h2 class="rv" data-t="h2b">Емдеу бағасын есептеңіз</h2>
+<div class="calc"><div class="opts" id="opts"></div>
+<div class="sum"><div><small data-t="tot">Шамамен баға</small><div class="big" id="tot">0 ₸</div></div><p data-t="note" style="margin:0;color:#a7c0c6">Нақты баға тексеруден кейін белгіленеді. Kaspi Red 0-0-12.</p><a class="btn l" href="#book" data-t="b3">Осы бағамен жазылу</a></div></div></section>
+
+<section id="docs"><h2 class="rv" data-t="h2c">Дәрігерлер</h2><div class="docs" id="docg"></div></section>
+
+<section id="book"><div class="cta rv"><div><h2 data-t="h2d">Бірінші кеңес — тегін</h2><p data-t="cp">Өтінім қалдырыңыз, 10 минутта қоңырау шаламыз.</p></div>
+<form id="f"><input class="f" required data-ph="ph1" placeholder="Атыңыз"><input class="f" required type="tel" placeholder="+7 ___ ___ __ __"><select class="f" id="sel"></select><button class="btn" data-t="b4">Жіберу</button><div class="ok" id="ok"></div></form></div></section>
+<footer><span>© Aq Tis · Астана</span><span data-t="foot">Мысал сайт · newwave «Pro» пакеті</span></footer>
+</main>
+
+<script>
+const T={kk:{n1:"Қызметтер",n2:"Есептеу",n3:"Дәрігерлер",b1:"Жазылу",tag:"Астана · күн сайын 9:00–21:00",h1:"Ауырмай емдейміз. <span>Жарқырап</span> күлесіз.",lead:"Заманауи стоматология: емдеу, ағарту, имплант. Бірінші кеңес — тегін.",b2:"Тегін кеңеске жазылу →",s1:"жыл тәжірибе",s2:"күлімсіреу",s3:"2ГИС рейтингі",c1:"Ауырсынусыз анестезия",c2:"Кезексіз · 15 мин ішінде",h2a:"Қызметтер мен бағалар",h2b:"Емдеу бағасын есептеңіз",tot:"Шамамен баға",note:"Нақты баға тексеруден кейін белгіленеді. Kaspi Red 0-0-12.",b3:"Осы бағамен жазылу",h2c:"Дәрігерлер",h2d:"Бірінші кеңес — тегін",cp:"Өтінім қалдырыңыз, 10 минутта қоңырау шаламыз.",ph1:"Атыңыз",b4:"Жіберу",foot:"Мысал сайт · newwave «Pro» пакеті",ok:"Рақмет! Жақында хабарласамыз.",
+srv:[["Кариес емдеу","Жарыққа қатаятын пломба, 1 сеанс","15 000 ₸-ден"],["Ағарту","Zoom 4 — 1 сағатта 8 тонға дейін","45 000 ₸"],["Имплант","Osstem, өмірлік кепілдік","180 000 ₸-ден"],["Кәсіби тазалау","Air Flow + ультрадыбыс","18 000 ₸"],["Брекет","Металл және сапфир","250 000 ₸-ден"],["Балалар стоматологиясы","Ойын түрінде, қорқытпаймыз","10 000 ₸-ден"]],
+docs:[["Әлия Серікқызы","Терапевт · 9 жыл"],["Дәурен Нұрланұлы","Хирург-имплантолог · 14 жыл"],["Мадина Асқарқызы","Ортодонт · 7 жыл"]]},
+ru:{n1:"Услуги",n2:"Расчёт",n3:"Врачи",b1:"Записаться",tag:"Астана · ежедневно 9:00–21:00",h1:"Лечим без боли. Улыбаетесь <span>ярко.</span>",lead:"Современная стоматология: лечение, отбеливание, импланты. Первая консультация — бесплатно.",b2:"Записаться бесплатно →",s1:"лет опыта",s2:"улыбок",s3:"рейтинг 2ГИС",c1:"Анестезия без боли",c2:"Без очереди · за 15 мин",h2a:"Услуги и цены",h2b:"Рассчитайте стоимость",tot:"Примерная стоимость",note:"Точная цена — после осмотра. Kaspi Red 0-0-12.",b3:"Записаться по этой цене",h2c:"Врачи",h2d:"Первая консультация — бесплатно",cp:"Оставьте заявку — перезвоним за 10 минут.",ph1:"Ваше имя",b4:"Отправить",foot:"Пример сайта · пакет newwave «Pro»",ok:"Спасибо! Скоро свяжемся.",
+srv:[["Лечение кариеса","Светоотверждаемая пломба, 1 сеанс","от 15 000 ₸"],["Отбеливание","Zoom 4 — до 8 тонов за час","45 000 ₸"],["Имплантация","Osstem, пожизненная гарантия","от 180 000 ₸"],["Проф. чистка","Air Flow + ультразвук","18 000 ₸"],["Брекеты","Металл и сапфир","от 250 000 ₸"],["Детская стоматология","В игровой форме, без страха","от 10 000 ₸"]],
+docs:[["Алия Сериковна","Терапевт · 9 лет"],["Даурен Нурланович","Хирург-имплантолог · 14 лет"],["Мадина Аскаровна","Ортодонт · 7 лет"]]}};
+const PR=[15000,45000,180000,18000,250000,10000];
+let L='kk';try{L=localStorage.getItem('aq-lang')||'kk'}catch(e){}
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₸';
+const av=(h,s,f)=>`<svg viewBox="0 0 120 120">${f?`<path d="M32 46c0-30 56-30 56 0v34H32z" fill="${h}"/>`:''}<circle cx="60" cy="44" r="24" fill="#f2c9a8"/><path d="M36 40c0-20 48-24 48 0 0-6-10-14-24-14s-24 8-24 14z" fill="${h}"/><circle cx="51" cy="46" r="2.6" fill="#0c2a33"/><circle cx="69" cy="46" r="2.6" fill="#0c2a33"/><path d="M53 55q7 6 14 0" fill="none" stroke="#0c2a33" stroke-width="2.4" stroke-linecap="round"/><path d="M14 120c4-34 26-44 46-44s42 10 46 44z" fill="${s}"/><path d="M48 80l12 18 12-18" fill="#fff"/></svg>`;
+function render(){const t=T[L];document.documentElement.lang=L;
+document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(v)e[e.hasAttribute('data-html')?'innerHTML':'textContent']=v});
+document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t[e.dataset.ph]);
+$('#srvg').innerHTML=t.srv.map(([h,p,c],i)=>`<div class="sv rv${i==2?' dark':''}"><div class="n">0${i+1}</div><h3>${h}</h3><p>${p}</p><div class="p">${c}</div></div>`).join('');
+$('#opts').innerHTML=t.srv.map(([h],i)=>`<label class="opt"><input type="checkbox" value="${i}"${i<2?' checked':''}><span>${h}</span><b>${fmt(PR[i])}</b></label>`).join('');
+$('#sel').innerHTML=t.srv.map(s=>`<option>${s[0]}</option>`).join('');
+const C=[["#3b2a20","#0fb7a4",1],["#1d1d1d","#0c2a33",0],["#6b3b1f","#0fb7a4",1]];
+$('#docg').innerHTML=t.docs.map(([n,r],i)=>`<div class="doc rv"><div class="ph">${av(...C[i])}</div><div class="t"><b>${n}</b><small>${r}</small></div></div>`).join('');
+document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+$('#opts').onchange=calc;calc();obs();}
+function calc(){let s=0;document.querySelectorAll('#opts input:checked').forEach(i=>s+=PR[i.value]);$('#tot').textContent=fmt(s)}
+function obs(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -5% 0px'});document.querySelectorAll('.rv:not(.in)').forEach(e=>io.observe(e))}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('aq-lang',L)}catch(e){}render()});
+$('#f').onsubmit=e=>{e.preventDefault();$('#ok').textContent=T[L].ok;$('#ok').style.display='block';e.target.reset()};
+render();
+</script>
+</body>
+</html>

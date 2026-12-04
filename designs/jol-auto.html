@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jol Auto автосервис</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тез, нақты, ер адамша. IDEA: гараж + сызба. COLOUR: көмір #0f1012, қызғылт сары #ff6a13, сұр #2a2c31. TYPE: Rubik 900 italic-ish */
+:root{--bg:#0f1012;--s:#18191c;--s2:#22242a;--ink:#f2f2f0;--mut:#9a9ca3;--o:#ff6a13;--line:#2e3036}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.w{max-width:1200px;margin:auto;padding:0 max(4vw,16px)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.03em;text-transform:uppercase;font-style:italic}
+.logo b{color:var(--o)}
+.r{display:flex;gap:10px;align-items:center}
+.lang button{border:1px solid var(--line);background:none;color:var(--mut);font:700 13px Rubik;padding:8px 11px;cursor:pointer}
+.lang button.on{background:var(--o);border-color:var(--o);color:#111}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--o);color:#111;font-weight:800;padding:16px 26px;text-transform:uppercase;letter-spacing:.02em;font-size:15px;clip-path:polygon(0 0,100% 0,100% 70%,92% 100%,0 100%);transition:transform .2s;border:0;cursor:pointer}
+.btn:hover{transform:translateX(4px)}
+.tel{font-weight:700}
+.hero{padding:60px 0 30px;position:relative}
+.kick{color:var(--o);font-weight:700;letter-spacing:.2em;font-size:13px;text-transform:uppercase}
+h1{font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(46px,9vw,140px);line-height:.86;letter-spacing:-.04em;margin:16px 0 26px}
+h1 .o{color:var(--o)}
+h1 .st{-webkit-text-stroke:2px var(--ink);color:transparent}
+.hrow{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.lead{color:var(--mut);font-size:19px;max-width:36ch;margin:0}
+.tape{background:var(--o);color:#111;font-weight:900;font-style:italic;text-transform:uppercase;overflow:hidden;white-space:nowrap;padding:12px 0;margin:40px 0 0;transform:rotate(-1.5deg)}
+.tape div{display:inline-block;animation:mq 22s linear infinite}
+.tape span{margin:0 26px}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:90px 0}
+h2{font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(34px,5.5vw,72px);line-height:.92;letter-spacing:-.03em;margin:0 0 14px}
+.sub{color:var(--mut);margin:0 0 36px;max-width:50ch}
+.diag{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:stretch}
+.car{background:var(--s);border:1px solid var(--line);position:relative;padding:30px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px}
+.car svg{width:100%;display:block}
+.hs{cursor:pointer}
+.hs circle.p{fill:var(--o);transform-origin:center;transform-box:fill-box;animation:pl 1.8s infinite}
+.hs.on circle.c{fill:#fff}
+@keyframes pl{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+.info{background:var(--o);color:#111;padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.info small{font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.info h3{font-size:34px;font-weight:900;font-style:italic;text-transform:uppercase;line-height:.95;margin:8px 0}
+.info ul{margin:0;padding:0;list-style:none}
+.info li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #0003;font-weight:500}
+.info li b{white-space:nowrap}
+.info .btn{background:#111;color:var(--o);align-self:start}
+.pr{border-top:1px solid var(--line)}
+.pr .row{display:grid;grid-template-columns:60px 1fr auto;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);transition:background .2s,padding .2s}
+.pr .row:hover{background:var(--s);padding-left:14px}
+.pr .n{color:var(--o);font-weight:900;font-style:italic}
+.pr h3{margin:0;font-size:22px;font-weight:700}
+.pr small{color:var(--mut)}
+.pr .t{color:var(--mut);white-space:nowrap}
+.pr b{font-size:20px;white-space:nowrap}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.days,.slots{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.days button,.slots button{border:1px solid var(--line);background:var(--s);color:var(--ink);font:600 15px Rubik;padding:14px 16px;cursor:pointer;min-width:70px}
+.days button.on,.slots button.on{background:var(--o);border-color:var(--o);color:#111}
+.slots button:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.form{background:var(--s);border:1px solid var(--line);padding:30px;display:grid;gap:12px;align-content:start}
+.form input,.form select{font:inherit;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:16px}
+.form .sel{color:var(--o);font-weight:700}
+.ok{display:none;background:var(--o);color:#111;font-weight:800;padding:14px}
+.lbl{font-weight:700;letter-spacing:.15em;text-transform:uppercase;font-size:12px;color:var(--mut);margin:0 0 10px}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--mut);font-size:14px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.diag,.book{grid-template-columns:1fr}.tel{display:none}.pr .row{grid-template-columns:40px 1fr auto}.pr .t{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<header class="top"><span class="logo">Jol<b>Auto</b></span>
+<div class="r"><a class="tel" href="tel:+77000000000">+7 700 000 00 00</a><div class="lang"><button data-l="kk" class="on">ҚАЗ</button><button data-l="ru">РУС</button></div></div></header>
+
+<div class="hero">
+  <div class="kick" data-t="kick">Шымкент · 24/7 эвакуатор</div>
+  <h1 data-t="h1" data-html>Көлігің <span class="o">бір күнде</span> <span class="st">жолда.</span></h1>
+  <div class="hrow"><p class="lead" data-t="lead">Диагностика 20 минутта. Бағаны жұмысқа дейін айтамыз — кейін өзгермейді.</p><a class="btn" href="#book" data-t="b1">Жазылу →</a></div>
+</div>
+</div>
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<main class="w">
+<section id="diag"><h2 class="rv" data-t="h2a">Қай жері ауырады?</h2><p class="sub rv" data-t="sa">Машинаның бөлігін басыңыз — қызмет пен бағаны көрсетеміз.</p>
+<div class="diag"><div class="car rv"><svg viewBox="0 0 600 260" aria-label="car">
+<path d="M40 190c0-30 10-46 40-52l70-12 60-50c14-10 30-16 50-16h130c22 0 38 6 54 20l58 48 52 10c30 6 46 22 46 52v22H40z" fill="#22242a" stroke="#f2f2f0" stroke-width="3"/>
+<path d="M226 86l-46 40h150V76h-76c-10 0-20 4-28 10zM350 76v50h150l-48-38c-10-8-22-12-36-12z" fill="#0f1012" stroke="#f2f2f0" stroke-width="2"/>
+<circle cx="150" cy="212" r="38" fill="#0f1012" stroke="#f2f2f0" stroke-width="3"/><circle cx="150" cy="212" r="16" fill="#f2f2f0"/>
+<circle cx="460" cy="212" r="38" fill="#0f1012" stroke="#f2f2f0" stroke-width="3"/><circle cx="460" cy="212" r="16" fill="#f2f2f0"/>
+<rect x="548" y="160" width="22" height="12" rx="3" fill="#ff6a13"/>
+<g class="hs" data-k="0"><circle class="p" cx="520" cy="150" r="12"/><circle class="c" cx="520" cy="150" r="12" fill="#ff6a13"/></g>
+<g class="hs" data-k="1"><circle class="p" cx="150" cy="212" r="12"/><circle class="c" cx="150" cy="212" r="12" fill="#ff6a13"/></g>
+<g class="hs" data-k="2"><circle class="p" cx="300" cy="200" r="12"/><circle class="c" cx="300" cy="200" r="12" fill="#ff6a13"/></g>
+<g class="hs" data-k="3"><circle class="p" cx="340" cy="100" r="12"/><circle class="c" cx="340" cy="100" r="12" fill="#ff6a13"/></g>
+</svg></div>
+<div class="info rv"><div><small id="ik"></small><h3 id="ih"></h3><ul id="il"></ul></div><a class="btn" href="#book" data-t="b2">Осыған жазылу</a></div></div></section>
+
+<section><h2 class="rv" data-t="h2b">Прайс</h2><p class="sub rv" data-t="sb">Бөлшек бағасы бөлек. Кепілдік — 6 ай.</p><div class="pr" id="pr"></div></section>
+
+<section id="book"><h2 class="rv" data-t="h2c">Уақыт таңдаңыз</h2><p class="sub rv" data-t="sc">Бос уақыттар нақты уақытта жаңарады.</p>
+<div class="book"><div class="rv"><p class="lbl" data-t="day">Күн</p><div class="days" id="days"></div><p class="lbl" data-t="time">Уақыт</p><div class="slots" id="slots"></div></div>
+<form class="form rv" id="f"><div class="sel" id="selv"></div><input required data-ph="ph1" placeholder="Атыңыз"><input required type="tel" placeholder="+7 ___ ___ __ __"><input data-ph="ph3" placeholder="Көлік маркасы"><button class="btn" data-t="b3">Растау</button><div class="ok" id="ok"></div></form></div></section>
+</main>
+<div class="w"><footer><span>© Jol Auto · Шымкент</span><span data-t="foot">Мысал сайт · newwave «Business» пакеті</span></footer></div>
+<script>
+const T={kk:{kick:"Шымкент · 24/7 эвакуатор",h1:'Көлігің <span class="o">бір күнде</span> <span class="st">жолда.</span>',lead:"Диагностика 20 минутта. Бағаны жұмысқа дейін айтамыз — кейін өзгермейді.",b1:"Жазылу →",h2a:"Қай жері ауырады?",sa:"Машинаның бөлігін басыңыз — қызмет пен бағаны көрсетеміз.",b2:"Осыған жазылу",h2b:"Прайс",sb:"Бөлшек бағасы бөлек. Кепілдік — 6 ай.",h2c:"Уақыт таңдаңыз",sc:"Бос уақыттар нақты уақытта жаңарады.",day:"Күн",time:"Уақыт",ph1:"Атыңыз",ph3:"Көлік маркасы",b3:"Растау",foot:"Мысал сайт · newwave «Business» пакеті",ok:"Жазылдыңыз! SMS келеді.",pick:"Таңдалды",
+tape:["Компьютерлік диагностика","Май ауыстыру 30 мин","Развал-схождение","Кондиционер","Эвакуатор 24/7"],days:["Бүгін","Ертең","Сс","Бс","Жм"],
+z:[["Қозғалтқыш","Мотор және май",[["Май + сүзгі ауыстыру","8 000 ₸"],["Компьютерлік диагностика","5 000 ₸"],["Свечалар","6 000 ₸"]]],["Дөңгелек","Шина және тежегіш",[["Шиномонтаж (4 дөң.)","10 000 ₸"],["Тежегіш колодкалары","7 000 ₸"],["Теңгеру","4 000 ₸"]]],["Жүріс бөлігі","Подвеска",[["Развал-схождение","9 000 ₸"],["Амортизатор ауыстыру","12 000 ₸"],["Подвеска диагностикасы","3 000 ₸"]]],["Салон","Кондиционер, электр",[["Кондиционер толтыру","12 000 ₸"],["Салон сүзгісі","3 000 ₸"],["Электрик","6 000 ₸-ден"]]]]},
+ru:{kick:"Шымкент · эвакуатор 24/7",h1:'Машина <span class="o">за день</span> <span class="st">в строю.</span>',lead:"Диагностика за 20 минут. Цену называем до работы — потом не меняется.",b1:"Записаться →",h2a:"Где болит?",sa:"Нажмите на часть машины — покажем услугу и цену.",b2:"Записаться на это",h2b:"Прайс",sb:"Запчасти отдельно. Гарантия — 6 месяцев.",h2c:"Выберите время",sc:"Свободные окна обновляются в реальном времени.",day:"День",time:"Время",ph1:"Ваше имя",ph3:"Марка авто",b3:"Подтвердить",foot:"Пример сайта · пакет newwave «Business»",ok:"Вы записаны! Придёт SMS.",pick:"Выбрано",
+tape:["Компьютерная диагностика","Замена масла 30 мин","Развал-схождение","Кондиционер","Эвакуатор 24/7"],days:["Сегодня","Завтра","Ср","Чт","Пт"],
+z:[["Двигатель","Мотор и масло",[["Замена масла + фильтр","8 000 ₸"],["Компьютерная диагностика","5 000 ₸"],["Свечи","6 000 ₸"]]],["Колёса","Шины и тормоза",[["Шиномонтаж (4 кол.)","10 000 ₸"],["Тормозные колодки","7 000 ₸"],["Балансировка","4 000 ₸"]]],["Ходовая","Подвеска",[["Развал-схождение","9 000 ₸"],["Замена амортизатора","12 000 ₸"],["Диагностика подвески","3 000 ₸"]]],["Салон","Кондиционер, электрика",[["Заправка кондиционера","12 000 ₸"],["Салонный фильтр","3 000 ₸"],["Автоэлектрик","от 6 000 ₸"]]]]}};
+const TIMES=["09:00","10:30","12:00","13:30","15:00","16:30","18:00"],BUSY=[[1,4],[0,2,5],[3],[1,6],[2]];
+let L='kk',K=0,D=0,S=null;try{L=localStorage.getItem('ja-lang')||'kk'}catch(e){}
+const $=s=>document.querySelector(s);
+function zone(){const z=T[L].z[K];$('#ik').textContent=z[1];$('#ih').textContent=z[0];$('#il').innerHTML=z[2].map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('');document.querySelectorAll('.hs').forEach(h=>h.classList.toggle('on',+h.dataset.k===K))}
+function slots(){const t=T[L];$('#days').innerHTML=t.days.map((d,i)=>`<button type="button" data-d="${i}" class="${i===D?'on':''}">${d}</button>`).join('');
+$('#slots').innerHTML=TIMES.map((x,i)=>`<button type="button" data-s="${x}" ${BUSY[D].includes(i)?'disabled':''} class="${S===x?'on':''}">${x}</button>`).join('');
+$('#selv').textContent=S?`${t.pick}: ${t.days[D]} · ${S}`:''}
+function render(){const t=T[L];document.documentElement.lang=L;
+document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(v)e[e.hasAttribute('data-html')?'innerHTML':'textContent']=v});
+document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t[e.dataset.ph]);
+const tp=t.tape.map(x=>`<span>✦ ${x}</span>`).join('');$('#tape').innerHTML=tp+tp;
+let n=0;$('#pr').innerHTML=t.z.flatMap(z=>z[2].map(([a,b])=>`<div class="row"><span class="n">${String(++n).padStart(2,'0')}</span><div><h3>${a}</h3><small>${z[0]}</small></div><b>${b}</b></div>`)).join('');
+document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));zone();slots();obs()}
+function obs(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -5% 0px'});document.querySelectorAll('.rv:not(.in)').forEach(e=>io.observe(e))}
+document.querySelectorAll('.hs').forEach(h=>h.onclick=()=>{K=+h.dataset.k;zone()});
+$('#days').onclick=e=>{const b=e.target.closest('[data-d]');if(b){D=+b.dataset.d;S=null;slots()}};
+$('#slots').onclick=e=>{const b=e.target.closest('[data-s]');if(b&&!b.disabled){S=b.dataset.s;slots()}};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('ja-lang',L)}catch(e){}render()});
+$('#f').onsubmit=e=>{e.preventDefault();$('#ok').textContent=T[L].ok;$('#ok').style.display='block'};
+render();
+</script>
+</body>
+</html>

@@ -564,6 +564,10 @@ const T = [
 ];
 /* Дизайн мысалдары: пакет индексі → designs/ папкасындағы беттер */
 const DEMOS = [
+  { f: "aq-tis", tier: 2, nw: 1, kz: "Aq Tis стоматологиясы", ru: "Стоматология Aq Tis", tagKz: "Баға калькуляторы · дәрігерлер · жазылу", tagRu: "Калькулятор цены · врачи · запись" },
+  { f: "jol-auto", tier: 1, nw: 1, kz: "Jol Auto автосервисі", ru: "Автосервис Jol Auto", tagKz: "Машинаны басып таңдау · уақыт брондау", tagRu: "Выбор по схеме авто · бронь времени" },
+  { f: "kok-burger", tier: 4, nw: 1, kz: "KÓK Burger", ru: "KÓK Burger", tagKz: "Мәзір · себет · акция таймері", tagRu: "Меню · корзина · таймер акции" },
+  { f: "sapar-tours", tier: 5, nw: 1, kz: "Sapar Tours турлары", ru: "Туры Sapar Tours", tagKz: "Параллакс · тур сүзгісі · брондау", tagRu: "Параллакс · фильтр туров · бронь" },
   { f: "aru-nails", tier: 0, kz: "Aru Nails студиясы", ru: "Студия Aru Nails", tagKz: "Визитка · прайс · WhatsApp", tagRu: "Визитка · прайс · WhatsApp" },
   { f: "taza-ui", tier: 1, kz: "Taza Üi клининг", ru: "Клининг Taza Üi", tagKz: "Қызметтер · бағалар · өтінім", tagRu: "Услуги · цены · заявка" },
   { f: "dala-coffee", tier: 1, kz: "Dala Coffee кофеханасы", ru: "Кофейня Dala Coffee", tagKz: "Мәзір · алдын ала тапсырыс", tagRu: "Меню · предзаказ" },
@@ -780,16 +784,47 @@ document.getElementById("t").innerHTML = T.map(
 ).join("");
 recommend();
 
-// Дизайн мысалдары галереясы
+// Дизайн мысалдары галереясы: сүзгі + ұзын скриншот өзі жылжиды + «Жаңа» белгісі
+let demoF = "all";
 function renderDemos() {
   const box = document.getElementById("demosGrid");
   if (!box) return;
-  box.innerHTML = DEMOS.map(
-    (d) => `<a class="demo" href="designs/${d.f}.html" target="_blank" rel="noopener">
-      <span class="demo-shot"><img src="img/designs/${d.f}.jpg" alt="${demoName(d)}" loading="lazy" /><i>${tr("demoOpen")} ↗</i></span>
-      <span class="demo-info"><b>${demoName(d)}</b><small>${lang === "ru" ? d.tagRu : d.tagKz}</small><em>${T[d.tier].k}</em></span>
+  const ru = lang === "ru";
+  let bar = document.getElementById("demoFilter");
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.id = "demoFilter";
+    bar.className = "demo-filter";
+    box.before(bar);
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-f]");
+      if (!b) return;
+      demoF = b.dataset.f;
+      renderDemos();
+    });
+  }
+  const tiers = [...new Set(DEMOS.map((d) => d.tier))].sort((a, b) => a - b);
+  const chips = [["all", ru ? "Все" : "Барлығы"], ["new", ru ? "Новые" : "Жаңа"], ...tiers.map((t) => [String(t), T[t].k])];
+  bar.innerHTML = chips
+    .map(([k, v]) => `<button type="button" data-f="${k}" class="${demoF === k ? "on" : ""}">${v}${k === "new" ? ` <b>${DEMOS.filter((d) => d.nw).length}</b>` : ""}</button>`)
+    .join("");
+  const list = DEMOS.filter((d) => demoF === "all" || (demoF === "new" ? d.nw : String(d.tier) === demoF));
+  box.innerHTML = list
+    .map(
+      (d) => `<a class="demo${d.nw ? " is-new" : ""}" href="designs/${d.f}.html" target="_blank" rel="noopener">
+      <span class="demo-shot"><img class="demo-full" src="img/designs/${d.f}-full.jpg" alt="${demoName(d)}" loading="lazy" draggable="false" />${d.nw ? `<span class="demo-new">${ru ? "Новинка" : "Жаңа"}</span>` : ""}<i>${tr("demoOpen")} ↗</i></span>
+      <span class="demo-info"><b>${demoName(d)}</b><small>${ru ? d.tagRu : d.tagKz}</small><em>${T[d.tier].k}</em></span>
     </a>`,
-  ).join("");
+    )
+    .join("");
+  // Телефонда: экран ортасына келген карточкадағы сайт өзі жылжиды
+  if (window.matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.target.classList.toggle("play", e.isIntersecting)),
+      { rootMargin: "-35% 0px -35% 0px" },
+    );
+    box.querySelectorAll(".demo").forEach((el) => io.observe(el));
+  }
 }
 renderDemos();
 document.addEventListener("langchange", renderDemos);
