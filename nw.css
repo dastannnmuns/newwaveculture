@@ -1122,3 +1122,33 @@ html[data-theme="light"] body {
   -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 80%, transparent);
   mask-image: linear-gradient(transparent, #000 35%, #000 80%, transparent);
 }
+
+/* Бөлімдер арасында жарық кесілмейді: шетке жеткенше біртіндеп сөнеді */
+.h2-aurora {
+  -webkit-mask-image: linear-gradient(#000 55%, transparent 97%);
+  mask-image: linear-gradient(#000 55%, transparent 97%);
+}
+.hero2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 160px;
+  z-index: -1;
+  background: linear-gradient(transparent, #05060b);
+  pointer-events: none;
+}
+.hero2.light::after {
+  background: linear-gradient(transparent, #f3f2ee);
+}
+.gbg i {
+  display: none;
+}
+.gbg {
+  filter: none;
+  background:
+    radial-gradient(50% 60% at 12% 55%, rgba(123, 92, 255, 0.13), rgba(123, 92, 255, 0.05) 45%, rgba(123, 92, 255, 0) 100%),
+    radial-gradient(50% 60% at 88% 55%, rgba(63, 240, 255, 0.11), rgba(63, 240, 255, 0.04) 45%, rgba(63, 240, 255, 0) 100%),
+    radial-gradient(60% 60% at 50% 100%, rgba(30, 91, 255, 0.15), rgba(30, 91, 255, 0.05) 45%, rgba(30, 91, 255, 0) 100%);
+}
