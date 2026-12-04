@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="style.css?v=202611221155" />
     <link rel="stylesheet" href="wow.css?v=202612042315" />
     <link rel="stylesheet" href="insta.css?v=202611221155" />
-    <link rel="stylesheet" href="marketing.css?v=202612042340" />
+    <link rel="stylesheet" href="marketing.css?v=202612042350" />
   </head>
   <body>
     <div class="intro" id="intro" aria-hidden="true">
@@ -182,7 +182,7 @@
             <p class="try-lead" data-text="tryLead">Бизнесіңіздің атын жазып, саласын таңдаңыз — сайтыңыздың үлгісі дәл қазір құрастырылады.</p>
             <label class="try-f"
               ><span data-text="tryName">Бизнесіңіздің аты</span
-              ><input id="tryName" maxlength="22" autocomplete="off" placeholder="Мысалы: Aru Style" data-ph="tryPh"
+              ><input id="tryName" maxlength="22" autocomplete="off"
             /></label>
             <div class="try-f"><span data-text="tryNiche">Саласы</span><div class="try-chips" id="tryNiches"></div></div>
             <div class="try-f"><span data-text="tryColor">Түсі</span><div class="try-sw" id="tryColors"></div></div>
@@ -268,6 +268,33 @@
           <h2 data-text="workTitle">Сайты бар <i>клиенттер</i></h2>
           <p class="demo-lead" data-text="workText">Бұл сайттар нақты бизнеске жасалып, жұмыс істеп тұр.</p>
           <div class="works" id="worksGrid"></div>
+        </div>
+      </section>
+
+      <section id="ba">
+        <div class="wrap ba">
+          <div class="ba-l">
+            <div class="label" data-text="baLabel">Бұрын және кейін</div>
+            <h2 data-text="baTitle">Сызықты <i>жылжытып</i> көріңіз</h2>
+            <p class="ba-lead" data-text="baLead">Сайт жоқта клиент директке жазып, жауап күтеді. Сайт болғанда бағаны, мекенжайды көріп, бірден жазылады — түнде де.</p>
+            <div class="ba-tabs" id="baTabs" role="tablist"></div>
+            <ul class="ba-pts">
+              <li><b data-text="baP1h">Бағасы бірден көрінеді</b><span data-text="baP1">«Қанша тұрады?» деген сұраққа күн бойы жауап бермейсіз</span></li>
+              <li><b data-text="baP2h">Түнде де жазылады</b><span data-text="baP2">Сіз ұйықтап жатқанда да өтінім WhatsApp пен Telegram-ға келеді</span></li>
+              <li><b data-text="baP3h">Сенім артады</b><span data-text="baP3">Жеке сайты бар бизнес Instagram парақшасынан гөрі салмақты көрінеді</span></li>
+            </ul>
+          </div>
+          <div class="ba-r">
+            <div class="ba-phone" id="baPhone">
+              <div class="ba-after"><img id="baImg" src="img/works/batyr-m.jpg" alt="" draggable="false" /></div>
+              <div class="ba-before" id="baBefore"></div>
+              <div class="ba-line" id="baLine"><span>⇆</span></div>
+              <span class="ba-tag ba-tag-b" data-text="baBefore">Бұрын</span>
+              <span class="ba-tag ba-tag-a" data-text="baAfter">Сайтпен</span>
+              <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Бұрын / кейін" />
+            </div>
+            <small class="ba-note" data-text="baNote">Сол жақ — мысал ретінде салынған директ, оң жақ — клиенттің нақты сайты</small>
+          </div>
         </div>
       </section>
 
@@ -642,6 +669,7 @@
     <script src="insta.js?v=202611221155"></script>
     <script src="wow.js?v=202611221155"></script>
     <script src="marketing.js?v=202612042330"></script>
-    <script src="try-site.js?v=202612042340"></script>
+    <script src="try-site.js?v=202612042355"></script>
+    <script src="before-after.js?v=202612042350"></script>
   </body>
 </html>

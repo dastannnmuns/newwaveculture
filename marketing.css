@@ -169,3 +169,64 @@
 @media (prefers-reduced-motion: reduce) {
   .try-screen.anim > *, .try-screen.anim .ts-row { opacity: 1 !important; transform: none !important; animation: none !important; }
 }
+
+/* ───── «Бұрын / Кейін» ───── */
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.ba h2 i { font-style: normal; background: var(--wave); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ba-lead { color: var(--muted); line-height: 1.6; margin: -10px 0 22px; max-width: 48ch; }
+.ba-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.ba-tabs button {
+  padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font: 600 0.92rem var(--body); cursor: pointer; transition: border-color 0.2s, background 0.2s;
+}
+.ba-tabs button[aria-selected="true"] { background: rgba(46, 230, 214, 0.14); border-color: var(--accent); }
+.ba-pts { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.ba-pts li { display: grid; gap: 2px; padding-left: 30px; position: relative; }
+.ba-pts li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #04121a; font: 800 0.75rem/20px var(--body); text-align: center; }
+.ba-pts span { color: var(--muted); font-size: 0.95rem; }
+
+.ba-r { display: grid; justify-items: center; gap: 12px; }
+.ba-phone {
+  --p: 50%;
+  position: relative; width: min(300px, 80vw); aspect-ratio: 300 / 650; border-radius: 40px; overflow: hidden;
+  border: 10px solid #1b1a24; box-shadow: 0 50px 90px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px #34333f, 0 0 80px -20px rgba(46, 230, 214, 0.35);
+  user-select: none; touch-action: pan-y; background: #000;
+}
+.ba-after, .ba-before { position: absolute; inset: 0; }
+.ba-after img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.ba-before {
+  clip-path: inset(0 calc(100% - var(--p)) 0 0);
+  background: #fff; color: #111; display: flex; flex-direction: column; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+.ba-phone.ba-auto .ba-before, .ba-phone.ba-auto .ba-line { transition: clip-path 0.8s cubic-bezier(0.6, 0, 0.3, 1), left 0.8s cubic-bezier(0.6, 0, 0.3, 1); }
+.ig-top { display: flex; align-items: center; gap: 10px; padding: 34px 14px 12px; border-bottom: 1px solid #eee; }
+.ig-back { font-size: 1.6rem; line-height: 1; color: #111; }
+.ig-ava { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf); flex: none; }
+.ig-top b { font-size: 0.85rem; display: block; }
+.ig-top small { font-size: 0.7rem; color: #888; }
+.ig-chat { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 16px 12px; overflow: hidden; background: #fafafa; }
+.ig-msg { align-self: flex-start; max-width: 82%; }
+.ig-msg p { margin: 0; padding: 9px 13px; border-radius: 18px; background: #efefef; font-size: 0.8rem; line-height: 1.35; }
+.ig-msg time { display: block; font-size: 0.62rem; color: #aaa; margin: 3px 0 0 10px; }
+.ig-seen { margin-top: auto; text-align: center; font-size: 0.68rem; color: #d62976; font-weight: 600; }
+.ig-input { margin: 10px 12px 18px; padding: 10px 14px; border: 1px solid #ddd; border-radius: 22px; font-size: 0.78rem; color: #aaa; }
+.ba-line {
+  position: absolute; top: 0; bottom: 0; left: var(--p); width: 3px; margin-left: -1.5px; background: #fff;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.5); pointer-events: none; z-index: 3;
+}
+.ba-line span {
+  position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--wave); color: #04121a; display: grid; place-items: center; font-weight: 800; font-size: 1.1rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.ba-tag {
+  position: absolute; bottom: 14px; z-index: 4; padding: 5px 10px; border-radius: 999px; font: 700 0.7rem var(--body);
+  background: rgba(0, 0, 0, 0.65); color: #fff; backdrop-filter: blur(4px); pointer-events: none;
+}
+.ba-tag-b { left: 12px; } .ba-tag-a { right: 12px; background: rgba(46, 230, 214, 0.9); color: #04121a; }
+#baRange { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 5; margin: 0; }
+.ba-note { color: var(--muted); font-size: 0.8rem; text-align: center; max-width: 34ch; }
+
+@media (max-width: 860px) {
+  .ba { grid-template-columns: 1fr; gap: 30px; }
+}
