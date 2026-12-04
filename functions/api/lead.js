@@ -15,15 +15,17 @@ export async function onRequestPost({ request, env }) {
   if (d.website) return json({ ok: true }); // бот-тұзақ (honeypot)
 
   const digits = String(d.phone || "").replace(/\D/g, "");
-  if (digits.length < 10 || digits.length > 12) return json({ ok: false, error: "phone" }, 400);
+  const tgUser = /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(d.tg || "") ? d.tg : "";
+  if (!tgUser && (digits.length < 10 || digits.length > 12)) return json({ ok: false, error: "contact" }, 400);
 
   const cf = request.cf || {};
   const where = [cf.city, cf.region, cf.country].filter(Boolean).join(", ");
-  const kind = d.type === "callback" ? "📞 Қайта қоңырау сұрады" : "🔥 Жаңа өтінім";
+  const kind = d.type === "telegram" ? "✈️ Telegram-да жазуды сұрады" : "🔥 Жаңа өтінім";
   const lines = [
     `<b>${kind}</b>`,
     d.name && `👤 ${esc(d.name)}`,
-    `📱 <a href="tel:+${digits}">${esc(d.phone)}</a>  ·  <a href="https://wa.me/${digits}">WhatsApp</a>`,
+    tgUser && `✈️ <a href="https://t.me/${tgUser}">@${tgUser}</a> — басып, жазыңыз`,
+    digits && `📱 ${esc(d.phone)}  ·  <a href="https://t.me/+${digits}">Telegram-да ашу</a>`,
     d.email && `✉️ ${esc(d.email)}`,
     d.pkg && `📦 ${esc(d.pkg)}`,
     d.about && `💬 ${esc(d.about)}`,

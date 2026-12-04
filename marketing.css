@@ -1,6 +1,6 @@
 /* newwave — маркетинг қабатының стильдері */
 
-/* «Тегін кеңес» батырмасы */
+/* «Telegram-да жазу» батырмасы */
 .nw-fab {
   position: fixed; right: 18px; bottom: 18px; z-index: 60;
   display: inline-flex; align-items: center; gap: 8px;
@@ -11,6 +11,8 @@
 }
 .nw-fab span { font-size: 1.15rem; }
 .nw-fab em { font-style: normal; }
+.nw-fab { transition: opacity 0.3s, transform 0.3s; }
+.nw-fab.nw-off { opacity: 0; transform: translateY(20px); pointer-events: none; }
 @keyframes nwPulse {
   0%, 100% { box-shadow: 0 14px 34px -10px rgba(34, 184, 255, 0.75), 0 0 0 0 rgba(46, 230, 214, 0.45); }
   50% { box-shadow: 0 14px 34px -10px rgba(34, 184, 255, 0.75), 0 0 0 12px rgba(46, 230, 214, 0); }
@@ -39,7 +41,9 @@
   background: var(--bg); color: var(--ink); font: 1rem var(--body);
 }
 .nw-cb-box input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-.nw-cb-go { width: 100%; justify-content: center; }
+.nw-cb-tg, .nw-cb-go { width: 100%; justify-content: center; text-align: center; }
+.nw-cb-tg { background: #2aabee; border-color: #2aabee; color: #fff; text-decoration: none; }
+.nw-cb-or { color: var(--muted); font-size: 0.88rem; margin-top: 6px; }
 .nw-cb-x {
   position: absolute; top: 10px; right: 12px; border: 0; background: none; color: var(--muted);
   font-size: 1.1rem; cursor: pointer; padding: 6px;

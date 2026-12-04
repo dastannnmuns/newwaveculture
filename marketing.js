@@ -5,7 +5,7 @@ const MK = {
   META_PIXEL_ID: "", // Meta (Instagram/Facebook) жарнама пикселі, мысалы "1234567890123456"
   TIKTOK_PIXEL_ID: "", // TikTok Ads пикселі, мысалы "CXXXXXXXXXXXXXXXXX"
   GA4_ID: "", // Google Analytics 4, мысалы "G-XXXXXXXXXX"
-  CALLBACK_AFTER_SEC: 35, // осынша секундтан кейін «нөміріңізді қалдырыңыз» терезесі бір рет шығады
+  CALLBACK_AFTER_SEC: 35, // осынша секундтан кейін «Telegram-да жазу» терезесі бір рет шығады
 };
 
 /* Нақты клиенттердің пікірлері. Толтырсаңыз ғана бөлім көрінеді.
@@ -147,7 +147,8 @@ const REVIEWS = [
     }
   };
 
-  /* ───── 4. «Нөміріңізді қалдырыңыз» — қайта қоңырау ───── */
+  /* ───── 4. «Telegram-да жазу» терезесі: Telegram ашу немесе @username / нөмір қалдыру ───── */
+  const TG = typeof TG_USER !== "undefined" ? TG_USER : "";
   const cb = document.createElement("div");
   cb.className = "nw-cb";
   cb.hidden = true;
@@ -156,10 +157,11 @@ const REVIEWS = [
       <button type="button" class="nw-cb-x" aria-label="✕">✕</button>
       <b class="nw-cb-h"></b>
       <p class="nw-cb-p"></p>
-      <input name="name" autocomplete="given-name" required>
-      <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __" required>
+      <a class="btn nw-cb-tg" href="https://t.me/${TG}" target="_blank" rel="noopener"></a>
+      <div class="nw-cb-or"></div>
+      <input name="contact" autocomplete="off" autocapitalize="off" spellcheck="false" required>
       <input name="website" tabindex="-1" autocomplete="off" class="nw-hp" aria-hidden="true">
-      <button class="btn nw-cb-go" type="submit"></button>
+      <button class="btn ghost nw-cb-go" type="submit"></button>
       <small class="nw-cb-msg" hidden></small>
     </form>`;
   const fab = document.createElement("button");
@@ -168,27 +170,30 @@ const REVIEWS = [
   document.body.append(cb, fab);
   const f = cb.querySelector("form");
   const paint = () => {
-    cb.querySelector(".nw-cb-h").textContent = L("Тегін кеңес аласыз ба?", "Хотите бесплатную консультацию?");
+    cb.querySelector(".nw-cb-h").textContent = L("Сайт туралы сұрағыңыз бар ма?", "Есть вопрос о сайте?");
     cb.querySelector(".nw-cb-p").textContent = L(
-      "Нөміріңізді қалдырыңыз — Дастан 15 минут ішінде хабарласып, бизнесіңізге қандай сайт керек екенін айтады.",
-      "Оставьте номер — Дастан свяжется в течение 15 минут и подскажет, какой сайт нужен вашему бизнесу."
+      "Telegram-да жазыңыз — Дастан әдетте бір сағат ішінде жауап береді. Бағасын, мерзімін, қандай сайт керек екенін тегін айтып береді.",
+      "Напишите в Telegram — Дастан обычно отвечает в течение часа. Бесплатно подскажет цену, сроки и какой сайт нужен."
     );
-    f.name.placeholder = L("Атыңыз", "Ваше имя");
-    cb.querySelector(".nw-cb-go").textContent = L("Хабарласыңыз 📞", "Перезвоните мне 📞");
-    fab.innerHTML = `<span>📞</span><em>${L("Тегін кеңес", "Консультация")}</em>`;
+    cb.querySelector(".nw-cb-tg").textContent = L("✈️ Telegram-да жазу", "✈️ Написать в Telegram");
+    cb.querySelector(".nw-cb-or").textContent = L("немесе Telegram-ыңызды қалдырыңыз, өзіміз жазамыз:", "или оставьте свой Telegram — напишем сами:");
+    f.contact.placeholder = L("@username немесе нөмір", "@username или номер");
+    cb.querySelector(".nw-cb-go").textContent = L("Маған жазыңыз", "Напишите мне");
+    fab.innerHTML = `<span>✈️</span><em>${L("Telegram-да жазу", "Написать в Telegram")}</em>`;
   };
   paint();
   document.addEventListener("langchange", paint);
   const open = (why) => {
     cb.hidden = false;
-    note("қоңырау терезесі (" + why + ")");
-    setTimeout(() => f.name.focus(), 50);
+    note("Telegram терезесі (" + why + ")");
   };
   const close = () => (cb.hidden = true);
   fab.onclick = () => open("батырма");
+  /* өтінім формасының үстінде батырма кедергі жасамасын */
+  if ("IntersectionObserver" in window && $("#contact"))
+    new IntersectionObserver(([e]) => fab.classList.toggle("nw-off", e.isIntersecting), { threshold: 0.15 }).observe($("#contact"));
   cb.addEventListener("click", (e) => (e.target === cb || e.target.closest(".nw-cb-x")) && close());
   addEventListener("keydown", (e) => e.key === "Escape" && close());
-  f.phone.addEventListener("input", (e) => typeof fmtPhone === "function" && (e.target.value = fmtPhone(e.target.value)));
   /* бір рет өзі шығады: уақыт өткенде не сайттан кетпек болғанда */
   const autoOpen = (why) => {
     if (store("nw-cb-shown") || store("nw-lead-sent") || !$("#contact")) return;
@@ -201,24 +206,27 @@ const REVIEWS = [
   f.onsubmit = async (e) => {
     e.preventDefault();
     const msg = cb.querySelector(".nw-cb-msg");
-    const digits = f.phone.value.replace(/\D/g, "");
-    if (digits.length !== 11) {
-      msg.textContent = L("Нөмірді толық жазыңыз", "Введите номер полностью");
+    const v = f.contact.value.trim();
+    const digits = v.replace(/\D/g, "");
+    const user = v.replace(/^@|^https?:\/\/t\.me\//i, "");
+    const isUser = /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(user);
+    if (!isUser && (digits.length < 10 || digits.length > 12)) {
+      msg.textContent = L("@username немесе телефон нөмірін жазыңыз", "Укажите @username или номер телефона");
       msg.hidden = false;
       return;
     }
     const go = cb.querySelector(".nw-cb-go");
     go.disabled = true;
-    const ok = await window.nwLead({ type: "callback", name: f.name.value.trim(), phone: f.phone.value, website: f.website.value });
+    const ok = await window.nwLead(isUser ? { type: "telegram", tg: user, website: f.website.value } : { type: "telegram", phone: v, website: f.website.value });
     go.disabled = false;
     msg.hidden = false;
     if (ok) {
       store("nw-lead-sent", "1");
-      msg.textContent = L("✅ Рахмет! Жақын арада хабарласамыз.", "✅ Спасибо! Скоро свяжемся.");
+      msg.textContent = L("✅ Рахмет! Telegram-да жақын арада жазамыз.", "✅ Спасибо! Скоро напишем в Telegram.");
       f.reset();
       setTimeout(close, 2500);
     } else {
-      msg.innerHTML = L("Жіберілмеді. Telegram-ға жазыңыз: ", "Не отправилось. Напишите в Telegram: ") + `<a href="https://t.me/${typeof TG_USER !== "undefined" ? TG_USER : ""}" target="_blank" rel="noopener">@${typeof TG_USER !== "undefined" ? TG_USER : ""}</a>`;
+      msg.textContent = L("Жіберілмеді. Жоғарыдағы батырмамен Telegram-ға өзіңіз жазыңыз 🙏", "Не отправилось. Напишите нам сами кнопкой выше 🙏");
     }
   };
 
