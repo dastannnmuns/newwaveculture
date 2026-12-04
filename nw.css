@@ -883,3 +883,137 @@ body {
 .h2-copy > .h2-news + .h2-kick {
   display: none;
 }
+
+/* ═══ Тақырып ауыстырғыш: бүкіл сайт қараңғы немесе ашық ═══ */
+.thm {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.4s;
+}
+.thm:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: rotate(-20deg);
+}
+.thm svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  grid-area: 1 / 1;
+  transition: opacity 0.3s, transform 0.4s;
+}
+.thm .i-moon {
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.6);
+}
+html[data-theme="light"] .thm .i-sun {
+  opacity: 0;
+  transform: rotate(60deg) scale(0.6);
+}
+html[data-theme="light"] .thm .i-moon {
+  opacity: 1;
+  transform: none;
+}
+header.on-light .thm {
+  border-color: rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.04);
+}
+html[data-theme="light"] body {
+  background: #f3f2ee;
+}
+
+/* Ашық тақырып: қараңғы күйінде қалған бөлімдер */
+.hero2.light {
+  background: #f3f2ee;
+  color: #0b0d14;
+}
+.hero2.light .h2-aurora {
+  opacity: 0.35;
+}
+.hero2.light .h2-aurora i {
+  mix-blend-mode: multiply;
+}
+.hero2.light .h2-grid {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+}
+.hero2.light .h2-kick,
+.hero2.light .h2-news {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #2b2e3a;
+}
+.hero2.light .h2-lead,
+.hero2.light .h2-stats dd {
+  color: #4f5363;
+}
+.hero2.light .h2-ghost {
+  color: #0b0d14;
+  border-color: rgba(0, 0, 0, 0.18);
+}
+.hero2.light .h2-stats dt {
+  color: #0b0d14;
+}
+.hero2.light .h2-stats div {
+  border-color: rgba(0, 0, 0, 0.12);
+}
+.hero2.light .h2-marquee {
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #0b0d14;
+}
+.light .tier .top {
+  --ink: #f3f1ec;
+  --bg: #0b0d14;
+}
+#insta.light {
+  background: #f3f2ee;
+}
+#insta.light .ig-screen {
+  --bg: #0c0f14;
+  --ink: #f5f5f5;
+  --muted: #a8afb5;
+  --line: #2a2936;
+  color-scheme: dark;
+}
+#insta.light .ig-aurora {
+  opacity: 0.6;
+}
+#insta.light h2,
+#insta.light .ig-points span {
+  color: #0b0d14;
+}
+#insta.light .ig-bubble {
+  background: #fff;
+  color: #0b0d14;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+.gfoot.light {
+  --fink: #0b0d14;
+  --fmuted: #5b5e6c;
+  --gold1: #0b6cff;
+  --glow: #0aa596;
+  background: #e9e7e0;
+}
+.gfoot.light .gbg {
+  opacity: 0.25;
+}
+.gfoot.light .glass {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.25);
+}
+.gfoot.light .giant {
+  color: #d9dce6;
+  -webkit-text-stroke: 1px rgba(11, 108, 255, 0.15);
+}

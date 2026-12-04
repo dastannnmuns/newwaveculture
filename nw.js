@@ -84,23 +84,39 @@
     } catch (e) {}
   });
 
-  // Жарық бөлімдер
-  const LIGHT = ["picker", "works", "demos", "addons", "process", "faq"];
-  LIGHT.forEach((id) => document.getElementById(id)?.classList.add("light"));
-
-  // Шапка: жарық бөлімнің үстінде ақшыл болады
+  // Тақырып: бүкіл сайт не қараңғы, не ашық (шапкадағы батырма ауыстырады)
   const header = document.querySelector("header");
-  const lightEls = LIGHT.map((id) => document.getElementById(id)).filter(Boolean);
-  const onScroll = () => {
-    const y = 40;
-    const over = lightEls.some((el) => {
-      const r = el.getBoundingClientRect();
-      return r.top <= y && r.bottom >= y;
-    });
-    header?.classList.toggle("on-light", over);
+  const SECS = [...document.querySelectorAll("main > section:not(#story), #gfoot")];
+  let theme = "dark";
+  try {
+    theme = localStorage.getItem("nw-theme") || "dark";
+  } catch (e) {}
+  const tbtn = document.createElement("button");
+  tbtn.type = "button";
+  tbtn.className = "thm";
+  tbtn.innerHTML =
+    '<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+  document.querySelector(".navr")?.prepend(tbtn);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const applyTheme = () => {
+    const light = theme === "light";
+    document.documentElement.dataset.theme = theme;
+    SECS.forEach((el) => el.classList.toggle("light", light));
+    header?.classList.toggle("on-light", light);
+    meta?.setAttribute("content", light ? "#f3f2ee" : "#05060b");
+    const ru = typeof lang !== "undefined" && lang === "ru";
+    tbtn.setAttribute("aria-label", light ? (ru ? "Тёмная тема" : "Қараңғы тақырып") : ru ? "Светлая тема" : "Ашық тақырып");
+    tbtn.title = tbtn.getAttribute("aria-label");
   };
-  addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  tbtn.addEventListener("click", () => {
+    theme = theme === "light" ? "dark" : "light";
+    try {
+      localStorage.setItem("nw-theme", theme);
+    } catch (e) {}
+    applyTheme();
+  });
+  document.addEventListener("langchange", applyTheme);
+  applyTheme();
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
