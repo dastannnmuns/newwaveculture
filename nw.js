@@ -28,6 +28,53 @@
     if (typeof applyLang === "function") applyLang();
   }
 
+  // Вкладка атауы тілге қарай
+  const TITLES = {
+    kz: "newwave — сайт жасау студиясы · Қазақстан",
+    ru: "newwave — студия создания сайтов · Казахстан",
+  };
+  const setTitle = () => {
+    let l = "kz";
+    try { l = localStorage.getItem("nw-lang") || "kz"; } catch (e) {}
+    document.title = TITLES[l] || TITLES.kz;
+  };
+  setTitle();
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-lang]")) setTimeout(setTitle, 0);
+  });
+
+  // Вкладкадағы белгі: логотиптегідей ағып тұрған толқын (Chrome/Safari үшін canvas)
+  (() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const S = 64, cv = document.createElement("canvas");
+    cv.width = cv.height = S;
+    const x = cv.getContext("2d");
+    if (!x || typeof Path2D !== "function") return;
+    const w1 = new Path2D("M10 30c5 0 5-9 11-9s5 9 11 9 5-9 11-9 5 9 11 9");
+    const w2 = new Path2D("M10 43c5 0 5-6 11-6s5 6 11 6 5-6 11-6 5 6 11 6");
+    const bg = x.createLinearGradient(0, 0, S, S);
+    bg.addColorStop(0, "#12d6c2"); bg.addColorStop(0.5, "#1a8cff"); bg.addColorStop(1, "#4a3dff");
+    let link = document.querySelector('link[rel="icon"][type="image/png"]');
+    if (!link) { link = document.createElement("link"); link.rel = "icon"; document.head.appendChild(link); }
+    document.querySelectorAll('link[rel="icon"][type="image/svg+xml"]').forEach((l) => l.remove());
+    link.type = "image/png"; link.removeAttribute("sizes");
+    const draw = (t) => {
+      const o = ((t / 2400) % 1) * 86;
+      x.clearRect(0, 0, S, S);
+      x.fillStyle = bg; x.beginPath();
+      x.roundRect ? x.roundRect(0, 0, S, S, 16) : x.rect(0, 0, S, S);
+      x.fill();
+      x.lineWidth = 5.5; x.lineCap = "round"; x.strokeStyle = "#fff"; x.setLineDash([70, 16]);
+      x.globalAlpha = 1; x.lineDashOffset = o; x.stroke(w1);
+      x.globalAlpha = 0.55; x.lineDashOffset = o + 30; x.stroke(w2);
+      x.globalAlpha = 1;
+      link.href = cv.toDataURL("image/png");
+    };
+    const tick = () => { if (!document.hidden) draw(performance.now()); };
+    draw(0);
+    setInterval(tick, 120);
+  })();
+
   // Жарық бөлімдер
   const LIGHT = ["picker", "works", "demos", "addons", "process", "faq"];
   LIGHT.forEach((id) => document.getElementById(id)?.classList.add("light"));
