@@ -574,11 +574,11 @@ const DEMOS = [
 const demoName = (d) => (lang === "ru" ? d.ru : d.kz);
 /* Нақты клиенттер: url — сайттың мекенжайы (осы реподағы папка немесе клиенттің домені). */
 const WORKS = [
-  { img: "neon", tier: 4, name: "Neon Õmir", url: "neon-omir/", ig: "https://www.instagram.com/neon.omir/",
+  { img: "neon", tier: 4, name: "Neon Õmir", url: "https://neonomirkz.vercel.app/", ig: "https://www.instagram.com/neon.omir/",
     kz: "Неон вывескалар · Алматы", ru: "Неоновые вывески · Алматы",
     dKz: "Түнгі неон режим, неон-конструктор, каталог, WhatsApp-қа тапсырыс",
     dRu: "Ночной неон-режим, неон-конструктор, каталог, заказ в WhatsApp" },
-  { img: "billionco", tier: 3, name: "Billion Co.", url: "billionco/", ig: "https://instagram.com/billion.co.official",
+  { img: "billionco", tier: 3, name: "Billion Co.", url: "https://billionco.pages.dev/", ig: "https://instagram.com/billion.co.official",
     kz: "Киім бренді · онлайн-дүкен", ru: "Бренд одежды · интернет-магазин",
     dKz: "Каталог, корзина, Kaspi төлем, лукбук, екі тіл",
     dRu: "Каталог, корзина, оплата Kaspi, лукбук, два языка" },
