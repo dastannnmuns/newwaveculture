@@ -67,12 +67,13 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;flex-wrap:
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s}.rv.in{opacity:1;transform:none}
 @media(max-width:900px){.nav{display:none}.tours{grid-template-columns:1fr}.tour{aspect-ratio:4/3.4}.why{grid-template-columns:repeat(2,minmax(0,1fr))}.why div{border-right:0}.bk{grid-template-columns:1fr}.moon{width:60px;height:60px;right:10%;top:12%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none}}
+.hero .hph{position:absolute;inset:-6% 0 0;background:linear-gradient(180deg,rgba(10,18,38,.55),rgba(10,18,38,.1) 40%,rgba(10,18,38,.75)),url(img/sapar-bal.jpg) center 60%/cover;will-change:transform}.hero .stars{z-index:1;opacity:.5}@media(max-width:700px){.hero .hph{background:linear-gradient(180deg,rgba(10,18,38,.7),rgba(10,18,38,.55) 40%,rgba(10,18,38,.85)),url(img/sapar-bal.jpg) 30% 60%/cover}}.hero svg[data-s=".15"],.hero svg[data-s=".3"]{display:none}.tour img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s}.tour:hover img{transform:scale(1.08)}.tour::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(10,18,38,.85))}.tour .tx{position:relative;z-index:1}
 </style>
 </head>
 <body>
 <header class="top"><span class="logo">SAPAR<i>·</i>TOURS</span><nav class="nav"><a href="#tours" data-t="n1">Турлар</a><a href="#why" data-t="n2">Біз туралы</a><a href="#book" data-t="n3">Брондау</a></nav><div class="lang"><button data-l="kk" class="on">ҚАЗ</button><button data-l="ru">РУС</button></div></header>
 <div class="hero" id="hero">
-  <div class="stars" id="stars" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div><div class="hph" data-s=".08" aria-hidden="true"></div>
   <svg data-s=".15" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 500V260l120-90 110 70 160-170 150 140 120-60 180 150 140-120 170 130 130-90 160 110v170z" fill="#2a3a63"/></svg>
   <svg data-s=".3" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 500V330l180-110 140 90 200-150 160 140 140-70 220 160 160-110 240 140v110z" fill="#1d2b4f"/></svg>
   <svg data-s=".5" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 500V400c120-40 260-60 400-30s300 40 440 10 340-40 600 20v100z" fill="#12203d"/><g fill="#0d1730"><path d="M1060 430l18-60 18 60zM1100 440l14-46 14 46zM300 420l16-54 16 54zM330 432l12-40 12 40z"/></g><g transform="translate(860 360)"><path d="M0 50c0-30 20-50 46-50s46 20 46 50z" fill="#f4efe6"/><path d="M0 50h92v8H0z" fill="#c98f6a"/><path d="M40 50h12v-22H40z" fill="#c98f6a"/><circle cx="46" cy="6" r="4" fill="#f6d58e"/></g></svg>
@@ -98,7 +99,7 @@ f:["Все","Лето","Зима","1 день","3+ дней"],d:"дн.",from:"о
 tours:[["Чарынский каньон","Поездка на один день",1,"s",29000],["Озёра Кольсай","Горы, лес, лошади",3,"s",145000],["Мангистау","Пустыня и белые скалы",4,"s",260000],["Шымбулак","Горные лыжи, спа",2,"w",120000],["Алтай","Экспедиция к Белухе",7,"s",480000],["Бурабай","Зимняя сказка, баня",3,"w",98000]],
 why:[["12","лет в турах"],["8","человек максимум в группе"],["4.9","средняя оценка"],["0","скрытых платежей"]]}};
 const ART=[["#c9573a","#8a2f22","#f2a65a"],["#2f6f73","#1d4a5a","#7fc6b8"],["#d9c7a3","#a4875e","#f4efe6"],["#e9ecf5","#8ea2c9","#ffffff"],["#3d5a4a","#22352c","#b8d3c0"],["#c7d3e6","#6d7fa8","#f4efe6"]];
-const art=(i)=>{const [a,b,c]=ART[i];return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1730"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="300" height="400" fill="url(#sk${i})"/><circle cx="220" cy="90" r="26" fill="${c}" opacity=".85"/><path d="M0 400V220l70-60 60 50 70-90 100 110v170z" fill="${b}"/><path d="M0 400V280l90-50 80 40 130-60v190z" fill="${a}"/><path d="M0 400V340c80-20 160-20 300 0v60z" fill="#0d1730" opacity=".7"/></svg>`};
+const PH={0:"img/sapar-charyn.jpg",1:"img/sapar-kolsay.jpg"};const art=(i)=>{if(PH[i])return `<img src="${PH[i]}" alt="" loading="lazy">`;const [a,b,c]=ART[i];return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1730"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="300" height="400" fill="url(#sk${i})"/><circle cx="220" cy="90" r="26" fill="${c}" opacity=".85"/><path d="M0 400V220l70-60 60 50 70-90 100 110v170z" fill="${b}"/><path d="M0 400V280l90-50 80 40 130-60v190z" fill="${a}"/><path d="M0 400V340c80-20 160-20 300 0v60z" fill="#0d1730" opacity=".7"/></svg>`};
 let L="kk",F=0;try{L=localStorage.getItem("sp-lang")||"kk"}catch(e){}
 const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString("ru-RU").replace(/,/g," ")+" ₸";
 const ok=(t)=>F===0||(F===1&&t[3]==="s")||(F===2&&t[3]==="w")||(F===3&&t[2]===1)||(F===4&&t[2]>=3);
@@ -112,7 +113,7 @@ $("#ts").innerHTML=t.tours.map(x=>`<option>${x[0]} · ${fmt(x[4])}</option>`).jo
 document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));tours();obs()}
 function obs(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -5% 0px"});document.querySelectorAll(".rv:not(.in)").forEach(e=>io.observe(e))}
 let s=7;const st=$("#stars");st.innerHTML=Array.from({length:70},()=>{s=s*16807%2147483647;const x=s%1000/10;s=s*16807%2147483647;const y=s%600/10;s=s*16807%2147483647;return `<i style="left:${x}%;top:${y}%;animation-delay:-${s%3000}ms;opacity:${.3+(s%70)/100}"></i>`}).join("");
-const lay=[...document.querySelectorAll("#hero svg")];
+const lay=[...document.querySelectorAll("#hero [data-s]")];
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches)addEventListener("scroll",()=>{const y=scrollY;if(y>innerHeight)return;lay.forEach(l=>l.style.transform=`translateY(${y*l.dataset.s}px)`)},{passive:true});
 $("#find").onclick=e=>{const b=e.target.closest("[data-i]");if(b){F=+b.dataset.i;tours()}};
 $("#tg").onclick=e=>{const a=e.target.closest("[data-k]");if(a)$("#ts").selectedIndex=+a.dataset.k};

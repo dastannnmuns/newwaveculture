@@ -812,7 +812,7 @@ function renderDemos() {
   box.innerHTML = list
     .map(
       (d) => `<a class="demo${d.nw ? " is-new" : ""}" href="designs/${d.f}.html" target="_blank" rel="noopener">
-      <span class="demo-shot"><img class="demo-full" src="img/designs/${d.f}-full.jpg" alt="${demoName(d)}" loading="lazy" draggable="false" />${d.nw ? `<span class="demo-new">${ru ? "Новинка" : "Жаңа"}</span>` : ""}<i>${tr("demoOpen")} ↗</i></span>
+      <span class="demo-shot"><img class="demo-full" src="img/designs/${d.f}-full.jpg?v=2" alt="${demoName(d)}" loading="lazy" draggable="false" />${d.nw ? `<span class="demo-new">${ru ? "Новинка" : "Жаңа"}</span>` : ""}<i>${tr("demoOpen")} ↗</i></span>
       <span class="demo-info"><b>${demoName(d)}</b><small>${ru ? d.tagRu : d.tagKz}</small><em>${T[d.tier].k}</em></span>
     </a>`,
     )
