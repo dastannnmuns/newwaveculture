@@ -519,7 +519,21 @@ h2.rv.in {
 
 .work-shots {
   position: relative;
+  display: block;
   padding: 0 46px 30px 0;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.work-shots .work-d {
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s;
+}
+
+.work-shots:hover .work-d,
+.work-shots:focus-visible .work-d {
+  transform: translateY(-6px) scale(1.015);
+  filter: brightness(0.82);
 }
 
 .work-shots img {

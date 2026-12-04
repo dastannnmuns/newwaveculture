@@ -101,15 +101,17 @@ const texts = {
     tgSubText:
       "Бағаны, мерзімді және дизайнды тікелей өзіммен талқылайсыз. Әдетте бір сағат ішінде жауап беремін.",
     tgSubBtn: "Telegram-да жазу",
-    regTitle: "Тіркелу",
-    regText: "Өтінім жіберу үшін поштаңызды, атыңызды және нөміріңізді жазыңыз",
+    regTitle: "Өтінім қалдыру",
+    regText: "Атыңыз бен Telegram-ыңызды жазыңыз, Дастан өзі жазады",
+    phTg: "@username немесе +7 7__ ___ __ __",
+    errTg: "Telegram @username-іңізді немесе нөміріңізді жазыңыз",
     fMail: "Электрондық пошта",
     fName: "Аты",
     fSurname: "Тегі",
-    fPhone: "Телефон нөмірі",
+    fPhone: "Telegram",
     fPack: "Пакет",
     fAbout: "Бизнесіңіз туралы қысқаша",
-    fSend: "Өтінімді Telegram-ға жіберу",
+    fSend: "Өтінімді жіберу",
     fText: "Бизнесіңізге сайт. Сұрағыңыз болса, Telegram-да тікелей жазыңыз.",
     fStar: "💬 Әдетте бір сағат ішінде жауап беремін",
     fPacks: "Пакеттер",
@@ -138,14 +140,14 @@ const texts = {
     tMinus: "Минусы",
     tWho: "Кімге:",
     tEx: "Дизайнды көру:",
-    demoLabel: "Портфолио",
+    demoLabel: "Дизайн үлгілері",
     workLabel: "Нақты жобалар",
     workTitle: "Сайты бар <i>клиенттер</i>",
     workText: "Бұл сайттар нақты бизнеске жасалып, жұмыс істеп тұр.",
     workSite: "Сайтқа өту",
     workPrice: "Осындай сайт:",
-    demoTitle: "Біз жасаған <i>дизайндар</i>",
-    demoText: "Әр дизайнды басып, тірі сайт сияқты ашып көріңіз: батырмалар, корзина, мәзір бәрі жұмыс істейді.",
+    demoTitle: "Дизайн <i>үлгілері</i>",
+    demoText: "Бұлар — мысал ретінде жасалған дизайндар. Сіздің бизнесіңізге осындай стильде, өз атыңызбен және түсіңізбен жасаймыз. Басып, тірі сайт сияқты ашып көріңіз.",
     demoOpen: "Ашу",
     tTerm: "Мерзімі:",
     errMailName: "Поштаның атын дұрыс жазыңыз (тек латын әріп, сан, нүкте)",
@@ -272,15 +274,17 @@ const texts = {
     tgSubText:
       "Цену, сроки и дизайн обсуждаете напрямую со мной. Обычно отвечаю в течение часа.",
     tgSubBtn: "Написать в Telegram",
-    regTitle: "Регистрация",
-    regText: "Чтобы отправить заявку, укажите почту, имя и номер телефона",
+    regTitle: "Оставить заявку",
+    regText: "Укажите имя и свой Telegram — Дастан напишет сам",
+    phTg: "@username или +7 7__ ___ __ __",
+    errTg: "Укажите ваш @username в Telegram или номер",
     fMail: "Электронная почта",
     fName: "Имя",
     fSurname: "Фамилия",
-    fPhone: "Номер телефона",
+    fPhone: "Telegram",
     fPack: "Пакет",
     fAbout: "Коротко о вашем бизнесе",
-    fSend: "Отправить заявку в Telegram",
+    fSend: "Отправить заявку",
     fText: "Сайты для бизнеса. Есть вопрос — пишите напрямую в Telegram.",
     fStar: "💬 Обычно отвечаю в течение часа",
     fPacks: "Пакеты",
@@ -309,14 +313,14 @@ const texts = {
     tMinus: "Минусы",
     tWho: "Кому:",
     tEx: "Смотреть дизайн:",
-    demoLabel: "Портфолио",
+    demoLabel: "Примеры дизайна",
     workLabel: "Реальные проекты",
     workTitle: "Клиенты, у которых уже есть <i>сайт</i>",
     workText: "Эти сайты сделаны для настоящего бизнеса и уже работают.",
     workSite: "Открыть сайт",
     workPrice: "Такой сайт:",
-    demoTitle: "Дизайны, которые мы <i>сделали</i>",
-    demoText: "Откройте любой дизайн как живой сайт: кнопки, корзина, меню работают.",
+    demoTitle: "Примеры <i>дизайна</i>",
+    demoText: "Это примерные дизайны. Для вашего бизнеса сделаем в таком стиле — с вашим названием и цветами. Откройте любой как живой сайт.",
     demoOpen: "Открыть",
     tTerm: "Срок:",
     errMailName: "Введите имя почты правильно (латиница, цифры, точка)",
@@ -572,18 +576,17 @@ const DEMOS = [
   { f: "lux-zhk", tier: 5, kz: "Alatau Residence ТҮК", ru: "ЖК Alatau Residence", tagKz: "Пәтер таңдау · жоба · көру", tagRu: "Выбор квартиры · проект · просмотр" },
 ];
 const demoName = (d) => (lang === "ru" ? d.ru : d.kz);
-/* Нақты клиенттер: сайт файлдары мұнда жоқ, тек скриншот (код ұрланбауы үшін).
-   url — клиенттің сайты интернетке шыққанда соның мекенжайын жазыңыз. */
+/* Нақты клиенттер: url — сайттың мекенжайы (осы реподағы папка немесе клиенттің домені). */
 const WORKS = [
-  { img: "neon", tier: 4, name: "Neon Õmir", url: "", ig: "https://www.instagram.com/neon.omir/",
+  { img: "neon", tier: 4, name: "Neon Õmir", url: "https://neonomirkz.vercel.app/", ig: "https://www.instagram.com/neon.omir/",
     kz: "Неон вывескалар · Алматы", ru: "Неоновые вывески · Алматы",
     dKz: "Түнгі неон режим, неон-конструктор, каталог, WhatsApp-қа тапсырыс",
     dRu: "Ночной неон-режим, неон-конструктор, каталог, заказ в WhatsApp" },
-  { img: "billionco", tier: 3, name: "Billion Co.", url: "", ig: "https://instagram.com/billion.co.official",
+  { img: "billionco", tier: 3, name: "Billion Co.", url: "https://billionco.pages.dev/", ig: "https://instagram.com/billion.co.official",
     kz: "Киім бренді · онлайн-дүкен", ru: "Бренд одежды · интернет-магазин",
     dKz: "Каталог, корзина, Kaspi төлем, лукбук, екі тіл",
     dRu: "Каталог, корзина, оплата Kaspi, лукбук, два языка" },
-  { img: "batyr", tier: 0, name: "Batyr Barber", url: "", ig: "https://www.instagram.com/batyrbarber",
+  { img: "batyr", tier: 0, name: "Batyr Barber", url: "https://batyrbarber.pages.dev/", ig: "https://www.instagram.com/batyrbarber",
     kz: "Барбершоп · Қарағанды", ru: "Барбершоп · Караганда",
     dKz: "Прайс, шеберлер, WhatsApp арқылы жазылу",
     dRu: "Прайс, мастера, запись через WhatsApp" },
@@ -798,10 +801,10 @@ function renderWorks() {
   const ru = lang === "ru";
   box.innerHTML = WORKS.map(
     (w) => `<article class="work">
-      <div class="work-shots">
+      <a class="work-shots" href="${w.url || w.ig}" target="_blank" rel="noopener" aria-label="${w.name}: ${tr("workSite")}">
         <img class="work-d" src="img/works/${w.img}.jpg" alt="${w.name}" loading="lazy" draggable="false" />
         <img class="work-m" src="img/works/${w.img}-m.jpg" alt="" loading="lazy" draggable="false" />
-      </div>
+      </a>
       <div class="work-info">
         <span class="work-tag">${ru ? w.ru : w.kz}</span>
         <h3>${w.name}</h3>
@@ -823,36 +826,8 @@ document.addEventListener("langchange", () => {
   renderTiers();
   recommend();
 });
-/* Тіркелу: Gmail немесе Mail.ru, аты, тегі, телефон */
-const MAILRU = ["mail.ru", "inbox.ru", "list.ru", "bk.ru"];
-let prov = "gmail.com";
+/* Өтінім формасы: аты + Telegram (@username немесе нөмір) */
 const $id = (x) => document.getElementById(x);
-function setProv(p) {
-  prov = p;
-  document
-    .querySelectorAll("[data-prov]")
-    .forEach((b) =>
-      b.setAttribute("aria-pressed", b.dataset.prov === (MAILRU.includes(p) ? "mail.ru" : p)),
-    );
-  $id("dom").textContent = "@" + p;
-}
-document.querySelectorAll("[data-prov]").forEach(
-  (b) =>
-    (b.onclick = () => {
-      setProv(b.dataset.prov);
-      $id("em").focus();
-    }),
-);
-$id("em").addEventListener("input", (e) => {
-  const v = e.target.value.trim().toLowerCase();
-  if (v.includes("@")) {
-    const d = v.split("@")[1];
-    if (d === "gmail.com" || MAILRU.includes(d)) {
-      setProv(d);
-      e.target.value = v.split("@")[0];
-    }
-  }
-});
 function fmtPhone(v) {
   let d = v.replace(/\D/g, "");
   if (d[0] === "8") d = "7" + d.slice(1);
@@ -861,8 +836,10 @@ function fmtPhone(v) {
   const p = [d.slice(1, 4), d.slice(4, 7), d.slice(7, 9), d.slice(9, 11)].filter(Boolean);
   return d ? "+7 " + p.join(" ") : "";
 }
+// Нөмір жазса — +7 форматына келтіреміз, @username жазса — тиіспейміз
 $id("p").addEventListener("input", (e) => {
-  e.target.value = fmtPhone(e.target.value);
+  const v = e.target.value;
+  if (/^[\s+()\d-]+$/.test(v) && v.replace(/\D/g, "").length) e.target.value = fmtPhone(v);
 });
 // Жеке деректер (аты, телефон) сайтта сақталмайды: форма әрқашан бос ашылады.
 // Бұрын сақталып қалған деректерді де өшіреміз.
@@ -871,48 +848,65 @@ try {
 } catch (e) {}
 $id("form").onsubmit = (e) => {
   e.preventDefault();
-  const user = $id("em").value.trim().toLowerCase(),
-    name = $id("n").value.trim(),
-    sur = $id("sn").value.trim(),
-    digits = $id("p").value.replace(/\D/g, "");
+  const name = $id("n").value.trim(),
+    contact = $id("p").value.trim();
+  const digits = contact.replace(/\D/g, "");
+  const tgUser = contact.replace(/^@|^https?:\/\/t\.me\//i, "");
+  const isUser = /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tgUser);
   const letters = /^[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі\- ]{2,}$/;
   const errs = [];
-  if (!/^[a-z0-9._-]{3,}$/.test(user)) errs.push(tr("errMailName"));
   if (!letters.test(name)) errs.push(tr("errName"));
-  if (!letters.test(sur)) errs.push(tr("errSurname"));
-  if (digits.length !== 11) errs.push(tr("errPhone"));
+  if (!isUser && digits.length !== 11) errs.push(tr("errTg"));
   const er = $id("err");
-  ["em", "n", "sn", "p"].forEach((i) => $id(i).removeAttribute("aria-invalid"));
+  ["n", "p"].forEach((i) => $id(i).removeAttribute("aria-invalid"));
   if (errs.length) {
     er.innerHTML = errs.map((x) => "• " + x).join("<br>");
     er.hidden = false;
-    if (errs[0] === tr("errMailName")) $id("em").setAttribute("aria-invalid", "true");
+    $id(errs[0] === tr("errName") ? "n" : "p").setAttribute("aria-invalid", "true");
     return;
   }
   er.hidden = true;
-  const u = { email: user + "@" + prov, name, surname: sur, phone: $id("p").value };
-  // Өтінім Telegram ботқа: мәтін көшіріледі, бот ашылады, иесіне бірден хабар барады
   const ti = +$id("t").value || 0;
   const about = $id("m").value.trim();
-  const leadText =
-    `📝 ${tr("leadHead")}\n👤 ${name} ${sur}\n📞 ${u.phone}\n✉️ ${u.email}\n📦 ${T[ti].k} — ${priceTxt(T[ti])}` +
-    (about ? `\n💬 ${about}` : "");
-  try {
-    navigator.clipboard && navigator.clipboard.writeText(leadText).catch(() => {});
-  } catch (x) {}
+  const pkg = `${T[ti].k} — ${priceTxt(T[ti])}`;
   const botUrl = `https://t.me/${TG_USER}`;
-  window.open(botUrl, "_blank", "noopener");
   const ok = $id("ok");
-  ok.textContent = tr("okLead", { name: `${name} ${sur}`, email: u.email, phone: u.phone }) + " ";
-  const a = document.createElement("a");
-  a.href = botUrl;
-  a.target = "_blank";
-  a.rel = "noopener";
-  a.className = "btn sm";
-  a.textContent = tr("okBot");
-  ok.appendChild(a);
-  ok.hidden = false;
-  recommend();
+  const btn = $id("form").querySelector("button[type=submit]");
+  const fallback = () => {
+    // Сервер жауап бермесе: өтінім мәтінін көшіріп, Telegram-ды ашамыз
+    const leadText =
+      `📝 ${tr("leadHead")}\n👤 ${name}\n✈️ ${contact}\n📦 ${pkg}` + (about ? `\n💬 ${about}` : "");
+    try {
+      navigator.clipboard && navigator.clipboard.writeText(leadText).catch(() => {});
+    } catch (x) {}
+    ok.textContent = tr("okLead", { name }) + " ";
+    const a = document.createElement("a");
+    a.href = botUrl;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.className = "btn sm";
+    a.textContent = tr("okBot");
+    ok.appendChild(a);
+    ok.hidden = false;
+  };
+  if (!window.nwLead) return fallback();
+  btn.disabled = true;
+  window
+    .nwLead({ type: "form", name, ...(isUser ? { tg: tgUser } : { phone: contact }), pkg, about, website: $id("hp").value })
+    .then((sent) => {
+      btn.disabled = false;
+      if (!sent) return fallback();
+      try {
+        localStorage.setItem("nw-lead-sent", "1");
+      } catch (x) {}
+      ok.textContent =
+        lang === "ru"
+          ? `✅ Спасибо, ${name}! Заявка отправлена — Дастан скоро напишет вам в Telegram.`
+          : `✅ Рақмет, ${name}! Өтінім жіберілді — Дастан жақын арада Telegram-да жазады.`;
+      ok.hidden = false;
+      $id("form").reset();
+      recommend();
+    });
 };
 
 // Көшіру
