@@ -12,7 +12,7 @@
 .nw-fab span { font-size: 1.15rem; }
 .nw-fab em { font-style: normal; }
 .nw-fab { transition: opacity 0.3s, transform 0.3s; }
-.nw-fab.nw-off { opacity: 0; transform: translateY(20px); pointer-events: none; }
+.nw-fab.nw-off, .nw-fab.nw-top { opacity: 0; transform: translateY(20px); pointer-events: none; }
 @keyframes nwPulse {
   0%, 100% { box-shadow: 0 14px 34px -10px rgba(34, 184, 255, 0.75), 0 0 0 0 rgba(46, 230, 214, 0.45); }
   50% { box-shadow: 0 14px 34px -10px rgba(34, 184, 255, 0.75), 0 0 0 12px rgba(46, 230, 214, 0); }

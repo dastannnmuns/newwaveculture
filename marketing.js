@@ -199,6 +199,10 @@ const REVIEWS = [
         fab.classList.toggle("nw-off", over.size > 0);
       }, { threshold: 0.15 });
       ["#contact", "#baPhone", ".try-r"].forEach((q) => $(q) && fio.observe($(q)));
+      /* бірінші экранда (hero) батырма жасырын: онда өз батырмалары бар */
+      const topCheck = () => fab.classList.toggle("nw-top", scrollY < innerHeight * 0.7);
+      addEventListener("scroll", topCheck, { passive: true });
+      topCheck();
     }
   cb.addEventListener("click", (e) => (e.target === cb || e.target.closest(".nw-cb-x")) && close());
   addEventListener("keydown", (e) => e.key === "Escape" && close());
