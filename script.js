@@ -800,7 +800,6 @@ function renderWorks() {
       <a class="work-shots" href="${w.url || w.ig}" target="_blank" rel="noopener" aria-label="${w.name}: ${tr("workSite")}">
         <img class="work-d" src="img/works/${w.img}.jpg" alt="${w.name}" loading="lazy" draggable="false" />
         <img class="work-m" src="img/works/${w.img}-m.jpg" alt="" loading="lazy" draggable="false" />
-        <i class="work-open">${tr("workSite")} ↗</i>
       </a>
       <div class="work-info">
         <span class="work-tag">${ru ? w.ru : w.kz}</span>
