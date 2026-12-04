@@ -1,0 +1,48 @@
+<title>newwave жаңа үлгілер</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: жұмыс барысын бақылау тақтасы
+   IDEA студияның жұмыс үстелі: әр демо — бір карточка, күйі бар
+   PICTURE әр демоның өз түсіндегі үлкен блок + атауы
+   COLOUR түн #05060b, ақ, мұхит көк #1a8cff, бирюза #12d6c2
+   TYPE Onest 900 + Onest
+   LAYOUT ноутбукта 2 баған карточка, телефонда 1 баған */
+:root{color-scheme:dark;--bg:#05060b;--s:#11131b;--ink:#f3f1ec;--mut:#9ea3b5;--line:#232633;--acc:#12d6c2}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:auto}
+h1{font-weight:900;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px}
+.lead{color:var(--mut);margin:0 0 28px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--s);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.sw{height:150px;display:flex;align-items:flex-end;padding:18px;font-weight:900;font-size:30px;letter-spacing:-.03em;line-height:1}
+.body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.st i{width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.st.wip i{background:#febc2e;animation:pu 1.4s infinite}
+@keyframes pu{50%{opacity:.3}}
+.body p{margin:0;color:var(--mut)}
+.go{margin-top:auto;align-self:start;background:#fff;color:#05060b;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none}
+.go[aria-disabled]{background:var(--line);color:var(--mut);pointer-events:none}
+.note{color:var(--mut);font-size:14px;margin-top:24px}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.st.wip i{animation:none}}
+</style>
+<div class="band">
+<h1>Жаңа дизайн үлгілері</h1>
+<p class="lead">newwave сайтына қосылатын жаңа демо-сайттар. Біреуі біткен сайын осы бет жаңарады — бетті жаңартып (refresh) көріп отырыңыз.</p>
+<div class="grid" id="g"></div>
+<p class="note">Бұл мысал сайттар: бизнес атаулары мен бағалар ойдан алынған.</p>
+</div>
+<script>
+{
+const D=[
+ {f:"aq-tis.html",n:"Aq Tis",t:"Стоматология · баға калькуляторы · Pro",bg:"#0fb7a4",fg:"#0c2a33",done:1},
+ {f:"jol-auto.html",n:"JOL AUTO",t:"Автосервис · машинаны басып таңдау · уақыт брондау · Business",bg:"#ff6a13",fg:"#111",done:1},
+ {f:"kok-burger.html",n:"KÓK Burger",t:"Бургерная · мәзір + корзина · акция таймері · Premium",bg:"#ffd21f",fg:"#d8261b",done:1},
+ {f:"sapar-tours.html",n:"Sapar Tours",t:"Тур агенттігі · кинематографиялық · Lux",bg:"#1b2a4a",fg:"#f6d58e",done:1}
+];
+document.getElementById("g").innerHTML=D.map(d=>`<article class="card"><div class="sw" style="background:${d.bg};color:${d.fg}">${d.n}</div><div class="body"><span class="st${d.done?"":" wip"}"><i></i>${d.done?"Дайын":"Жасалып жатыр"}</span><p>${d.t}</p><a class="go" href="${d.f}"${d.done?"":" aria-disabled=\"true\""}>${d.done?"Ашып көру →":"Күте тұрыңыз"}</a></div></article>`).join("");
+}
+</script>
