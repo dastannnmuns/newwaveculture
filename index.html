@@ -42,193 +42,10 @@
             <button type="button" data-lang="kz">ҚАЗ</button>
             <button type="button" data-lang="ru">РУС</button>
           </div>
-          <a class="btn sm ghost2" href="#login" data-login id="hdrLogin" data-text="navLogin">Кіру</a
-          ><a class="btn sm" href="#contact" data-text="ctaLead">Өтінім қалдыру</a>
+          <a class="btn sm" href="#contact" data-text="ctaLead">Өтінім қалдыру</a>
         </div>
       </nav>
     </header>
-
-    <div class="lg" id="lg" hidden role="dialog" aria-modal="true" aria-label="Кіру">
-      <button class="lg-x" id="lgClose" aria-label="Жабу">✕</button>
-      <div class="lg-in">
-        <div class="lampbox">
-          <canvas id="dust"></canvas>
-          <div class="lamp">
-            <div class="cone"></div>
-            <div class="pole"></div>
-            <div class="base"></div>
-            <div class="floor"></div>
-            <div class="shade"></div>
-            <div class="bulb"></div>
-            <div
-              class="cord"
-              id="cord"
-              tabindex="0"
-              role="button"
-              aria-label="Шамды жағу: жібін тарт"
-              aria-pressed="false"
-            >
-              <div class="line"></div>
-              <div class="knob"></div>
-            </div>
-            <div class="hint" data-text="lHint">↓ жібін тарт</div>
-          </div>
-        </div>
-        <div class="lcard" id="lcard">
-          <h2 id="lTitle">Қайта қош келдіңіз</h2>
-          <p class="sub" id="lSub">Аккаунтыңызға кіріңіз</p>
-          <div class="ltabs" role="tablist">
-            <button role="tab" aria-selected="true" data-lt="in" data-text="tabIn">Кіру</button>
-            <button role="tab" aria-selected="false" data-lt="up" data-text="tabUp">Тіркелу</button>
-          </div>
-          <form class="lform" id="fIn" novalidate>
-            <label class="lf"
-              ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></svg
-              ><input
-                id="inLogin"
-                placeholder="Email немесе телефон"
-                data-ph="phLogin"
-                autocomplete="username"
-                aria-label="Email немесе телефон"
-            /></label>
-            <label class="lf"
-              ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="5" y="11" width="14" height="10" rx="2" />
-                <path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg
-              ><input
-                id="inPass"
-                type="password"
-                placeholder="Құпия сөз"
-                data-ph="phPass"
-                autocomplete="current-password"
-                aria-label="Құпия сөз"
-              /><button
-                type="button"
-                class="eye"
-                data-eye="inPass"
-                aria-label="Құпия сөзді көрсету"
-              >
-                👁
-              </button></label
-            >
-            <div class="lmeta">
-              <label><input type="checkbox" id="inRem" checked /> <span data-text="remember">Есте сақтау</span></label
-              ><a href="#" id="forgot" data-text="forgot">Құпия сөзді ұмыттыңыз ба?</a>
-            </div>
-            <div class="lerr" id="inErr" hidden></div>
-            <button class="lbtn" type="submit" data-text="tabIn">Кіру</button>
-          </form>
-          <form class="lform" id="fUp" novalidate hidden>
-            <div class="lrow2">
-              <label class="lf"
-                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="8" r="4" />
-                  <path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></svg
-                ><input id="upName" placeholder="Аты" data-ph="phName" autocomplete="given-name" aria-label="Аты"
-              /></label>
-              <label class="lf"
-                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="8" r="4" />
-                  <path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></svg
-                ><input id="upSur" placeholder="Тегі" data-ph="phSurname" autocomplete="family-name" aria-label="Тегі"
-              /></label>
-            </div>
-            <label class="lf"
-              ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path
-                  d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"
-                /></svg
-              ><input
-                id="upPhone"
-                type="tel"
-                placeholder="+7 7__ ___ __ __"
-                autocomplete="tel"
-                aria-label="Телефон"
-            /></label>
-            <label class="lf"
-              ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="5" width="18" height="14" rx="2" />
-                <path d="m3 7 9 6 9-6" /></svg
-              ><input
-                id="upMail"
-                type="email"
-                placeholder="name@gmail.com немесе @mail.ru"
-                data-ph="phMail"
-                autocomplete="email"
-                aria-label="Email"
-            /></label>
-            <label class="lf"
-              ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="5" y="11" width="14" height="10" rx="2" />
-                <path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg
-              ><input
-                id="upPass"
-                type="password"
-                placeholder="Құпия сөз (кемінде 8 таңба)"
-                data-ph="phNewPass"
-                autocomplete="new-password"
-                aria-label="Құпия сөз"
-              /><button
-                type="button"
-                class="eye"
-                data-eye="upPass"
-                aria-label="Құпия сөзді көрсету"
-              >
-                👁
-              </button></label
-            >
-            <div class="strength" aria-hidden="true"><i id="strBar"></i></div>
-            <div class="lerr" id="upErr" hidden></div>
-            <button class="lbtn" type="submit" data-text="tabUp">Тіркелу</button>
-          </form>
-          <div id="lSocial">
-            <div class="lor" style="margin-top: 14px" data-text="or">немесе</div>
-            <div class="lsoc">
-              <button type="button" data-soc="Google">
-                <svg viewBox="0 0 24 24">
-                  <path
-                    fill="#4285F4"
-                    d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"
-                  />
-                  <path
-                    fill="#34A853"
-                    d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"
-                  />
-                  <path
-                    fill="#FBBC05"
-                    d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"
-                  />
-                  <path
-                    fill="#EA4335"
-                    d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1z"
-                  /></svg
-                >Google
-              </button>
-              <button type="button" data-soc="Mail.ru">
-                <svg viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="10" fill="#0077FF" />
-                  <text
-                    x="12"
-                    y="16.5"
-                    text-anchor="middle"
-                    font-family="Arial"
-                    font-weight="700"
-                    font-size="13"
-                    fill="#FF9E00"
-                  >
-                    @
-                  </text></svg
-                >Mail.ru
-              </button>
-            </div>
-          </div>
-          <div class="lok" id="lOk" hidden></div>
-          <p class="lnote" id="lNote" hidden></p>
-        </div>
-      </div>
-    </div>
 
     <main id="top">
       <section class="story" id="story" style="padding: 0">
@@ -680,73 +497,23 @@
           </div>
           <form id="form" novalidate>
             <div class="regt">
-              <b data-text="regTitle">Тіркелу</b
-              ><span data-text="regText">Өтінім жіберу үшін поштаңызды, атыңызды және нөміріңізді жазыңыз</span>
+              <b data-text="regTitle">Өтінім қалдыру</b
+              ><span data-text="regText">Атыңыз бен Telegram-ыңызды жазыңыз, Дастан өзі жазады</span>
             </div>
-            <div class="prov" role="group" aria-label="Пошта түрі">
-              <button type="button" data-prov="gmail.com" aria-pressed="true">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    fill="#4285F4"
-                    d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"
-                  />
-                  <path
-                    fill="#34A853"
-                    d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"
-                  />
-                  <path
-                    fill="#FBBC05"
-                    d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"
-                  />
-                  <path
-                    fill="#EA4335"
-                    d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1z"
-                  /></svg
-                >Gmail
-              </button>
-              <button type="button" data-prov="mail.ru" aria-pressed="false">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" fill="#0077FF" />
-                  <text
-                    x="12"
-                    y="16.5"
-                    text-anchor="middle"
-                    font-family="Arial"
-                    font-weight="700"
-                    font-size="13"
-                    fill="#FF9E00"
-                  >
-                    @
-                  </text></svg
-                >Mail.ru
-              </button>
-            </div>
-            <label for="em"
-              ><span data-text="fMail">Электрондық пошта</span><span class="emrow"
-                ><input
-                  id="em"
-                  required
-                  autocomplete="username"
-                  placeholder="name"
-                  inputmode="email"
-                /><span id="dom">@gmail.com</span></span
-              ></label
-            >
-            <div class="row2">
-              <label for="n"
-                ><span data-text="fName">Аты</span><input id="n" required autocomplete="given-name" placeholder="Атыңыз" data-ph="phN" /></label
-              ><label for="sn"
-                ><span data-text="fSurname">Тегі</span><input id="sn" required autocomplete="family-name" placeholder="Тегіңіз" data-ph="phSn"
-              /></label>
-            </div>
-            <label for="p"
-              ><span data-text="fPhone">Телефон нөмірі</span><input
-                id="p"
-                type="tel"
-                required
-                placeholder="+7 7__ ___ __ __"
-                autocomplete="tel"
+            <label for="n"
+              ><span data-text="fName">Аты</span><input id="n" required autocomplete="given-name" placeholder="Атыңыз" data-ph="phN"
             /></label>
+            <label for="p"
+              ><span data-text="fPhone">Telegram</span><input
+                id="p"
+                required
+                placeholder="@username немесе +7 7__ ___ __ __"
+                data-ph="phTg"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+            /></label>
+            <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="nw-hp" />
             <label for="t"><span data-text="fPack">Пакет</span><select id="t"></select></label>
             <label for="m"
               ><span data-text="fAbout">Бизнесіңіз туралы қысқаша</span><textarea
@@ -847,7 +614,7 @@
 
     <div class="toast" id="toast" hidden></div>
 
-    <script src="script.js?v=202612042315"></script>
+    <script src="script.js?v=202612042320"></script>
     <script src="insta.js?v=202611221155"></script>
     <script src="wow.js?v=202611221155"></script>
     <script src="marketing.js?v=202612042300"></script>
