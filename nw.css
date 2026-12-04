@@ -1017,3 +1017,108 @@ html[data-theme="light"] body {
   color: #d9dce6;
   -webkit-text-stroke: 1px rgba(11, 108, 255, 0.15);
 }
+
+/* ═══ Қосымша қызметтер: баяу, біртіндеп шығу + жылжымалы жиек ═══ */
+#addons .addon.st {
+  transform: translateY(48px) scale(0.96);
+  filter: blur(6px);
+  transition:
+    opacity 1s ease,
+    transform 1.2s cubic-bezier(0.19, 1, 0.22, 1),
+    filter 1s ease,
+    border-color 0.3s;
+  transition-delay: calc(var(--d, 0) * 150ms);
+}
+#addons .addon.st.in {
+  transform: none;
+  filter: none;
+}
+#addons .addon {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+#addons .addon::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(from var(--ang, 0deg), transparent 0 70%, #12d6c2 80%, #1a8cff 88%, transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 1px;
+  opacity: 0;
+  transition: opacity 0.4s;
+  animation: nwSpin 4s linear infinite;
+}
+#addons .addon::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 220px;
+  height: 220px;
+  right: -90px;
+  bottom: -110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(26, 140, 255, 0.28), transparent 70%);
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.4s;
+  opacity: 0.5;
+}
+#addons .addon:hover::before {
+  opacity: 1;
+}
+#addons .addon:hover::after {
+  transform: translate(-60px, -50px) scale(1.4);
+  opacity: 1;
+}
+#addons .addon:hover {
+  transform: translateY(-4px);
+}
+@property --ang {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes nwSpin {
+  to {
+    --ang: 360deg;
+  }
+}
+
+/* ═══ Instagram бөлімі: тірі фон, шеттері жұмсақ (кесілмейді) ═══ */
+#insta .ig-aurora {
+  background:
+    radial-gradient(38% 45% at 72% 42%, rgba(214, 41, 118, 0.38), transparent 70%),
+    radial-gradient(35% 40% at 88% 72%, rgba(79, 91, 213, 0.4), transparent 70%),
+    radial-gradient(30% 35% at 50% 78%, rgba(46, 230, 214, 0.22), transparent 70%),
+    radial-gradient(28% 30% at 18% 25%, rgba(250, 126, 30, 0.16), transparent 70%);
+  inset: 0 -10%;
+  filter: blur(40px);
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 62%, transparent 96%);
+  mask-image: linear-gradient(transparent, #000 18%, #000 62%, transparent 96%);
+}
+#insta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 65% 50%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 65% 50%, #000 20%, transparent 75%);
+}
+#insta.light::before {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+}
+
+/* Футер: жарық шекарада кесілмейді */
+.gbg {
+  -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 80%, transparent);
+  mask-image: linear-gradient(transparent, #000 35%, #000 80%, transparent);
+}
