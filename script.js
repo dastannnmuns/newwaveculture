@@ -582,7 +582,7 @@ const WORKS = [
     kz: "Киім бренді · онлайн-дүкен", ru: "Бренд одежды · интернет-магазин",
     dKz: "Каталог, корзина, Kaspi төлем, лукбук, екі тіл",
     dRu: "Каталог, корзина, оплата Kaspi, лукбук, два языка" },
-  { img: "batyr", tier: 0, name: "Batyr Barber", url: "batyr-barber/batyr-barber.html", ig: "https://www.instagram.com/batyrbarber",
+  { img: "batyr", tier: 0, name: "Batyr Barber", url: "https://batyrbarber.pages.dev/", ig: "https://www.instagram.com/batyrbarber",
     kz: "Барбершоп · Қарағанды", ru: "Барбершоп · Караганда",
     dKz: "Прайс, шеберлер, WhatsApp арқылы жазылу",
     dRu: "Прайс, мастера, запись через WhatsApp" },
