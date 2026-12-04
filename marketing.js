@@ -90,7 +90,7 @@ const REVIEWS = [
 
   const NAMES = {
     try: "сайт үлгісін жасау", picker: "пакет таңдау", prices: "бағалар", works: "клиенттер", demos: "дизайндар", reviews: "пікірлер",
-    addons: "қосымшалар", process: "кезеңдер", faq: "сұрақтар", insta: "Instagram", contact: "өтінім формасы",
+    addons: "қосымшалар", backend: "backend", process: "кезеңдер", faq: "сұрақтар", insta: "Instagram", contact: "өтінім формасы",
   };
   const seen = new Set();
   const clicks = [];

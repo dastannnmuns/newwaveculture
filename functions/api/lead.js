@@ -1,7 +1,9 @@
 /* POST /api/lead — сайттағы өтінімді Telegram-ға жібереді.
    Cloudflare Pages → Settings → Variables and Secrets:
      TG_BOT_TOKEN  — @BotFather берген токен
-     TG_CHAT_ID    — хабар келетін чат (өз ID-іңіз, @userinfobot көрсетеді) */
+     TG_CHAT_ID    — хабар келетін чат (өз ID-іңіз, @userinfobot көрсетеді)
+   KV байланысы LEADS болса, өтінім /admin панеліне де сақталады. */
+import { saveItem, clean } from "./_store.js";
 
 const esc = (s) => String(s ?? "").replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c]).slice(0, 800);
 
@@ -36,7 +38,18 @@ export async function onRequestPost({ request, env }) {
     d.seen && `👀 Қараған бөлімдері: ${esc(d.seen)}`,
   ].filter((x) => x !== false && x !== undefined && x !== null);
 
-  const ok = await tg(env, lines.join("\n"));
+  const saved = await saveItem(env, {
+    type: d.type === "telegram" ? "callback" : "lead",
+    name: clean(d.name, 80),
+    tg: tgUser,
+    phone: digits ? clean(d.phone, 30) : "",
+    pkg: clean(d.pkg, 120),
+    about: clean(d.about, 800),
+    where,
+    source: clean(d.source, 200),
+  }).catch(() => null);
+  const sent = await tg(env, lines.join("\n") + (saved ? `\n🗂 /admin · #${saved.id}` : ""));
+  const ok = sent || !!saved;
   return json({ ok }, ok ? 200 : 502);
 }
 

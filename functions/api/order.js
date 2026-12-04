@@ -1,0 +1,89 @@
+/* POST /api/order — сайттан пакетке онлайн тапсырыс.
+   Тапсырыс нөмірі беріледі, Telegram-ға хабар келеді, /admin панелінде сақталады.
+   Төлем реквизиті (міндетті емес, Variables and Secrets):
+     KASPI_PHONE — Kaspi аударымына нөмір, мысалы +7 7XX XXX XX XX
+     KASPI_NAME  — алушының аты, мысалы «Дастан М.»
+   Реквизит жазылмаса — клиентке «Дастан Telegram-да төлем сілтемесін жібереді» деп шығады.
+
+   POST /api/order { id, action: "paid" } — клиент «Төледім» басты. */
+import { tg } from "./lead.js";
+import { saveItem, getItem, json, esc, clean } from "./_store.js";
+
+const PACKS = {
+  Start: 50000, Business: 100000, Pro: 150000, Store: 200000, Premium: 300000, Lux: 450000,
+};
+
+export async function onRequestPost({ request, env }) {
+  let d;
+  try {
+    d = await request.json();
+  } catch {
+    return json({ ok: false, error: "bad json" }, 400);
+  }
+  if (d.website) return json({ ok: true, id: "0" });
+
+  /* Клиент «Төледім» басты */
+  if (d.action === "paid") {
+    const rec = await getItem(env, clean(d.id, 40));
+    if (!rec || rec.type !== "order") return json({ ok: false, error: "not found" }, 404);
+    if (rec.status === "wait_pay" || rec.status === "new") {
+      rec.status = "wait_pay";
+      rec.claimed = new Date().toISOString();
+      await saveItem(env, rec);
+    }
+    await tg(env, `💳 <b>Клиент «Төледім» басты</b>\n🧾 #${esc(rec.id)} · ${esc(rec.pkg)}\n👤 ${esc(rec.name)} ${rec.tg ? "@" + esc(rec.tg) : esc(rec.phone)}\nKaspi-ді тексеріп, /admin-де «Төленді» деп белгілеңіз.`);
+    return json({ ok: true });
+  }
+
+  const pkg = Object.keys(PACKS).includes(d.pkg) ? d.pkg : "";
+  if (!pkg) return json({ ok: false, error: "pkg" }, 400);
+  const name = clean(d.name, 80);
+  const tgUser = /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(d.tg || "") ? d.tg : "";
+  const digits = String(d.phone || "").replace(/\D/g, "");
+  if (name.length < 2) return json({ ok: false, error: "name" }, 400);
+  if (!tgUser && (digits.length < 10 || digits.length > 12)) return json({ ok: false, error: "contact" }, 400);
+
+  const price = PACKS[pkg];
+  const prepay = Math.round(price / 2);
+  const extras = Array.isArray(d.extras) ? d.extras.map((x) => clean(x, 60)).slice(0, 12) : [];
+  const cf = request.cf || {};
+  const where = [cf.city, cf.country].filter(Boolean).join(", ");
+
+  const rec = (await saveItem(env, {
+    type: "order",
+    status: "wait_pay",
+    pkg,
+    price,
+    prepay,
+    extras,
+    name,
+    tg: tgUser,
+    phone: digits ? clean(d.phone, 30) : "",
+    about: clean(d.about, 800),
+    where,
+    source: clean(d.source, 200),
+  }).catch(() => null)) || { id: Date.now().toString(36) };
+
+  const money = (n) => n.toLocaleString("ru-RU") + " ₸";
+  await tg(
+    env,
+    [
+      `🧾 <b>Онлайн тапсырыс #${esc(rec.id)}</b>`,
+      `📦 ${esc(pkg)} · ${money(price)} (алдын ала ${money(prepay)})`,
+      extras.length && `➕ ${esc(extras.join(", "))}`,
+      `👤 ${esc(name)}`,
+      tgUser && `✈️ <a href="https://t.me/${tgUser}">@${tgUser}</a>`,
+      digits && `📱 ${esc(d.phone)}`,
+      d.about && `💬 ${esc(d.about)}`,
+      where && `📍 ${esc(where)}`,
+    ].filter(Boolean).join("\n"),
+  );
+
+  return json({
+    ok: true,
+    id: rec.id,
+    price,
+    prepay,
+    kaspi: env.KASPI_PHONE ? { phone: env.KASPI_PHONE, name: env.KASPI_NAME || "" } : null,
+  });
+}
