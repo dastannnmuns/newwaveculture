@@ -89,7 +89,7 @@ const REVIEWS = [
   } catch (e) {}
 
   const NAMES = {
-    picker: "пакет таңдау", prices: "бағалар", works: "клиенттер", demos: "дизайндар", reviews: "пікірлер",
+    try: "сайт үлгісін жасау", picker: "пакет таңдау", prices: "бағалар", works: "клиенттер", demos: "дизайндар", reviews: "пікірлер",
     addons: "қосымшалар", process: "кезеңдер", faq: "сұрақтар", insta: "Instagram", contact: "өтінім формасы",
   };
   const seen = new Set();
@@ -105,6 +105,7 @@ const REVIEWS = [
     depth = Math.max(depth, h > 0 ? Math.round((scrollY / h) * 100) : 0);
   }, { passive: true });
   const note = (c) => clicks.length < 12 && !clicks.includes(c) && clicks.push(c);
+  window.nwNote = note;
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a, button");
     if (!a) return;

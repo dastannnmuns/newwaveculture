@@ -63,3 +63,97 @@
 .nw-rev figcaption { display: grid; gap: 2px; margin-top: auto; }
 .nw-rev figcaption span { color: var(--muted); font-size: 0.9rem; }
 .nw-rev figcaption a { color: var(--accent); font-size: 0.9rem; margin-top: 6px; }
+
+/* ───── «Сайтыңызды 5 секундта көріңіз» ───── */
+#try { position: relative; overflow: hidden; }
+.try { display: grid; grid-template-columns: 1.05fr 0.95fr; grid-template-areas: "l r" "c r"; column-gap: 48px; align-items: center; }
+.try-l { grid-area: l; align-self: end; } .try-r { grid-area: r; } .try-cta { grid-area: c; align-self: start; }
+.try h2 i { font-style: normal; background: var(--wave); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.try-lead { color: var(--muted); line-height: 1.6; margin: -10px 0 22px; max-width: 46ch; }
+.try-f { display: grid; gap: 10px; margin-bottom: 18px; }
+.try-f > span { font-size: 0.9rem; font-weight: 600; }
+.try-f input {
+  padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font: 600 1.1rem var(--body);
+}
+.try-f input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.try-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.try-chips button {
+  display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 600 0.92rem var(--body); cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.try-chips button:hover { transform: translateY(-2px); border-color: rgba(46, 230, 214, 0.5); }
+.try-chips button[aria-pressed="true"] { background: rgba(46, 230, 214, 0.14); border-color: var(--accent); }
+.try-sw { display: flex; gap: 10px; }
+.try-sw button {
+  width: 38px; height: 38px; border-radius: 50%; border: 2px solid transparent; cursor: pointer;
+  background: linear-gradient(135deg, var(--a), var(--b)); box-shadow: 0 0 0 1px var(--line);
+  transition: transform 0.2s;
+}
+.try-sw button:hover { transform: scale(1.1); }
+.try-sw button[aria-pressed="true"] { border-color: var(--ink); transform: scale(1.1); }
+.try-cta { display: grid; gap: 8px; margin-top: 8px; justify-items: start; }
+.try-cta small { color: var(--muted); }
+
+/* телефон макеті */
+.try-r { position: relative; display: grid; place-items: center; }
+.try-glow {
+  position: absolute; inset: 10% 0; z-index: -1; filter: blur(60px); opacity: 0.55; border-radius: 50%;
+  background: radial-gradient(circle, rgba(46, 230, 214, 0.5), rgba(59, 91, 255, 0.25) 50%, transparent 70%);
+}
+.try-phone {
+  position: relative; width: min(320px, 82vw); aspect-ratio: 9 / 18.5; border-radius: 44px; padding: 12px;
+  background: linear-gradient(160deg, #2b2a36, #0d0d14); box-shadow: 0 50px 90px -40px rgba(0, 0, 0, 0.9), inset 0 0 0 2px #3a3946;
+  transform: rotate(-3deg); transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.try-phone:hover { transform: rotate(0deg) scale(1.02); }
+.try-notch { position: absolute; top: 20px; left: 50%; translate: -50% 0; width: 90px; height: 24px; border-radius: 14px; background: #000; z-index: 3; }
+.try-screen {
+  --ta: #2ee6d6; --tb: #3b5bff; --tbg: #0b0f1a;
+  position: relative; height: 100%; border-radius: 34px; overflow: hidden; background: var(--tbg); color: #fff;
+  display: flex; flex-direction: column; padding: 46px 16px 64px; gap: 14px; font-family: var(--body);
+  transition: background 0.5s;
+}
+.ts-nav { display: flex; justify-content: space-between; align-items: center; }
+.ts-logo { font: 800 0.92rem/1 var(--display); letter-spacing: 0.02em; max-width: 80%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ts-burger { display: grid; gap: 4px; } .ts-burger span { width: 18px; height: 2px; background: #fff; border-radius: 2px; }
+.ts-hero {
+  position: relative; border-radius: 22px; padding: 18px 16px 18px; overflow: hidden;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--ta) 35%, transparent), color-mix(in srgb, var(--tb) 30%, transparent));
+  border: 1px solid color-mix(in srgb, var(--ta) 40%, transparent);
+}
+.ts-emoji { position: absolute; right: -6px; top: -6px; font-size: 4.4rem; opacity: 0.9; transform: rotate(12deg); filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4)); }
+.ts-tag { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ta); }
+.ts-h { font: 800 1.55rem/1.05 var(--display); margin: 8px 0 6px; max-width: 75%; word-break: break-word; }
+.ts-sub { margin: 0 0 14px; font-size: 0.8rem; opacity: 0.85; max-width: 64%; }
+.ts-btn {
+  display: inline-block; padding: 9px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: #0b0b0b;
+  background: linear-gradient(100deg, var(--ta), var(--tb));
+}
+.ts-list { border-radius: 18px; padding: 12px 14px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); }
+.ts-lt { font-size: 0.7rem; font-weight: 700; opacity: 0.7; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.08em; }
+.ts-row { display: flex; justify-content: space-between; padding: 7px 0; font-size: 0.8rem; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.ts-row b { color: var(--ta); }
+.ts-pay { display: flex; gap: 6px; } .ts-pay span { flex: 1; text-align: center; font-size: 0.66rem; font-weight: 700; padding: 6px 0; border-radius: 8px; background: rgba(255, 255, 255, 0.07); }
+.ts-bar { position: absolute; left: 12px; right: 12px; bottom: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ts-bar span { text-align: center; padding: 10px 0; border-radius: 14px; font-size: 0.74rem; font-weight: 700; background: #25d366; color: #062b14; }
+.ts-bar span + span { background: #2aabee; color: #fff; }
+
+/* құрастыру анимациясы */
+.try-screen.anim > * { opacity: 0; transform: translateY(18px) scale(0.97); }
+.try-screen.anim .ts-row { opacity: 0; transform: translateX(-12px); }
+.try-screen.anim.go > *, .try-screen.anim.go .ts-row {
+  animation: tsIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-delay: calc(var(--d) * 0.18s);
+}
+.try-screen.anim.go .ts-emoji { animation: tsPop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.35s both; }
+@keyframes tsIn { to { opacity: 1; transform: none; } }
+@keyframes tsPop { from { transform: rotate(-30deg) scale(0); } }
+
+@media (max-width: 860px) {
+  .try { grid-template-columns: 1fr; grid-template-areas: "l" "r" "c"; row-gap: 26px; }
+  .try-phone { width: min(290px, 78vw); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .try-screen.anim > *, .try-screen.anim .ts-row { opacity: 1 !important; transform: none !important; animation: none !important; }
+}
