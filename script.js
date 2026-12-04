@@ -897,6 +897,15 @@ $id("form").onsubmit = (e) => {
   const leadText =
     `📝 ${tr("leadHead")}\n👤 ${name} ${sur}\n📞 ${u.phone}\n✉️ ${u.email}\n📦 ${T[ti].k} — ${priceTxt(T[ti])}` +
     (about ? `\n💬 ${about}` : "");
+  // Өтінім серверге (Cloudflare → Telegram) кетеді; сервер жауап бермесе, бұрынғыдай Telegram ашылады
+  if (window.nwLead) {
+    window.nwLead({ type: "form", name: `${name} ${sur}`, phone: u.phone, email: u.email, pkg: `${T[ti].k} — ${priceTxt(T[ti])}`, about }).then((sent) => {
+      if (sent) {
+        try { localStorage.setItem("nw-lead-sent", "1"); } catch (x) {}
+        ok.firstChild.textContent = (lang === "ru" ? "✅ Заявка отправлена! Дастан скоро свяжется. " : "✅ Өтінім жіберілді! Дастан жақын арада хабарласады. ");
+      }
+    });
+  }
   try {
     navigator.clipboard && navigator.clipboard.writeText(leadText).catch(() => {});
   } catch (x) {}

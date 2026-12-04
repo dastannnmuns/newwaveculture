@@ -1,0 +1,61 @@
+/* newwave — маркетинг қабатының стильдері */
+
+/* «Тегін кеңес» батырмасы */
+.nw-fab {
+  position: fixed; right: 18px; bottom: 18px; z-index: 60;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 18px 12px 14px; border: 0; border-radius: 999px;
+  background: var(--wave); color: #04121a; font: 700 0.95rem/1 var(--body); cursor: pointer;
+  box-shadow: 0 14px 34px -10px rgba(34, 184, 255, 0.75);
+  animation: nwPulse 2.6s ease-in-out infinite;
+}
+.nw-fab span { font-size: 1.15rem; }
+.nw-fab em { font-style: normal; }
+@keyframes nwPulse {
+  0%, 100% { box-shadow: 0 14px 34px -10px rgba(34, 184, 255, 0.75), 0 0 0 0 rgba(46, 230, 214, 0.45); }
+  50% { box-shadow: 0 14px 34px -10px rgba(34, 184, 255, 0.75), 0 0 0 12px rgba(46, 230, 214, 0); }
+}
+@media (max-width: 640px) {
+  .nw-fab { right: 12px; bottom: 12px; padding: 12px 14px; }
+}
+
+/* Қайта қоңырау терезесі */
+.nw-cb {
+  position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 18px;
+  background: rgba(4, 4, 10, 0.72); backdrop-filter: blur(6px);
+}
+.nw-cb[hidden] { display: none; }
+.nw-cb-box {
+  position: relative; width: min(420px, 100%); display: grid; gap: 12px;
+  padding: 28px 24px 24px; border-radius: 22px; background: var(--surface);
+  border: 1px solid rgba(46, 230, 214, 0.35); box-shadow: 0 40px 80px -30px rgba(34, 184, 255, 0.5);
+  animation: nwIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes nwIn { from { opacity: 0; transform: translateY(16px) scale(0.97); } }
+.nw-cb-h { font: 700 1.3rem/1.2 var(--display); }
+.nw-cb-p { margin: 0 0 4px; color: var(--muted); line-height: 1.5; }
+.nw-cb-box input {
+  width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink); font: 1rem var(--body);
+}
+.nw-cb-box input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.nw-cb-go { width: 100%; justify-content: center; }
+.nw-cb-x {
+  position: absolute; top: 10px; right: 12px; border: 0; background: none; color: var(--muted);
+  font-size: 1.1rem; cursor: pointer; padding: 6px;
+}
+.nw-cb-msg { color: var(--muted); }
+.nw-cb-msg a { color: var(--accent); }
+.nw-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+
+/* Пікірлер */
+.nw-revs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 28px; }
+.nw-rev {
+  margin: 0; padding: 22px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.nw-rev img { width: 100%; border-radius: 12px; border: 1px solid var(--line); }
+.nw-rev blockquote { margin: 0; font-size: 1.05rem; line-height: 1.55; }
+.nw-rev figcaption { display: grid; gap: 2px; margin-top: auto; }
+.nw-rev figcaption span { color: var(--muted); font-size: 0.9rem; }
+.nw-rev figcaption a { color: var(--accent); font-size: 0.9rem; margin-top: 6px; }
