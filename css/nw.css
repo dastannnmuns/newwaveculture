@@ -972,6 +972,9 @@ html[data-theme="light"] body {
   border-color: rgba(0, 0, 0, 0.1);
   color: #0b0d14;
 }
+.hero2.light .h2-marquee span {
+  color: rgba(11, 13, 20, 0.55);
+}
 .light .tier .top {
   --ink: #f3f1ec;
   --bg: #0b0d14;
@@ -1151,4 +1154,9 @@ html[data-theme="light"] body {
     radial-gradient(50% 60% at 12% 55%, rgba(123, 92, 255, 0.13), rgba(123, 92, 255, 0.05) 45%, rgba(123, 92, 255, 0) 100%),
     radial-gradient(50% 60% at 88% 55%, rgba(63, 240, 255, 0.11), rgba(63, 240, 255, 0.04) 45%, rgba(63, 240, 255, 0) 100%),
     radial-gradient(60% 60% at 50% 100%, rgba(30, 91, 255, 0.15), rgba(30, 91, 255, 0.05) 45%, rgba(30, 91, 255, 0) 100%);
+}
+/* Ашық түсті (Premium, Lux) карточка басында атау қараңғы болсын */
+.tier:nth-child(5) .top h3,
+.tier:nth-child(6) .top h3 {
+  color: #0c0c12;
 }
