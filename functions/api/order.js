@@ -4,6 +4,9 @@
      KASPI_PHONE — Kaspi аударымына нөмір, мысалы +7 7XX XXX XX XX
      KASPI_NAME  — алушының аты, мысалы «Дастан М.»
      FREEDOM_PHONE, FREEDOM_NAME — Freedom-ға аудару үшін (дәл солай)
+     Телефон көрінбесін десеңіз, оның орнына:
+     KASPI_IBAN / FREEDOM_IBAN — шот нөмірі (KZ...), KASPI_LINK / FREEDOM_LINK — төлем сілтемесі (https://...)
+     IBAN не сілтеме қойылса, телефон клиентке көрсетілмейді.
    Реквизит жазылмаса — клиентке «Дастан Telegram-да төлем сілтемесін жібереді» деп шығады.
 
    POST /api/order { id, action: "paid" } — клиент «Төледім» басты. */
@@ -87,9 +90,16 @@ export async function onRequestPost({ request, env }) {
     id: rec.id,
     price,
     prepay,
-    pay: [
-      env.KASPI_PHONE && { bank: "Kaspi", phone: env.KASPI_PHONE, name: env.KASPI_NAME || "" },
-      env.FREEDOM_PHONE && { bank: "Freedom", phone: env.FREEDOM_PHONE, name: env.FREEDOM_NAME || "" },
-    ].filter(Boolean),
+    pay: ["Kaspi", "Freedom"].map((bank) => payInfo(env, bank)).filter(Boolean),
   });
+}
+
+/* Бір банктің реквизиті: IBAN / сілтеме болса, телефон жасырылады */
+function payInfo(env, bank) {
+  const k = bank.toUpperCase();
+  const iban = String(env[k + "_IBAN"] || "").replace(/\s+/g, "").toUpperCase();
+  const link = /^https:\/\/[^\s"'<>]+$/.test(env[k + "_LINK"] || "") ? env[k + "_LINK"] : "";
+  const phone = iban || link ? "" : env[k + "_PHONE"] || "";
+  if (!iban && !link && !phone) return null;
+  return { bank, iban, link, phone, name: env[k + "_NAME"] || "" };
 }

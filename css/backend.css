@@ -430,3 +430,23 @@
   background: #1c1f2b;
   color: #f3f1ec;
 }
+.nw-ord-iban {
+  font-size: 1.05rem !important;
+  letter-spacing: 0.02em;
+  word-break: break-all;
+}
+.nw-ord-copy {
+  justify-self: start;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #3a3f52;
+  background: #1c1f2b;
+  color: #f3f1ec;
+  cursor: pointer;
+}
+.nw-ord-pay .nw-ord-link {
+  margin: 6px 0;
+}

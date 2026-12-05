@@ -222,8 +222,14 @@
     const box = modal.querySelector(".nw-ord-box");
     const banks = Array.isArray(d.pay) ? d.pay : d.kaspi ? [{ bank: "Kaspi", ...d.kaspi }] : [];
     let bank = banks[0] && banks[0].bank;
-    const card = (b) => `<small>${esc(b.bank)} ${L("аударымы", "перевод")}</small><b>${esc(b.phone)}</b>${b.name ? `<span>${esc(b.name)}</span>` : ""}<em>${money(d.prepay)}</em>
-          <small>${L("Аударманың түсініктемесіне жазыңыз:", "В комментарии к переводу укажите:")} <b>#${esc(d.id)}</b></small>`;
+    const card = (b) =>
+      `<small>${esc(b.bank)} ${b.link ? L("арқылы төлеу", "оплата") : L("аударымы", "перевод")}</small>` +
+      (b.iban ? `<small>IBAN</small><b class="nw-ord-iban">${esc(b.iban.replace(/(.{4})/g, "$1 ").trim())}</b><button type="button" class="nw-ord-copy" data-copy="${esc(b.iban)}">${L("Көшіру", "Скопировать")}</button>` : "") +
+      (b.phone ? `<b>${esc(b.phone)}</b>` : "") +
+      (b.name ? `<span>${esc(b.name)}</span>` : "") +
+      `<em>${money(d.prepay)}</em>` +
+      (b.link ? `<a class="btn nw-ord-link" href="${esc(b.link)}" target="_blank" rel="noopener">${L(`${esc(b.bank)}-пен төлеу →`, `Оплатить через ${esc(b.bank)} →`)}</a>` : "") +
+      `<small>${L("Төлем түсініктемесіне жазыңыз:", "В комментарии к платежу укажите:")} <b>#${esc(d.id)}</b></small>`;
     const pay = banks.length
       ? (banks.length > 1
           ? `<div class="nw-ord-banks" role="tablist">${banks.map((b, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-bank="${esc(b.bank)}">${esc(b.bank)}</button>`).join("")}</div>`
@@ -244,6 +250,12 @@
         box.querySelector(".nw-ord-pay").innerHTML = card(banks.find((b) => b.bank === bank));
       }),
     );
+    box.addEventListener("click", (e) => {
+      const c = e.target.closest(".nw-ord-copy");
+      if (!c) return;
+      try { navigator.clipboard.writeText(c.dataset.copy); } catch (x) {}
+      c.textContent = L("Көшірілді ✓", "Скопировано ✓");
+    });
     const pb = box.querySelector("#ordPaid");
     pb && pb.addEventListener("click", async () => {
       pb.disabled = true;

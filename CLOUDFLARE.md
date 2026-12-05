@@ -41,6 +41,8 @@ Cloudflare → Workers & Pages → Create → Pages → **Connect to Git** → `
 | `KASPI_NAME` | (міндетті емес) Аударым алушының аты, мысалы «Дастан М.» |
 | `FREEDOM_PHONE` | (міндетті емес) Freedom-ға аударуға арналған нөмір |
 | `FREEDOM_NAME` | (міндетті емес) Freedom алушысының аты |
+| `KASPI_IBAN` / `FREEDOM_IBAN` | (міндетті емес) Шот нөмірі `KZ...`. Қойылса, телефон клиентке **көрсетілмейді** |
+| `KASPI_LINK` / `FREEDOM_LINK` | (міндетті емес) Төлем сілтемесі `https://...`. Қойылса, «...-пен төлеу →» батырмасы шығады, телефон көрсетілмейді |
 
 Өзгерткен соң: Deployments → **Retry deployment**.
 
