@@ -220,9 +220,15 @@
 
   function done(d, name) {
     const box = modal.querySelector(".nw-ord-box");
-    const pay = d.kaspi
-      ? `<div class="nw-ord-pay"><small>Kaspi ${L("аударымы", "перевод")}</small><b>${esc(d.kaspi.phone)}</b>${d.kaspi.name ? `<span>${esc(d.kaspi.name)}</span>` : ""}<em>${money(d.prepay)}</em>
-          <small>${L("Аударманың түсініктемесіне жазыңыз:", "В комментарии к переводу укажите:")} <b>#${esc(d.id)}</b></small></div>
+    const banks = Array.isArray(d.pay) ? d.pay : d.kaspi ? [{ bank: "Kaspi", ...d.kaspi }] : [];
+    let bank = banks[0] && banks[0].bank;
+    const card = (b) => `<small>${esc(b.bank)} ${L("аударымы", "перевод")}</small><b>${esc(b.phone)}</b>${b.name ? `<span>${esc(b.name)}</span>` : ""}<em>${money(d.prepay)}</em>
+          <small>${L("Аударманың түсініктемесіне жазыңыз:", "В комментарии к переводу укажите:")} <b>#${esc(d.id)}</b></small>`;
+    const pay = banks.length
+      ? (banks.length > 1
+          ? `<div class="nw-ord-banks" role="tablist">${banks.map((b, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-bank="${esc(b.bank)}">${esc(b.bank)}</button>`).join("")}</div>`
+          : "") +
+        `<div class="nw-ord-pay">${card(banks[0])}</div>
          <button type="button" class="btn" id="ordPaid">${L("Төледім ✓", "Я оплатил ✓")}</button>`
       : `<p class="nw-ord-p">${L("Дастан Telegram-да төлем сілтемесін жібереді.", "Дастан пришлёт ссылку на оплату в Telegram.")}</p>`;
     box.innerHTML = `<button type="button" class="nw-ord-x" aria-label="✕">✕</button>
@@ -231,10 +237,17 @@
       <p class="nw-ord-p">${L(`Тапсырыс нөмірі <b>#${esc(d.id)}</b>. Алдын ала төлем: <b>${money(d.prepay)}</b>.`, `Номер заказа <b>#${esc(d.id)}</b>. Предоплата: <b>${money(d.prepay)}</b>.`)}</p>
       ${pay}`;
     try { localStorage.setItem("nw-lead-sent", "1"); } catch (x) {}
+    box.querySelectorAll(".nw-ord-banks button").forEach((t) =>
+      t.addEventListener("click", () => {
+        bank = t.dataset.bank;
+        box.querySelectorAll(".nw-ord-banks button").forEach((x) => x.setAttribute("aria-selected", x === t));
+        box.querySelector(".nw-ord-pay").innerHTML = card(banks.find((b) => b.bank === bank));
+      }),
+    );
     const pb = box.querySelector("#ordPaid");
     pb && pb.addEventListener("click", async () => {
       pb.disabled = true;
-      try { await fetch("/api/order", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "paid", id: d.id }) }); } catch (x) {}
+      try { await fetch("/api/order", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "paid", id: d.id, bank }) }); } catch (x) {}
       pb.outerHTML = `<p class="nw-ord-p">✅ ${L("Төлемді тексеріп, Telegram-да жазамыз.", "Проверим оплату и напишем в Telegram.")}</p>`;
     });
   }

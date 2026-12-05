@@ -3,6 +3,7 @@
    Төлем реквизиті (міндетті емес, Variables and Secrets):
      KASPI_PHONE — Kaspi аударымына нөмір, мысалы +7 7XX XXX XX XX
      KASPI_NAME  — алушының аты, мысалы «Дастан М.»
+     FREEDOM_PHONE, FREEDOM_NAME — Freedom-ға аудару үшін (дәл солай)
    Реквизит жазылмаса — клиентке «Дастан Telegram-да төлем сілтемесін жібереді» деп шығады.
 
    POST /api/order { id, action: "paid" } — клиент «Төледім» басты. */
@@ -24,14 +25,16 @@ export async function onRequestPost({ request, env }) {
 
   /* Клиент «Төледім» басты */
   if (d.action === "paid") {
+    const bank = ["Kaspi", "Freedom"].includes(d.bank) ? d.bank : "";
     const rec = await getItem(env, clean(d.id, 40));
     if (!rec || rec.type !== "order") return json({ ok: false, error: "not found" }, 404);
     if (rec.status === "wait_pay" || rec.status === "new") {
       rec.status = "wait_pay";
       rec.claimed = new Date().toISOString();
+      if (bank) rec.bank = bank;
       await saveItem(env, rec);
     }
-    await tg(env, `💳 <b>Клиент «Төледім» басты</b>\n🧾 #${esc(rec.id)} · ${esc(rec.pkg)}\n👤 ${esc(rec.name)} ${rec.tg ? "@" + esc(rec.tg) : esc(rec.phone)}\nKaspi-ді тексеріп, /admin-де «Төленді» деп белгілеңіз.`);
+    await tg(env, `💳 <b>Клиент «Төледім» басты</b>\n🧾 #${esc(rec.id)} · ${esc(rec.pkg)}\n👤 ${esc(rec.name)} ${rec.tg ? "@" + esc(rec.tg) : esc(rec.phone)}\n🏦 ${bank || "банк"}-ті тексеріп, /admin-де «Төленді» деп белгілеңіз.`);
     return json({ ok: true });
   }
 
@@ -84,6 +87,9 @@ export async function onRequestPost({ request, env }) {
     id: rec.id,
     price,
     prepay,
-    kaspi: env.KASPI_PHONE ? { phone: env.KASPI_PHONE, name: env.KASPI_NAME || "" } : null,
+    pay: [
+      env.KASPI_PHONE && { bank: "Kaspi", phone: env.KASPI_PHONE, name: env.KASPI_NAME || "" },
+      env.FREEDOM_PHONE && { bank: "Freedom", phone: env.FREEDOM_PHONE, name: env.FREEDOM_NAME || "" },
+    ].filter(Boolean),
   });
 }

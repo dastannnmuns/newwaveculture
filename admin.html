@@ -136,7 +136,7 @@ input,select,textarea{background:var(--bg);border:1px solid var(--line);border-r
           ${digits ? `<span>📱 ${esc(x.phone)} · <a href="https://t.me/+${digits}" target="_blank" rel="noopener">Telegram</a> · <a href="https://wa.me/${digits}" target="_blank" rel="noopener">WhatsApp</a></span>` : ""}
           ${x.pkg && x.type !== "order" ? `<span>📦 ${esc(x.pkg)}</span>` : ""}
           ${x.extras && x.extras.length ? `<span>➕ ${esc(x.extras.join(", "))}</span>` : ""}
-          ${x.type === "order" ? `<span>💰 алдын ала ${money(x.prepay)}${x.claimed ? " · клиент «Төледім» басты" : ""}</span>` : ""}
+          ${x.type === "order" ? `<span>💰 алдын ала ${money(x.prepay)}${x.claimed ? " · клиент «Төледім» басты" + (x.bank ? " (" + esc(x.bank) + ")" : "") : ""}</span>` : ""}
           <span>🕒 ${when}${x.where ? " · 📍 " + esc(x.where) : ""} · #${esc(x.id)}</span>
           ${x.source ? `<span>🔗 ${esc(x.source)}</span>` : ""}
         </div>

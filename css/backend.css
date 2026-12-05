@@ -407,3 +407,26 @@
   font-size: 1.1rem;
   color: #6ff3e3;
 }
+.nw-ord-banks {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: #05060b;
+  border: 1px solid #252938;
+}
+.nw-ord-banks button {
+  font: inherit;
+  font-weight: 700;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #9ea3b5;
+  cursor: pointer;
+}
+.nw-ord-banks button[aria-selected="true"] {
+  background: #1c1f2b;
+  color: #f3f1ec;
+}
