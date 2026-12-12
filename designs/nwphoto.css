@@ -1,0 +1,91 @@
+/* newwave демо: нағыз фото + 3D карточка (ескі иллюстрациялардың орнына) */
+.nwph {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  max-width: 560px;
+  justify-self: end;
+  aspect-ratio: 4 / 5;
+  border-radius: 32px;
+  overflow: visible;
+  transform: perspective(1400px) rotateY(-7deg) rotateX(3deg);
+  transform-style: preserve-3d;
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+  animation: nwphIn 1.1s cubic-bezier(.2, .8, .2, 1) both;
+}
+.nwph:hover { transform: perspective(1400px) rotateY(-2deg) rotateX(1deg); }
+.nwph > .ph {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .55), 0 20px 40px -24px rgba(0, 0, 0, .35);
+}
+.nwph > .ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: nwphKen 18s ease-in-out infinite alternate;
+}
+.nwph > .ph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .18), transparent 40%, rgba(0, 0, 0, .28));
+  pointer-events: none;
+}
+.nwph .nb {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .86);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  color: #14141a;
+  font: 600 14px/1.25 system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .45);
+  transform: translateZ(60px);
+  white-space: nowrap;
+  animation: nwphFloat 5s ease-in-out infinite;
+}
+.nwph .nb small { display: block; font-weight: 500; font-size: 12px; opacity: .62; }
+.nwph .nb i { font-style: normal; font-size: 22px; line-height: 1; }
+.nwph .nb.b1 { left: -28px; top: 12%; }
+.nwph .nb.b2 { right: -22px; bottom: 10%; animation-delay: -2.5s; }
+.nwph.wide { aspect-ratio: 5 / 4; max-width: 620px; }
+.nwph.dark .nb { background: rgba(20, 20, 26, .78); color: #fff; }
+
+/* Толық экранды фон (lux-zhk т.б.) */
+.nwbg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.nwbg img { width: 100%; height: 100%; object-fit: cover; animation: nwphKen 24s ease-in-out infinite alternate; }
+.nwbg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 10, 12, .86) 0%, rgba(8, 10, 12, .55) 45%, rgba(8, 10, 12, .15) 100%), linear-gradient(0deg, rgba(8, 10, 12, .6), transparent 40%);
+}
+
+@keyframes nwphIn { from { opacity: 0; transform: perspective(1400px) rotateY(-18deg) rotateX(8deg) translateY(40px); } }
+@keyframes nwphKen { from { transform: scale(1.02); } to { transform: scale(1.1) translate(-1.5%, -1%); } }
+@keyframes nwphFloat { 50% { translate: 0 -8px; } }
+
+@media (max-width: 860px) {
+  .nwph, .nwph.wide { justify-self: stretch; max-width: none; aspect-ratio: 4 / 3; transform: none; margin-top: 8px; }
+  .nwph:hover { transform: none; }
+  .nwph .nb { font-size: 13px; padding: 10px 12px; }
+  .nwph .nb.b1 { left: 10px; top: 12px; }
+  .nwph .nb.b2 { right: 10px; bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nwph, .nwph > .ph img, .nwph .nb, .nwbg img { animation: none; }
+}
