@@ -450,3 +450,22 @@
 .nw-ord-pay .nw-ord-link {
   margin: 6px 0;
 }
+
+/* «Пакетте тегін» белгісі */
+.bk-inc {
+  display: inline-block;
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #12d6c2;
+  background: rgba(18, 214, 194, 0.1);
+  border: 1px solid rgba(18, 214, 194, 0.25);
+  border-radius: 999px;
+  padding: 2px 8px;
+  width: max-content;
+  max-width: 100%;
+}
+html[data-theme="light"] .bk-inc {
+  color: #0a8f84;
+}
