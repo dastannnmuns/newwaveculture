@@ -15,21 +15,33 @@ AUTH=()
 mkdir -p "$TMP/site" && git -C "$ROOT" archive HEAD | tar -x -C "$TMP/site"
 ( cd "$TMP/site" && rm -rf instagram bot functions deploy CLOUDFLARE.md && find . -maxdepth 1 -name '*.zip' -delete )
 
-sed "s#__VERSION__#$V#" "$ROOT/deploy/worker.js" > "$TMP/entry.js"
-sed -i "s#\.\./functions/api/#$ROOT/functions/api/#" "$TMP/entry.js"
-npx --yes esbuild@0.24.0 "$TMP/entry.js" --bundle --format=esm --platform=neutral --outfile="$TMP/_worker.js"
-
-python3 - "$TMP/site" "$V" > "$TMP/bulk.json" <<'PY'
-import os,sys,base64,json
-root,v=sys.argv[1],sys.argv[2];out=[]
+# Файлдарды мазмұн хэші бойынша жүктейміз: тек жаңа/өзгерген файлдар жазылады (KV тегін лимиті күніне 1000 жазба).
+curl -sf "${AUTH[@]}" "https://api.cloudflare.com/client/v4/accounts/$ACC/storage/kv/namespaces/$SITE_NS/keys?prefix=h:&limit=1000" > "$TMP/keys.json"
+python3 - "$TMP/site" "$TMP" <<'PY'
+import os,sys,base64,json,hashlib
+root,tmp=sys.argv[1],sys.argv[2]
+have={k["name"][2:] for k in json.load(open(tmp+"/keys.json"))["result"]}
+man={};up=[]
 for d,_,fs in os.walk(root):
     for f in fs:
         p=os.path.join(d,f);k=os.path.relpath(p,root).replace(os.sep,'/')
-        out.append({"key":v+":"+k,"value":base64.b64encode(open(p,'rb').read()).decode(),"base64":True})
-json.dump(out,sys.stdout)
+        b=open(p,'rb').read();h=hashlib.sha256(b).hexdigest()[:32];man[k]=h
+        if h not in have and h not in [u["key"][2:] for u in up]:
+            up.append({"key":"h:"+h,"value":base64.b64encode(b).decode(),"base64":True})
+json.dump(man,open(tmp+"/manifest.json","w"),separators=(",",":"))
+json.dump(up,open(tmp+"/bulk.json","w"))
+print("files",len(man),"upload",len(up),file=sys.stderr)
 PY
-curl -sf "${AUTH[@]}" -X PUT "https://api.cloudflare.com/client/v4/accounts/$ACC/storage/kv/namespaces/$SITE_NS/bulk" \
-  -H 'content-type: application/json' --data-binary @"$TMP/bulk.json" | grep -q '"success": *true'
+if [ "$(python3 -c "import json;print(len(json.load(open('$TMP/bulk.json'))))")" != "0" ]; then
+  curl -s "${AUTH[@]}" -X PUT "https://api.cloudflare.com/client/v4/accounts/$ACC/storage/kv/namespaces/$SITE_NS/bulk" \
+    -H 'content-type: application/json' --data-binary @"$TMP/bulk.json" > "$TMP/bulk.out"
+  grep -q '"success": *true' "$TMP/bulk.out" || { echo "KV upload failed:"; cat "$TMP/bulk.out"; exit 1; }
+fi
+sed -e "s#__VERSION__#$V#" -e "s#\.\./functions/api/#$ROOT/functions/api/#" "$ROOT/deploy/worker.js" > "$TMP/entry.js"
+python3 - "$TMP" <<'PY'
+import sys;t=sys.argv[1];s=open(t+"/entry.js").read().replace("__MANIFEST__",open(t+"/manifest.json").read());open(t+"/entry.js","w").write(s)
+PY
+npx --yes esbuild@0.24.0 "$TMP/entry.js" --bundle --format=esm --platform=neutral --outfile="$TMP/_worker.js" --log-level=warning
 curl -sf "${AUTH[@]}" -X POST "https://api.cloudflare.com/client/v4/accounts/$ACC/pages/projects/$PROJ/deployments" \
   -F 'manifest={}' -F 'branch=main' -F "commit_message=deploy $V" -F "commit_hash=$(git -C "$ROOT" rev-parse HEAD)" \
   -F "_worker.js=@$TMP/_worker.js;filename=_worker.js;type=application/javascript+module" | python3 -c "import sys,json;r=json.load(sys.stdin)['result'];print('OK',r['id'],r['url'])"

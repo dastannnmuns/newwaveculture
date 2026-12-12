@@ -5,6 +5,8 @@ import * as visit from "../functions/api/visit.js";
 
 const API = { "/api/admin": admin, "/api/lead": lead, "/api/order": order, "/api/visit": visit };
 const VERSION = "__VERSION__";
+// жол → мазмұн хэші (deploy.sh толтырады); файлдар KV-де "h:<хэш>" кілтімен
+const MANIFEST = __MANIFEST__;
 const TYPES = {
   html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8",
   json: "application/json", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg",
@@ -48,7 +50,9 @@ async function asset(request, env, ctx) {
   if (hit) return request.method === "HEAD" ? new Response(null, hit) : hit;
 
   for (const key of candidates(url.pathname)) {
-    const { value, metadata } = await env.SITE.getWithMetadata(VERSION + ":" + key, { type: "arrayBuffer" });
+    const h = MANIFEST[key];
+    if (!h) continue;
+    const { value, metadata } = await env.SITE.getWithMetadata("h:" + h, { type: "arrayBuffer" });
     if (value === null) continue;
     // каталог сияқты ашылса (/designs/x/ → x/index.html) — сілтемелер дұрыс болуы үшін слэшпен
     if (key.endsWith("/index.html") && !url.pathname.endsWith("/") && key !== "index.html")
@@ -65,7 +69,7 @@ async function asset(request, env, ctx) {
     ctx.waitUntil(cache.put(ckey, res.clone()));
     return request.method === "HEAD" ? new Response(null, res) : res;
   }
-  const nf = await env.SITE.get(VERSION + ":404.html", { type: "arrayBuffer" });
+  const nf = MANIFEST["404.html"] ? await env.SITE.get("h:" + MANIFEST["404.html"], { type: "arrayBuffer" }) : null;
   return new Response(nf || "404 — бет табылмады", { status: 404, headers: { "content-type": "text/html; charset=utf-8" } });
 }
 
