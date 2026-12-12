@@ -738,7 +738,7 @@ function renderTiers() {
     return `
  <article class="tier t2" id="tier-${i}" style="--ac:${TIER_AC[i]}">
   <div class="t2-head">
-    <div class="t2-name"><i></i><h3>${t.k}</h3>${i === 2 ? `<span class="t2-pop">${ru ? "Популярный" : "Танымал"}</span>` : ""}</div>
+    <div class="t2-name"><i></i><h3>${t.k}</h3></div>
     <div class="t2-price">${priceTxt(t)}</div>
     <div class="t2-meta"><span>${tierTx(i, "pg")}</span><span>${tr("tTerm")} ${tierTx(i, "time")}</span></div>
     <p class="t2-who"><b>${tr("tWho")}</b> ${tierTx(i, "who")}</p>

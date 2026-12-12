@@ -3386,11 +3386,6 @@ html[data-theme="light"] .tbe li::before {
   border-radius: 14px;
   font-weight: 700;
 }
-.tier.t2:nth-child(3) .ord-btn {
-  background: var(--ac);
-  color: #fff;
-  border-color: var(--ac);
-}
 .tier.t2 .ex {
   margin: 0;
   padding: 14px 24px 18px;
