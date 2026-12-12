@@ -730,36 +730,27 @@ if (document.getElementById("ladder"))
   ).join("");
 
 // Карточкалар
+const TIER_AC = ["#9aa6bd", "#2f9bff", "#7b61ff", "#12d6c2", "#d36bff", "#f6d27a"];
 function renderTiers() {
-  document.getElementById("tiers").innerHTML = T.map(
-    (t, i) => `
- <article class="tier" id="tier-${i}">
-  <div class="top" style="background:var(${t.bg});color:${t.fg}">
-    <h3 style="font-size:1.15rem">${t.k}</h3>
-    <div class="price">${priceTxt(t)}</div>
-    <small class="meta">${tierTx(i, "pg")} · ${tr("tTerm")} ${tierTx(i, "time")}</small>
-    <div class="gcoin tcoin" aria-hidden="true">${t.p / 1000}К${t.from ? "+" : ""}</div>
+  const ru = lang === "ru";
+  document.getElementById("tiers").innerHTML = T.map((t, i) => {
+    const ds = DEMOS.filter((d) => d.tier === i);
+    return `
+ <article class="tier t2" id="tier-${i}" style="--ac:${TIER_AC[i]}">
+  <div class="t2-head">
+    <div class="t2-name"><i></i><h3>${t.k}</h3>${i === 2 ? `<span class="t2-pop">${ru ? "Популярный" : "Танымал"}</span>` : ""}</div>
+    <div class="t2-price">${priceTxt(t)}</div>
+    <div class="t2-meta"><span>${tierTx(i, "pg")}</span><span>${tr("tTerm")} ${tierTx(i, "time")}</span></div>
+    <p class="t2-who"><b>${tr("tWho")}</b> ${tierTx(i, "who")}</p>
   </div>
   <div class="body">
-    <div><h3>${tr("tInside")}</h3><ul class="feat">${tierTx(i, "f")
-      .map((x) => `<li>${x}</li>`)
-      .join("")}</ul></div>
-    <div class="tbe"><h3>⚙️ ${tr("tBe")}</h3><ul>${(lang === "ru" ? BE_RU : BE)[i]
-      .map((x) => `<li>${x}</li>`)
-      .join("")}</ul></div>
-    <div><h3>${tr("tPlus")}</h3><ul class="plus">${tierTx(i, "plus")
-      .map((x) => `<li>${x}</li>`)
-      .join("")}</ul></div>
-    <div class="when">${tr("tWho")} ${tierTx(i, "who")}</div>
+    <ul class="t2-list">${tierTx(i, "f").map((x) => `<li>${x}</li>`).join("")}</ul>
+    <div class="t2-be"><b>⚙️ ${tr("tBe")}</b><div>${(ru ? BE_RU : BE)[i].map((x) => `<span>${x}</span>`).join("")}</div></div>
+    <details class="t2-more"><summary>${tr("tPlus")}</summary><ul>${tierTx(i, "plus").map((x) => `<li>${x}</li>`).join("")}</ul></details>
   </div>
-  ${(() => {
-    const ds = DEMOS.filter((d) => d.tier === i);
-    return ds.length
-      ? `<div class="ex"><span>${tr("tEx")}</span>${ds.map((d) => `<a href="designs/${d.f}.html" target="_blank" rel="noopener">${demoName(d)} ↗</a>`).join("")}</div>`
-      : "";
-  })()}
- </article>`,
-  ).join("");
+  ${ds.length ? `<div class="ex"><span>${tr("tEx")}</span>${ds.map((d) => `<a href="designs/${d.f}.html" target="_blank" rel="noopener">${demoName(d)} ↗</a>`).join("")}</div>` : ""}
+ </article>`;
+  }).join("");
 }
 renderTiers();
 
