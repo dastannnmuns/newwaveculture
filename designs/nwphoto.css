@@ -89,3 +89,4 @@
 @media (prefers-reduced-motion: reduce) {
   .nwph, .nwph > .ph img, .nwph .nb, .nwbg img { animation: none; }
 }
+.nwph .cr { position: absolute; z-index: 2; left: 14px; bottom: 10px; font: 500 10px/1.2 system-ui, sans-serif; color: rgba(255,255,255,.82); text-shadow: 0 1px 3px rgba(0,0,0,.7); max-width: 70%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
