@@ -408,6 +408,22 @@ header {
   font-weight: 700;
 }
 
+/* Пакеттегі backend */
+.tbe {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(18, 214, 194, 0.1), rgba(26, 140, 255, 0.1));
+  border: 1px solid rgba(18, 214, 194, 0.28);
+}
+.tbe h3 {
+  color: #12d6c2;
+}
+.tbe li::before {
+  content: "✓";
+  color: #12d6c2;
+  font-weight: 800;
+}
+
 .ex {
   padding: 16px 22px;
   border-top: 1px dashed var(--line);
@@ -3152,4 +3168,8 @@ h2 {
   .ttrack {
     animation: none;
   }
+}
+html[data-theme="light"] .tbe h3,
+html[data-theme="light"] .tbe li::before {
+  color: #0a8f84;
 }
