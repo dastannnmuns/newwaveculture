@@ -1,5 +1,10 @@
 # newwave.website — Cloudflare Pages баптауы
 
+> **Қазіргі жариялау тәсілі (2026-12-12):** `newwavest` жобасы GitHub-қа қосылмаған, сондықтан push өзі жарияламайды.
+> Жариялау: `deploy/deploy.sh` — сайт файлдары `newwave-assets` KV-ге (binding `SITE`) жүктеледі,
+> `deploy/worker.js` оларды береді және `/api/*` бэкендін іске қосады. Өтінімдер базасы — `newwave-leads` KV (binding `LEADS`).
+> Артқа қайтару: Cloudflare → newwavest → Deployments → алдыңғысы → Rollback.
+
 ## 1. Жобаны GitHub-қа қосу (бір рет)
 Cloudflare → Workers & Pages → Create → Pages → **Connect to Git** → `dastannnmuns/newwaveculture`.
 
