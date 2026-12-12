@@ -63,11 +63,11 @@
           <b class="bk-h">${L("Не керек екенін белгілеңіз", "Отметьте, что нужно")}</b>
           <div class="bk-opts">${BK.map(
             ([k, ic, kz, r, dkz, dru, p]) => `<label class="bk-opt"><input type="checkbox" value="${k}" ${pick.has(k) ? "checked" : ""}>
-              <span class="bk-ic">${ic}</span><span class="bk-t"><b>${ru() ? r : kz}</b><small>${ru() ? dru : dkz}</small>${INC[k] ? `<i class="bk-inc">✓ ${L(INC[k] === "Lux" ? "Lux пакетінде тегін" : `${INC[k]}+ пакеттерінде тегін`, INC[k] === "Lux" ? "Бесплатно в пакете Lux" : `Бесплатно в пакетах ${INC[k]}+`)}</i>` : ""}</span><em>+${money(p)}</em></label>`
+              <span class="bk-ic">${ic}</span><span class="bk-t"><b>${ru() ? r : kz}</b><small>${ru() ? dru : dkz}</small>${INC[k] ? `<i class="bk-inc">✓ ${L(INC[k] === "Lux" ? "Lux пакетіне кіреді" : `${INC[k]}+ пакетіне кіреді`, INC[k] === "Lux" ? "Входит в пакет Lux" : `Входит в пакет ${INC[k]}+`)}</i>` : ""}</span><em>+${money(p)}</em></label>`
           ).join("")}</div>
           <div class="bk-sum"><div><small id="bkNote"></small><b id="bkTotal"></b></div>
             <a class="btn" href="#contact" id="bkGo">${L("Осы backend-ті сұрау →", "Запросить такой backend →")}</a></div>
-          <small class="bk-fine">${L("Бұл — модулі жоқ пакетке қосу бағасы. Үлкен пакеттерде бұл модульдер бағаға кіріп тұр, бөлек төлемейсіз. «Telegram-ға өтінім» (форма → сіздің чат, 15 000 ₸) мен клиентке арналған Telegram-бот — екі бөлек нәрсе.", "Это цена, если модуля нет в вашем пакете. В старших пакетах эти модули уже входят в цену — отдельно не платите. «Заявки в Telegram» (форма → ваш чат, 15 000 ₸) и Telegram-бот для клиентов — разные вещи.")}</small>
+          <small class="bk-fine">${L("Бұл — модулі жоқ пакетке қосу бағасы. Үлкен пакеттерде бұл модульдер пакет бағасына қосылған. «Telegram-ға өтінім» (форма → сіздің чат, 15 000 ₸) мен клиентке арналған Telegram-бот — екі бөлек нәрсе.", "Это цена, если модуля нет в вашем пакете. В старших пакетах эти модули уже включены в стоимость пакета. «Заявки в Telegram» (форма → ваш чат, 15 000 ₸) и Telegram-бот для клиентов — разные вещи.")}</small>
         </div>
       </div></div>`;
     sec.querySelectorAll(".bk-opt input").forEach((c) =>
