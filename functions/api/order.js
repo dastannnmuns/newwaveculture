@@ -14,7 +14,7 @@ import { tg } from "./lead.js";
 import { saveItem, getItem, json, esc, clean } from "./_store.js";
 
 const PACKS = {
-  Start: 50000, Business: 100000, Pro: 150000, Store: 200000, Premium: 300000, Lux: 450000,
+  Start: 50000, Business: 100000, Pro: 150000, Store: 200000, Premium: 350000, Lux: 500000,
 };
 
 export async function onRequestPost({ request, env }) {
