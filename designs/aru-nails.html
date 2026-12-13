@@ -45,6 +45,15 @@ body{padding-bottom:40px}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.pic{order:-1;max-width:360px;margin:auto;width:100%}}
 </style>
 <link rel="stylesheet" href="nwphoto.css?v=2">
+<style id="nwlay">
+@media(min-width:821px){
+body .hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:72px;min-height:calc(100svh - 90px);padding-block:30px}
+body .hero>.nwph{order:-1;max-width:none;width:100%;height:min(78svh,720px);aspect-ratio:auto;justify-self:stretch}
+body .hero h1{font-size:clamp(52px,5.6vw,88px);line-height:1}
+body .hero>div{position:relative}
+body .hero>div::before{content:"ARU · NAILS · STUDIO · ";position:absolute;top:-70px;right:0;font:600 12px/1 inherit;letter-spacing:.4em;opacity:.45}
+}
+</style>
 </head>
 <body>
 <header class="top"><span class="logo">Aru Nails</span><a class="ghost" href="#price">Прайс</a></header>

@@ -76,6 +76,18 @@ footer{background:var(--plum);color:#f6dde3;padding:26px max(5vw,16px);display:f
 @media(max-width:820px){.pnav{order:3;width:100%;margin:0 -4px}}
 </style>
 <link rel="stylesheet" href="nwphoto.css?v=2">
+<style id="nwlay">
+@media(min-width:821px){
+body .hero{grid-template-columns:minmax(0,1fr) auto minmax(0,.8fr);grid-template-areas:"h f p" "h f b" "h f t";column-gap:48px;row-gap:14px;min-height:calc(100svh - 100px);align-content:center;align-items:center;text-align:left}
+body .hero>div{display:contents}
+body .hero h1{grid-area:h;font-size:clamp(60px,6.6vw,112px)!important;line-height:.95;margin:0}
+body .hero h1 em{display:block;padding-left:.6em}
+body .hero>div>p{grid-area:p;align-self:end;margin:0}
+body .hero>div>div[style]{grid-area:b}
+body .hero .tags{grid-area:t;align-self:start}
+body .hero>.nwph{grid-area:f;width:min(30vw,420px);max-width:none}
+}
+</style>
 </head>
 <body>
 <nav><span class="logo">Nazik <i>Beauty</i></span>

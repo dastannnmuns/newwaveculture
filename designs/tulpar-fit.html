@@ -83,6 +83,19 @@ footer{padding:28px max(5vw,16px);display:flex;justify-content:space-between;fle
 @media(max-width:820px){.pnav{order:3;width:100%;margin:0 -4px}}
 </style>
 <link rel="stylesheet" href="nwphoto.css?v=2">
+<style id="nwlay">
+@media(min-width:821px){
+body .hero{min-height:min(88svh,820px);display:flex;align-items:center}
+body .hero .wrap{display:block;width:100%;position:static}
+body .hero .wrap>div{max-width:48%;position:relative;z-index:2}
+body .hero h1{font-size:clamp(60px,7vw,118px)}
+body .hero .nwph.v-skew{position:absolute;top:0;right:0;bottom:0;width:54%;max-width:none;aspect-ratio:auto;z-index:1}
+body .hero .nwph.v-skew>.ph{clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
+body .hero .nwph.v-skew::before{translate:-34px 0;clip-path:polygon(22% 0,26% 0,4% 100%,0 100%);opacity:1}
+body .hero .nwph.v-skew .nb.b1{left:22%;top:16%}
+body .hero .nwph.v-skew .nb.b2{right:6%;bottom:10%}
+}
+</style>
 </head>
 <body>
 <div class="promo">Қара жұма: жылдық абонементке −30%. Акция аяқталуына: <div class="tm" id="tm"><span>00</span><span>00</span><span>00</span><span>00</span></div></div>

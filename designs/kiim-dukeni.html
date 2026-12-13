@@ -95,6 +95,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:820px){.pnav{order:3;width:100%;margin:0 -4px}}
 </style>
 <link rel="stylesheet" href="nwphoto.css?v=2">
+<style id="nwlay">
+@media(min-width:821px){
+body .hero{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:"h h" "p f" "a f";column-gap:48px;row-gap:0;align-items:start;padding-top:10px}
+body .hero>div{display:contents}
+body .hero h1{grid-area:h;font-size:clamp(90px,15.5vw,250px);line-height:.82;letter-spacing:-.02em;margin:0 0 -.12em;position:relative;z-index:3;white-space:nowrap;mix-blend-mode:multiply}
+body .hero>div>p{grid-area:p;margin-top:40px;font-size:20px}
+body .hero>div>a{grid-area:a;justify-self:start;align-self:start}
+body .hero>.nwph{grid-area:f;max-width:none;width:100%;aspect-ratio:16/9}
+}
+</style>
 </head>
 <body>
 <div class="ticker">30 000 ₸-ден жоғары тапсырысқа Қазақстан бойынша жеткізу тегін</div>

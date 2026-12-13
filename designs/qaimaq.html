@@ -88,6 +88,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:820px){.pnav{order:3;width:100%;margin:0 -4px}}
 </style>
 <link rel="stylesheet" href="nwphoto.css?v=2"><style>.hero .nwph.v-polaroid{margin:clamp(24px,4vw,48px) auto}</style>
+<style id="nwlay">
+@media(min-width:821px){
+body .hero{grid-template-columns:1fr;justify-items:center;text-align:center;padding:clamp(40px,5vw,70px) 20px 0;position:relative;background:radial-gradient(circle at 15% 20%,rgba(255,255,255,.18) 0 90px,transparent 91px),radial-gradient(circle at 88% 70%,rgba(255,255,255,.14) 0 130px,transparent 131px),var(--berry)}
+body .hero .t{padding:0;max-width:820px;display:flex;flex-direction:column;align-items:center}
+body .hero h1{font-size:clamp(48px,6vw,92px);line-height:1}
+body .hero p{margin-inline:auto}
+body .hero .nwph.v-polaroid{margin:40px auto -70px;max-width:380px;rotate:3deg}
+body .hero::after{content:"🍓";position:absolute;font-size:64px;left:12%;bottom:60px;rotate:-15deg}
+body .hero::before{content:"🎂";position:absolute;font-size:72px;right:13%;top:46%;rotate:12deg}
+body .hero{margin-bottom:100px;overflow:visible}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap"><span class="logo">Qaimaq</span><div class="pnav"><a href="#home">Дүкен</a><a href="#delivery">Жеткізу</a><a href="#about">Біз туралы</a><a href="#contacts">Байланыс</a></div><button class="cartbtn" id="cb">Себет <b id="cc">0</b></button></div></header>

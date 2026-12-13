@@ -55,6 +55,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:760px){.hero .wrap,.two{grid-template-columns:1fr}.hero svg{max-width:340px;margin:auto}}
 </style>
 <link rel="stylesheet" href="nwphoto.css?v=2">
+<style id="nwlay">
+@media(min-width:821px){
+body .hero .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:min(80svh,720px)}
+body .hero h1{font-size:clamp(46px,5vw,76px)}
+body .hero .nwph.v-shine{max-width:none;width:100%}
+body .hero .nwph.v-shine .nb.b2{right:4%}
+}
+</style>
 </head>
 <body>
 <nav><div class="wrap">

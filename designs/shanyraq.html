@@ -83,6 +83,17 @@ footer{padding:36px max(5vw,16px);display:flex;justify-content:space-between;fle
 @media(max-width:820px){.pnav{order:3;width:100%;margin:0 -4px}.hero{padding-top:190px}}
 </style>
 <link rel="stylesheet" href="nwphoto.css?v=2">
+<style id="nwlay">
+@media(min-width:821px){
+body .hero{grid-template-columns:1fr;justify-items:center;text-align:center;overflow:hidden;padding-bottom:0;min-height:100svh;align-content:start;padding-top:140px;max-width:none}
+body .hero>div{max-width:900px;display:flex;flex-direction:column;align-items:center;position:relative;z-index:2}
+body .hero h1{font-size:clamp(56px,7.5vw,120px)}
+body .hero p{margin-inline:auto}
+body .hero>.nwph.v-circle{width:min(62vw,760px);max-width:none;margin:48px 0 calc(min(62vw,760px) * -0.42)}
+body .hero>.nwph.v-circle .nb.b1{left:4%;top:18%}
+body .hero>.nwph.v-circle .cr{bottom:auto;top:40%}
+}
+</style>
 </head>
 <body>
 <div id="intro"><svg width="160" height="160" viewBox="0 0 160 160"><path d="M80 150 Q20 150 20 90 Q20 40 60 40 Q80 40 80 64 Q80 40 100 40 Q140 40 140 90 Q140 150 80 150 M80 64 V20 M60 20 Q80 0 100 20" fill="none" stroke="#d8a24a" stroke-width="4" stroke-linecap="round"/></svg></div>
