@@ -244,3 +244,20 @@ html:not([data-theme="light"]) :is(.addon, .step, .work, .way, .tgsub):hover {
 :root[data-theme="light"] #contact > .wave3d { display: none; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) #contact > .wave3d { display: none; } }
 @media (prefers-reduced-motion: reduce) { .wave3d { animation: none; opacity: .8; } }
+
+/* ---------- Өнімділік: телефонда қатып қалмауы үшін ---------- */
+/* Aurora: blur(90px) әр кадрда қайта сызылатын. Енді жұмсақ градиент + тек transform (GPU) */
+.h2-aurora { filter: none !important; }
+.h2-aurora i:nth-child(1){--aw:55vw}.h2-aurora i:nth-child(2){--aw:45vw}.h2-aurora i:nth-child(3){--aw:40vw}
+.h2-aurora i { mix-blend-mode: normal !important; will-change: transform; backface-visibility: hidden; }
+.h2-aurora i:nth-child(1) { background: radial-gradient(circle closest-side, rgba(26,92,255,.55) 0, rgba(26,92,255,.32) 30%, rgba(26,92,255,.12) 60%, rgba(26,92,255,0) 100%) !important; margin: calc(var(--aw) * -.25) 0 0 calc(var(--aw) * -.25); width: calc(var(--aw) * 1.5) !important; height: calc(var(--aw) * 1.5) !important; }
+.h2-aurora i:nth-child(2) { background: radial-gradient(circle closest-side, rgba(18,214,194,.55) 0, rgba(18,214,194,.32) 30%, rgba(18,214,194,.12) 60%, rgba(18,214,194,0) 100%) !important; margin: calc(var(--aw) * -.25) 0 0 calc(var(--aw) * -.25); width: calc(var(--aw) * 1.5) !important; height: calc(var(--aw) * 1.5) !important; }
+.h2-aurora i:nth-child(3) { background: radial-gradient(circle closest-side, rgba(74,29,255,.55) 0, rgba(74,29,255,.32) 30%, rgba(74,29,255,.12) 60%, rgba(74,29,255,0) 100%) !important; margin: calc(var(--aw) * -.25) 0 0 calc(var(--aw) * -.25); width: calc(var(--aw) * 1.5) !important; height: calc(var(--aw) * 1.5) !important; }
+.hero2.light .h2-aurora i { mix-blend-mode: normal !important; }
+/* Түйіршік: үлкен қозғалатын қабат орнына тұрақты */
+.grain { inset: 0 !important; animation: none !important; }
+/* Жасырын батырма көрінбей тұрып та box-shadow анимациясын айналдыратын */
+.nw-fab.nw-top, .nw-fab.nw-off { animation-play-state: paused !important; }
+/* Интро: қабаттарды алдын ала GPU-ға шығару */
+.intro .ir, .intro .ig, .intro .icoin, .intro .iname { will-change: transform, opacity; backface-visibility: hidden; }
+.intro .ir { box-shadow: none !important; }

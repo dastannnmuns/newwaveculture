@@ -105,6 +105,14 @@ void main(){
     const ct = document.getElementById("contact");
     if (ct) mount(ct, { nx: 130, nz: 70, speed: 0.7 });
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go);
-  else go();
+  // Интро (N. тиыны) ойнап тұрғанда WebGL-ді қоспаймыз — тиын тежелмесін
+  const start = () => {
+    const intro = document.getElementById("intro");
+    if (!intro) return go();
+    const mo = new MutationObserver(() => { if (!document.getElementById("intro")) { mo.disconnect(); clearTimeout(tm); setTimeout(go, 60); } });
+    mo.observe(document.body, { childList: true });
+    const tm = setTimeout(() => { mo.disconnect(); go(); }, 3400);
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();
