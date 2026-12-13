@@ -90,3 +90,99 @@
   .nwph, .nwph > .ph img, .nwph .nb, .nwbg img { animation: none; }
 }
 .nwph .cr { position: absolute; z-index: 2; left: 14px; bottom: 10px; font: 500 10px/1.2 system-ui, sans-serif; color: rgba(255,255,255,.82); text-shadow: 0 1px 3px rgba(0,0,0,.7); max-width: 70%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+
+/* ===== Әр үлгінің өз стилі (бәрі бірдей болмас үшін) ===== */
+.nwph[class*="v-"] { transform: none; animation: none; }
+.nwph[class*="v-"]:hover { transform: none; }
+
+/* Aru Nails — арка */
+.nwph.v-arch { aspect-ratio: 3 / 4; max-width: 440px; border-radius: 999px 999px 28px 28px; animation: nwFade 1s ease both; }
+.nwph.v-arch::before { content: ""; position: absolute; inset: -14px; border: 1.5px solid currentColor; opacity: .25; border-radius: 999px 999px 40px 40px; }
+.nwph.v-arch > .ph { box-shadow: 0 40px 80px -40px rgba(120, 30, 60, .45); }
+
+/* Dala Coffee — фото фонға жайылады */
+.hero { position: relative; }
+.nwph.v-bleed { position: absolute; top: 0; right: 0; bottom: 0; width: 56%; max-width: none; aspect-ratio: auto; border-radius: 0; margin: 0; z-index: 0; }
+.nwph.v-bleed > .ph { border-radius: 0; box-shadow: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+.nwph.v-bleed > .ph::after { display: none; }
+.nwph.v-bleed .nb.b1 { left: 30%; top: auto; bottom: 18%; }
+.nwph.v-bleed .nb.b2 { right: 6%; bottom: auto; top: 14%; }
+
+/* Qaimaq — полароид */
+.nwph.v-polaroid { aspect-ratio: auto; max-width: 420px; padding: 14px 14px 54px; background: #fff; border-radius: 6px; rotate: -4deg; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .45); animation: nwDrop .9s cubic-bezier(.2, .8, .2, 1) both; }
+.nwph.v-polaroid::before { content: ""; position: absolute; inset: 0; background: #fff6f0; border-radius: 6px; rotate: 9deg; z-index: -1; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .35); }
+.nwph.v-polaroid > .ph { position: relative; inset: auto; aspect-ratio: 1; border-radius: 2px; box-shadow: none; }
+.nwph.v-polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 600 22px/1 "Caveat", "Segoe Script", cursive; color: #3b1d22; rotate: -1deg; }
+.nwph.v-polaroid .cr { color: #8a7377; text-shadow: none; bottom: 4px; }
+
+/* Nazik Beauty — сопақ портрет + алтын орбита */
+.nwph.v-oval { aspect-ratio: 4 / 5; max-width: 420px; border-radius: 50% / 42%; animation: nwFade 1s ease both; }
+.nwph.v-oval > .ph { border-radius: inherit; }
+.nwph.v-oval::before { content: ""; position: absolute; inset: -18px; border-radius: 50% / 42%; border: 1px solid #c9a227; opacity: .7; }
+.nwph.v-oval::after { content: ""; position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #c9a227; top: 50%; left: 50%; offset-path: none; animation: nwOrbit 9s linear infinite; box-shadow: 0 0 18px #c9a227; }
+
+/* QALA Wear — журнал стилі */
+.nwph.v-editorial { border-radius: 0; aspect-ratio: 4 / 5; max-width: 460px; box-shadow: 14px 14px 0 #e5362b; animation: nwFade .8s ease both; }
+.nwph.v-editorial > .ph { border-radius: 0; box-shadow: none; }
+.nwph.v-editorial > .ph img { filter: grayscale(1) contrast(1.1); transition: filter .6s; }
+.nwph.v-editorial:hover > .ph img { filter: none; }
+.nwph.v-editorial .nb { border-radius: 0; background: #141414; color: #fff; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; }
+.nwph.v-editorial .nb.b2 { background: #e5362b; }
+.nwph.v-editorial .tag { position: absolute; z-index: 2; right: -12px; top: 18px; writing-mode: vertical-rl; font: 700 13px/1 Oswald, sans-serif; letter-spacing: .3em; text-transform: uppercase; background: #fff; color: #141414; padding: 14px 8px; }
+
+/* Tulpar Fit — қиғаш спорт кесіндісі */
+.nwph.v-skew { aspect-ratio: 5 / 6; max-width: 520px; border-radius: 0; animation: nwSlide .9s cubic-bezier(.2, .8, .2, 1) both; }
+.nwph.v-skew > .ph { border-radius: 0; clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%); box-shadow: none; }
+.nwph.v-skew::before { content: ""; position: absolute; inset: 0; translate: 22px 22px; background: repeating-linear-gradient(115deg, #ff5a3c 0 12px, transparent 12px 24px); clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%); opacity: .9; }
+.nwph.v-skew .nb { border-radius: 0; skew: -12deg; background: #ff5a3c; color: #fff; font-weight: 800; }
+.nwph.v-skew .nb > * { skew: 12deg; }
+.nwph.v-skew .nb.b2 { background: #fff; color: #1f3cff; }
+
+/* Шаңырақ — дөңгелек + айналатын шаңырақ шеңбері */
+.nwph.v-circle { aspect-ratio: 1; max-width: 500px; border-radius: 50%; animation: nwFade 1.1s ease both; }
+.nwph.v-circle > .ph { border-radius: 50%; border: 8px solid #e2b26a; }
+.nwph.v-circle::before { content: ""; position: absolute; inset: -26px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, #e2b26a 0 4deg, transparent 4deg 10deg); -webkit-mask: radial-gradient(circle, transparent 66%, #000 67%, #000 70%, transparent 71%); mask: radial-gradient(circle, transparent 66%, #000 67%, #000 70%, transparent 71%); animation: nwSpin 40s linear infinite; }
+.nwph.v-circle .nb.b1 { left: 0; top: 6%; }
+.nwph.v-circle .nb.b2 { right: 0; bottom: 6%; }
+.nwph.v-circle .cr { left: 50%; translate: -50% 0; bottom: 18px; }
+
+/* Berik Qurylys — сызба */
+.nwph.v-blueprint { border-radius: 6px; aspect-ratio: 5 / 4; max-width: 600px; margin: 26px 26px 0 0; animation: nwFade .9s ease both; }
+.nwph.v-blueprint > .ph { border-radius: 6px; }
+.nwph.v-blueprint > .ph::after { background: linear-gradient(rgba(255,255,255,.14) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, rgba(255,255,255,.14) 1px, transparent 1px) 0 0 / 32px 32px; }
+.nwph.v-blueprint .dim { position: absolute; z-index: 2; font: 700 12px/1 ui-monospace, monospace; color: #d2452e; display: flex; align-items: center; gap: 6px; }
+.nwph.v-blueprint .dim::before, .nwph.v-blueprint .dim::after { content: ""; flex: 1; height: 1.5px; background: currentColor; }
+.nwph.v-blueprint .dim.h { left: 0; right: 0; top: -20px; }
+.nwph.v-blueprint .dim.v { top: 0; bottom: 0; right: -24px; width: 14px; flex-direction: column; writing-mode: vertical-rl; }
+.nwph.v-blueprint .dim.v::before, .nwph.v-blueprint .dim.v::after { width: 1.5px; height: auto; }
+.nwph.v-blueprint .nb { border-radius: 6px; border-left: 4px solid #d2452e; }
+
+/* Taza Üi — жарқыраған фото */
+.nwph.v-shine { border-radius: 40% 60% 55% 45% / 45% 40% 60% 55%; aspect-ratio: 1.15; max-width: 560px; animation: nwFade 1s ease both, nwBlob 14s ease-in-out infinite alternate; }
+.nwph.v-shine > .ph { border-radius: inherit; }
+.nwph.v-shine > .ph::before { content: ""; position: absolute; z-index: 1; inset: -20%; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.65) 50%, transparent 60%); translate: -100% 0; animation: nwSweep 4.5s ease-in-out infinite; }
+.nwph.v-shine .spark { position: absolute; z-index: 2; color: #ffd84d; font-size: 28px; animation: nwTwinkle 2.4s ease-in-out infinite; }
+
+@keyframes nwFade { from { opacity: 0; translate: 0 30px; } }
+@keyframes nwDrop { from { opacity: 0; translate: 0 -40px; rotate: -14deg; } }
+@keyframes nwSlide { from { opacity: 0; translate: 80px 0; } }
+@keyframes nwSpin { to { rotate: 360deg; } }
+@keyframes nwSweep { 0%, 55% { translate: -100% 0; } 100% { translate: 100% 0; } }
+@keyframes nwTwinkle { 50% { scale: .5; opacity: .3; } }
+@keyframes nwBlob { to { border-radius: 55% 45% 40% 60% / 55% 60% 40% 45%; } }
+@keyframes nwOrbit { from { transform: rotate(0deg) translate(min(230px, 46vw)) rotate(0deg); } to { transform: rotate(360deg) translate(min(230px, 46vw)) rotate(-360deg); } }
+
+@media (max-width: 860px) {
+  .nwph.v-bleed { position: relative; width: 100%; aspect-ratio: 4 / 3; }
+  .nwph.v-bleed > .ph { -webkit-mask-image: none; mask-image: none; border-radius: 20px; }
+  .nwph.v-arch, .nwph.v-oval { aspect-ratio: 3 / 4; max-width: 340px; justify-self: center; }
+  .nwph.v-circle { max-width: 320px; justify-self: center; }
+  .nwph.v-polaroid { max-width: 320px; justify-self: center; }
+  .nwph.v-editorial { box-shadow: 8px 8px 0 #e5362b; aspect-ratio: 4 / 3; }
+  .nwph.v-editorial .tag { right: 0; }
+  .nwph.v-blueprint { margin: 26px 24px 0 0; }
+  .nwph.v-oval::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nwph[class*="v-"], .nwph[class*="v-"]::before, .nwph[class*="v-"]::after, .nwph.v-shine > .ph::before, .nwph .spark { animation: none !important; }
+}
