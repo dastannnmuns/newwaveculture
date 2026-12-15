@@ -261,3 +261,13 @@ html:not([data-theme="light"]) :is(.addon, .step, .work, .way, .tgsub):hover {
 /* Интро: қабаттарды алдын ала GPU-ға шығару */
 .intro .ir, .intro .ig, .intro .icoin, .intro .iname { will-change: transform, opacity; backface-visibility: hidden; }
 .intro .ir { box-shadow: none !important; }
+
+/* ---------- Қосымша қызметтер: тірі демо сілтемесі ---------- */
+a.addon { text-decoration: none; color: inherit; position: relative; }
+a.addon::after { content: "↗"; position: absolute; top: 18px; right: 20px; font-weight: 800; color: var(--accent); opacity: .55; transition: opacity .2s, transform .2s; }
+a.addon:hover::after { opacity: 1; transform: translate(2px, -2px); }
+.add-live { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; padding: 16px 20px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(110deg, rgba(46,230,214,.12), rgba(59,91,255,.12)); text-decoration: none; color: var(--ink); font-weight: 700; transition: border-color .2s; }
+.add-live:hover { border-color: var(--accent); }
+.add-live b { margin-left: auto; font-size: 1.3rem; color: var(--accent); }
+.add-live .dot { width: 9px; height: 9px; border-radius: 50%; background: #4cc488; flex: none; box-shadow: 0 0 0 0 #4cc48880; animation: addPing 1.8s infinite; }
+@keyframes addPing { 70% { box-shadow: 0 0 0 8px #4cc48800; } 100% { box-shadow: 0 0 0 0 #4cc48800; } }

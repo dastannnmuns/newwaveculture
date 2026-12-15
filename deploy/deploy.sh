@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # newwave.website-ті Cloudflare Pages (newwavest) жобасына жариялау.
 # Сайт файлдары KV-ге (SITE) жүктеледі, _worker.js оларды береді және /api/* бэкендін іске қосады.
+# Сынақ сілтемесіне (сайтқа тимей): BRANCH=preview ./deploy/deploy.sh
 # Қажет: CLOUDFLARE_API_TOKEN (немесе прокси енгізетін токен), node, python3, curl.
 set -euo pipefail
 ACC=42b4dbac9849abbec9bf3f8cdba3f17b
@@ -43,6 +44,6 @@ import sys;t=sys.argv[1];s=open(t+"/entry.js").read().replace("__MANIFEST__",ope
 PY
 npx --yes esbuild@0.24.0 "$TMP/entry.js" --bundle --format=esm --platform=neutral --outfile="$TMP/_worker.js" --log-level=warning
 curl -sf "${AUTH[@]}" -X POST "https://api.cloudflare.com/client/v4/accounts/$ACC/pages/projects/$PROJ/deployments" \
-  -F 'manifest={}' -F 'branch=main' -F "commit_message=deploy $V" -F "commit_hash=$(git -C "$ROOT" rev-parse HEAD)" \
+  -F 'manifest={}' -F "branch=${BRANCH:-main}" -F "commit_message=deploy $V" -F "commit_hash=$(git -C "$ROOT" rev-parse HEAD)" \
   -F "_worker.js=@$TMP/_worker.js;filename=_worker.js;type=application/javascript+module" | python3 -c "import sys,json;r=json.load(sys.stdin)['result'];print('OK',r['id'],r['url'])"
 rm -rf "$TMP"

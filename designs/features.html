@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сайтқа қосылатын мүмкіндіктер · newwave</title>
+<meta name="description" content="Себет, Kaspi QR, промокод, бонус, нақты бронь, админка, Telegram хабар, статистика, пікірлер, QR мәзір — бәрін тірі сынап көріңіз.">
+<meta name="theme-color" content="#07070d">
+<link rel="manifest" href="features.webmanifest">
+<link rel="icon" href="img/nw-app.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/nw-app-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070d;--s1:#121119;--s2:#1a1924;--s3:#23222f;--ink:#f3f1ec;--mut:#9a98a6;--line:#2a2936;--ac:#2ee6d6;--bl:#22b8ff;--vi:#6a4dff;--gold:#f6d27a;--good:#4cc488;--bad:#ff8a5c;--wave:linear-gradient(100deg,#5ff5dc 0%,#22b8ff 50%,#3b5bff 100%);--d:"Unbounded","Montserrat","Segoe UI",Arial,sans-serif;--b:"Onest","Segoe UI",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--b);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:min(1180px,100% - 32px);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(7,7,13,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
+.logo{font:800 18px/1 var(--d);text-decoration:none;letter-spacing:-.02em}
+.logo span{background:var(--wave);-webkit-background-clip:text;background-clip:text;color:transparent}
+header nav{margin-left:auto;display:flex;gap:8px;align-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13px;min-height:36px}
+.lang button.on{background:var(--ink);color:var(--bg)}
+.back{font-size:14px;color:var(--mut);text-decoration:none;padding:8px 10px}
+.back:hover{color:var(--ink)}
+.hero{padding:72px 0 34px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:720px;height:720px;right:-240px;top:-320px;background:radial-gradient(circle closest-side,rgba(34,184,255,.28),rgba(106,77,255,.12) 55%,transparent);pointer-events:none}
+.kick{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--mut)}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 #4cc48880;animation:pl 1.8s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 8px #4cc48800}100%{box-shadow:0 0 0 0 #4cc48800}}
+h1{font:800 clamp(34px,6vw,72px)/1.02 var(--d);letter-spacing:-.03em;margin:18px 0 16px;max-width:14ch}
+h1 em{font-style:normal;background:var(--wave);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--mut);max-width:58ch;margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
+.toc a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;text-decoration:none;background:var(--s1);transition:border-color .2s,background .2s}
+.toc a:hover{border-color:var(--ac);background:var(--s2)}
+section.f{padding:28px 0}
+.grp{font:700 13px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin:40px 0 14px}
+.card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);background:var(--s1);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3.4vw,40px);margin:0 0 18px;scroll-margin-top:84px}
+.card h2{font:700 clamp(22px,2.6vw,30px)/1.15 var(--d);letter-spacing:-.02em;margin:0 0 10px}
+.card .why{color:var(--mut);margin:0 0 16px}
+.card ul{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:8px}
+.card li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.card li::before{content:"✓";color:var(--good);font-weight:800}
+.price{display:inline-flex;align-items:baseline;gap:8px;background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.price b{font:700 18px/1 var(--d)}
+.price small{color:var(--mut);font-size:13px}
+.who{display:block;color:var(--mut);font-size:14px;margin-top:12px}
+.demo{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,24px);position:relative;min-width:0}
+.demo .tag{position:absolute;top:-11px;left:18px;background:var(--ac);color:#04121a;font:800 11px/1 var(--b);letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px 18px;min-height:46px;font-weight:700;cursor:pointer;text-decoration:none;background:var(--ink);color:var(--bg);transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.g{background:var(--wave);color:#04121a}
+.btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.w{background:#1fa855;color:#fff}
+.btn.s{min-height:38px;padding:8px 12px;font-size:14px;border-radius:12px}
+.inp{width:100%;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px;outline:none}
+.inp:focus{border-color:var(--ac)}
+.row{display:flex;gap:10px;align-items:center}
+.muted{color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin:12px 0 0}
+/* cart */
+.prod{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.prod .em{width:44px;height:44px;border-radius:12px;background:var(--s2);display:grid;place-items:center;font-size:22px}
+.prod b{display:block;font-weight:700}
+.prod small{color:var(--mut)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--s2);cursor:pointer;font-weight:800}
+.qty span{min-width:20px;text-align:center;font-weight:700}
+.tot{display:grid;gap:6px;margin:14px 0}
+.tot div{display:flex;justify-content:space-between}
+.tot .big{font:700 20px/1.2 var(--d)}
+.tot .dis{color:var(--good)}
+.promo{display:flex;gap:8px;margin:10px 0}
+.promo .inp{text-transform:uppercase}
+.pmsg{font-size:14px;min-height:20px}
+.pmsg.ok{color:var(--good)}.pmsg.bad{color:var(--bad)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.bubble{background:#0f2e22;border:1px solid #1d5a41;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:14px;white-space:pre-line;margin-top:12px;display:none}
+.bubble.on{display:block;animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{transform:scale(.9) translateY(8px);opacity:0}}
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.sheet{background:#fff;color:#0b0d14;border-radius:24px;padding:22px;width:min(360px,100%);text-align:center;animation:pop .35s}
+.sheet h3{font:700 20px/1.2 var(--d);margin:0 0 4px}
+.sheet .qr{width:220px;height:220px;margin:16px auto;padding:10px;border-radius:16px;border:2px solid #f14635}
+.sheet .qr svg{width:100%;height:100%;display:block}
+.sheet .sum{font:800 26px/1 var(--d);margin:4px 0}
+.sheet .st{font-size:14px;color:#55586a;min-height:20px}
+.sheet .st.ok{color:#178a4c;font-weight:700}
+.sheet .btn{width:100%;margin-top:10px}
+/* stamps */
+.stamps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-style:normal;font-size:20px;transition:transform .3s}
+.stamps i.on{border:2px solid var(--gold);background:rgba(246,210,122,.12);transform:rotate(-8deg)}
+.stamps i.gift{border-color:var(--ac)}
+.loy{background:linear-gradient(135deg,#2a1e0c,#14110a);border:1px solid #4a3a1a;border-radius:18px;padding:16px}
+.loy h4{margin:0;font:700 16px/1.2 var(--d);color:var(--gold)}
+/* admin */
+.adm{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px}
+.panel h4{margin:0 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.panel label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}
+.sw{display:flex;align-items:center;gap:10px;margin-top:10px;cursor:pointer;font-size:14px}
+.sw input{width:20px;height:20px;accent-color:var(--ac)}
+.shopcard{background:#fbf6ef;color:#2b1a12;border-radius:16px;overflow:hidden;position:relative}
+.shopcard .pic{height:110px;display:grid;place-items:center;font-size:54px;background:linear-gradient(135deg,#f3d9b8,#e8b98a)}
+.shopcard .in{padding:12px}
+.shopcard b{display:block;font-size:16px}
+.shopcard .pr{font:800 18px/1.3 var(--d)}
+.shopcard .so{position:absolute;inset:0;background:rgba(251,246,239,.82);display:none;place-items:center;font:800 18px/1 var(--d);color:#b23a1c}
+.shopcard.out .so{display:grid}
+.flash{animation:fl .6s}
+@keyframes fl{0%{box-shadow:0 0 0 0 var(--ac)}100%{box-shadow:0 0 0 14px transparent}}
+/* chat */
+.chat{background:#0e1621;border-radius:18px;padding:12px;min-height:210px;display:flex;flex-direction:column;gap:8px;max-height:320px;overflow:auto}
+.chat .hd{display:flex;align-items:center;gap:10px;padding:4px 4px 10px;border-bottom:1px solid #1f2a38;margin-bottom:4px}
+.chat .av{width:34px;height:34px;border-radius:50%;background:var(--wave);display:grid;place-items:center;font-weight:800;color:#04121a}
+.chat .hd small{display:block;color:#6d8299;font-size:12px}
+.msg{align-self:flex-start;background:#182533;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14px;white-space:pre-line;max-width:92%;animation:pop .35s}
+.msg time{display:block;text-align:right;font-size:11px;color:#6d8299;margin-top:4px}
+.msg.wa{background:#1f2c33}
+.chat.wa{background:#0b141a}
+.chat.wa .hd{border-color:#22313a}
+.chat.wa .av{background:#1fa855;color:#fff}
+.out{align-self:flex-end;background:#005c4b;border-radius:14px 14px 4px 14px}
+/* stats */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi b{display:block;font:700 22px/1.1 var(--d)}
+.kpi small{color:var(--mut);font-size:12px}
+.kpi .up{color:var(--good);font-size:12px;font-weight:700}
+.bars{display:grid;gap:10px;margin-top:14px}
+.bar{display:grid;grid-template-columns:88px 1fr 44px;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:12px;background:var(--s2);border-radius:99px;overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;border-radius:99px;background:var(--wave);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar b{text-align:right}
+.spark{display:flex;align-items:flex-end;gap:5px;height:70px;margin-top:14px}
+.spark i{flex:1;background:linear-gradient(to top,rgba(34,184,255,.25),rgba(46,230,214,.9));border-radius:6px 6px 2px 2px;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.days{display:flex;gap:5px;font-size:11px;color:var(--mut);margin-top:4px}
+.days span{flex:1;text-align:center}
+/* reviews */
+.stars{display:flex;gap:4px;margin:6px 0 10px}
+.stars button{background:none;border:0;font-size:28px;cursor:pointer;color:#3a3946;padding:0;line-height:1}
+.stars button.on{color:var(--gold)}
+.revs{display:grid;gap:10px;margin-top:14px}
+.rev{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px}
+.rev .top{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.rev .g{color:var(--gold);letter-spacing:2px}
+.rev p{margin:6px 0 0;font-size:14px}
+.rev.pend{border-style:dashed}
+.badge{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 8px;background:#3a2a0c;color:var(--gold)}
+.badge.ok{background:#0f2e22;color:var(--good)}
+/* map */
+.map{height:190px;border-radius:16px;position:relative;overflow:hidden;background:#dfe6d8}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:52%;top:42%;transform:translate(-50%,-100%);font-size:38px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,-112%)}}
+.addr{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+/* lang demo */
+.lmini{background:#fff;color:#14141a;border-radius:16px;padding:18px}
+.lmini .seg{display:inline-flex;background:#f0eff4;border-radius:999px;padding:3px;margin-bottom:12px}
+.lmini .seg button{border:0;background:none;border-radius:999px;padding:7px 12px;font-weight:700;cursor:pointer;color:#14141a}
+.lmini .seg button.on{background:#14141a;color:#fff}
+.lmini h4{font:700 22px/1.15 var(--d);margin:0 0 6px}
+.lmini p{margin:0;color:#55586a}
+/* qr menu */
+.qrw{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}
+.qrbox{background:#fff;border-radius:16px;padding:10px;position:relative}
+.qrbox svg{width:100%;display:block}
+.tent{font:700 13px/1.3 var(--b);text-align:center;color:#0b0d14;margin-top:4px}
+/* pwa */
+.home{background:linear-gradient(160deg,#2b2f6b,#0f1230 70%);border-radius:24px;padding:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:300px}
+.app{display:grid;justify-items:center;gap:5px;font-size:11px;color:#dfe2ff}
+.app i{width:52px;height:52px;border-radius:14px;background:#ffffff22;display:grid;place-items:center;font-style:normal;font-size:24px}
+.app.nw i{background:var(--wave);color:#04121a;font:800 18px/1 var(--d);box-shadow:0 0 0 0 var(--ac)}
+.app.nw.new i{animation:fl 1s 3}
+.app.nw{opacity:.25;transition:opacity .4s}
+.app.nw.new{opacity:1}
+/* links demo */
+.live{display:grid;gap:10px}
+.lk{display:flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;transition:border-color .2s}
+.lk:hover{border-color:var(--ac)}
+.lk .ic{width:44px;height:44px;border-radius:12px;background:var(--s2);display:grid;place-items:center;font-size:22px;flex:none}
+.lk b{display:block}
+.lk small{color:var(--mut)}
+.lk .ar{margin-left:auto;color:var(--ac);font-weight:800}
+.cta{margin:46px 0 70px;background:linear-gradient(120deg,#0f3b44,#1d1a49 60%,#2a1a55);border:1px solid #2f3a66;border-radius:32px;padding:clamp(24px,4vw,48px);display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.cta h2{font:800 clamp(24px,3.4vw,40px)/1.1 var(--d);margin:0;max-width:20ch;letter-spacing:-.02em}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);font-size:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:700;z-index:60;transition:.3s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+@media (max-width:860px){
+ .card{grid-template-columns:1fr}
+ .adm{grid-template-columns:1fr}
+ .kpis{grid-template-columns:1fr 1fr 1fr}
+ .kpi b{font-size:18px}
+ .qrw{grid-template-columns:120px 1fr}
+ header .back{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="logo" href="/">new<span>wave</span></a>
+ <nav><a class="back" href="/#addons" data-ru="← Назад на сайт">← Сайтқа оралу</a>
+ <div class="lang" role="group" aria-label="Тіл / Язык"><button data-l="kk">ҚАЗ</button><button data-l="ru">РУС</button></div></nav>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+ <span class="kick"><i></i><span data-ru="Всё работает — нажимайте и пробуйте">Бәрі жұмыс істейді — басып, сынап көріңіз</span></span>
+ <h1><span data-ru="Что можно добавить">Сайтқа не</span> <em data-ru="на ваш сайт">қосуға болады</em></h1>
+ <p class="lead" data-ru="Каждая функция ниже — живая мини-демо. Покажите клиенту, пусть сам нажмёт: так понятнее, чем любой прайс.">Төмендегі әр мүмкіндік — тірі мини-демо. Клиентке көрсетіңіз, өзі басып көрсін: кез келген прайстан түсінікті.</p>
+ <nav class="toc" aria-label="Мазмұны">
+  <a href="#cart" data-ru="🛒 Корзина + WhatsApp">🛒 Себет + WhatsApp</a>
+  <a href="#kaspi" data-ru="💳 Kaspi QR">💳 Kaspi QR</a>
+  <a href="#promo-c" data-ru="🏷️ Промокод">🏷️ Промокод</a>
+  <a href="#bonus" data-ru="☕ Бонусная карта">☕ Бонус карта</a>
+  <a href="#booking" data-ru="📅 Онлайн-бронь">📅 Нақты бронь</a>
+  <a href="#admin" data-ru="⚙️ Админка">⚙️ Админка</a>
+  <a href="#tg" data-ru="🔔 Заявки в Telegram">🔔 Telegram хабар</a>
+  <a href="#remind" data-ru="⏰ Напоминание">⏰ Еске салу</a>
+  <a href="#stats" data-ru="📊 Статистика">📊 Статистика</a>
+  <a href="#reviews" data-ru="⭐ Отзывы">⭐ Пікірлер</a>
+  <a href="#map" data-ru="📍 2GIS">📍 2GIS</a>
+  <a href="#langs" data-ru="🌐 3 языка">🌐 3 тіл</a>
+  <a href="#qr" data-ru="📱 QR-меню">📱 QR мәзір</a>
+  <a href="#pwa" data-ru="📲 Приложение">📲 Қосымша (PWA)</a>
+ </nav>
+</section>
+
+<div class="grp" data-ru="Продажи и деньги">Сатылым мен ақша</div>
+
+<!-- 1. CART -->
+<article class="card" id="cart">
+ <div>
+  <h2 data-ru="Корзина + заказ в WhatsApp">Себет + WhatsApp-қа тапсырыс</h2>
+  <p class="why" data-ru="Клиент собирает заказ на сайте, а владельцу в WhatsApp приходит готовый список с суммой. Не нужно переписываться «а сколько стоит?».">Клиент тапсырысты сайтта жинайды, ал иесінің WhatsApp-ына сомасы бар дайын тізім келеді. «Қанша тұрады?» деп жазысудың керегі жоқ.</p>
+  <ul><li data-ru="Количество, сумма, комментарий">Саны, сомасы, ескертпе</li><li data-ru="Работает без онлайн-оплаты">Онлайн төлемсіз де жұмыс істейді</li><li data-ru="Сообщение уже собрано — клиенту только отправить">Хабар дайын — клиент тек жібереді</li></ul>
+  <span class="price"><b>+10–15 000 ₸</b><small data-ru="разово">бір рет</small></span>
+  <span class="who" data-ru="Кофейни, кондитерские, доставка еды, цветы">Кофехана, кондитерлік, тамақ жеткізу, гүл дүкені</span>
+ </div>
+ <div class="demo"><span class="tag" data-ru="Демо">Демо</span>
+  <div id="prods"></div>
+  <div class="promo"><input class="inp" id="pc" placeholder="Промокод" aria-label="Промокод" autocomplete="off"><button class="btn o s" id="pcb" data-ru="Применить">Қолдану</button></div>
+  <div class="pmsg" id="pm"></div>
+  <div class="tot"><div><span data-ru="Сумма">Сомасы</span><span id="sub">0 ₸</span></div><div class="dis" id="disr" hidden><span id="disl"></span><span id="dis"></span></div><div class="big"><span data-ru="Итого">Барлығы</span><span id="tot">0 ₸</span></div></div>
+  <div class="acts"><button class="btn w" id="wa" disabled>💬 <span data-ru="Отправить в WhatsApp">WhatsApp-қа жіберу</span></button><button class="btn g" id="kq" disabled>💳 <span data-ru="Оплатить Kaspi QR">Kaspi QR-мен төлеу</span></button></div>
+  <div class="bubble" id="wab"></div>
+  <p class="note" data-ru="Попробуйте промокоды: NAURYZ10 и NEWWAVE">Промокодтарды сынап көріңіз: NAURYZ10 және NEWWAVE</p>
+ </div>
+</article>
+
+<!-- 2. KASPI -->
+<article class="card" id="kaspi">
+ <div>
+  <h2 data-ru="Оплата Kaspi QR">Kaspi QR арқылы төлем</h2>
+  <p class="why" data-ru="Клиент сканирует QR в приложении банка и платит сразу. Статус «оплачено» приходит владельцу, заказ уходит в работу.">Клиент банк қосымшасында QR-ды сканерлеп, бірден төлейді. «Төленді» деген статус иесіне келеді, тапсырыс жұмысқа кетеді.</p>
+  <ul><li data-ru="Сумма считается сама из корзины">Сома себеттен өзі есептеледі</li><li data-ru="Без переводов «по номеру» и скриншотов чеков">«Нөмірге аудару» мен чек скриншоттарысыз</li><li data-ru="Подключается к Kaspi Pay вашего бизнеса">Бизнесіңіздің Kaspi Pay-іне қосылады</li></ul>
+  <span class="price"><b>+20–40 000 ₸</b><small data-ru="разово">бір рет</small></span>
+  <span class="who" data-ru="Магазины, курсы, доставка, предоплата за бронь">Дүкен, курстар, жеткізу, броньға алдын ала төлем</span>
+ </div>
+ <div class="demo"><span class="tag" data-ru="Демо">Демо</span>
+  <p class="muted" style="margin:0 0 12px" data-ru="Соберите корзину выше и нажмите «Оплатить Kaspi QR» — или откройте окно оплаты сразу:">Жоғарыдағы себетті жинап, «Kaspi QR-мен төлеу» басыңыз — немесе төлем терезесін бірден ашыңыз:</p>
+  <button class="btn g" id="kq2">💳 <span data-ru="Открыть оплату на 3 500 ₸">3 500 ₸ төлемін ашу</span></button>
+  <p class="note" data-ru="В демо деньги не списываются: QR — пример, оплата «проходит» через 4 секунды.">Демода ақша алынбайды: QR — мысал, төлем 4 секундтан соң «өтеді».</p>
+ </div>
+</article>
+
+<!-- 3. PROMO -->
+<article class="card" id="promo-c">
+ <div>
+  <h2 data-ru="Промокоды и скидки">Промокод және жеңілдік</h2>
+  <p class="why" data-ru="Код из Instagram или листовки даёт скидку. Видно, какой канал рекламы реально приводит покупателей.">Instagram-дағы не парақшадағы код жеңілдік береді. Қай жарнама нақты сатып алушы әкелетіні көрінеді.</p>
+  <ul><li data-ru="Процент или фиксированная сумма">Пайыз немесе тұрақты сома</li><li data-ru="Срок действия и лимит использований">Мерзімі мен қолдану лимиті</li><li data-ru="Отчёт: сколько заказов по каждому коду">Есеп: әр код бойынша қанша тапсырыс</li></ul>
+  <span class="price"><b>+10–20 000 ₸</b><small data-ru="разово">бір рет</small></span>
+ </div>
+ <div class="demo"><span class="tag" data-ru="Демо">Демо</span>
+  <div class="panel"><h4 data-ru="Активные коды (видит владелец)">Белсенді кодтар (иесі көреді)</h4>
+   <div class="bars" id="codes"></div></div>
+  <p class="note" data-ru="Введите код в корзине выше — счётчик здесь увеличится.">Жоғарыдағы себетке код енгізіңіз — мұндағы санағыш өседі.</p>
+ </div>
+</article>
+
+<!-- 4. BONUS -->
+<article class="card" id="bonus">
+ <div>
+  <h2 data-ru="Бонусная карта «6-й кофе бесплатно»">Бонус карта: «6-шы кофе тегін»</h2>
+  <p class="why" data-ru="Электронная карта лояльности вместо бумажной: штамп ставится при покупке, клиент возвращается за подарком.">Қағаз картаның орнына электронды карта: сатып алғанда мөр басылады, клиент сыйлық үшін қайта келеді.</p>
+  <ul><li data-ru="Карта по номеру телефона — без приложения">Телефон нөмірі бойынша — қосымшасыз</li><li data-ru="Бариста ставит штамп в один клик">Бариста бір басумен мөр қояды</li><li data-ru="Можно бонусы в тенге (кэшбэк)">Теңгемен бонус (кэшбэк) те болады</li></ul>
+  <span class="price"><b>+15–25 000 ₸</b><small data-ru="разово">бір рет</small></span>
+ </div>
+ <div class="demo"><span class="tag" data-ru="Демо">Демо</span>
+  <div class="loy"><div class="row" style="justify-content:space-between"><h4>Dala Coffee</h4><small class="muted" id="lph">+7 7•• ••• 12 34</small></div>
+   <div class="stamps" id="stamps"></div>
+   <div class="pmsg" id="lmsg"></div></div>
+  <div class="acts" style="margin-top:12px"><button class="btn g" id="buy">☕ <span data-ru="Купить кофе">Кофе сатып алу</span></button><button class="btn o s" id="lreset" data-ru="Сначала">Басынан</button></div>
+ </div>
+</article>
+
+<!-- 5. BOOKING -->
+<article class="card" id="booking">
+ <div>
+  <h2 data-ru="Онлайн-бронь в реальном времени">Нақты уақыттағы онлайн бронь</h2>
+  <p class="why" data-ru="Клиент выбирает мастера, день и время. Занятое время другие видят как «занято» — двойных записей не бывает.">Клиент шеберді, күнді, уақытты таңдайды. Алынған уақытты басқалар «бос емес» деп көреді — қос жазылу болмайды.</p>
+  <ul><li data-ru="Слоты обновляются каждые 10 секунд">Уақыттар әр 10 секунд сайын жаңарады</li><li data-ru="Если двое нажали одновременно — пройдёт один">Екеуі қатар басса — біреуі ғана өтеді</li><li data-ru="Номер брони + уведомление владельцу">Бронь нөмірі + иесіне хабар</li></ul>
+  <span class="price"><b>+20–30 000 ₸</b><small data-ru="разово">бір рет</small></span>
+  <span class="who" data-ru="Салоны, барберы, стоматология, сауны, столы в кафе">Салон, барбер, стоматология, сауна, кафедегі үстел</span>
+ </div>
+ <div class="demo"><span class="tag" data-ru="Работает по-настоящему">Шын жұмыс істейді</span>
+  <div class="live">
+   <a class="lk" href="nazik-beauty.html#book"><span class="ic">💅</span><span><b data-ru="Nazik Beauty — запись к мастеру">Nazik Beauty — шеберге жазылу</b><small data-ru="Забронируйте, затем откройте с другого телефона">Брондап, сосын басқа телефоннан ашыңыз</small></span><span class="ar">→</span></a>
+  </div>
+ </div>
+</article>
+
+<div class="grp" data-ru="Удобство для владельца">Иесіне ыңғайлы</div>
+
+<!-- 6. ADMIN -->
+<article class="card" id="admin">
+ <div>
+  <h2 data-ru="Админка: меняете всё сами">Админка: бәрін өзіңіз өзгертесіз</h2>
+  <p class="why" data-ru="Цены, названия, фото, «нет в наличии» — с телефона, за минуту. Не нужно писать разработчику и ждать.">Баға, атау, фото, «таусылды» — телефоннан, бір минутта. Әзірлеушіге жазып, күтудің керегі жоқ.</p>
+  <ul><li data-ru="Вход по паролю, работает с телефона">Құпиясөзбен кіру, телефоннан жұмыс істейді</li><li data-ru="Изменения на сайте — сразу">Сайттағы өзгеріс — бірден</li><li data-ru="Заявки, брони и заказы в одном месте">Өтінім, бронь, тапсырыс бір жерде</li></ul>
+  <span class="price"><b>+30–50 000 ₸</b><small data-ru="разово">бір рет</small></span>
+ </div>
+ <div class="demo"><span class="tag" data-ru="Демо">Демо</span>
+  <div class="adm">
+   <div class="panel"><h4 data-ru="Админка">Админка</h4>
+    <label for="an" data-ru="Название">Атауы</label><input class="inp" id="an" value="Чизкейк">
+    <label for="ap" data-ru="Цена, ₸">Бағасы, ₸</label><input class="inp" id="ap" type="number" inputmode="numeric" value="1800" min="0" step="50">
+    <label for="ae" data-ru="Фото">Фото</label><select class="inp" id="ae"><option>🍰</option><option>🥐</option><option>🍩</option><option>🧁</option></select>
+    <label class="sw"><input type="checkbox" id="ao"> <span data-ru="Нет в наличии">Таусылды</span></label>
+   </div>
+   <div><div class="panel" style="padding:10px"><h4 data-ru="Сайт (видит клиент)">Сайт (клиент көреді)</h4>
+    <div class="shopcard" id="sc"><div class="pic" id="sce">🍰</div><div class="in"><b id="scn">Чизкейк</b><div class="pr" id="scp">1 800 ₸</div></div><div class="so" data-ru="Нет в наличии">Таусылды</div></div></div></div>
+  </div>
+ </div>
+</article>
+
+<!-- 7. TELEGRAM -->
+<article class="card" id="tg">
+ <div>
+  <h2 data-ru="Заявки сразу в Telegram">Өтінім бірден Telegram-ға</h2>
+  <p class="why" data-ru="Каждая заявка, бронь и оплата приходит владельцу в Telegram за секунду — с именем, телефоном и кнопкой «позвонить».">Әр өтінім, бронь, төлем иесінің Telegram-ына бір секундта келеді — аты, телефоны, «қоңырау шалу» батырмасымен.</p>
+  <ul><li data-ru="Можно несколько получателей: владелец, админ">Бірнеше алушы: иесі, әкімші</li><li data-ru="Заявки не теряются в директе">Өтінімдер директе жоғалмайды</li></ul>
+  <span class="price"><b>+10–15 000 ₸</b><small data-ru="разово">бір рет</small></span>
+ </div>
+ <div class="demo"><span class="tag" data-ru="Демо">Демо</span>
+  <form id="tgf" class="row" style="flex-wrap:wrap;margin-bottom:12px"><input class="inp" id="tgn" style="flex:1 1 140px" placeholder="Атыңыз" data-ph-ru="Ваше имя" required><input class="inp" id="tgp" style="flex:1 1 160px" type="tel" placeholder="+7 7__ ___ __ __" required><button class="btn g" data-ru="Оставить заявку">Өтінім қалдыру</button></form>
+  <div class="chat" id="tgc"><div class="hd"><span class="av">nw</span><span><b data-ru="Заявки с сайта">Сайттан өтінімдер</b><small data-ru="бот · онлайн">бот · онлайн</small></span></div></div>
+ </div>
+</article>
+
+<!-- 8. REMIND -->
+<article class="card" id="remind">
+ <div>
+  <h2 data-ru="Напоминание о записи">Жазылуды еске салу</h2>
+  <p class="why" data-ru="За день до визита клиенту приходит сообщение с подтверждением. Меньше «забыл и не пришёл» — меньше пустых окон у мастера.">Келуге бір күн қалғанда клиентке растау хабары келеді. «Ұмытып, келмей қалу» азаяды — шебердің бос уақыты азаяды.</p>
+  <ul><li data-ru="Ответ «1» — подтвердил, «2» — отменил">«1» деп жауап — растады, «2» — бас тартты</li><li data-ru="Отменённое время снова свободно на сайте">Бас тартылған уақыт сайтта қайта босайды</li></ul>
+  <span class="price"><b>+15–20 000 ₸</b><small data-ru="разово">бір рет</small></span>
+ </div>
+ <div class="demo"><span class="tag" data-ru="Демо">Демо</span>
+  <div class="chat wa" id="rmc"><div class="hd"><span class="av">N</span><span><b>Nazik Beauty</b><small data-ru="бизнес-аккаунт">бизнес-аккаунт</small></span></div></div>
+  <div class="acts" style="margin-top:12px" id="rma"><button class="btn w s" data-a="1" data-ru="Ответить «1»">«1» деп жауап беру</button><button class="btn o s" data-a="2" data-ru="Ответить «2»">«2» деп жауап беру</button><button class="btn o s" data-a="0" data-ru="Сначала">Басынан</button></div>
+ </div>
+</article>
+
+<!-- 9. STATS -->
+<article class="card" id="stats">
+ <div>
+  <h2 data-ru="Статистика: откуда клиенты">Статистика: клиент қайдан келеді</h2>
+  <p class="why" data-ru="Сколько людей зашло, откуда (Instagram, 2GIS, Google) и сколько оставили заявку. Понятно, в какую рекламу вкладывать.">Қанша адам кірді, қайдан (Instagram, 2GIS, Google) және қаншасы өтінім қалдырды. Қай жарнамаға ақша салу керегі түсінікті.</p>
+  <ul><li data-ru="Один экран, без сложных отчётов">Бір экран, күрделі есепсіз</li><li data-ru="Отчёт раз в неделю в Telegram">Аптасына бір рет Telegram-ға есеп</li></ul>
+  <span class="price"><b>+10 000 ₸</b><small data-ru="разово">бір рет</small></span>
+ </div>
+ <div class="demo"><span class="tag" data-ru="Пример данных">Мысал деректер</span>
+  <div class="kpis"><div class="kpi"><b id="k1">0</b><small data-ru="посетителей / 7 дн.">келуші / 7 күн</small> <span class="up">+18%</span></div><div class="kpi"><b id="k2">0</b><small data-ru="заявок">өтінім</small> <span class="up">+9%</span></div><div class="kpi"><b id="k3">0%</b><small data-ru="конверсия">конверсия</small></div></div>
+  <div class="spark" id="spk"></div><div class="days" id="dys"></div>
+  <div class="bars" id="src"></div>
+ </div>
+</article>
+
+<div class="grp" data-ru="Доверие и удобство клиента">Сенім және клиентке ыңғай</div>
+
+<!-- 10. REVIEWS -->
+<article class="card" id="reviews">
+ <div>
+  <h2 data-ru="Отзывы с модерацией">Модерациясы бар пікірлер</h2>
+  <p class="why" data-ru="Клиенты оставляют оценку и отзыв прямо на сайте. Владелец одобряет — и отзыв появляется. Живые отзывы продают лучше слов.">Клиенттер сайтта баға мен пікір қалдырады. Иесі мақұлдайды — пікір шығады. Тірі пікірлер кез келген сөзден жақсы сатады.</p>
+  <ul><li data-ru="Звёзды, текст, фото">Жұлдыз, мәтін, фото</li><li data-ru="Средняя оценка показывается в Google">Орташа баға Google-да көрінеді</li></ul>
+  <span class="price"><b>+15 000 ₸</b><small data-ru="разово">бір рет</small></span>
+ </div>
+ <div class="demo"><span class="tag" data-ru="Демо">Демо</span>
+  <form id="rvf"><div class="stars" id="rvs"></div>
+   <div class="row" style="flex-wrap:wrap"><input class="inp" id="rvn" style="flex:1 1 120px" placeholder="Атыңыз" data-ph-ru="Ваше имя" required maxlength="40"><input class="inp" id="rvt" style="flex:2 1 200px" placeholder="Пікіріңіз" data-ph-ru="Ваш отзыв" required maxlength="200"><button class="btn g" id="rvb" data-ru="Отправить">Жіберу</button></div></form>
+  <div class="revs" id="rvl"></div>
+ </div>
+</article>
+
+<!-- 11. MAP -->
+<article class="card" id="map">
+ <div>
+  <h2 data-ru="Кнопка маршрута в 2GIS">2GIS-те маршрут батырмасы</h2>
+  <p class="why" data-ru="Одно нажатие — и 2GIS строит маршрут до вас. Клиент не ищет адрес и не звонит «как к вам проехать?».">Бір басу — 2GIS сізге дейін маршрут салады. Клиент мекенжай іздемейді, «қалай барамын?» деп қоңырау шалмайды.</p>
+  <span class="price"><b>+5 000 ₸</b><small data-ru="разово">бір рет</small></span>
+ </div>
+ <div class="demo"><span class="tag" data-ru="Демо">Демо</span>
+  <div class="map" aria-hidden="true"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice"><rect width="400" height="190" fill="#e8eee2"/><path d="M0 120 L400 90" stroke="#fff" stroke-width="16"/><path d="M150 0 L190 190" stroke="#fff" stroke-width="12"/><path d="M300 0 L280 190" stroke="#fff" stroke-width="10"/><path d="M0 40 L400 30" stroke="#fff" stroke-width="7"/><rect x="20" y="55" width="110" height="50" rx="6" fill="#d6dfcd"/><rect x="215" y="105" width="55" height="70" rx="6" fill="#d6dfcd"/><rect x="310" y="40" width="80" height="40" rx="6" fill="#c9e3c2"/><path d="M40 180 C120 150 160 110 208 82" stroke="#22b8ff" stroke-width="5" fill="none" stroke-dasharray="10 8" stroke-linecap="round"/></svg><span class="pin">📍</span></div>
+  <div class="addr"><span><b>Dala Coffee</b><br><small class="muted" data-ru="Алматы, пр. Абая, 52">Алматы, Абай даңғылы, 52</small></span><a class="btn g" target="_blank" rel="noopener" href="https://2gis.kz/almaty/search/%D0%90%D0%B1%D0%B0%D1%8F%2052">🧭 <span data-ru="Построить маршрут">Маршрут салу</span></a></div>
+ </div>
+</article>
+
+<!-- 12. LANGS -->
+<article class="card" id="langs">
+ <div>
+  <h2 data-ru="Сайт на 3 языках">Сайт 3 тілде</h2>
+  <p class="why" data-ru="Казахский, русский и английский — переключатель в одно касание. Выбор запоминается. Важно для туристов и гостей города.">Қазақша, орысша, ағылшынша — бір басумен ауысады. Таңдау есте сақталады. Туристер мен қонақтарға маңызды.</p>
+  <span class="price"><b>+15 000 ₸</b><small data-ru="за язык">әр тілге</small></span>
+ </div>
+ <div class="demo"><span class="tag" data-ru="Демо">Демо</span>
+  <div class="lmini"><div class="seg" id="lseg"><button data-v="kk" class="on">ҚАЗ</button><button data-v="ru">РУС</button><button data-v="en">ENG</button></div>
+   <h4 id="lh">Таңыңыз бір кесе кофеден басталсын</h4><p id="lp">Алдын ала тапсырыс беріңіз — келгенде дайын тұрады.</p></div>
+ </div>
+</article>
+
+<!-- 13. QR -->
+<article class="card" id="qr">
+ <div>
+  <h2 data-ru="QR-меню на столах">Үстелдегі QR мәзір</h2>
+  <p class="why" data-ru="Гость сканирует QR на столе — меню открывается в телефоне. Цены меняете в админке, перепечатывать меню не нужно.">Қонақ үстелдегі QR-ды сканерлейді — мәзір телефонда ашылады. Бағаны админкада өзгертесіз, мәзірді қайта басудың керегі жоқ.</p>
+  <span class="price"><b>+10–15 000 ₸</b><small data-ru="с макетом для печати">басуға макетімен</small></span>
+ </div>
+ <div class="demo"><span class="tag" data-ru="Сканируйте камерой">Камерамен сканерлеңіз</span>
+  <div class="qrw"><div><div class="qrbox" id="qrm"></div><div class="tent" data-ru="Меню · стол 4">Мәзір · 4-үстел</div></div>
+   <div><p style="margin:0 0 10px" data-ru="Наведите камеру телефона на QR — откроется меню кофейни из наших примеров.">Телефон камерасын QR-ға бағыттаңыз — мысалдарымыздағы кофехана мәзірі ашылады.</p><a class="btn o s" href="dala-coffee.html#menu" data-ru="Или откройте меню здесь →">Немесе мәзірді осында ашу →</a></div></div>
+ </div>
+</article>
+
+<!-- 14. PWA -->
+<article class="card" id="pwa">
+ <div>
+  <h2 data-ru="Сайт как приложение (PWA)">Сайт қосымша сияқты (PWA)</h2>
+  <p class="why" data-ru="Сайт устанавливается на главный экран телефона своей иконкой и открывается как приложение — без App Store и Play Market.">Сайт телефонның басты экранына өз иконкасымен орнатылып, қосымша сияқты ашылады — App Store мен Play Market-сыз.</p>
+  <ul><li data-ru="Открывается во весь экран, без адресной строки">Толық экранда, адрес жолағысыз ашылады</li><li data-ru="Клиент всегда в одном касании от заказа">Клиент тапсырыстан әрқашан бір басу қашықтықта</li></ul>
+  <span class="price"><b>+10 000 ₸</b><small data-ru="разово">бір рет</small></span>
+ </div>
+ <div class="demo"><span class="tag" data-ru="Можно установить эту страницу">Бұл бетті орнатуға болады</span>
+  <div class="home" id="home"><span class="app"><i>📞</i>Phone</span><span class="app"><i>💬</i>Chat</span><span class="app"><i>📷</i>Camera</span><span class="app"><i>🗺️</i>Maps</span><span class="app"><i>🎵</i>Music</span><span class="app"><i>⚙️</i>Settings</span><span class="app nw" id="nwapp"><i>nw</i>newwave</span></div>
+  <div class="acts" style="margin-top:14px"><button class="btn g" id="inst">📲 <span data-ru="Добавить на главный экран">Басты экранға қосу</span></button></div>
+  <p class="note" id="instn"></p>
+ </div>
+</article>
+
+<div class="cta"><h2 data-ru="Выберите, что нужно вашему бизнесу — соберу в один сайт">Бизнесіңізге керегін таңдаңыз — бір сайтқа жинап беремін</h2><a class="btn g" href="/#form" data-ru="Оставить заявку →">Өтінім қалдыру →</a></div>
+</main>
+<footer><div class="wrap" data-ru="newwave · Все демо на этой странице — примеры. Цены ориентировочные, точная сумма — после обсуждения.">newwave · Бұл беттегі демолардың бәрі — мысал. Бағалар шамамен, нақты сома — талқылаудан кейін.</div></footer>
+
+<div class="modal" id="km" role="dialog" aria-modal="true" aria-labelledby="kmh"><div class="sheet">
+ <h3 id="kmh" data-ru="Оплата заказа">Тапсырысты төлеу</h3>
+ <div class="sum" id="kms">0 ₸</div>
+ <div class="qr" id="kmq"></div>
+ <div class="st" id="kmt" data-ru="Отсканируйте QR в приложении банка">QR-ды банк қосымшасында сканерлеңіз</div>
+ <button class="btn" id="kmc" style="background:#0b0d14;color:#fff" data-ru="Закрыть">Жабу</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let L='kk';try{const v=localStorage.getItem('nw-lang');if(v==='ru')L='ru'}catch(e){}
+const T=(kk,ru)=>L==='ru'?ru:kk;
+const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ')+' ₸';
+const store={get(k,d){try{const v=localStorage.getItem('nwf-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('nwf-'+k,JSON.stringify(v))}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
+const QR_MENU=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#0b0d14" d="M2 2.5h7m2 0h2m3 0h2m3 0h1m1 0h1m1 0h1m2 0h7m-33 1h1m5 0h1m3 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m5 0h1m1 0h2m1 0h1m5 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m4 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m5 0h1m3 0h1m2 0h1m3 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m9 0h1m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m2 0h1m4 0h1m1 0h4m-23 1h1m2 0h1m1 0h2m1 0h3m2 0h4m2 0h1m1 0h1m1 0h3m1 0h1m-27 1h2m1 0h1m3 0h1m2 0h1m2 0h1m1 0h1m3 0h2m2 0h4m3 0h2m-33 1h2m2 0h1m1 0h1m1 0h1m3 0h1m3 0h2m1 0h1m2 0h1m4 0h2m1 0h1m1 0h1m-33 1h1m1 0h1m5 0h3m3 0h2m1 0h1m2 0h5m3 0h2m1 0h2m-33 1h1m1 0h1m1 0h3m1 0h1m1 0h1m4 0h1m5 0h1m2 0h3m2 0h1m1 0h2m-30 1h3m2 0h1m2 0h3m1 0h3m3 0h2m3 0h1m1 0h2m1 0h2m-33 1h2m1 0h1m1 0h3m5 0h2m2 0h1m2 0h1m2 0h1m1 0h3m2 0h2m-31 1h1m3 0h1m1 0h3m2 0h1m1 0h2m1 0h3m1 0h4m1 0h2m3 0h1m-31 1h7m2 0h1m1 0h3m2 0h3m1 0h1m4 0h1m1 0h1m2 0h1m-32 1h6m1 0h2m5 0h1m1 0h1m6 0h3m1 0h1m1 0h1m1 0h1m-32 1h2m1 0h1m1 0h2m3 0h2m1 0h2m3 0h1m1 0h2m3 0h2m3 0h3m-33 1h1m2 0h2m4 0h1m1 0h1m2 0h1m1 0h4m1 0h2m1 0h1m1 0h2m3 0h2m-31 1h1m1 0h3m1 0h2m2 0h3m1 0h3m2 0h1m1 0h3m5 0h2m-32 1h3m3 0h5m2 0h3m1 0h3m1 0h1m1 0h3m3 0h3m-33 1h5m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h3m4 0h1m2 0h1m1 0h1m-32 1h1m2 0h2m2 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m2 0h2m2 0h2m1 0h2m-33 1h1m4 0h3m3 0h2m2 0h1m1 0h1m1 0h3m2 0h5m3 0h1m-25 1h1m2 0h4m4 0h3m2 0h1m3 0h2m2 0h1m-33 1h7m2 0h1m3 0h2m5 0h1m3 0h1m1 0h1m1 0h3m-31 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h4m1 0h1m3 0h1m3 0h1m-33 1h1m1 0h3m1 0h1m5 0h1m3 0h1m2 0h2m3 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m3 0h3m1 0h1m2 0h1m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m8 0h2m1 0h2m3 0h3m1 0h1m-33 1h1m5 0h1m6 0h5m3 0h1m1 0h3m3 0h1m-30 1h7m1 0h1m1 0h3m1 0h1m1 0h1m4 0h1m2 0h1m1 0h1m1 0h2m1 0h1"/></svg>`,QR_PAY=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path class="qrline" stroke="#0b0d14" d="M2 2.5h7m1 0h1m3 0h2m1 0h2m1 0h1m3 0h7m-29 1h1m5 0h1m1 0h2m3 0h1m1 0h2m3 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h2m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m6 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h3m1 0h1m5 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h2m2 0h4m3 0h1m-20 1h1m4 0h10m1 0h1m3 0h1m5 0h2m-28 1h1m1 0h2m2 0h3m1 0h1m2 0h2m1 0h3m4 0h1m1 0h1m-27 1h2m1 0h1m1 0h2m1 0h1m3 0h2m1 0h3m2 0h1m-16 1h1m1 0h1m3 0h1m2 0h3m5 0h1m1 0h2m2 0h1m-27 1h2m1 0h2m1 0h1m1 0h1m2 0h4m1 0h1m1 0h1m1 0h1m2 0h1m-25 1h2m1 0h2m2 0h6m3 0h1m1 0h2m1 0h4m1 0h2m-28 1h1m2 0h3m1 0h1m2 0h1m1 0h5m3 0h1m1 0h3m-24 1h1m1 0h1m3 0h2m8 0h1m3 0h1m1 0h4m-28 1h2m4 0h1m2 0h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h5m-28 1h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h6m1 0h1m1 0h1m-29 1h3m2 0h4m1 0h1m5 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m-29 1h1m1 0h2m3 0h1m1 0h5m1 0h2m1 0h1m2 0h1m2 0h1m3 0h1m-29 1h1m3 0h3m3 0h1m2 0h2m2 0h2m1 0h5m1 0h1m1 0h1m-21 1h1m2 0h3m1 0h1m2 0h1m1 0h1m3 0h4m-28 1h7m1 0h3m2 0h1m1 0h2m2 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m3 0h2m1 0h1m1 0h1m2 0h3m3 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m3 0h1m2 0h2m1 0h9m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h2m7 0h1m8 0h1m-28 1h1m1 0h3m1 0h1m8 0h1m2 0h1m2 0h4m2 0h1m-28 1h1m5 0h1m1 0h1m1 0h4m2 0h1m1 0h1m3 0h2m1 0h2m1 0h1m-29 1h7m5 0h1m2 0h1m3 0h1m1 0h1m1 0h3"/></svg>`;
+$('#qrm').innerHTML=QR_MENU;$('#kmq').innerHTML=QR_PAY;
+
+/* ---------- i18n ---------- */
+function applyLang(){
+ document.documentElement.lang=L==='ru'?'ru':'kk';
+ $$('[data-ru]').forEach(e=>{if(e.dataset.kk==null)e.dataset.kk=e.textContent;e.textContent=L==='ru'?e.dataset.ru:e.dataset.kk});
+ $$('[data-ph-ru]').forEach(e=>{if(e.dataset.phKk==null)e.dataset.phKk=e.placeholder;e.placeholder=L==='ru'?e.dataset.phRu:e.dataset.phKk});
+ $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+ document.title=T('Сайтқа қосылатын мүмкіндіктер · newwave','Что можно добавить на сайт · newwave');
+ renderAll();
+}
+$$('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('nw-lang',L==='ru'?'ru':'kz')}catch(e){}applyLang()});
+
+/* ---------- cart + promo ---------- */
+const P=[['☕',['Латте','Латте'],1200],['🥤',['Айран-смузи','Смузи на айране'],1500],['🍰',['Чизкейк','Чизкейк'],1800],['🥐',['Круассан','Круассан'],900]];
+const q=store.get('cart',[1,0,1,0]);
+const CODES={NAURYZ10:{p:10,src:['Instagram','Instagram']},NEWWAVE:{p:15,src:['Парақша','Листовка']}};
+const used=store.get('codes',{NAURYZ10:23,NEWWAVE:9});
+let code=null;
+function renderCart(){
+ $('#prods').innerHTML=P.map((p,i)=>`<div class="prod"><span class="em">${p[0]}</span><span><b>${p[1][L==='ru'?1:0]}</b><small>${fmt(p[2])}</small></span><span class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="−">−</button><span>${q[i]}</span><button type="button" data-q="${i}" data-d="1" aria-label="+">+</button></span></div>`).join('');
+ const sub=P.reduce((s,p,i)=>s+p[2]*q[i],0),d=code?Math.round(sub*CODES[code].p/100):0;
+ $('#sub').textContent=fmt(sub);$('#disr').hidden=!d;$('#disl').textContent=T('Жеңілдік','Скидка')+(code?' '+code+' −'+CODES[code].p+'%':'');$('#dis').textContent='−'+fmt(d);
+ $('#tot').textContent=fmt(sub-d);$('#wa').disabled=$('#kq').disabled=sub===0;
+ cart.total=sub-d;cart.sub=sub;cart.d=d;
+}
+const cart={total:0};
+$('#prods').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const i=+b.dataset.q;q[i]=Math.max(0,Math.min(20,q[i]+(+b.dataset.d)));store.set('cart',q);$('#wab').classList.remove('on');renderCart()});
+function applyCode(){const v=$('#pc').value.trim().toUpperCase(),m=$('#pm');
+ if(!v){code=null;m.textContent='';m.className='pmsg';renderCart();return}
+ if(CODES[v]){if(code!==v){code=v;used[v]=(used[v]||0)+1;store.set('codes',used)}m.textContent=T('✓ Код қабылданды: −','✓ Код принят: −')+CODES[v].p+'%';m.className='pmsg ok';renderCodes(true)}
+ else{code=null;m.textContent=T('Мұндай код жоқ немесе мерзімі өткен','Такого кода нет или он истёк');m.className='pmsg bad'}
+ renderCart()}
+$('#pcb').onclick=applyCode;$('#pc').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applyCode()}});
+function waText(){const lines=P.map((p,i)=>q[i]?`• ${p[1][L==='ru'?1:0]} × ${q[i]} = ${fmt(p[2]*q[i])}`:null).filter(Boolean);
+ return [T('Сәлеметсіз бе! Тапсырыс:','Здравствуйте! Заказ:'),...lines,code?T('Промокод: ','Промокод: ')+code+' (−'+fmt(cart.d)+')':null,T('Барлығы: ','Итого: ')+fmt(cart.total)].filter(Boolean).join('\n')}
+$('#wa').onclick=()=>{const t=waText();const b=$('#wab');b.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
+ setTimeout(()=>{if(confirm(T('WhatsApp ашылып, осы хабар дайын тұрады. Ашайық па?','Откроется WhatsApp с этим сообщением. Открыть?')))window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')},450)};
+function renderCodes(fl){const mx=Math.max(...Object.values(used),1);
+ $('#codes').innerHTML=Object.keys(CODES).map(k=>`<div class="bar"><span><b>${k}</b><br><small class="muted">${CODES[k].src[L==='ru'?1:0]} · −${CODES[k].p}%</small></span><span class="tr"><i style="width:${Math.round(used[k]/mx*100)}%"></i></span><b>${used[k]}</b></div>`).join('');
+ if(fl){$('#codes').classList.remove('flash');void $('#codes').offsetWidth;$('#codes').classList.add('flash')}}
+
+/* ---------- kaspi modal ---------- */
+let kt=0;
+function openPay(sum){$('#kms').textContent=fmt(sum);const st=$('#kmt');st.className='st';st.textContent=T('QR-ды банк қосымшасында сканерлеңіз','Отсканируйте QR в приложении банка');
+ $('#km').classList.add('on');clearTimeout(kt);kt=setTimeout(()=>{st.className='st ok';st.textContent=T('✓ Төленді! Тапсырыс №','✓ Оплачено! Заказ №')+(1000+Math.floor(Math.random()*9000))+T(' жұмысқа кетті',' передан в работу')},4000);setTimeout(()=>$('#kmc').focus(),50)}
+const closePay=()=>{$('#km').classList.remove('on');clearTimeout(kt)};
+$('#kq').onclick=()=>openPay(cart.total);$('#kq2').onclick=()=>openPay(3500);$('#kmc').onclick=closePay;
+$('#km').addEventListener('click',e=>{if(e.target.id==='km')closePay()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePay()});
+
+/* ---------- bonus ---------- */
+let st=store.get('stamps',2);
+function renderStamps(msg){$('#stamps').innerHTML=[...Array(6)].map((_,i)=>i<5?`<i class="${i<st?'on':''}">${i<st?'☕':''}</i>`:`<i class="gift ${st>=5?'on':''}">🎁</i>`).join('');
+ const m=$('#lmsg');m.className='pmsg'+(st>=5?' ok':'');m.textContent=msg||(st>=5?T('🎉 Келесі кофе — тегін!','🎉 Следующий кофе — бесплатно!'):T('Сыйлыққа дейін ','До подарка ')+(5-st)+T(' кофе қалды',' коф. осталось'))}
+$('#buy').onclick=()=>{if(st>=5){st=0;store.set('stamps',st);renderStamps(T('🎁 Тегін кофе берілді! Карта қайта басталды.','🎁 Бесплатный кофе выдан! Карта начата заново.'));return}st++;store.set('stamps',st);renderStamps()};
+$('#lreset').onclick=()=>{st=0;store.set('stamps',st);renderStamps()};
+
+/* ---------- admin ---------- */
+function renderShop(fl){const c=$('#sc');$('#scn').textContent=$('#an').value||'—';$('#scp').textContent=fmt(+$('#ap').value||0);$('#sce').textContent=$('#ae').value;c.classList.toggle('out',$('#ao').checked);
+ if(fl){c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')}}
+['an','ap','ae','ao'].forEach(id=>$('#'+id).addEventListener('input',()=>renderShop(true)));
+
+/* ---------- telegram ---------- */
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function addMsg(box,html,cls=''){const m=document.createElement('div');m.className='msg '+cls;m.innerHTML=html+`<time>${now()}</time>`;box.appendChild(m);box.scrollTop=box.scrollHeight}
+const esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+$('#tgf').addEventListener('submit',e=>{e.preventDefault();const n=$('#tgn').value.trim(),p=$('#tgp').value.trim();if(n.length<2||p.replace(/\D/g,'').length<10){toast(T('Аты мен телефонды толық жазыңыз','Заполните имя и телефон полностью'));return}
+ addMsg($('#tgc'),`🔔 <b>${T('Жаңа өтінім','Новая заявка')}</b>\n👤 ${esc(n)}\n📞 ${esc(p)}\n🌐 ${T('Сайттан · Басты бет','С сайта · Главная')}`);
+ setTimeout(()=>addMsg($('#tgc'),`📞 ${T('Қоңырау шалу','Позвонить')}: <u>${esc(p)}</u>`),700);$('#tgf').reset()});
+
+/* ---------- reminder ---------- */
+function startRemind(){const b=$('#rmc');b.querySelectorAll('.msg').forEach(m=>m.remove());$('#rma').querySelectorAll('[data-a="1"],[data-a="2"]').forEach(x=>x.disabled=false);
+ addMsg(b,T('Сәлеметсіз бе, Айгерім! 💅\nЕртең, 14:30-да сізді күтеміз:\nМаникюр + гель-лак · шебер Дана\n\nРастау үшін — 1\nБас тарту үшін — 2','Здравствуйте, Айгерим! 💅\nЖдём вас завтра в 14:30:\nМаникюр + гель-лак · мастер Дана\n\nПодтвердить — 1\nОтменить — 2'),'wa')}
+$('#rma').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,box=$('#rmc');
+ if(a==='0'){startRemind();return}
+ addMsg(box,a,'out');$('#rma').querySelectorAll('[data-a="1"],[data-a="2"]').forEach(x=>x.disabled=true);
+ setTimeout(()=>addMsg(box,a==='1'?T('Рақмет! Жазылуыңыз расталды ✅ Ертең кездескенше!','Спасибо! Запись подтверждена ✅ До встречи завтра!'):T('Түсінікті, жазылу болдырылмады. 14:30 сайтта қайта бос. Басқа уақытқа жазылу: nazik.kz/book','Понятно, запись отменена. 14:30 снова свободно на сайте. Записаться на другое время: nazik.kz/book'),'wa'),700)});
+
+/* ---------- stats ---------- */
+const SRC=[['Instagram',612],['2GIS',344],['Google',231],[T('Тікелей','Напрямую'),98]],DV=[142,188,171,203,236,298,247];
+let statsShown=false;
+function renderStats(){const dn=L==='ru'?['Пн','Вт','Ср','Чт','Пт','Сб','Вс']:['Дс','Сс','Ср','Бс','Жм','Сн','Жс'];
+ const src=[['Instagram',612],['2GIS',344],['Google',231],[T('Тікелей','Напрямую'),98]];const mx=Math.max(...src.map(s=>s[1]));
+ $('#src').innerHTML=src.map(s=>`<div class="bar"><span>${s[0]}</span><span class="tr"><i data-w="${Math.round(s[1]/mx*100)}"></i></span><b>${s[1]}</b></div>`).join('');
+ $('#spk').innerHTML=DV.map(v=>`<i data-h="${Math.round(v/300*100)}"></i>`).join('');$('#dys').innerHTML=dn.map(d=>`<span>${d}</span>`).join('');
+ if(statsShown)growStats(true)}
+function growStats(inst){statsShown=true;const go=()=>{$$('#src i').forEach(i=>i.style.width=i.dataset.w+'%');$$('#spk i').forEach(i=>i.style.height=i.dataset.h+'%')};inst?go():requestAnimationFrame(()=>requestAnimationFrame(go));
+ const tot=1285,lead=71;count($('#k1'),tot,'');count($('#k2'),lead,'');count($('#k3'),lead/tot*100,'%',1)}
+function count(el,to,suf,dec=0){const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100),v=to*(1-Math.pow(1-k,3));el.textContent=v.toFixed(dec).replace('.',',')+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){growStats();io.disconnect()}}),{threshold:.3});io.observe($('#stats'))}else growStats();
+
+/* ---------- reviews ---------- */
+let rate=5;const R0=[{n:'Ерлан',r:5,t:['Кофе керемет, бариста сыпайы. Тапсырыс 10 минутта дайын болды.','Кофе отличный, бариста вежливые. Заказ был готов за 10 минут.'],ok:1},{n:'Мадина',r:4,t:['Чизкейк өте дәмді, бірақ таңертең кезек болады.','Чизкейк очень вкусный, но утром бывает очередь.'],ok:1}];
+const revs=store.get('revs',[]);
+function renderRevs(){$('#rvs').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" class="${i<=rate?'on':''}" data-r="${i}" aria-label="${i}">★</button>`).join('');
+ const all=[...revs.slice().reverse(),...R0];
+ $('#rvl').innerHTML=all.map((v,i)=>`<div class="rev ${v.ok?'':'pend'}"><div class="top"><b>${esc(v.n)}</b><span class="g">${'★'.repeat(v.r)}${'☆'.repeat(5-v.r)}</span></div><p>${esc(Array.isArray(v.t)?v.t[L==='ru'?1:0]:v.t)}</p>${v.u?`<div class="row" style="margin-top:8px;justify-content:space-between"><span class="badge ${v.ok?'ok':''}">${v.ok?T('Жарияланды','Опубликован'):T('Модерацияда','На модерации')}</span>${v.ok?'':`<button class="btn o s" type="button" data-ap="${revs.indexOf(v)}">${T('Иесі ретінде мақұлдау','Одобрить как владелец')}</button>`}</div>`:''}</div>`).join('')}
+$('#rvs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){rate=+b.dataset.r;renderRevs()}});
+$('#rvl').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(b){revs[+b.dataset.ap].ok=1;store.set('revs',revs);renderRevs();toast(T('Пікір сайтқа шықты ✅','Отзыв опубликован ✅'))}});
+$('#rvf').addEventListener('submit',e=>{e.preventDefault();const n=$('#rvn').value.trim(),t=$('#rvt').value.trim();if(!n||!t)return;revs.push({n,r:rate,t,ok:0,u:1});if(revs.length>5)revs.shift();store.set('revs',revs);$('#rvf').reset();rate=5;renderRevs()});
+
+/* ---------- 3 langs ---------- */
+const LM={kk:['Таңыңыз бір кесе кофеден басталсын','Алдын ала тапсырыс беріңіз — келгенде дайын тұрады.'],ru:['Пусть утро начинается с чашки кофе','Сделайте предзаказ — к вашему приходу всё будет готово.'],en:['Start your morning with a cup of coffee','Order ahead — it will be ready when you arrive.']};
+$('#lseg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;$$('#lseg button').forEach(x=>x.classList.toggle('on',x===b));$('#lh').textContent=LM[b.dataset.v][0];$('#lp').textContent=LM[b.dataset.v][1]});
+
+/* ---------- PWA ---------- */
+let dp=null;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+addEventListener('appinstalled',()=>{$('#nwapp').classList.add('new');$('#instn').textContent=T('✓ Орнатылды! Басты экраныңызды қараңыз.','✓ Установлено! Посмотрите на главный экран.')});
+$('#inst').onclick=async()=>{$('#nwapp').classList.remove('new');void $('#nwapp').offsetWidth;$('#nwapp').classList.add('new');
+ if(standalone){$('#instn').textContent=T('Бұл бет қазір қосымша ретінде ашық тұр 👍','Эта страница уже открыта как приложение 👍');return}
+ if(dp){dp.prompt();const r=await dp.userChoice;dp=null;if(r.outcome!=='accepted')$('#instn').textContent=T('Жарайды, кейін орнатуға болады.','Хорошо, можно установить позже.');return}
+ $('#instn').textContent=ios?T('iPhone-да: төмендегі «Бөлісу» ⬆️ батырмасын басып, «На экран Домой» таңдаңыз.','На iPhone: нажмите «Поделиться» ⬆️ внизу и выберите «На экран Домой».'):T('Браузер мәзірін (⋮) ашып, «Басты экранға қосу» таңдаңыз.','Откройте меню браузера (⋮) и выберите «Добавить на главный экран».')};
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('features-sw.js').catch(()=>{}));
+
+function renderAll(){renderCart();renderCodes();renderStamps();renderShop();renderStats();renderRevs();if(!$('#rmc .msg'))startRemind();
+ const pm=$('#pm');if(code){pm.textContent=T('✓ Код қабылданды: −','✓ Код принят: −')+CODES[code].p+'%'}}
+applyLang();
+})();
+</script>
+</body>
+</html>
