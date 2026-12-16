@@ -21,6 +21,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .login h1{margin:0;font-size:24px;letter-spacing:-.03em}
 input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;width:100%}
 .err{color:var(--bad);font-size:14px;min-height:1.2em}
+.forgot{justify-self:start;background:none;border:0;padding:4px 0;color:var(--mut,#9cb0d6);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+.forgot:disabled{opacity:.5;cursor:default}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
 .stat{background:var(--s);border:1px solid var(--line);border-radius:18px;padding:16px}
 .stat b{display:block;font-size:26px;letter-spacing:-.03em}.stat small{color:var(--mut)}
@@ -72,7 +74,16 @@ input,select,textarea{background:var(--bg);border:1px solid var(--line);border-r
   function login(msg = "") {
     app.innerHTML = `<form class="login" id="lf"><div class="logo">new<span>wave</span> · админ</div><h1>Кіру</h1>
       <input type="password" id="pw" placeholder="Құпия сөз" autocomplete="current-password" required>
-      <button class="btn">Кіру</button><div class="err">${esc(msg)}</div></form>`;
+      <button class="btn">Кіру</button><div class="err">${esc(msg)}</div>
+      <button type="button" class="forgot" id="forgot">Құпия сөзді ұмыттым</button></form>`;
+    document.getElementById("forgot").onclick = async (e) => {
+      const b = e.target; b.disabled = true;
+      const r = await fetch("/api/admin?r=magic", { method: "POST" }).then((x) => x.json()).catch(() => ({ ok: false }));
+      const err = document.querySelector("#lf .err");
+      err.textContent = r.ok ? "✅ Telegram-ыңызға кіру сілтемесі жіберілді (10 минут жарамды)." : r.error === "too_many" ? "Тым көп сұрау — бір сағаттан кейін көріңіз." : r.error === "no_tg" ? "Telegram бот баптанбаған (TG_BOT_TOKEN, TG_CHAT_ID)." : "Жіберілмеді, кейінірек көріңіз.";
+      err.style.color = r.ok ? "#36f1dc" : "";
+      if (!r.ok) b.disabled = false;
+    };
     document.getElementById("lf").onsubmit = async (e) => {
       e.preventDefault();
       pass = document.getElementById("pw").value;
@@ -152,7 +163,17 @@ input,select,textarea{background:var(--bg);border:1px solid var(--line);border-r
     else alert("Сақталмады: " + (d.msg || d.error));
   }
 
-  pass ? load() : login();
+  // Telegram-дағы кіру сілтемесі: /admin#k=... → 7 күндік сессия
+  function boot() {
+    const mk = (location.hash.match(/^#k=([a-z0-9]{20,40})$/) || [])[1];
+    if (!mk) return pass ? load() : login();
+    history.replaceState(null, "", location.pathname);
+    fetch("/api/admin?r=exchange", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ k: mk }) })
+      .then((x) => x.json()).catch(() => ({ ok: false }))
+      .then((r) => { if (r.ok) { pass = r.token; load(); } else login(r.error === "expired" ? "Сілтеменің мерзімі өтіп кеткен немесе қолданылған. Жаңасын сұраңыз." : "Кіру мүмкін болмады."); });
+  }
+  addEventListener("hashchange", () => { if (/^#k=/.test(location.hash)) boot(); });
+  boot();
 })();
 </script>
 <script src="js/emoji.js?v=202612121900" defer></script>
