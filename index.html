@@ -155,6 +155,104 @@ form .btn{grid-column:1/-1;width:100%}
 .tg svg{width:22px;height:22px}
 footer{padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:14px;text-align:center;text-shadow:0 1px 8px rgba(1,6,20,.8)}
 
+/* ---------- қосылған бөлімдер ---------- */
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.card{padding:24px;display:flex;flex-direction:column;gap:8px}
+.card i{font-style:normal;font-size:30px}
+.card b{font:800 20px/1.2 var(--h);letter-spacing:-.02em}
+.card p{margin:0;color:var(--mut);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1)}
+.try,.pick,.bag,.bk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);font-weight:600;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed="true"]{background:#fff;color:#03121f;border-color:#fff}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.sw button[aria-pressed="true"]{border-color:#fff}
+.mph{justify-self:center;width:min(290px,100%);aspect-ratio:9/18.5;border-radius:38px;padding:10px;background:#050a16;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.mscr{height:100%;border-radius:30px;overflow:hidden;background:#fff;color:#111;display:flex;flex-direction:column;font-size:13px;transition:background .3s}
+.mscr .mn{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 10px;font:800 15px/1 var(--h)}
+.mscr .mn i{width:18px;height:2px;background:currentColor;box-shadow:0 5px 0 currentColor;display:block}
+.mscr .mh{margin:0 12px;border-radius:20px;padding:22px 16px;color:#fff;min-height:42%;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;position:relative;overflow:hidden}
+.mscr .mh::after{content:attr(data-e);position:absolute;right:10px;top:6px;font-size:64px;opacity:.9}
+.mscr .mh b{font:900 24px/1.05 var(--h);letter-spacing:-.03em;word-break:break-word;position:relative;z-index:1}
+.mscr .mh small{opacity:.9;position:relative;z-index:1}
+.mscr .ml{padding:12px;display:grid;gap:8px}
+.mscr .ml div{display:flex;justify-content:space-between;padding:10px 12px;border-radius:12px;background:#f2f4f8;font-weight:600}
+.mscr .mb{margin:auto 12px 14px;border-radius:14px;padding:13px;text-align:center;color:#fff;font-weight:800}
+.checks{display:grid;gap:10px;margin-top:8px}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);cursor:pointer;font-size:15.5px;line-height:1.4;min-height:44px}
+.checks input{width:22px;height:22px;flex:none;accent-color:#36f1dc;margin:0}
+.checks label:has(input:checked){border-color:rgba(54,241,220,.6);background:rgba(54,241,220,.08)}
+.rec{text-align:center;padding:28px 20px;border-radius:26px;background:linear-gradient(140deg,rgba(54,241,220,.16),rgba(47,91,255,.22));border:1px solid rgba(255,255,255,.16);display:grid;gap:8px;justify-items:center}
+.rec small{color:var(--mut)}
+.rec b{font:900 clamp(34px,5vw,52px)/1 var(--h);letter-spacing:-.04em}
+.rec .btn{margin-top:10px}
+.pts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.pts li{color:var(--mut);font-size:15px;padding-left:16px;border-left:2px solid var(--c1)}
+.pts b{display:block;color:var(--ink);font-size:16px}
+.baw{justify-self:center;width:min(300px,100%)}
+.bap{position:relative;aspect-ratio:300/650;border-radius:34px;overflow:hidden;border:1px solid rgba(255,255,255,.2);background:#0b1220;user-select:none;-webkit-user-select:none}
+.bap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.bap .dm{position:absolute;inset:0;background:#f5f5f7;color:#111;padding:18px 14px;display:flex;flex-direction:column;gap:8px;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.dm .dmh{font-weight:800;font-size:15px;padding-bottom:10px;border-bottom:1px solid #ddd;margin-bottom:6px}
+.dm .in{margin:0;background:#e5e5ea;border-radius:16px;padding:8px 12px;font-size:13.5px;align-self:flex-start;max-width:85%}
+.dm small{margin-top:auto;color:#c33;font-weight:700;font-size:12.5px}
+.bal{position:absolute;top:0;bottom:0;left:var(--x);width:3px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.bal::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:#03121f;display:grid;place-items:center;font-weight:800}
+.tagb{position:absolute;bottom:12px;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(3,12,30,.75);color:#fff;pointer-events:none}
+.tagb.l{left:12px}.tagb.r{right:12px}
+.bap input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.demos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:26px}
+.dmo{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;text-decoration:none;transition:transform .25s,border-color .25s}
+.dmo:hover{transform:translateY(-4px);border-color:rgba(54,241,220,.55)}
+.dmo .ph{aspect-ratio:4/3;overflow:hidden;background:#0a1a33}
+.dmo .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.dmo:hover .ph img{transform:scale(1.05)}
+.dmo .mt{padding:14px 16px 16px;display:grid;gap:3px}
+.dmo b{font:800 17px/1.2 var(--h)}
+.dmo small{color:var(--mut);font-size:13.5px}
+.dmo .tr{font-size:12px;font-weight:700;color:var(--c1);margin-top:4px}
+.live{display:flex;align-items:center;gap:12px;margin:22px 0 14px;padding:16px 20px;border-radius:20px;text-decoration:none;font-weight:700}
+.live b{margin-left:auto;font-size:22px;color:var(--c1)}
+.live .dot{width:10px;height:10px;border-radius:50%;background:#4cc488;flex:none;animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #4cc48880}70%{box-shadow:0 0 0 9px #4cc48800}100%{box-shadow:0 0 0 0 #4cc48800}}
+.adds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ad{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:22px;text-decoration:none;transition:border-color .2s}
+a.ad:hover{border-color:rgba(54,241,220,.55)}
+.ad span{font-weight:700;font-size:16px;line-height:1.3}
+.ad small{display:block;color:var(--mut);font-weight:400;font-size:14px;margin-top:4px}
+.ad b{align-self:flex-start;font-size:15px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1)}
+.bko{display:grid;gap:8px}
+.bko label{display:grid;grid-template-columns:22px 28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);cursor:pointer;min-height:44px}
+.bko label:has(input:checked){border-color:rgba(54,241,220,.6);background:rgba(54,241,220,.08)}
+.bko input{width:20px;height:20px;accent-color:#36f1dc;margin:0}
+.bko i{font-style:normal;font-size:20px}
+.bko span b{display:block;font-size:15px}.bko span small{color:var(--mut);font-size:13px}
+.bko em{font-style:normal;font-weight:700;font-size:14px;white-space:nowrap}
+.bks{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+.bks small{display:block;color:var(--mut);font-size:13px}.bks b{font:800 26px/1.1 var(--h)}
+.packs.fs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.proc{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:p}
+.proc li{padding:20px;border-radius:22px;display:flex;flex-direction:column;gap:6px}
+.proc li::before{counter-increment:p;content:"0" counter(p);font:900 28px/1 var(--h);background:var(--wave);-webkit-background-clip:text;background-clip:text;color:transparent}
+.proc b{font:800 17px/1.2 var(--h)}.proc span{color:var(--mut);font-size:14.5px}
+.faq{display:grid;gap:10px;margin-top:20px}
+.faq details{border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 50px 16px 18px;font-weight:700;font-size:16.5px;position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--c1);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq p{margin:0;padding:0 18px 18px;color:var(--mut)}
+.ig{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
+.iga img{width:clamp(110px,16vw,180px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;padding:4px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.igs{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;color:var(--mut)}
+.igs b{color:var(--ink);font-size:18px}
+@media (max-width:1100px){.proc{grid-template-columns:repeat(3,minmax(0,1fr))}.adds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.cards3,.packs.fs{grid-template-columns:1fr}.try,.pick,.bag,.bk{grid-template-columns:1fr}.proc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.adds,.proc{grid-template-columns:1fr}.ig{grid-template-columns:1fr;justify-items:center;text-align:center}.ig .ctas{justify-content:center!important}.igs{justify-content:center}.bko label{grid-template-columns:22px 24px minmax(0,1fr)}.bko em{grid-column:3}}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -248,6 +346,58 @@ footer{padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--m
   </div>
  </section>
 
+ <section class="s" id="why">
+  <div class="wrap">
+   <div class="rv"><p class="lbl">Неге newwave</p><h2>Сен <span class="gr">бизнес</span> жүргіз. Сайт сатсын.</h2></div>
+   <div class="cards3">
+    <div class="glass card rv"><i>✍️</i><b>Сырты әдемі, іші таза</b><p>Әр сайт қолмен жазылады: шаблонсыз, жылдам ашылады, телефонда дұрыс көрінеді.</p><div class="tags"><span>Figma-да макет</span><span>HTML · CSS · JS</span></div></div>
+    <div class="glass card rv"><i>💳</i><b>Өтінім Telegram-ға, төлем картамен</b><p>Клиент Kaspi, Visa не Mastercard-пен төлейді. Өтінім бірден телефоныңызға келеді — сайт түнде де сатады.</p><div class="tags"><span>Kaspi</span><span>Visa</span><span>Mastercard</span></div></div>
+    <div class="glass card rv"><i>🚀</i><b>Бір қолда — дизайн, код, іске қосу</b><p>Визиткадан онлайн-дүкенге дейін. Өтінім қалдырыңыз — бір сағат ішінде жауап беремін.</p><div class="tags"><span>1 күннен</span><span>KZ + RU</span></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="s" id="try">
+  <div class="wrap">
+   <div class="glass pad try rv">
+    <div>
+     <p class="lbl">Тегін сынап көріңіз</p>
+     <h2>Сайтыңызды <span class="gr">5 секундта</span> көріңіз</h2>
+     <p class="lead">Бизнесіңіздің атын жазып, саласын таңдаңыз — сайтыңыздың үлгісі дәл қазір құрастырылады.</p>
+     <label class="f" style="margin-top:20px"><span>Бизнесіңіздің аты</span><input id="tName" maxlength="22" autocomplete="off" placeholder="Мысалы, Aru Beauty"></label>
+     <div class="f" style="margin-top:14px"><span>Саласы</span><div class="chips" id="tNiche"></div></div>
+     <div class="f" style="margin-top:14px"><span>Түсі</span><div class="sw" id="tColor"></div></div>
+     <a class="btn p" id="tGo" href="https://t.me/munsyzbayy19" target="_blank" rel="noopener" style="margin-top:22px">Маған осындай сайт керек →</a>
+    </div>
+    <div class="mph" aria-live="polite"><div class="mscr" id="tScr"></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="s" id="picker">
+  <div class="wrap">
+   <div class="glass pad pick rv">
+    <div>
+     <p class="lbl">Пакет таңдағыш</p>
+     <h2>Сайттан не күтесіз?</h2>
+     <div class="checks" id="checks">
+      <label><input type="checkbox" data-t="0" checked><span>Тек байланыс, прайс және WhatsApp / Telegram батырмасы</span></label>
+      <label><input type="checkbox" data-t="1"><span>Бірнеше бет, өтінім формасы, екі тіл</span></label>
+      <label><input type="checkbox" data-t="2"><span>Жеке дизайн, калькулятор немесе портфолио</span></label>
+      <label><input type="checkbox" data-t="3"><span>Себет, онлайн төлем немесе онлайн жазылу</span></label>
+      <label><input type="checkbox" data-t="4"><span>Ешкімде жоқ креатив, брендтік интерактив</span></label>
+     </div>
+    </div>
+    <div class="rec" aria-live="polite">
+     <small>Сізге лайық пакет</small>
+     <b id="recP">50 000 ₸</b>
+     <span id="recN">Start · 1 күн</span>
+     <a class="btn w" href="#form" id="recGo" data-pkg="Start">Осы пакетке өтінім</a>
+    </div>
+   </div>
+  </div>
+ </section>
+
  <section class="s" id="prices">
   <div class="wrap">
    <div class="rv">
@@ -309,16 +459,112 @@ footer{padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--m
   </div>
  </section>
 
- <section class="s" id="more">
+ <section class="s" id="ba">
   <div class="wrap">
-   <div class="rv">
-    <p class="lbl">Тағы не жасаймыз</p>
-    <h2>Сайттан да <span class="gr">көбірек</span></h2>
+   <div class="glass pad bag rv">
+    <div>
+     <p class="lbl">Бұрын және кейін</p>
+     <h2>Сызықты <span class="gr">жылжытып</span> көріңіз</h2>
+     <p class="lead">Сайт жоқта клиент директке жазып, жауап күтеді. Сайт болғанда бағаны, мекенжайды көріп, бірден жазылады — түнде де.</p>
+     <ul class="pts"><li><b>Бағасы бірден көрінеді</b>«Қанша тұрады?» деген сұраққа күн бойы жауап бермейсіз</li><li><b>Түнде де жазылады</b>Сіз ұйықтап жатқанда да өтінім Telegram-ға келеді</li><li><b>Сенім артады</b>Жеке сайты бар бизнес Instagram парақшасынан салмақты көрінеді</li></ul>
+    </div>
+    <div class="baw">
+     <div class="bap" id="bap" style="--x:50%">
+      <img src="img/works/batyr-m.jpg" alt="Batyr Barber сайты телефонда" width="300" height="650" loading="lazy">
+      <div class="dm"><div class="dmh">💬 Директ</div>
+       <p class="in">Сәлем, стрижка қанша тұрады?</p><p class="in">Ертең 18:00 бос па?</p><p class="in">Мекенжайыңыз қайда?</p><p class="in">???</p><small>Жауап: 4 сағаттан кейін…</small></div>
+      <span class="bal">⇆</span>
+      <span class="tagb l">Бұрын</span><span class="tagb r">Сайтпен</span>
+      <input type="range" id="bar" min="0" max="100" value="50" aria-label="Бұрын / кейін">
+     </div>
+    </div>
    </div>
-   <div class="works">
-    <a class="wk glass rv" href="/designs/app"><span class="meta"><b>📱 Fullstack қосымша</b><small>Клиент қосымшасы + админка + сервер + дерекқор. Тірі демода тапсырыс беріп, өзіңіз қабылдаңыз. 800 000 ₸-дан.</small><span class="go">Тірі демоны ашу →</span></span></a>
-    <a class="wk glass rv" href="/designs/features"><span class="meta"><b>⚡ Сайтқа қосылатын мүмкіндіктер</b><small>Себет, Kaspi QR, нақты онлайн бронь, промокод, бонус карта, админка — бәрін басып сынап көріңіз.</small><span class="go">Сынап көру →</span></span></a>
-    <a class="wk glass rv" href="/site#demos"><span class="meta"><b>🎨 Дизайн үлгілері</b><small>Кофехана, салон, фитнес, дүкен, құрылыс — әр бизнеске арналған дайын дизайндар және толық прайс.</small><span class="go">Үлгілерді көру →</span></span></a>
+  </div>
+ </section>
+
+ <section class="s" id="demos">
+  <div class="wrap">
+   <div class="rv"><p class="lbl">Дизайн үлгілері</p><h2>Әр бизнеске <span class="gr">дайын</span> дизайн</h2><p class="lead" style="text-shadow:0 2px 14px rgba(1,6,20,.8)">Басып, тірі сайт сияқты ашып көріңіз.</p></div>
+   <div class="demos" id="demosG"></div>
+  </div>
+ </section>
+
+ <section class="s" id="addons">
+  <div class="wrap">
+   <div class="rv"><p class="lbl">Қосымша қызметтер</p><h2>Кез келген пакетке <span class="gr">қосуға</span> болады</h2></div>
+   <a class="glass live rv" href="/designs/features"><span class="dot"></span><span>Барлығын тірі сынап көру: себет, Kaspi QR, бронь, админка…</span><b>→</b></a>
+   <div class="adds" id="addsG"></div>
+  </div>
+ </section>
+
+ <section class="s" id="backend">
+  <div class="wrap">
+   <div class="glass pad bk rv">
+    <div>
+     <p class="lbl">Backend · сайттың миы</p>
+     <h2>Сайтқа <span class="gr">backend</span> қосамыз</h2>
+     <p class="lead">Тапсырыстар базада сақталады, төлем өзі тексеріледі, ал сіз бәрін телефоннан бір панельмен басқарасыз.</p>
+    </div>
+    <div>
+     <div class="bko" id="bkG"></div>
+     <div class="bks"><span><small id="bkN"></small><b id="bkT"></b></span><a class="btn p" href="#form" id="bkGo">Осы backend-ті сұрау →</a></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="s" id="fullstack">
+  <div class="wrap">
+   <div class="rv"><p class="lbl">Жаңа · Fullstack</p><h2>Сайт емес — толық <span class="gr">қосымша</span></h2><p class="lead" style="text-shadow:0 2px 14px rgba(1,6,20,.8)">Клиенттеріңіз тіркеледі, тапсырыс береді, бонус жинайды — ал сіз бәрін телефондағы админкадан басқарасыз.</p></div>
+   <a class="glass live rv" href="/designs/app"><span class="dot"></span><span>Тірі демо: клиент қосымшасы + админка, нақты сервермен — тапсырыс беріп, өзіңіз қабылдаңыз</span><b>→</b></a>
+   <div class="packs fs">
+    <article class="pk glass rv"><h3>Start App</h3><p class="pr">800 000 ₸</p><span class="tm">⏱ 2–3 апта</span><ul><li>Телефонда иконкасы бар қосымша (PWA)</li><li>Клиенттің телефонмен тіркелуі</li><li>Мәзір / каталог + себет</li><li>Тапсырыстар дерекқорда</li><li>Админка: тапсырыс, баға, стоп-лист</li><li>Telegram-ға хабарлама</li></ul><a class="btn g" href="#form" data-pkg="Start App">Тапсырыс беру</a></article>
+    <article class="pk glass hot rv"><span class="badge">Ұсынамыз</span><h3>Business App</h3><p class="pr">1 200 000 ₸</p><span class="tm">⏱ 3–5 апта</span><ul><li>Start App-тағының бәрі</li><li>Kaspi / карта төлемі қосымша ішінде</li><li>Бонус, кэшбэк, промокод</li><li>Push-хабарлама: статус, акция</li><li>Есеп: түсім, орташа чек, хиттер</li><li>Рөлдер: иесі, кассир, менеджер</li></ul><a class="btn" href="#form" data-pkg="Business App">Тапсырыс беру</a></article>
+    <article class="pk glass rv"><h3>Pro App</h3><p class="pr">2 000 000 ₸-дан</p><span class="tm">⏱ 1,5–2 ай</span><ul><li>Business App-тағының бәрі</li><li>Жеткізу + курьерді бақылау</li><li>Бірнеше филиал бір админкада</li><li>1С, iiko, Kaspi дүкен интеграциясы</li><li>Google Play-ге шығару</li><li>CRM және клиенттерге хабарлама</li></ul><a class="btn g" href="#form" data-pkg="Pro App">Тапсырыс беру</a></article>
+   </div>
+   <p class="lead" style="margin-top:14px;text-shadow:0 2px 14px rgba(1,6,20,.8)">Сервер, дерекқор және қолдау — 30–60 000 ₸/ай.</p>
+  </div>
+ </section>
+
+ <section class="s" id="process">
+  <div class="wrap">
+   <div class="rv"><p class="lbl">Қалай жұмыс істеймін</p><h2>Өтінімнен <span class="gr">сайтқа</span> дейін</h2></div>
+   <ol class="proc">
+    <li class="glass rv"><b>Танысу</b><span>Бизнесіңіз бен мақсатыңызды сұраймын, пакет таңдаймыз</span></li>
+    <li class="glass rv"><b>Алдын ала төлем</b><span>50% төлем, қалғаны тапсырғанда</span></li>
+    <li class="glass rv"><b>Дизайн</b><span>150К-дан бастап Figma-да макет көрсетемін</span></li>
+    <li class="glass rv"><b>Код</b><span>Сайтты жасап, телефонда тексеремін</span></li>
+    <li class="glass rv"><b>Іске қосу</b><span>Доменге қосып, қалай өзгертуді үйретемін</span></li>
+   </ol>
+  </div>
+ </section>
+
+ <section class="s" id="faq">
+  <div class="wrap">
+   <div class="glass pad rv">
+    <p class="lbl">Сұрақтар</p><h2>Жиі <span class="gr">сұралатындар</span></h2>
+    <div class="faq">
+     <details><summary>Мәтін мен суретті кім дайындайды?</summary><p>Негізгі мәтін мен фотоны сіз бересіз. Жоқ болса, мәтінді өзім жазып беремін, ал фото үшін тегін фотобанктерді қолданамыз немесе фотограф ұсынамын.</p></details>
+     <details><summary>Сайтты кейін өзім өзгерте аламын ба?</summary><p>200К-дан бастап админка бар — мәтін мен тауарды өзіңіз өзгертесіз. Төменгі пакеттерде маған жазасыз немесе ай сайынғы қолдауды аласыз.</p></details>
+     <details><summary>Неше рет түзету енгізуге болады?</summary><p>Әр пакетте 2 тегін түзету раунды бар. Одан кейінгі үлкен өзгерістер бөлек бағаланады.</p></details>
+     <details><summary>Хостинг ақылы ма?</summary><p>50–150К сайттар тегін хостингте тұра алады. Тек .kz домені жылына шамамен 5–10 000 ₸.</p></details>
+     <details><summary>Төлемді қалай қабылдайсыз?</summary><p>Kaspi аударымы немесе Visa / Mastercard картасы. 50% алдын ала, 50% сайт дайын болғанда.</p></details>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="s" id="insta">
+  <div class="wrap">
+   <div class="glass pad ig rv">
+    <a class="iga" href="https://www.instagram.com/abzallovichh/" target="_blank" rel="noopener"><img src="img/ig-ava.jpg" alt="DASTAN" width="120" height="120" loading="lazy"></a>
+    <div>
+     <p class="lbl">Instagram</p>
+     <h2>Сайттың <span class="gr">иесі</span> — DASTAN</h2>
+     <p class="lead">Сайттарды мен жасаймын. Instagram-да жаңалықтар мен сторис — жазылыңыз, сұрағыңыз болса директке жазыңыз.</p>
+     <div class="igs"><span><b>3</b> жарияланым</span><span><b>103</b> жазылушы</span><span><b>109</b> жазылым</span></div>
+     <div class="ctas" style="justify-content:flex-start;margin-top:20px"><a class="btn p" href="https://www.instagram.com/abzallovichh/" target="_blank" rel="noopener">Instagram-ға жазылу ↗</a><a class="btn g" href="https://ig.me/m/abzallovichh" target="_blank" rel="noopener">Директке жазу</a></div>
+    </div>
    </div>
   </div>
  </section>
@@ -338,7 +584,7 @@ footer{padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--m
      <label class="f full"><span>Пакет</span>
       <select id="fPkg" name="pkg">
        <option value="">Әлі білмеймін — кеңес керек</option>
-       <option>Start</option><option>Business</option><option>Pro</option><option>Store</option><option>Lux</option>
+       <option>Start</option><option>Business</option><option>Pro</option><option>Store</option><option>Lux</option><option>Start App</option><option>Business App</option><option>Pro App</option>
       </select></label>
      <label class="f full"><span>Бизнесіңіз туралы</span><textarea id="fAbout" name="about" maxlength="800" placeholder="Немен айналысасыз, Instagram парақшаңыз, сайттан не күтесіз"></textarea></label>
      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -623,6 +869,44 @@ if('IntersectionObserver' in window&&!still){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
  $$('.rv').forEach(el=>io.observe(el));
 }else $$('.rv').forEach(el=>el.classList.add('in'));
+
+/* ═══════════ 6. Қосылған бөлімдер ═══════════ */
+const esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+// Сайтыңызды 5 секундта
+const NICHE=[['beauty','💅','Сұлулық салоны',[['Маникюр','6 000 ₸'],['Педикюр','8 000 ₸'],['Қас','4 000 ₸']],'Жазылу'],['food','🍔','Кафе',[['Бургер','2 500 ₸'],['Лаваш','1 900 ₸'],['Кофе','1 200 ₸']],'Тапсырыс беру'],['auto','🚗','Автосервис',[['Май ауыстыру','8 000 ₸'],['Диагностика','5 000 ₸'],['Жуу','3 000 ₸']],'Уақыт брондау'],['shop','👗','Дүкен',[['Көйлек','18 000 ₸'],['Худи','15 000 ₸'],['Кепка','6 000 ₸']],'Себетке'],['edu','📚','Оқу орталығы',[['Ағылшын','25 000 ₸/ай'],['Математика','20 000 ₸/ай'],['IELTS','35 000 ₸/ай']],'Сынақ сабақ']];
+const COL=['#2f5bff','#e4407b','#0fae8a','#f08a24','#111827'];
+let tn=0,tc=0;
+function rTry(){
+ const n=NICHE[tn],c=COL[tc],name=($('#tName').value.trim()||'Сіздің бизнес');
+ $('#tScr').innerHTML=`<div class="mn" style="color:${c}">${esc(name)}<i></i></div><div class="mh" data-e="${n[1]}" style="background:linear-gradient(140deg,${c},${c}bb)"><small>${n[2]}</small><b>${esc(name)}</b><small>Алматы · күн сайын 10:00–21:00</small></div><div class="ml">${n[3].map(x=>`<div><span>${x[0]}</span><span>${x[1]}</span></div>`).join('')}</div><div class="mb" style="background:${c}">${n[4]} →</div>`;
+ $('#tGo').href='https://t.me/munsyzbayy19?text='+encodeURIComponent(`Сәлеметсіз бе! «${name}» (${n[2]}) үшін сайт керек.`);
+}
+$('#tNiche').innerHTML=NICHE.map((n,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${n[1]} ${n[2]}</button>`).join('');
+$('#tColor').innerHTML=COL.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}" style="background:${c}" aria-label="Түс ${i+1}"></button>`).join('');
+$('#tNiche').onclick=e=>{const b=e.target.closest('button');if(!b)return;tn=+b.dataset.i;$$('#tNiche button').forEach(x=>x.setAttribute('aria-pressed',x===b));rTry()};
+$('#tColor').onclick=e=>{const b=e.target.closest('button');if(!b)return;tc=+b.dataset.i;$$('#tColor button').forEach(x=>x.setAttribute('aria-pressed',x===b));rTry()};
+$('#tName').oninput=rTry;rTry();
+// Пакет таңдағыш
+const PK=[['Start','50 000 ₸','1 күн'],['Business','100 000 ₸','3 күн'],['Pro','150 000 ₸','1 апта'],['Store','200 000 ₸','7–8 күн'],['Lux','500 000 ₸','8–9 күн']];
+function rPick(){const lv=$$('#checks input').filter(c=>c.checked).reduce((m,c)=>Math.max(m,+c.dataset.t),0),p=PK[lv];
+ $('#recP').textContent=p[1];$('#recN').textContent=p[0]+' · '+p[2];$('#recGo').dataset.pkg=p[0];$('#recGo').textContent=p[0]+' пакетіне өтінім'}
+$('#checks').onchange=rPick;rPick();
+// Бұрын / кейін
+$('#bar').oninput=e=>$('#bap').style.setProperty('--x',e.target.value+'%');
+// Дизайн үлгілері
+const DM=[['dala-coffee','dala-coffee','Dala Coffee кофеханасы','Мәзір · алдын ала тапсырыс','Business'],['nazik-beauty','nazik-beauty','Nazik Beauty салоны','Шеберлер · нақты онлайн жазылу','Store'],['tulpar-fit','tulpar-fit','Tulpar Fit клубы','Онлайн жазылу · жеңілдік дөңгелегі','Store'],['kiim-dukeni','kiim-dukeni','QALA Wear киім дүкені','Каталог · себет · жеткізу','Store'],['qaimaq','qaimaq','Qaimaq кондитерлік','Дүкен · себет · төлем','Store'],['shanyraq','shanyraq','Шаңырақ мейрамханасы','Мәзір · той · үстел брондау','Lux'],['lux-zhk','lux-zhk','Alatau Residence ТҮК','Пәтер таңдау · жоба · көру','Lux'],['sapar-tours','sapar-charyn','Sapar Tours турлары','Параллакс · тур сүзгісі · бронь','Lux'],['kok-burger','kok-burger','KÓK Burger','Мәзір · себет · акция таймері','Store'],['aq-tis','aq-smile','Aq Tis стоматологиясы','Баға калькуляторы · дәрігерлер','Pro'],['jol-auto','jol-car','Jol Auto автосервисі','Машинаны таңдау · уақыт брондау','Business'],['qurylys','qurylys','Berik Qurylys жөндеу','Калькулятор · жұмыстар · кепілдік','Pro'],['taza-ui','taza-ui','Taza Üi клининг','Қызметтер · бағалар · өтінім','Business'],['aru-nails','aru-nails','Aru Nails студиясы','Визитка · прайс · WhatsApp','Start']];
+$('#demosG').innerHTML=DM.map(d=>`<a class="dmo glass rv in" href="/designs/${d[0]}" target="_blank" rel="noopener"><span class="ph"><img src="designs/img/${d[1]}.jpg" alt="" loading="lazy" decoding="async"></span><span class="mt"><b>${d[2]}</b><small>${d[3]}</small><span class="tr">${d[4]} пакеті · ашу ↗</span></span></a>`).join('');
+// Қосымша қызметтер
+const AD=[['','Қосымша бет','пакет ішіндегі стильде','+15 000 ₸'],['langs','Екінші тіл','қазақша / орысша / ағылшынша','+15 000 ₸'],['tg','Telegram ботқа өтінім','форма → сіздің чатқа','+10–15 000 ₸'],['cart','Себет + WhatsApp-қа тапсырыс','тізім мен сома иесіне дайын келеді','+10–15 000 ₸'],['kaspi','Kaspi QR төлем','клиент бірден сайтта төлейді','+20–40 000 ₸'],['booking','Нақты онлайн бронь','алынған уақыт басқаларға «бос емес»','+20–30 000 ₸'],['admin','Админка','баға, фото, мәзірді өзіңіз өзгертесіз','+30–50 000 ₸'],['promo-c','Промокод және жеңілдік','қай жарнама сататыны көрінеді','+10–20 000 ₸'],['bonus','Бонус карта','«6-шы кофе тегін», кэшбэк','+15–25 000 ₸'],['remind','Жазылуды еске салу','бір күн бұрын WhatsApp-қа хабар','+15–20 000 ₸'],['reviews','Пікірлер (модерациямен)','клиенттер сайтта баға қояды','+15 000 ₸'],['stats','Статистика','клиент қайдан келеді: Instagram, 2GIS','+10 000 ₸'],['qr','QR мәзір','үстелдегі QR → мәзір телефонда','+10–15 000 ₸'],['pwa','Сайт → қосымша (PWA + push)','иконка, push-хабарлама, офлайн','+50–80 000 ₸'],['map','2GIS маршрут батырмасы','бір басумен жол салады','+5 000 ₸'],['','Жеңілдік дөңгелегі не таймер','сатылымды арттыруға','+5–10 000 ₸'],['','Домен .kz + хостинг','1 жылға, баптаумен','+15–20 000 ₸'],['','Ай сайынғы қолдау','мәтін, фото, баға жаңарту','10–15 000 ₸/ай']];
+$('#addsG').innerHTML=AD.map(a=>`<${a[0]?`a href="/designs/features#${a[0]}"`:'div'} class="ad glass"><span>${a[1]}<small>${a[2]}</small></span><b>${a[3]}</b></${a[0]?'a':'div'}>`).join('');
+// Backend
+const BK=[['admin','🗂️','Админ-панель','Тауар, баға, мәтінді өзіңіз өзгертесіз',30000],['db','🗄️','Дерекқор + API','Тапсырыс, клиент, тауар — бәрі сақталады',25000],['pay','💳','Онлайн төлем','Kaspi, Visa, Mastercard — тексеру автомат',20000],['bot','🤖','Telegram-бот','Клиенттеріңізге бот: тапсырыс, мәзір, хабар',15000],['cab','👤','Жеке кабинет','Тіркелу, тапсырыс тарихы, бонустар',35000],['crm','📊','CRM және есеп','Өтінім күйлері, түсім, клиенттер базасы',25000]];
+const money=n=>n.toLocaleString('ru-RU')+' ₸';
+$('#bkG').innerHTML=BK.map((b,i)=>`<label><input type="checkbox" value="${b[0]}" ${i<3?'checked':''}><i>${b[1]}</i><span><b>${b[2]}</b><small>${b[3]}</small></span><em>+${money(b[4])}</em></label>`).join('');
+function rBk(){const ch=BK.filter(b=>$(`#bkG input[value="${b[0]}"]`).checked);$('#bkT').textContent=ch.length?money(ch.reduce((s,b)=>s+b[4],0)):'—';$('#bkN').textContent=ch.length?`${ch.length} модуль таңдалды`:'Ештеңе таңдалмады';$('#bkGo').dataset.names=ch.map(b=>b[2]).join(', ')}
+$('#bkG').onchange=rBk;rBk();
+$('#bkGo').addEventListener('click',()=>{const n=$('#bkGo').dataset.names;if(n)$('#fAbout').value='Backend керек: '+n+'. '+$('#fAbout').value});
+$('#recGo').addEventListener('click',()=>{$('#fPkg').value=$('#recGo').dataset.pkg});
 
 /* ═══════════ 5. Өтінім ═══════════ */
 $$('[data-pkg]').forEach(a=>a.addEventListener('click',()=>{$('#fPkg').value=a.dataset.pkg;setTimeout(()=>$('#fName').focus({preventScroll:true}),600)}));
