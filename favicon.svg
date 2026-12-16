@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#12e0c8"/><stop offset="1" stop-color="#1a8cff"/></linearGradient></defs>
-  <g fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-dasharray="80 18">
-    <path d="M5 24c6 0 6-11 13.5-11s7 11 13.5 11 6-11 13.5-11 7 11 13.5 11"><animate attributeName="stroke-dashoffset" from="0" to="-98" dur="2.4s" repeatCount="indefinite"/></path>
-    <path d="M5 49c6 0 6-8 13.5-8s7 8 13.5 8 6-8 13.5-8 7 8 13.5 8" opacity=".6"><animate attributeName="stroke-dashoffset" from="-35" to="-133" dur="2.4s" repeatCount="indefinite"/></path>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36f1dc"/><stop offset=".5" stop-color="#2fb6ff"/><stop offset="1" stop-color="#2f5bff"/></linearGradient></defs>
+  <circle cx="24" cy="24" r="24" fill="#030c1e"/>
+  <circle cx="24" cy="24" r="19.5" fill="none" stroke="url(#g)" stroke-width="3"/>
+  <path d="M9 32.5 C14.5 32.5 16.5 22 24 18.3 C30.6 15 37 18.4 36.1 24 C35.2 28.6 29 29 28.1 25.4 C27.5 22.8 29.8 21.4 31.6 22.7" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="15.5" cy="33" r="2.2" fill="#36f1dc"/>
 </svg>
