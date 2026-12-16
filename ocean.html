@@ -973,7 +973,7 @@ void main(){
  col*=.82+.18*pow(16.*q.x*q.y*(1.-q.x)*(1.-q.y),.18); // виньетка
  gl_FragColor=vec4(col,1.);
 }`;
-let prog=null,U={},scale=mobile?.42:.6,baseScale=scale;
+let prog=null,U={},scale=mobile?Math.min(.8,.42*Math.max(1,Math.min(devicePixelRatio||1,2))):.6,baseScale=scale;
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o}
 if(gl){
  const FSx=mobile?FS.replace('#define ITER_M 12','#define ITER_M 9').replace('#define ITER_N 12','#define ITER_N 7').replace('i<=44;','i<=30;').replace('float(i)/44.','float(i)/30.'):FS;
