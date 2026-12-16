@@ -171,6 +171,9 @@ footer{padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--m
 .cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
 .card{padding:24px;display:flex;flex-direction:column;gap:8px}
 .card i{font-style:normal;font-size:30px}
+.icb{display:grid!important;place-items:center;width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,rgba(54,241,220,.14),rgba(47,91,255,.10));border:1px solid rgba(54,241,220,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 24px rgba(47,182,255,.12)}
+.ic{width:26px;height:26px;display:block}
+.ici{display:inline-block;width:18px;height:18px;vertical-align:-3px;margin-right:4px}
 .card b{font:800 20px/1.2 var(--h);letter-spacing:-.02em}
 .card p{margin:0;color:var(--mut);font-size:15.5px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
@@ -240,7 +243,7 @@ a.ad:hover{border-color:rgba(54,241,220,.55)}
 .bko label{display:grid;grid-template-columns:22px 28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);cursor:pointer;min-height:44px}
 .bko label:has(input:checked){border-color:rgba(54,241,220,.6);background:rgba(54,241,220,.08)}
 .bko input{width:20px;height:20px;accent-color:#36f1dc;margin:0}
-.bko i{font-style:normal;font-size:20px}
+.bko i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgba(54,241,220,.1)}.bko i .ic{width:18px;height:18px}
 .bko span b{display:block;font-size:15px}.bko span small{color:var(--mut);font-size:13px}
 .bko em{font-style:normal;font-weight:700;font-size:14px;white-space:nowrap}
 .bks{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
@@ -320,6 +323,18 @@ footer a{color:inherit}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#36f1dc"/><stop offset=".55" stop-color="#2fb6ff"/><stop offset="1" stop-color="#5b7bff"/></linearGradient>
+<symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="url(#ig)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M13.5 4l-3 16"/></g></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="url(#ig)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/><path d="M6.5 15h4"/></g></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><g fill="none" stroke="url(#ig)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9A2.2 2.2 0 0 0 5 15z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0"/><path d="M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></g></symbol>
+<symbol id="i-admin" viewBox="0 0 24 24"><g fill="none" stroke="url(#ig)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="9" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.8"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.8"/><rect x="3" y="15" width="7.5" height="6" rx="1.8"/></g></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="url(#ig)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="url(#ig)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3L2.5 10.5l7 2.5 2.5 7.5L21.5 3z"/><path d="M9.5 13L21.5 3"/></g></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="url(#ig)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-3.9 3.9-6.5 8-6.5s7.4 2.6 8 6.5"/></g></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="url(#ig)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/><path d="M16 7h4v4"/></g></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="url(#ig)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></g></symbol>
+</defs></svg>
 <canvas id="sea" aria-hidden="true"></canvas>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -386,9 +401,9 @@ footer a{color:inherit}
   <div class="wrap">
    <div class="rv"><p class="lbl">Неге newwave</p><h2 data-ru="Вы ведёте <span class='gr'>бизнес</span>. Сайт продаёт.">Сен <span class="gr">бизнес</span> жүргіз. Сайт сатсын.</h2></div>
    <div class="cards3">
-    <div class="glass card rv"><i>✍️</i><b>Сырты әдемі, іші таза</b><p>Әр сайт қолмен жазылады: шаблонсыз, жылдам ашылады, телефонда дұрыс көрінеді.</p><div class="tags"><span>Figma-да макет</span><span>HTML · CSS · JS</span></div></div>
-    <div class="glass card rv"><i>💳</i><b>Өтінім Telegram-ға, төлем картамен</b><p>Клиент Kaspi, Visa не Mastercard-пен төлейді. Өтінім бірден телефоныңызға келеді — сайт түнде де сатады.</p><div class="tags"><span>Kaspi</span><span>Visa</span><span>Mastercard</span></div></div>
-    <div class="glass card rv"><i>🚀</i><b>Бір қолда — дизайн, код, іске қосу</b><p>Визиткадан онлайн-дүкенге дейін. Өтінім қалдырыңыз — бір сағат ішінде жауап беремін.</p><div class="tags"><span>1 күннен</span><span>KZ + RU</span></div></div>
+    <div class="glass card rv"><i class="icb"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></i><b>Сырты әдемі, іші таза</b><p>Әр сайт қолмен жазылады: шаблонсыз, жылдам ашылады, телефонда дұрыс көрінеді.</p><div class="tags"><span>Figma-да макет</span><span>HTML · CSS · JS</span></div></div>
+    <div class="glass card rv"><i class="icb"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg></i><b>Өтінім Telegram-ға, төлем картамен</b><p>Клиент Kaspi, Visa не Mastercard-пен төлейді. Өтінім бірден телефоныңызға келеді — сайт түнде де сатады.</p><div class="tags"><span>Kaspi</span><span>Visa</span><span>Mastercard</span></div></div>
+    <div class="glass card rv"><i class="icb"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg></i><b>Бір қолда — дизайн, код, іске қосу</b><p>Визиткадан онлайн-дүкенге дейін. Өтінім қалдырыңыз — бір сағат ішінде жауап беремін.</p><div class="tags"><span>1 күннен</span><span>KZ + RU</span></div></div>
    </div>
   </div>
  </section>
@@ -539,7 +554,7 @@ footer a{color:inherit}
      <div class="cc"><small>Сайт + backend</small><b>+20–150 000 ₸</b><span class="tm">⏱ +2–7 күн</span><ul><li>Өтінім мен тапсырыс базада сақталады</li><li>Админка: баға мен тауарды өзгертесіз</li><li>Бір сайт, бір рөл — сіз</li></ul></div>
      <div class="cc hot"><small>Fullstack қосымша</small><b>800 000 ₸-дан</b><span class="tm">⏱ 1–3 апта</span><ul><li>3 бөлек қосымша: клиент, ас үй / админ, курьер</li><li>Тіркелу, бонус, төлем, push-хабарлама</li><li>Статус бәріне нақты уақытта жетеді</li><li>Баға, бонус, қауіпсіздік — серверде</li><li>Әр экран телефонда тестіленеді</li></ul></div>
     </div>
-    <p class="cmpn">💡 Қарапайым есеп: Business сайт — шамамен 3 күндік жұмыс, Business App — 1–2 апта толық командалық жұмыс. Баға жұмыс көлеміне сәйкес. Бюджет аз болса — сайт + backend-тен бастаңыз, кейін қосымшаға өсіреміз: бұрын жасалғаны жоғалмайды.</p>
+    <p class="cmpn"><svg class="ic ici" aria-hidden="true"><use href="#i-spark"/></svg> Қарапайым есеп: Business сайт — шамамен 3 күндік жұмыс, Business App — 1–2 апта толық командалық жұмыс. Баға жұмыс көлеміне сәйкес. Бюджет аз болса — сайт + backend-тен бастаңыз, кейін қосымшаға өсіреміз: бұрын жасалғаны жоғалмайды.</p>
    </div>
    <div class="packs fs">
     <article class="pk glass rv"><h3>Start App</h3><p class="pr">800 000 ₸</p><span class="tm">⏱ 1 апта</span><ul><li>Телефонда иконкасы бар қосымша (PWA)</li><li>Клиенттің телефонмен тіркелуі</li><li>Мәзір / каталог + себет</li><li>Тапсырыстар дерекқорда</li><li>Админка: тапсырыс, баға, стоп-лист</li><li>Telegram-ға хабарлама</li></ul><a class="btn g" href="#form" data-pkg="Start App">Тапсырыс беру</a></article>
@@ -707,7 +722,7 @@ const RU={
 'Тіркелу, бонус, төлем, push-хабарлама':'Регистрация, бонусы, оплата, push-уведомления',
 'Статус бәріне нақты уақытта жетеді':'Статус доходит до всех в реальном времени',
 'Баға, бонус, қауіпсіздік — серверде':'Цены, бонусы, безопасность — на сервере','Әр экран телефонда тестіленеді':'Каждый экран тестируется на телефоне',
-'💡 Қарапайым есеп: Business сайт — шамамен 3 күндік жұмыс, Business App — 1–2 апта толық командалық жұмыс. Баға жұмыс көлеміне сәйкес. Бюджет аз болса — сайт + backend-тен бастаңыз, кейін қосымшаға өсіреміз: бұрын жасалғаны жоғалмайды.':'💡 Простой расчёт: сайт Business — примерно 3 дня работы, Business App — 1–2 недели работы всей команды. Цена соответствует объёму работы. Если бюджет небольшой — начните с сайта + backend, потом вырастем до приложения: сделанное раньше не пропадёт.',
+'Қарапайым есеп: Business сайт — шамамен 3 күндік жұмыс, Business App — 1–2 апта толық командалық жұмыс. Баға жұмыс көлеміне сәйкес. Бюджет аз болса — сайт + backend-тен бастаңыз, кейін қосымшаға өсіреміз: бұрын жасалғаны жоғалмайды.':'Простой расчёт: сайт Business — примерно 3 дня работы, Business App — 1–2 недели работы всей команды. Цена соответствует объёму работы. Если бюджет небольшой — начните с сайта + backend, потом вырастем до приложения: сделанное раньше не пропадёт.',
 '⏱ 1 апта':'⏱ 1 неделя','Телефонда иконкасы бар қосымша (PWA)':'Приложение с иконкой на телефоне (PWA)',
 'Клиенттің телефонмен тіркелуі':'Регистрация клиента по телефону','Мәзір / каталог + себет':'Меню / каталог + корзина',
 'Тапсырыстар дерекқорда':'Заказы в базе данных','Админка: тапсырыс, баға, стоп-лист':'Админка: заказы, цены, стоп-лист',
@@ -1090,10 +1105,10 @@ const AD=[['','Қосымша бет','пакет ішіндегі стильд�
 const rAdds=()=>$('#addsG').innerHTML=AD.map(a=>`<${a[0]?`a href="/designs/features#${a[0]}"`:'div'} class="ad glass"><span>${t(a[1])}<small>${t(a[2])}</small></span><b>${t(a[3])}</b></${a[0]?'a':'div'}>`).join('');
 rAdds();onLang.push(rAdds);
 // Backend
-const BK=[['admin','🗂️','Админ-панель','Тауар, баға, мәтінді өзіңіз өзгертесіз',30000],['db','🗄️','Дерекқор + API','Тапсырыс, клиент, тауар — бәрі сақталады',25000],['pay','💳','Онлайн төлем','Kaspi, Visa, Mastercard — тексеру автомат',20000],['bot','🤖','Telegram-бот','Клиенттеріңізге бот: тапсырыс, мәзір, хабар',15000],['cab','👤','Жеке кабинет','Тіркелу, тапсырыс тарихы, бонустар',35000],['crm','📊','CRM және есеп','Өтінім күйлері, түсім, клиенттер базасы',25000]];
+const BK=[['admin','admin','Админ-панель','Тауар, баға, мәтінді өзіңіз өзгертесіз',30000],['db','db','Дерекқор + API','Тапсырыс, клиент, тауар — бәрі сақталады',25000],['pay','card','Онлайн төлем','Kaspi, Visa, Mastercard — тексеру автомат',20000],['bot','send','Telegram-бот','Клиенттеріңізге бот: тапсырыс, мәзір, хабар',15000],['cab','user','Жеке кабинет','Тіркелу, тапсырыс тарихы, бонустар',35000],['crm','chart','CRM және есеп','Өтінім күйлері, түсім, клиенттер базасы',25000]];
 const money=n=>n.toLocaleString('ru-RU')+' ₸';
 const bkOn=new Set(BK.slice(0,3).map(b=>b[0]));
-const rBkUI=()=>$('#bkG').innerHTML=BK.map(b=>`<label><input type="checkbox" value="${b[0]}" ${bkOn.has(b[0])?'checked':''}><i>${b[1]}</i><span><b>${t(b[2])}</b><small>${t(b[3])}</small></span><em>+${money(b[4])}</em></label>`).join('');
+const rBkUI=()=>$('#bkG').innerHTML=BK.map(b=>`<label><input type="checkbox" value="${b[0]}" ${bkOn.has(b[0])?'checked':''}><i><svg class="ic" aria-hidden="true"><use href="#i-${b[1]}"/></svg></i><span><b>${t(b[2])}</b><small>${t(b[3])}</small></span><em>+${money(b[4])}</em></label>`).join('');
 rBkUI();
 function rBk(){const ch=BK.filter(b=>$(`#bkG input[value="${b[0]}"]`).checked);bkOn.clear();ch.forEach(b=>bkOn.add(b[0]));$('#bkT').textContent=ch.length?money(ch.reduce((s,b)=>s+b[4],0)):'—';$('#bkN').textContent=ch.length?(L==='ru'?`Выбрано модулей: ${ch.length}`:`${ch.length} модуль таңдалды`):t('Ештеңе таңдалмады');$('#bkGo').dataset.names=ch.map(b=>t(b[2])).join(', ')}
 $('#bkG').onchange=rBk;rBk();onLang.push(()=>{rBkUI();rBk()});
