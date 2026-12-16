@@ -3,11 +3,11 @@
    қанша уақыт отырды, не қарады, неге басты. Атын/нөмірін тек өзі формаға жазса ғана білеміз.
    Хабар керек болмаса: TG_VISITS = "off" деп қойыңыз. */
 import { tg } from "./lead.js";
+import { kvPutJson, rid2, clean } from "./_store.js";
 
 const esc = (s) => String(s ?? "").replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c]).slice(0, 400);
 
 export async function onRequestPost({ request, env }) {
-  if (env.TG_VISITS === "off") return new Response(null, { status: 204 });
   let d;
   try {
     d = JSON.parse(await request.text()); // sendBeacon text/plain жібереді
@@ -33,6 +33,15 @@ export async function onRequestPost({ request, env }) {
     d.clicks?.length && `👆 Басқаны: ${esc(d.clicks.join(", "))}`,
   ].filter(Boolean);
 
-  await tg(env, lines.join("\n"));
+  // Қызыққан келушілер (бір нәрсе басқан немесе 30 секундтан көп отырған) /admin-ге 30 күн сақталады
+  if (env.LEADS && ((d.clicks || []).length || sec >= 30)) {
+    const rec = {
+      at: new Date().toISOString(), city: cf.city || "", country: cf.country || "", dev, lang: d.lang === "ru" ? "ru" : "kz",
+      source: clean(d.source, 200), sec, depth: Math.max(0, Math.min(100, +d.depth || 0)), seen: clean(d.seen, 300),
+      clicks: (d.clicks || []).slice(0, 12).map((x) => clean(x, 80)), visits: Math.max(1, Math.min(999, +d.visits || 1)), hot: !!hot,
+    };
+    await kvPutJson(env, "visit:" + rec.at + ":" + rid2(4), rec, { expirationTtl: 60 * 60 * 24 * 30 }).catch(() => {});
+  }
+  if (env.TG_VISITS !== "off") await tg(env, lines.join("\n"));
   return new Response(null, { status: 204 });
 }

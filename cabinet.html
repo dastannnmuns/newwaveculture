@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>newwave · клиент кабинеті</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тыныш, сенімді, «бәрі бақылауда» сезімі
+   IDEA: жоба — толқын: кезеңдер бойынша жағаға жақындап келеді
+   PICTURE: жоба кезеңдерінің толқын-сызығы, дайындық пайызы үлкен
+   COLOUR+TYPE: түнгі мұхит фоны, көгілдір → көк акцент; Montserrat + Onest
+   LAYOUT: кіру → жоба шолуы → кезеңдер → төлем → файлдар → чат */
+:root{--bg:#030b22;--p1:rgba(10,24,56,.72);--line:rgba(238,251,255,.12);--ink:#eefbff;--mut:#9cb0d6;--aqua:#36f1dc;--blue:#2f5bff;--wave:linear-gradient(100deg,#36f1dc,#2fb6ff 50%,#2f5bff)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;background:radial-gradient(90% 55% at 50% 110%,#123a8a 0%,#071a44 45%,#030b22 80%) fixed,#030b22}
+h1,h2,h3{font-family:Montserrat,Onest,sans-serif;margin:0;letter-spacing:-.03em;line-height:1.05}
+a{color:var(--aqua)}
+button,input,textarea{font:inherit;color:inherit}
+input,textarea{width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(2,7,22,.55);font-size:16px}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;border:0;cursor:pointer;font-weight:700;text-decoration:none;background:rgba(238,251,255,.1);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.b.pri{background:var(--ink);color:#02131a;box-shadow:none}
+.b.pri:hover{background:var(--aqua)}
+.b:disabled{opacity:.5}
+.mut{color:var(--mut)}
+.card{padding:clamp(18px,3vw,28px);border-radius:24px;background:var(--p1);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px var(--line)}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sea{position:fixed;inset:auto 0 0 0;height:22vh;z-index:-1;pointer-events:none;opacity:.5}
+.sea path{animation:sw 9s ease-in-out infinite alternate}
+.sea path+path{animation-duration:12s;animation-direction:alternate-reverse}
+@keyframes sw{to{transform:translateX(-6%)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36f1dc"/><stop offset="1" stop-color="#2f5bff"/></linearGradient></defs></svg>
+<svg class="sea" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 C150 80 300 160 450 120 S750 80 900 120 S1150 160 1300 120 V200 H0Z" fill="#2f5bff" opacity=".35"/><path d="M0 150 C200 120 350 180 550 150 S900 120 1050 150 S1250 170 1350 150 V200 H0Z" fill="#36f1dc" opacity=".22"/></svg>
+
+<!-- ───── Шапка ───── -->
+<style>
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px max(5vw,16px)}
+.lg{display:inline-flex;align-items:center;gap:10px;font:800 1.15rem Montserrat,sans-serif;text-decoration:none;color:var(--ink)}
+.lg svg{width:32px;height:32px}
+.lg em{font-style:normal;background:var(--wave);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hd .b{min-height:42px;padding:0 16px;font-size:.92rem}
+</style>
+<header class="hd">
+  <a class="lg" href="/"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="url(#g)" stroke-width="3"/><path d="M8 33 C14 33 16 22 24 18 C31 14.5 38 18 37 24 C36 29 29 29.5 28 25.5 C27.3 22.5 30 21 32 22.5" fill="none" stroke="url(#g)" stroke-width="3.4" stroke-linecap="round"/></svg><span>new<em>wave</em></span></a>
+  <button class="b hidden" type="button" id="out">Шығу</button>
+</header>
+
+<!-- ───── Кіру ───── -->
+<style>
+.in{min-height:calc(100svh - 90px);display:grid;place-items:center;padding:20px}
+.in form{width:min(420px,100%);display:grid;gap:14px}
+.in h1{font-size:clamp(1.8rem,5vw,2.4rem)}
+.in label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
+.err{min-height:1.4em;color:#ff9a9a;font-weight:600}
+</style>
+<section class="in" id="loginV">
+  <form class="card" id="loginF" novalidate>
+    <h1>Клиент кабинеті</h1>
+    <p class="mut" style="margin:0">Логин мен 6 таңбалы кодты Дастан Telegram-да жібереді.</p>
+    <label>Логин<input name="login" autocomplete="username" autocapitalize="off" spellcheck="false" required maxlength="30"></label>
+    <label>Код<input name="code" inputmode="numeric" autocomplete="one-time-code" required maxlength="12"></label>
+    <button class="b pri" type="submit">Кіру</button>
+    <div class="err" id="loginErr" role="alert"></div>
+    <p class="mut" style="margin:0;font-size:.9rem">Код жоқ па? <a href="https://t.me/munsyzbayy19" target="_blank" rel="noopener">Telegram-да жазыңыз</a></p>
+  </form>
+</section>
+
+<!-- ───── Кабинет ───── -->
+<style>
+.cab{display:grid;gap:16px;max-width:1100px;margin:0 auto;padding:8px max(5vw,16px) 80px}
+.hello{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.hello h1{font-size:clamp(2rem,5.5vw,3.6rem)}
+.hello p{margin:10px 0 0;max-width:60ch}
+.pct{text-align:right}
+.pct b{display:block;font:900 clamp(3rem,9vw,5.5rem)/.9 Montserrat,sans-serif;letter-spacing:-.05em;background:var(--wave);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{height:10px;border-radius:9px;background:rgba(238,251,255,.08);overflow:hidden;margin-top:18px}
+.bar i{display:block;height:100%;width:0;background:var(--wave);border-radius:9px;transition:width 1.2s cubic-bezier(.65,0,.35,1)}
+.stg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;counter-reset:s}
+.stg li{position:relative;padding:14px 12px;border-radius:16px;background:rgba(2,7,22,.45);font-weight:600;font-size:.9rem;color:var(--mut);counter-increment:s}
+.stg li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;margin-bottom:8px;background:rgba(238,251,255,.08);font:800 .85rem Montserrat,sans-serif}
+.stg li.done{color:var(--ink)}
+.stg li.done::before{content:"✓";background:var(--wave);color:#02131a}
+.stg li.now{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--aqua);background:rgba(54,241,220,.08)}
+.stg li.now::before{background:var(--aqua);color:#02131a;animation:pl 1.8s ease-in-out infinite}
+@keyframes pl{50%{box-shadow:0 0 0 8px rgba(54,241,220,0)}0%{box-shadow:0 0 0 0 rgba(54,241,220,.5)}}
+@media(max-width:860px){.stg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.stg{grid-template-columns:repeat(2,minmax(0,1fr))}.hello{grid-template-columns:1fr}.pct{text-align:left}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.card h2{font-size:1.25rem;margin-bottom:14px}
+.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.money div{padding:12px;border-radius:14px;background:rgba(2,7,22,.45)}
+.money b{display:block;font:800 1.15rem Montserrat,sans-serif;white-space:nowrap}
+.money span{font-size:.82rem;color:var(--mut)}
+.rows{display:grid;gap:8px;margin-top:12px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(2,7,22,.45)}
+.row b{white-space:nowrap}
+.pay{margin-top:12px;padding:12px;border-radius:14px;background:rgba(54,241,220,.08);box-shadow:inset 0 0 0 1px rgba(54,241,220,.3)}
+.pay code{font:600 1rem Onest,sans-serif;color:var(--aqua);overflow-wrap:anywhere}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.files a{display:grid;gap:6px;padding:10px;border-radius:14px;background:rgba(2,7,22,.45);text-decoration:none;color:var(--ink)}
+.files img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;background:rgba(238,251,255,.06)}
+.files .ic{display:grid;place-items:center;aspect-ratio:16/10;border-radius:10px;background:rgba(238,251,255,.06);font-size:1.6rem}
+.files small{color:var(--mut)}
+.chat{display:grid;gap:8px;max-height:420px;overflow:auto;padding:2px}
+.m{max-width:82%;padding:10px 14px;border-radius:16px;background:rgba(238,251,255,.08);white-space:pre-wrap;overflow-wrap:anywhere}
+.m.client{justify-self:end;background:var(--blue)}
+.m small{display:block;font-size:.72rem;opacity:.7;margin-top:3px}
+.send{display:flex;gap:8px;margin-top:12px}
+.send textarea{min-height:52px;resize:vertical}
+</style>
+<main class="cab hidden" id="cabV">
+  <section class="card">
+    <div class="hello">
+      <div><span class="mut" id="pkgL"></span><h1 id="hi"></h1><p class="mut" id="proj"></p></div>
+      <div class="pct"><b id="pct">0%</b><span class="mut">дайын</span></div>
+    </div>
+    <div class="bar"><i id="barI"></i></div>
+    <div id="siteL" style="margin-top:16px"></div>
+  </section>
+  <section class="card"><h2>Жоба кезеңдері</h2><ol class="stg" id="stg"></ol></section>
+  <div class="two">
+    <section class="card"><h2>Төлем</h2><div class="money" id="money"></div><div id="payInfo"></div><div class="rows" id="pays"></div></section>
+    <section class="card"><h2>Файлдар мен макеттер</h2><div class="files" id="files"></div></section>
+  </div>
+  <section class="card"><h2>Дастанмен хабарлар</h2><div class="chat" id="chat"></div>
+    <form class="send" id="sendF"><textarea name="body" placeholder="Сұрағыңызды немесе түзетуіңізді жазыңыз…" maxlength="2000" aria-label="Хабар"></textarea><button class="b pri" type="submit">Жіберу</button></form>
+    <div class="err" id="sendErr" role="status"></div>
+  </section>
+</main>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const money = (n) => (+n || 0).toLocaleString("ru-RU").replace(/\s/g, " ") + " ₸";
+const when = (s) => { try { return new Date(s).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } };
+const call = (method, body) => fetch("/api/cabinet", { method, credentials: "same-origin", headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined })
+  .then((r) => r.json().catch(() => ({ ok: false }))).catch(() => ({ ok: false, error: "net" }));
+
+function show(c) {
+  $("#loginV").classList.add("hidden"); $("#cabV").classList.remove("hidden"); $("#out").classList.remove("hidden");
+  $("#hi").textContent = c.name;
+  $("#pkgL").textContent = c.pkg ? "Пакет: " + c.pkg : "";
+  $("#proj").textContent = c.project || "";
+  $("#pct").textContent = (+c.progress || 0) + "%";
+  requestAnimationFrame(() => ($("#barI").style.width = (+c.progress || 0) + "%"));
+  $("#siteL").innerHTML = c.site ? `<a class="b pri" href="${esc(c.site)}" target="_blank" rel="noopener">Сайтыңызды ашу ↗</a>` : "";
+  $("#stg").innerHTML = c.stages.map((s, i) => `<li class="${i < c.stage ? "done" : i === c.stage ? "now" : ""}">${esc(s)}</li>`).join("");
+  const left = Math.max(0, (+c.total || 0) - (+c.paid || 0));
+  $("#money").innerHTML = `<div><b>${money(c.total)}</b><span>Жалпы</span></div><div><b>${money(c.paid)}</b><span>Төленді</span></div><div><b>${money(left)}</b><span>Қалды</span></div>`;
+  $("#payInfo").innerHTML = left && c.pay && c.pay.length ? c.pay.map((p) => `<div class="pay"><b>${esc(p.bank)}${p.name ? " · " + esc(p.name) : ""}</b><br>${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.bank)}-пен төлеу →</a>` : `<code>${esc(p.iban || p.phone)}</code>`}</div>`).join("") : "";
+  $("#pays").innerHTML = (c.payments || []).map((p) => `<div class="row"><span>${when(p.at)}${p.note ? " · " + esc(p.note) : ""}</span><b>${money(p.amount)}</b></div>`).join("") || '<p class="mut" style="margin:0">Әзірге төлем жоқ.</p>';
+  $("#files").innerHTML = (c.files || []).map((f) => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${/^\/api\/img\?id=/.test(f.url) ? `<img src="${esc(f.url)}" alt="" loading="lazy">` : '<span class="ic">🔗</span>'}<b>${esc(f.title)}</b><small>${when(f.at)}</small></a>`).join("") || '<p class="mut" style="margin:0">Макет дайын болғанда осында шығады.</p>';
+  chat(c.msgs);
+}
+function chat(msgs) {
+  const box = $("#chat"), atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+  box.innerHTML = (msgs || []).map((m) => `<div class="m ${m.from}">${esc(m.body)}<small>${m.from === "client" ? "Сіз" : "Дастан"} · ${when(m.at)}</small></div>`).join("") || '<p class="mut" style="margin:0">Сұрағыңыз болса, осында жазыңыз — Дастанға бірден хабар барады.</p>';
+  if (atEnd || !box.dataset.init) { box.scrollTop = box.scrollHeight; box.dataset.init = 1; }
+}
+
+$("#loginF").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, btn = f.querySelector("button"); $("#loginErr").textContent = "";
+  if (!f.login.value.trim() || !f.code.value.trim()) return ($("#loginErr").textContent = "Логин мен кодты жазыңыз");
+  btn.disabled = true;
+  const r = await call("POST", { action: "login", login: f.login.value.trim(), code: f.code.value.trim() });
+  btn.disabled = false;
+  if (r.ok) { f.reset(); show(r.client); }
+  else $("#loginErr").textContent = r.error === "too_many" ? "Тым көп әрекет. 15 минуттан кейін көріңіз" : r.error === "net" ? "Байланыс жоқ" : "Логин немесе код қате";
+});
+$("#out").onclick = async () => { await call("POST", { action: "logout" }); location.reload(); };
+$("#sendF").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, btn = f.querySelector("button"), body = f.body.value.trim(); $("#sendErr").textContent = "";
+  if (!body) return;
+  btn.disabled = true;
+  const r = await call("POST", { action: "msg", body });
+  btn.disabled = false;
+  if (r.ok) { f.reset(); chat(r.msgs); } else $("#sendErr").textContent = r.error === "too_many" ? "Тым көп хабар — сәл күтіңіз" : "Жіберілмеді, қайта көріңіз";
+});
+$("#sendF").body.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("#sendF").requestSubmit(); });
+
+/* Кірген болса — бірден кабинет; хабарларды әр 20 секунд сайын жаңартамыз */
+call("GET").then((r) => { if (r.ok) show(r.client); else $("#loginF").login.focus(); });
+setInterval(async () => { if ($("#cabV").classList.contains("hidden") || document.hidden) return; const r = await call("GET"); if (r.ok) chat(r.client.msgs); }, 20000);
+}
+</script>
+</body>
+</html>

@@ -11,7 +11,7 @@
 
    POST /api/order { id, action: "paid" } — клиент «Төледім» басты. */
 import { tg } from "./lead.js";
-import { saveItem, getItem, json, esc, clean } from "./_store.js";
+import { saveItem, getItem, json, esc, clean, getPacks } from "./_store.js";
 
 const PACKS = {
   Start: 50000, Business: 100000, Pro: 150000, Store: 200000, Premium: 350000, Lux: 500000,
@@ -41,7 +41,10 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true });
   }
 
-  const pkg = Object.keys(PACKS).includes(d.pkg) ? d.pkg : "";
+  // Бағалар админкадан өзгертілсе — соларды аламыз; әйтпесе әдепкі PACKS
+  const live = Object.fromEntries((await getPacks(env)).filter((p) => p.on !== false && p.price > 0).map((p) => [p.n, p.price]));
+  const PRICES = Object.keys(live).length ? { ...PACKS, ...live } : PACKS;
+  const pkg = Object.keys(PRICES).includes(d.pkg) ? d.pkg : "";
   if (!pkg) return json({ ok: false, error: "pkg" }, 400);
   const name = clean(d.name, 80);
   const tgUser = /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(d.tg || "") ? d.tg : "";
@@ -49,7 +52,7 @@ export async function onRequestPost({ request, env }) {
   if (name.length < 2) return json({ ok: false, error: "name" }, 400);
   if (!tgUser && (digits.length < 10 || digits.length > 12)) return json({ ok: false, error: "contact" }, 400);
 
-  const price = PACKS[pkg];
+  const price = PRICES[pkg];
   const prepay = Math.round(price / 2);
   const extras = Array.isArray(d.extras) ? d.extras.map((x) => clean(x, 60)).slice(0, 12) : [];
   const cf = request.cf || {};
@@ -95,7 +98,7 @@ export async function onRequestPost({ request, env }) {
 }
 
 /* Бір банктің реквизиті: IBAN / сілтеме болса, телефон жасырылады */
-function payInfo(env, bank) {
+export function payInfo(env, bank) {
   const k = bank.toUpperCase();
   const iban = String(env[k + "_IBAN"] || "").replace(/\s+/g, "").toUpperCase();
   const link = /^https:\/\/[^\s"'<>]+$/.test(env[k + "_LINK"] || "") ? env[k + "_LINK"] : "";

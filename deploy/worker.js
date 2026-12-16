@@ -3,8 +3,15 @@ import * as lead from "../functions/api/lead.js";
 import * as order from "../functions/api/order.js";
 import * as visit from "../functions/api/visit.js";
 import * as book from "../functions/api/book.js";
+import * as cabinet from "../functions/api/cabinet.js";
+import * as content from "../functions/api/content.js";
+import * as geo from "../functions/api/geo.js";
+import * as img from "../functions/api/img.js";
 
-const API = { "/api/admin": admin, "/api/lead": lead, "/api/order": order, "/api/visit": visit, "/api/book": book };
+const API = {
+  "/api/admin": admin, "/api/lead": lead, "/api/order": order, "/api/visit": visit, "/api/book": book,
+  "/api/cabinet": cabinet, "/api/content": content, "/api/geo": geo, "/api/img": img,
+};
 const VERSION = "__VERSION__";
 // жол → мазмұн хэші (deploy.sh толтырады); файлдар KV-де "h:<хэш>" кілтімен
 const MANIFEST = __MANIFEST__;
