@@ -1,807 +1,653 @@
 <!doctype html>
 <html lang="kk">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>newwave — сайт жасау студиясы · Қазақстан</title>
-    <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml" />
-    <link rel="icon" href="favicon-32.png?v=4" type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
-    <meta name="theme-color" content="#05060b" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Onest:wght@400;500;600;700;800;900&display=swap"
-    />
-    <link rel="stylesheet" href="css/style.css?v=202612122100" />
-    <link rel="stylesheet" href="css/wow.css?v=202612042315" />
-    <link rel="stylesheet" href="css/insta.css?v=202611221155" />
-    <link rel="stylesheet" href="css/marketing.css?v=202612050010" />
-    <link rel="stylesheet" href="css/nw.css?v=202612051700" />
-    <link rel="stylesheet" href="css/backend.css?v=202612121930" />
-    <link rel="stylesheet" href="css/v3.css?v=202612161600" />
-  </head>
-  <body>
-    <div class="intro" id="intro" aria-hidden="true">
-      <div class="ig"></div>
-      <div class="ir"></div>
-      <div class="ir v"></div>
-      <div class="ir"></div>
-      <div class="ir v"></div>
-      <div class="ir"></div>
-      <div class="ibox">
-        <div class="gcoin icoin">N.<small>WAVE</small></div>
-        <div class="iname">new<span>wave</span></div>
-      </div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>newwave — тірі мұхит сияқты сайттар</title>
+<meta name="description" content="newwave веб-студиясы: Instagram-нан келген адамды клиентке айналдыратын сайттар. 50 000 ₸-дан, 1 күннен, қазақша және орысша.">
+<meta name="theme-color" content="#030c1e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* «Тірі мұхит»: бүкіл беттің артында WebGL мұхит, үстінде шыны карточкалар.
+   Палитра келушінің қаласы мен уақытына қарай ауысады (Түн / Ымырт / Күн бату / Күндіз / Бренд). */
+:root{
+ --top:#0a1f4a;--hor:#2a6fb0;--wat:#062a48;
+ --ink:#f4f8ff;--mut:#b6c4dc;--line:rgba(255,255,255,.14);
+ --glass:rgba(3,12,30,.55);--c1:#36f1dc;--c2:#2fb6ff;--c3:#2f5bff;
+ --wave:linear-gradient(100deg,var(--c1) 0%,var(--c2) 50%,var(--c3) 100%);
+ --h:"Montserrat","Segoe UI",Arial,sans-serif;--b:"Onest","Segoe UI",Arial,sans-serif;
+ --gut:max(16px,env(safe-area-inset-left,0px));color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 17px/1.6 var(--b);-webkit-font-smoothing:antialiased;overflow-x:clip;
+ background:linear-gradient(180deg,var(--top) 0%,var(--hor) 46%,var(--wat) 54%,#010812 100%) fixed;background-color:#030c1e}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--c1);outline-offset:3px;border-radius:10px}
+img{max-width:100%;display:block}
+.wrap{width:min(1180px,100% - var(--gut)*2);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- мұхит ---------- */
+#sea{position:fixed;inset:0;width:100%;height:100%;height:100lvh;display:block;z-index:-1;pointer-events:none}
+.nogl #sea{display:none}
+
+/* ---------- логотип ---------- */
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 21px/1 var(--h);letter-spacing:-.02em;min-height:44px}
+.logo svg{width:40px;height:40px;flex:none;filter:drop-shadow(0 2px 10px rgba(47,182,255,.35))}
+.logo .w{background:var(--wave);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .ring{fill:none;stroke:url(#lg);stroke-width:2.2;opacity:.9}
+.logo .curl{fill:none;stroke:url(#lg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;animation:draw 4s ease-in-out infinite}
+.logo .foam{fill:#36f1dc;animation:foam 4s ease-in-out infinite}
+.logo .foam+.foam{fill:#2fb6ff;animation-delay:.25s}
+@keyframes draw{0%{stroke-dashoffset:100}45%,58%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+@keyframes foam{0%,30%{opacity:0;transform:scale(.4)}50%,70%{opacity:1;transform:none}100%{opacity:0}}
+.logo .foam{transform-box:fill-box;transform-origin:center}
+
+/* ---------- шапка ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top,0px);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s;border-bottom:1px solid transparent}
+.top.hide{transform:translateY(-110%)}
+.top.solid{background:rgba(3,12,30,.62);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:68px}
+.top nav{margin-left:auto;display:flex;gap:8px}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;transition:background .2s,border-color .2s}
+.gbtn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.38)}
+
+/* ---------- батырмалар ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 24px;border-radius:16px;border:0;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--wave);color:#03121f;box-shadow:0 12px 34px -12px rgba(47,182,255,.8)}
+.btn.p:hover{box-shadow:0 16px 40px -10px rgba(54,241,220,.8)}
+.btn.g{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);color:var(--ink);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn.g:hover{background:rgba(255,255,255,.18)}
+.btn.w{background:#fff;color:#03121f}
+
+/* ---------- бірінші экран ---------- */
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:110px 0 40px;position:relative}
+.hero::before{content:"";position:absolute;inset:8% 0 18%;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(2,9,26,.42),transparent 72%);pointer-events:none;z-index:-1}
+.big{margin:0;font:900 clamp(4rem,17.5vw,15rem)/.92 var(--h);letter-spacing:-.055em;filter:drop-shadow(0 10px 40px rgba(1,6,20,.55))}
+.big span{background:var(--wave);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.sub{margin:18px auto 0;max-width:34ch;font:600 clamp(18px,2.4vw,26px)/1.35 var(--b);text-shadow:0 2px 18px rgba(1,6,20,.75)}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:30px 0 0}
+.tod{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:34px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:999px;background:rgba(3,12,30,.42);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.modes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:5px;border-radius:999px;background:rgba(3,12,30,.42);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.modes button{border:0;background:none;min-height:44px;padding:8px 15px;border-radius:999px;font-weight:600;font-size:14.5px;cursor:pointer;color:var(--mut);transition:background .2s,color .2s}
+.modes button:hover{color:var(--ink)}
+.modes button[aria-pressed="true"]{background:#fff;color:#03121f}
+.down{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:28px;height:44px;border:2px solid rgba(255,255,255,.4);border-radius:16px}
+.down::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;border-radius:4px;background:#fff;transform:translateX(-50%);animation:dn 1.8s infinite}
+@keyframes dn{60%{transform:translate(-50%,12px);opacity:0}100%{opacity:0}}
+
+/* ---------- бөлімдер ---------- */
+section.s{padding:clamp(56px,9vw,120px) 0 0;scroll-margin-top:70px}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 60px -30px rgba(0,0,0,.6);border-radius:30px}
+.pad{padding:clamp(22px,4.5vw,56px)}
+.lbl{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--c1);margin:0 0 14px}
+.lbl::before{content:"";width:18px;height:2px;background:var(--wave);border-radius:2px}
+h2{font:800 clamp(28px,4.6vw,56px)/1.06 var(--h);letter-spacing:-.035em;margin:0 0 16px;text-wrap:balance}
+.gr{background:var(--wave);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:clamp(16px,1.8vw,19px);max-width:60ch;margin:0}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(24px,4vw,40px)}
+.num{border-radius:22px;padding:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.num b{display:block;font:800 clamp(24px,3.4vw,40px)/1.05 var(--h);letter-spacing:-.03em;background:var(--wave);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+.num span{color:var(--mut);font-size:15px}
+
+/* пакеттер */
+.packs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px;align-items:stretch}
+.pk{display:flex;flex-direction:column;padding:22px 18px;border-radius:26px;position:relative}
+.pk h3{font:800 20px/1.1 var(--h);margin:0 0 12px;letter-spacing:-.02em}
+.pk .pr{font:800 clamp(22px,2.2vw,28px)/1 var(--h);letter-spacing:-.03em;margin:0}
+.pk .tm{display:inline-flex;align-self:flex-start;gap:6px;margin:10px 0 16px;font-size:13.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1)}
+.pk ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px;font-size:14.5px;line-height:1.4;color:var(--mut)}
+.pk li{display:flex;gap:8px}
+.pk li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--c1);margin-top:.5em}
+.pk .btn{margin-top:auto;width:100%;min-height:48px;padding:12px 14px;font-size:15px}
+.pk.hot{background:rgba(255,255,255,.94);color:#061428;border-color:#fff;box-shadow:0 30px 60px -24px rgba(47,182,255,.55)}
+.pk.hot ul{color:#33445f}
+.pk.hot li::before{background:var(--c3)}
+.pk.hot .tm{background:#e6f1ff}
+.pk .badge{position:absolute;top:-12px;left:18px;right:18px;text-align:center;background:var(--wave);color:#03121f;font:800 11.5px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;padding:7px 8px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk.hot .btn{background:#061428;color:#fff}
+
+/* клиенттер */
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.wk{display:flex;flex-direction:column;text-decoration:none;border-radius:26px;overflow:hidden;transition:transform .25s,border-color .25s}
+.wk:hover{transform:translateY(-4px);border-color:rgba(54,241,220,.55)}
+.wk .shot{aspect-ratio:16/10;overflow:hidden;background:#0a1a33}
+.wk .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
+.wk:hover .shot img{transform:scale(1.04)}
+.wk .meta{padding:16px 18px 18px;display:grid;gap:4px}
+.wk b{font:800 19px/1.2 var(--h);letter-spacing:-.02em}
+.wk small{color:var(--mut);font-size:14.5px}
+.wk .go{margin-top:8px;font-weight:700;font-size:14.5px;color:var(--c1)}
+
+/* форма */
+.formg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:grid;gap:6px;font-weight:600;font-size:14.5px;color:var(--mut)}
+.f.full{grid-column:1/-1}
+.f input,.f select,.f textarea{width:100%;min-height:52px;padding:13px 15px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(1,8,22,.55);color:var(--ink);font-size:16px;font-weight:500;outline:none;transition:border-color .2s,box-shadow .2s}
+.f textarea{min-height:110px;resize:vertical}
+.f select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#b6c4dc 50%),linear-gradient(135deg,#b6c4dc 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+.f select option{background:#06152c;color:#fff}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--c1);box-shadow:0 0 0 3px rgba(54,241,220,.25)}
+.f input::placeholder,.f textarea::placeholder{color:#7f8fab}
+.f .hint{font-weight:500;font-size:13px;color:#8fa0bd}
+.f.bad input{border-color:#ff8a7a}
+form .btn{grid-column:1/-1;width:100%}
+.msg{grid-column:1/-1;margin:0;font-weight:600;min-height:1.2em}
+.msg.ok{color:#7ff0c9}.msg.er{color:#ffb4a8}
+.hp{position:absolute;left:-9999px}
+.steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:flex;gap:12px;align-items:flex-start;color:var(--mut)}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 14px/1 var(--h);background:rgba(255,255,255,.1);color:var(--ink)}
+
+/* соңғы */
+.final{text-align:center;padding:clamp(70px,12vw,150px) 0 40px}
+.final .huge{font:900 clamp(3.4rem,15vw,13rem)/.9 var(--h);letter-spacing:-.055em;margin:0 0 26px;filter:drop-shadow(0 10px 40px rgba(1,6,20,.6))}
+.final p{color:var(--mut);margin:0 auto 26px;max-width:40ch;text-shadow:0 2px 12px rgba(1,6,20,.8)}
+.tg{min-height:60px;padding:16px 28px;font-size:18px;border-radius:20px}
+.tg svg{width:22px;height:22px}
+footer{padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:14px;text-align:center;text-shadow:0 1px 8px rgba(1,6,20,.8)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1100px){.packs{grid-template-columns:repeat(3,minmax(0,1fr))}.packs .pk:nth-child(4),.packs .pk:nth-child(5){grid-column:span 1}}
+@media (max-width:860px){
+ .packs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .works{grid-template-columns:1fr}
+ .wk{display:grid;grid-template-columns:minmax(0,1fr)}
+ .formg{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+ body{font-size:16px}
+ .top .wrap{min-height:60px}
+ .logo{font-size:19px}.logo svg{width:36px;height:36px}
+ .gbtn{padding:10px 13px;font-size:14px}
+ .gbtn .t{display:none}
+ .hero{padding-top:92px}
+ .ctas .btn{flex:1 1 100%}
+ .modes{border-radius:22px;width:100%}
+ .modes button{flex:1 1 auto;padding:8px 10px}
+ .nums{grid-template-columns:1fr}
+ .num{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:16px 18px}
+ .packs{grid-template-columns:1fr}
+ form{grid-template-columns:1fr}
+ .glass{border-radius:24px}
+}
+@media (max-width:360px){.big{font-size:4rem;letter-spacing:-.065em}.gbtn{padding:10px 11px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="sea" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36f1dc"/><stop offset=".5" stop-color="#2fb6ff"/><stop offset="1" stop-color="#2f5bff"/></linearGradient></defs>
+</svg>
+
+<header class="top" id="top">
+ <div class="wrap">
+  <a class="logo" href="#home" aria-label="newwave — басты бет">
+   <svg viewBox="0 0 48 48" aria-hidden="true">
+    <circle class="ring" cx="24" cy="24" r="21"/>
+    <path class="curl" pathLength="100" d="M8 33 C14 33 16 22 24 18 C31 14.5 38 18 37 24 C36 29 29 29.5 28 25.5 C27.3 22.5 30 21 32 22.5"/>
+    <circle class="foam" cx="15" cy="33" r="1.8"/><circle class="foam" cx="20" cy="34.5" r="1.3"/>
+   </svg>
+   <span>new<span class="w">wave</span></span>
+  </a>
+  <nav aria-label="Негізгі">
+   <a class="gbtn" href="/admin">Кабинет</a>
+   <a class="gbtn" href="https://t.me/munsyzbayy19" target="_blank" rel="noopener">Telegram<span class="t"> ↗</span></a>
+  </nav>
+ </div>
+</header>
+
+<main>
+ <section class="hero" id="home">
+  <div class="wrap">
+   <h1 class="big">new<span>wave</span></h1>
+   <p class="sub">Тірі мұхит сияқты сайттар — бизнесіңізге жаңа толқын әкеледі</p>
+   <div class="ctas">
+    <a class="btn p" href="#form">Сайтқа өтінім</a>
+    <a class="btn g" href="#prices">Бағалар</a>
+   </div>
+   <div class="tod">
+    <span class="chip" id="chip" aria-live="polite">🕒 —</span>
+    <div class="modes" role="group" aria-label="Мұхиттағы тәулік уақыты">
+     <button type="button" data-m="now" aria-pressed="true">Қазір</button>
+     <button type="button" data-m="sunset" aria-pressed="false">Күн бату</button>
+     <button type="button" data-m="day" aria-pressed="false">Күндіз</button>
+     <button type="button" data-m="night" aria-pressed="false">Түн</button>
+     <button type="button" data-m="brand" aria-pressed="false">Бренд</button>
     </div>
+   </div>
+  </div>
+  <span class="down" aria-hidden="true"></span>
+ </section>
 
-    <header>
-      <nav class="wrap nav">
-        <a class="logo" href="#top" aria-label="newwave"><svg class="wv" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 16c4 0 4-8 9-8s5 8 9 8 5-8 9-8 5 8 9 8"/><path d="M2 21c4 0 4-5 9-5s5 5 9 5 5-5 9-5 5 5 9 5" opacity=".45"/></svg>new<span>wave</span></a>
-        <ul>
-          <li><a href="#prices" data-text="navPrices">Бағалар</a></li>
-          <li><a href="#works">Портфолио</a></li>
-          <li><a href="#addons" data-text="navAddons">Қосымша</a></li>
-          <li><a href="#fullstack">App</a></li>
-          <li><a href="#process" data-text="navProcess">Кезеңдер</a></li>
-          <li><a href="#faq" data-text="navFaq">Сұрақтар</a></li>
-        </ul>
-        <div class="navr">
-          <div class="lang" role="group" aria-label="Тіл / Язык">
-            <button type="button" data-lang="kz">ҚАЗ</button>
-            <button type="button" data-lang="ru">РУС</button>
-          </div>
-          <a class="btn sm" href="#contact" data-text="ctaLead">Өтінім қалдыру</a>
-        </div>
-      </nav>
-    </header>
+ <section class="s" id="about">
+  <div class="wrap">
+   <div class="glass pad rv">
+    <p class="lbl">Біз туралы</p>
+    <h2>Instagram-нан келген адамды <span class="gr">клиентке</span> айналдыратын сайттар жасаймыз</h2>
+    <p class="lead">Адам сторисіңізді көрді, профиліңізге кірді — енді оған бағаны, мекенжайды және «Жазылу» батырмасын бір бетте көрсету керек. Біз сондай сайттарды жылдам, әдемі және телефонға ыңғайлы етіп жасаймыз.</p>
+    <div class="nums">
+     <div class="num"><b>50 000 ₸</b><span>сайт бағасы осыдан басталады</span></div>
+     <div class="num"><b>1 күннен</b><span>дайын болу мерзімі</span></div>
+     <div class="num"><b>KZ + RU</b><span>қазақша және орысша</span></div>
+    </div>
+   </div>
+  </div>
+ </section>
 
-    <main id="top">
-      <section class="hero2" id="hero" aria-label="newwave">
-        <div class="h2-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="h2-grid" aria-hidden="true"></div>
-        <div class="wrap h2-in">
-          <div class="h2-copy">
-            <a class="h2-news" href="#demos" id="h2news"><b data-text="hNewB">Жаңа</b><span data-text="hNews">4 жаңа дизайн үлгісі қосылды</span><span aria-hidden="true">→</span></a>
-            <div class="h2-kick"><span class="dot"></span><span data-text="hKick">newwave · веб-студия · Қазақстан</span></div>
-            <h1 class="h2-title" data-text="s0h">Сен <i>бизнес</i> жүргіз. Сайт <i>сатсын.</i></h1>
-            <p class="h2-lead" data-text="s0p">Визиткадан онлайн-дүкенге дейін: дизайн, код және іске қосу бір қолда. 50 000 ₸-ден бастап.</p>
-            <div class="h2-cta">
-              <a class="btn h2-main" href="#contact" data-text="ctaLead">Өтінім қалдыру</a>
-              <a class="h2-ghost" href="#works" data-text="hSee">Жұмыстарды көру →</a>
-            </div>
-            <dl class="h2-stats">
-              <div><dt data-count="10" data-suf="+">10+</dt><dd data-text="hSt1">дайын дизайн</dd></div>
-              <div><dt>1</dt><dd data-text="hSt2">күнде іске қосу</dd></div>
-              <div><dt data-count="50" data-suf="K ₸">50K ₸</dt><dd data-text="hSt3">бастапқы баға</dd></div>
-              <div><dt>24/7</dt><dd data-text="hSt4">өтінім Telegram-ға</dd></div>
-            </dl>
-          </div>
-          <div class="h2-show" id="h2show" aria-hidden="true">
-            <div class="h2-card c1"><div class="bar"><i></i><i></i><i></i><span>neon-omir.kz</span></div><img src="img/works/neon.jpg" alt="" /></div>
-            <div class="h2-card c2"><div class="bar"><i></i><i></i><i></i><span>billionco.kz</span></div><img src="img/works/billionco.jpg" alt="" /></div>
-            <div class="h2-card c3"><div class="bar"><i></i><i></i><i></i><span>batyr-barber.kz</span></div><img src="img/works/batyr.jpg" alt="" /></div>
-            <div class="h2-phone"><div class="ph-scr"><img src="img/works/neon-m.jpg" alt="" /></div></div>
-            <div class="h2-pill p1"><b>🔥</b><span data-text="hP1">Жаңа өтінім · Telegram</span></div>
-            <div class="h2-pill p2"><b>✓</b><span data-text="hP2">Kaspi төлем түсті</span></div>
-          </div>
-        </div>
-        <div class="h2-marquee" aria-hidden="true"><div class="track">
-          <span>Neon Õmir</span><span>Billion Co.</span><span>Batyr Barber</span><span>Dala Coffee</span><span>Aru Nails</span><span>Tulpar Fit</span><span>Qurylys</span><span>Shanyraq</span><span>Kaspi</span><span>Visa</span><span>Telegram</span><span>WhatsApp</span>
-          <span>Neon Õmir</span><span>Billion Co.</span><span>Batyr Barber</span><span>Dala Coffee</span><span>Aru Nails</span><span>Tulpar Fit</span><span>Qurylys</span><span>Shanyraq</span><span>Kaspi</span><span>Visa</span><span>Telegram</span><span>WhatsApp</span>
-        </div></div>
-      </section>
+ <section class="s" id="prices">
+  <div class="wrap">
+   <div class="rv">
+    <p class="lbl">Пакеттер</p>
+    <h2>Бизнесіңізге <span class="gr">лайық</span> пакетті таңдаңыз</h2>
+    <p class="lead" style="text-shadow:0 2px 14px rgba(1,6,20,.8)">Бағаның ішінде дизайн, мобильдік нұсқа, хостинг және іске қосу бар. Жасырын төлем жоқ.</p>
+   </div>
+   <div class="packs">
+    <article class="pk glass rv">
+     <h3>Start</h3><p class="pr">50 000 ₸</p><span class="tm">⏱ 1 күн</span>
+     <ul><li>Бір беттік визитка немесе лендинг</li><li>Прайс, мекенжай, жұмыс уақыты</li><li>WhatsApp / Telegram батырмасы</li><li>Мобильдік нұсқа</li></ul>
+     <a class="btn g" href="#form" data-pkg="Start">Тапсырыс беру</a>
+    </article>
+    <article class="pk glass hot rv">
+     <span class="badge">Ең көп таңдалады</span>
+     <h3>Business</h3><p class="pr">100 000 ₸</p><span class="tm">⏱ 3 күн</span>
+     <ul><li>Басты бет, қызметтер, прайс, байланыс</li><li>Өтінім формасы Telegram-ға келеді</li><li>Қазақша + орысша</li><li>Галерея және жеңіл SEO</li></ul>
+     <a class="btn" href="#form" data-pkg="Business">Тапсырыс беру</a>
+    </article>
+    <article class="pk glass rv">
+     <h3>Pro</h3><p class="pr">150 000 ₸</p><span class="tm">⏱ 1 апта</span>
+     <ul><li>Figma-да жеке макет</li><li>Калькулятор, фильтр немесе кесте</li><li>FAQ, пікірлер, портфолио</li><li>Аналитика + 1 ай қолдау</li></ul>
+     <a class="btn g" href="#form" data-pkg="Pro">Тапсырыс беру</a>
+    </article>
+    <article class="pk glass rv">
+     <h3>Store</h3><p class="pr">200 000 ₸</p><span class="tm">⏱ 7–8 күн</span>
+     <ul><li>Каталог, фильтр, сұрыптау</li><li>Себет + Kaspi, Visa, Mastercard</li><li>Онлайн жазылу немесе бронь</li><li>Админка: тауарды өзіңіз қосасыз</li></ul>
+     <a class="btn g" href="#form" data-pkg="Store">Тапсырыс беру</a>
+    </article>
+    <article class="pk glass rv">
+     <h3>Lux</h3><p class="pr">500 000 ₸</p><span class="tm">⏱ 8–9 күн</span>
+     <ul><li>Бренд үшін бірегей интерактив</li><li>3D және карусель эффектілері</li><li>Дүкен + төлем + админка</li><li>Жеке анимациялар</li></ul>
+     <a class="btn g" href="#form" data-pkg="Lux">Тапсырыс беру</a>
+    </article>
+   </div>
+  </div>
+ </section>
 
-      <section class="story" id="story" style="padding: 0">
-        <div class="dots"></div>
-        <div class="wrap">
-          <div class="chapters" id="chapters">
-            <article class="chapter on">
-              <div class="cin">
-                <div class="k" data-text="s0k">newwave · сайт жасау</div>
-                <h2 data-text="s0h">Сен <i>бизнес</i> жүргіз. Сайт <i>сатсын.</i></h2>
-                <p data-text="s0p">
-                  Визиткадан онлайн-дүкенге дейін: дизайн, код және іске қосу бір қолда. 50 000
-                  ₸-ден бастап.
-                </p>
-                <a class="btn" href="#picker" data-text="s0btn">Маған қай пакет керек?</a>
-              </div>
-            </article>
-            <article class="chapter">
-              <div class="cin">
-                <div class="k" data-text="s1k">01 · Дизайн мен код</div>
-                <h2 data-text="s1h">Сырты <i>әдемі.</i> Іші <i>таза.</i></h2>
-                <p data-text="s1p">Әр сайт қолмен жазылады: шаблонсыз, жылдам ашылады, телефонда дұрыс көрінеді.</p>
-                <div class="chips2">
-                  <span data-text="s1c1">Фигмада макет</span><span>HTML · CSS · JS</span><span data-text="s1c3">Телефонға бейім</span>
-                </div>
-              </div>
-            </article>
-            <article class="chapter">
-              <div class="cin">
-                <div class="k" data-text="s2k">02 · Сату</div>
-                <h2 data-text="s2h">Өтінім <i>Telegram-ға.</i> Төлем <i>картамен.</i></h2>
-                <p data-text="s2p">
-                  Клиент корзинаға салып, Kaspi, Visa немесе Mastercard картасымен төлейді. Өтінім
-                  бірден телефоныңызға келеді, сайт түнде де сатады.
-                </p>
-                <div class="chips2"><span>Kaspi</span><span>Visa</span><span>Mastercard</span></div>
-              </div>
-            </article>
-            <article class="chapter">
-              <div class="cin">
-                <div class="k" data-text="s3k">03 · Бағалар</div>
-                <h2 data-text="s3h">6 пакет. <i>Бір мақсат.</i></h2>
-                <p data-text="s3p">
-                  50К визиткадан 500К+ брендтік сайтқа дейін. Әр пакетке не кіретіні төменде жазылған.
-                </p>
-                <a class="ghostlink" href="#prices" data-text="s3btn">Бағаларды көру →</a>
-              </div>
-            </article>
-            <article class="chapter">
-              <div class="cin">
-                <div class="k" data-text="s4k">04 · Бастайық</div>
-                <h2 data-text="s4h">Тиынды <i>лақтыр.</i> Сайтың <i>дайын.</i></h2>
-                <p data-text="s4p">
-                  Өтінім қалдырыңыз, бір сағат ішінде жауап беремін және бизнесіңізге лайық пакетті
-                  бірге таңдаймыз.
-                </p>
-                <a class="btn" href="#contact" data-text="ctaLead">Өтінім қалдыру</a>
-              </div>
-            </article>
-          </div>
-          <div class="stagecol">
-            <div class="mtext" id="mtext"></div>
-            <div class="stage3d" id="stage3d" aria-hidden="true">
-              <div class="scene" id="scene">
-                <div class="obj" id="portal"><div class="portal"></div></div>
-                <div class="obj ring" id="ring"></div>
-                <div class="obj phone3d" id="phone">
-                  <div class="thick"></div>
-                  <div class="f back">
-                    <b>const</b> сайт = {<br />&nbsp;&nbsp;дизайн:
-                    <em>"жеке"</em>,<br />&nbsp;&nbsp;тіл: [<em>"kk"</em>,
-                    <em>"ru"</em>],<br />&nbsp;&nbsp;төлем: [<em>"Kaspi"</em>, <em>"Visa"</em>,
-                    <em>"MC"</em>],<br />&nbsp;&nbsp;өтінім: <em>"Telegram"</em
-                    ><br />};<br /><br /><b>function</b> <u>сату</u>() {<br />&nbsp;&nbsp;<b
-                      >return</b
-                    >
-                    клиент + сайт;<br />}<br /><br /><u>іскеҚосу</u>(сайт);
-                    <span style="color: #666">// ✓</span>
-                  </div>
-                  <div class="f front">
-                    <div class="scr" id="scrA">
-                      <div class="nav2">newwave<i></i></div>
-                      <div class="hero2" data-text="phHero">
-                        Жаңа коллекция<small>Қазақстан бойынша жеткізу</small>
-                      </div>
-                      <div class="row3">
-                        <div class="tile"></div>
-                        <div class="tile"></div>
-                        <div class="tile"></div>
-                        <div class="tile"></div>
-                      </div>
-                      <div class="bar" style="width: 70%"></div>
-                      <div class="bar" style="width: 45%"></div>
-                      <div class="pill" data-text="phPill">Каталог →</div>
-                    </div>
-                    <div class="scr" id="scrB" style="opacity: 0">
-                      <div class="tgtop">
-                        <i>N</i>
-                        <div data-text="phBot"><b>newwave бот</b><small>онлайн</small></div>
-                      </div>
-                      <div class="msg" data-text="phMsg1">
-                        <b>🔥 Жаңа өтінім</b>👤 Жаңа клиент<br />📦 Business · 100 000 ₸<br />📝
-                        Барбершопқа сайт
-                      </div>
-                      <div class="msg me" data-text="phMsg2">Сәлеметсіз бе! Бүгін макет жіберемін 👍</div>
-                      <div class="msg" data-text="phMsg3"><b>✅ Төлем түсті</b>50 000 ₸ · алдын ала</div>
-                      <div class="paycards">
-                        <span>Kaspi</span><span>VISA</span><span class="mc"><i></i><i></i></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="obj coin3d" id="coin"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+ <section class="s" id="works">
+  <div class="wrap">
+   <div class="rv">
+    <p class="lbl">Нақты клиенттер</p>
+    <h2>Сайттары <span class="gr">жұмыс істеп</span> тұр</h2>
+   </div>
+   <div class="works">
+    <a class="wk glass rv" href="https://neonomirkz.vercel.app/" target="_blank" rel="noopener">
+     <span class="shot"><img src="img/works/neon.jpg" alt="Neon Õmir сайтының скриншоты" width="960" height="600" loading="lazy" decoding="async"></span>
+     <span class="meta"><b>Neon Õmir</b><small>Неон вывескалар · Алматы. Түнгі неон режим, конструктор, каталог.</small><span class="go">Сайтты ашу ↗</span></span>
+    </a>
+    <a class="wk glass rv" href="https://billionco.pages.dev/" target="_blank" rel="noopener">
+     <span class="shot"><img src="img/works/billionco.jpg" alt="Billion Co. сайтының скриншоты" width="960" height="600" loading="lazy" decoding="async"></span>
+     <span class="meta"><b>Billion Co.</b><small>Киім бренді · онлайн-дүкен. Каталог, себет, Kaspi төлем.</small><span class="go">Сайтты ашу ↗</span></span>
+    </a>
+    <a class="wk glass rv" href="https://batyrbarber.pages.dev/" target="_blank" rel="noopener">
+     <span class="shot"><img src="img/works/batyr.jpg" alt="Batyr Barber сайтының скриншоты" width="960" height="600" loading="lazy" decoding="async"></span>
+     <span class="meta"><b>Batyr Barber</b><small>Барбершоп · Қарағанды. Прайс, шеберлер, WhatsApp арқылы жазылу.</small><span class="go">Сайтты ашу ↗</span></span>
+    </a>
+   </div>
+  </div>
+ </section>
 
-      <div class="wavesep" aria-hidden="true">
-        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-          <path class="w1" d="M0 60c120 0 120-40 240-40s120 40 240 40 120-40 240-40 120 40 240 40 120-40 240-40 120 40 240 40 120-40 240-40 120 40 240 40 120-40 240-40 120 40 240 40v60H0z"/>
-          <path class="w2" d="M0 80c120 0 120-30 240-30s120 30 240 30 120-30 240-30 120 30 240 30 120-30 240-30 120 30 240 30 120-30 240-30 120 30 240 30 120-30 240-30 120 30 240 30v40H0z"/>
-          <path class="w3" d="M0 96c120 0 120-20 240-20s120 20 240 20 120-20 240-20 120 20 240 20 120-20 240-20 120 20 240 20 120-20 240-20 120 20 240 20 120-20 240-20 120 20 240 20v24H0z"/>
-        </svg>
-      </div>
-      <div class="ticker" aria-hidden="true"><div class="ttrack"><span>newwave</span><b>✦</b><span>design</span><b>✦</b><span>code</span><b>✦</b><span>launch</span><b>✦</b><span>Kaspi · Visa · Mastercard</span><b>✦</b><span>Telegram</span><b>✦</b><span>KZ / RU</span><b>✦</b><span>newwave</span><b>✦</b><span>design</span><b>✦</b><span>code</span><b>✦</b><span>launch</span><b>✦</b><span>Kaspi · Visa · Mastercard</span><b>✦</b><span>Telegram</span><b>✦</b><span>KZ / RU</span><b>✦</b><span>newwave</span><b>✦</b><span>design</span><b>✦</b><span>code</span><b>✦</b><span>launch</span><b>✦</b><span>Kaspi · Visa · Mastercard</span><b>✦</b><span>Telegram</span><b>✦</b><span>KZ / RU</span><b>✦</b><span>newwave</span><b>✦</b><span>design</span><b>✦</b><span>code</span><b>✦</b><span>launch</span><b>✦</b><span>Kaspi · Visa · Mastercard</span><b>✦</b><span>Telegram</span><b>✦</b><span>KZ / RU</span><b>✦</b></div></div>
+ <section class="s" id="more">
+  <div class="wrap">
+   <div class="rv">
+    <p class="lbl">Тағы не жасаймыз</p>
+    <h2>Сайттан да <span class="gr">көбірек</span></h2>
+   </div>
+   <div class="works">
+    <a class="wk glass rv" href="/designs/app"><span class="meta"><b>📱 Fullstack қосымша</b><small>Клиент қосымшасы + админка + сервер + дерекқор. Тірі демода тапсырыс беріп, өзіңіз қабылдаңыз. 800 000 ₸-дан.</small><span class="go">Тірі демоны ашу →</span></span></a>
+    <a class="wk glass rv" href="/designs/features"><span class="meta"><b>⚡ Сайтқа қосылатын мүмкіндіктер</b><small>Себет, Kaspi QR, нақты онлайн бронь, промокод, бонус карта, админка — бәрін басып сынап көріңіз.</small><span class="go">Сынап көру →</span></span></a>
+    <a class="wk glass rv" href="/site#demos"><span class="meta"><b>🎨 Дизайн үлгілері</b><small>Кофехана, салон, фитнес, дүкен, құрылыс — әр бизнеске арналған дайын дизайндар және толық прайс.</small><span class="go">Үлгілерді көру →</span></span></a>
+   </div>
+  </div>
+ </section>
 
-      <section id="try">
-        <div class="wrap try">
-          <div class="try-l">
-            <div class="label" data-text="tryLabel">Тегін сынап көріңіз</div>
-            <h2 data-text="tryTitle">Сайтыңызды <i>5 секундта</i> көріңіз</h2>
-            <p class="try-lead" data-text="tryLead">Бизнесіңіздің атын жазып, саласын таңдаңыз — сайтыңыздың үлгісі дәл қазір құрастырылады.</p>
-            <label class="try-f"
-              ><span data-text="tryName">Бизнесіңіздің аты</span
-              ><input id="tryName" maxlength="22" autocomplete="off"
-            /></label>
-            <div class="try-f"><span data-text="tryNiche">Саласы</span><div class="try-chips" id="tryNiches"></div></div>
-            <div class="try-f"><span data-text="tryColor">Түсі</span><div class="try-sw" id="tryColors"></div></div>
-          </div>
-          <div class="try-r" aria-live="polite">
-            <div class="try-phone"><div class="try-notch"></div><div class="try-screen" id="tryScreen"></div></div>
-            <div class="try-glow" aria-hidden="true"></div>
-          </div>
-          <div class="try-cta">
-            <a class="btn" id="tryGo" href="https://t.me/munsyzbayy19" target="_blank" rel="noopener" data-text="tryGo">Маған осындай сайт керек →</a>
-            <small data-text="tryNote">Telegram ашылады, хабарыңыз дайын тұрады</small>
-          </div>
-        </div>
-      </section>
+ <section class="s" id="form">
+  <div class="wrap">
+   <div class="glass pad formg rv">
+    <div>
+     <p class="lbl">Өтінім</p>
+     <h2>Сайтқа <span class="gr">өтінім</span> қалдырыңыз</h2>
+     <p class="lead">Бірнеше сұраққа жауап беріңіз — 15 минут ішінде Telegram-да не телефонмен хабарласамын.</p>
+     <ol class="steps"><li>Бизнесіңізді түсініп, пакет ұсынамын</li><li>Дизайнды көрсетіп, бекітесіз</li><li>Сайт іске қосылады — клиент келе бастайды</li></ol>
+    </div>
+    <form id="lead" novalidate>
+     <label class="f"><span>Атыңыз</span><input id="fName" name="name" autocomplete="name" maxlength="80" placeholder="Мысалы, Айгерім" required></label>
+     <label class="f" id="fcWrap"><span>Telegram немесе телефон</span><input id="fContact" name="contact" autocomplete="tel" maxlength="40" placeholder="@username не +7 7__ ___ __ __" required aria-describedby="fcHint"><span class="hint" id="fcHint">Қалай ыңғайлы болса, солай хабарласамын</span></label>
+     <label class="f full"><span>Пакет</span>
+      <select id="fPkg" name="pkg">
+       <option value="">Әлі білмеймін — кеңес керек</option>
+       <option>Start</option><option>Business</option><option>Pro</option><option>Store</option><option>Lux</option>
+      </select></label>
+     <label class="f full"><span>Бизнесіңіз туралы</span><textarea id="fAbout" name="about" maxlength="800" placeholder="Немен айналысасыз, Instagram парақшаңыз, сайттан не күтесіз"></textarea></label>
+     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+     <p class="msg" id="fMsg" role="status"></p>
+     <button class="btn p" type="submit" id="fBtn">Өтінімді жіберу</button>
+    </form>
+   </div>
+  </div>
+ </section>
 
-      <section id="picker">
-        <div class="wrap">
-          <div class="picker">
-            <div>
-              <div class="label" data-text="pickLabel">Пакет таңдағыш</div>
-              <h2 style="margin-bottom: 18px" data-text="pickTitle">Сайттан не күтесіз?</h2>
-              <div class="checks" id="checks">
-                <label
-                  ><input type="checkbox" data-t="0" checked /> <span data-text="pick0">Тек байланыс, прайс және WhatsApp /
-                  Telegram батырмасы</span></label
-                >
-                <label
-                  ><input type="checkbox" data-t="1" /> <span data-text="pick1">Бірнеше бет, өтінім формасы, екі тіл</span></label
-                >
-                <label
-                  ><input type="checkbox" data-t="2" /> <span data-text="pick2">Жеке дизайн, калькулятор немесе
-                  портфолио</span></label
-                >
-                <label
-                  ><input type="checkbox" data-t="3" /> <span data-text="pick3">Корзина, онлайн төлем немесе онлайн
-                  жазылу</span></label
-                >
-                <label
-                  ><input type="checkbox" data-t="4" /> <span data-text="pick4">Анимация, жеңілдік дөңгелегі, акция
-                  таймері</span></label
-                >
-                <label
-                  ><input type="checkbox" data-t="5" /> <span data-text="pick5">Ешкімде жоқ креатив, брендтік
-                  интерактив</span></label
-                >
-              </div>
-            </div>
-            <div class="result" aria-live="polite">
-              <div class="pstage" aria-hidden="true">
-                <div class="portalglow"></div>
-                <div class="pcoin" id="pcoin">
-                  <div class="gcoin pf">
-                    <b id="pcoinP">50К</b><small id="pcoinN">Start</small>
-                  </div>
-                  <div class="gcoin pb">₸</div>
-                </div>
-              </div>
-              <div style="color: var(--muted); font-size: 0.9rem" data-text="pickRec">Сізге лайық пакет</div>
-              <div class="big" id="recPrice">50 000 ₸</div>
-              <p id="recText">Start · 1 бет</p>
-              <a class="btn" href="#tier-0" id="recLink" data-text="pickMore">Толығырақ көру</a>
-            </div>
-          </div>
-        </div>
-      </section>
+ <section class="final" id="contact">
+  <div class="wrap rv">
+   <p class="huge">Жазыңыз</p>
+   <p>Сұрағыңыз болса немесе бірден бастағыңыз келсе — Telegram-ға жазыңыз, тез жауап беремін.</p>
+   <a class="btn p tg" href="https://t.me/munsyzbayy19" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3 1.4 11.8c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.7.2 1.4 1.6Z"/></svg>@munsyzbayy19</a>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">© newwave · newwave.website · Алматы, Қазақстан</div></footer>
 
-      <section id="prices">
-        <div
-          class="portalglow"
-          aria-hidden="true"
-          style="width: min(620px, 90vw); right: -160px; top: -120px"
-        ></div>
-        <div class="wrap">
-          <div class="label" data-text="priceLabel">Бағалар</div>
-          <h2 data-text="priceTitle">6 деңгей: әр пакетке не кіреді</h2>
-          <div class="tiers" id="tiers"></div>
-        </div>
-      </section>
+<script>
+(()=>{"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile=matchMedia('(pointer:coarse)').matches||innerWidth<760;
 
-      <section id="works">
-        <div class="wrap">
-          <div class="label" data-text="workLabel">Нақты жобалар</div>
-          <h2 data-text="workTitle">Сайты бар <i>клиенттер</i></h2>
-          <p class="demo-lead" data-text="workText">Бұл сайттар нақты бизнеске жасалып, жұмыс істеп тұр.</p>
-          <div class="works" id="worksGrid"></div>
-        </div>
-      </section>
+/* ═══════════ 1. Тәулік уақыты: қала, күн, палитра ═══════════ */
+const CITY={almaty:'Алматы',astana:'Астана','nur-sultan':'Астана',nursultan:'Астана',shymkent:'Шымкент',karaganda:'Қарағанды',karagandy:'Қарағанды',qaraghandy:'Қарағанды',aktobe:'Ақтөбе',aqtobe:'Ақтөбе',taraz:'Тараз',pavlodar:'Павлодар','ust-kamenogorsk':'Өскемен',oskemen:'Өскемен',semey:'Семей',semipalatinsk:'Семей',atyrau:'Атырау',kostanay:'Қостанай',qostanay:'Қостанай',kyzylorda:'Қызылорда',qyzylorda:'Қызылорда',uralsk:'Орал',oral:'Орал',petropavl:'Петропавл',petropavlovsk:'Петропавл',aktau:'Ақтау',aqtau:'Ақтау',temirtau:'Теміртау',turkestan:'Түркістан',turkistan:'Түркістан',kokshetau:'Көкшетау',taldykorgan:'Талдықорған',ekibastuz:'Екібастұз',rudnyy:'Рудный',rudny:'Рудный',zhezkazgan:'Жезқазған',balkhash:'Балқаш',kaskelen:'Қаскелең',konaev:'Қонаев',kapchagay:'Қонаев',talgar:'Талғар',esik:'Есік',kentau:'Кентау',zhanaozen:'Жаңаөзен',stepnogorsk:'Степногорск',satpayev:'Сәтбаев',shchuchinsk:'Щучинск',ridder:'Риддер',baikonur:'Байқоңыр',moscow:'Мәскеу','saint petersburg':'Санкт-Петербург',novosibirsk:'Новосібір',omsk:'Омбы',tashkent:'Ташкент',bishkek:'Бішкек',istanbul:'Стамбұл',dubai:'Дубай',seoul:'Сеул',london:'Лондон','new york':'Нью-Йорк',beijing:'Бейжің',urumqi:'Үрімжі',berlin:'Берлин',paris:'Париж'};
+const cityKz=c=>{if(!c)return'';const k=c.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();return CITY[k]||c};
+// Сервер жоқта: тек координата (Қазақстанның бәрі UTC+5, сондықтан қала атын көрсетпейміз)
+const TZ={'Asia/Almaty':[43.24,76.95],'Asia/Qostanay':[53.21,63.63],'Asia/Aqtobe':[50.28,57.17],'Asia/Aqtau':[43.65,51.17],'Asia/Atyrau':[47.1,51.92],'Asia/Oral':[51.23,51.37],'Asia/Qyzylorda':[44.85,65.5],'Europe/Moscow':[55.75,37.62],'Asia/Tashkent':[41.3,69.24],'Asia/Bishkek':[42.87,74.59],'Europe/Istanbul':[41.01,28.98],'Asia/Dubai':[25.2,55.27],'Asia/Seoul':[37.57,126.98],'Europe/London':[51.51,-.13],'America/New_York':[40.71,-74.01],'Asia/Shanghai':[31.23,121.47],'Asia/Novosibirsk':[55.03,82.92],'Asia/Omsk':[54.99,73.37]};
+const geo={city:'',lat:null,lon:null};
+(()=>{let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+ const c=TZ[tz];if(c){geo.lat=c[0];geo.lon=c[1]}else{geo.lat=45;geo.lon=-new Date().getTimezoneOffset()/4}})();
 
-      <section id="ba">
-        <div class="wrap ba">
-          <div class="ba-l">
-            <div class="label" data-text="baLabel">Бұрын және кейін</div>
-            <h2 data-text="baTitle">Сызықты <i>жылжытып</i> көріңіз</h2>
-            <p class="ba-lead" data-text="baLead">Сайт жоқта клиент директке жазып, жауап күтеді. Сайт болғанда бағаны, мекенжайды көріп, бірден жазылады — түнде де.</p>
-            <div class="ba-tabs" id="baTabs" role="tablist"></div>
-            <ul class="ba-pts">
-              <li><b data-text="baP1h">Бағасы бірден көрінеді</b><span data-text="baP1">«Қанша тұрады?» деген сұраққа күн бойы жауап бермейсіз</span></li>
-              <li><b data-text="baP2h">Түнде де жазылады</b><span data-text="baP2">Сіз ұйықтап жатқанда да өтінім WhatsApp пен Telegram-ға келеді</span></li>
-              <li><b data-text="baP3h">Сенім артады</b><span data-text="baP3">Жеке сайты бар бизнес Instagram парақшасынан гөрі салмақты көрінеді</span></li>
-            </ul>
-          </div>
-          <div class="ba-r">
-            <div class="ba-phone" id="baPhone">
-              <div class="ba-after"><img id="baImg" src="img/works/batyr-m.jpg" alt="" draggable="false" /></div>
-              <div class="ba-before" id="baBefore"></div>
-              <div class="ba-line" id="baLine"><span>⇆</span></div>
-              <span class="ba-tag ba-tag-b" data-text="baBefore">Бұрын</span>
-              <span class="ba-tag ba-tag-a" data-text="baAfter">Сайтпен</span>
-              <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Бұрын / кейін" />
-            </div>
-            <small class="ba-note" data-text="baNote">Сол жақ — мысал ретінде салынған директ, оң жақ — клиенттің нақты сайты</small>
-          </div>
-        </div>
-      </section>
+const R=Math.PI/180;
+function sunPos(date,lat,lon){ // NOAA-ның жеңілдетілген нұсқасы, J2000 күндері
+ const d=date.getTime()/864e5-10957.5;
+ const g=(357.529+.98560028*d)*R, q=280.459+.98564736*d;
+ const L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R, e=(23.439-3.6e-7*d)*R;
+ const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)), dec=Math.asin(Math.sin(e)*Math.sin(L));
+ const gmst=((18.697374558+24.06570982441908*d)%24+24)%24;
+ const H=((gmst+lon/15)*15*R-ra), la=lat*R;
+ const alt=Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(H));
+ const az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(la)-Math.tan(dec)*Math.cos(la))/R+180; // солтүстіктен, сағат тілімен
+ return{alt:alt/R,az:((az%360)+360)%360};
+}
+const hex=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
+const P={ // күн бағыты · аспан төбесі · көкжиек · күн түсі · су · night
+ night:{sun:[.28,.2,1],top:'#01030b',hor:'#0d1b3d',sunc:'#a9bcff',wat:'#020d1c',night:1},
+ sunset:{sun:[.42,.03,1],top:'#16234f',hor:'#ff8752',sunc:'#ffae5c',wat:'#0b2a45',night:0},
+ day:{sun:[.18,.5,1],top:'#1f6fd0',hor:'#bfe2ff',sunc:'#fff3d6',wat:'#0a5079',night:0},
+ brand:{sun:[0,.11,1],top:'#0b0d45',hor:'#2fb6ff',sunc:'#5ff5dc',wat:'#05284a',night:.35}};
+const pal=k=>{const p=P[k];return{sun:p.sun.slice(),top:hex(p.top),hor:hex(p.hor),sunc:hex(p.sunc),wat:hex(p.wat),night:p.night}};
+const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const mixP=(a,b,t)=>{const o={};for(const k in a)o[k]=Array.isArray(a[k])?a[k].map((v,i)=>v+(b[k][i]-v)*t):a[k]+(b[k]-a[k])*t;return o};
+function phase(alt,az){
+ if(alt<-8)return'Түн';if(alt<-1)return'Ымырт';
+ if(alt<10)return az>180?'Күн бату':'Таң';return'Күндіз';
+}
+function palNow(){
+ const s=sunPos(new Date(),geo.lat,geo.lon);let p;
+ if(s.alt<-8)p=pal('night');
+ else if(s.alt<-1)p=mixP(pal('night'),pal('sunset'),ss(-8,-1,s.alt));
+ else p=mixP(pal('sunset'),pal('day'),ss(-1,18,s.alt));
+ // күн экранда: таңертең солда, кешке оңда
+ const side=Math.max(-1,Math.min(1,(s.az-180)/100));
+ if(s.alt>-1)p.sun[0]=side*.5;else p.sun[0]=Math.abs(p.sun[0])*(side<0?-1:1);
+ return{p,s};
+}
+let mode='now',target=pal('night'),cur=null;
+function updateTOD(){
+ const {p,s}=palNow();
+ target=mode==='now'?p:pal(mode);
+ if(!cur||still)cur=mixP(target,target,0);
+ const t=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+ const city=cityKz(geo.city);
+ $('#chip').textContent=(city?'📍 '+city:'🕒')+' · '+t+' · '+phase(s.alt,s.az);
+ const css=document.documentElement.style,toHex=c=>'#'+c.map(v=>Math.round(Math.min(1,Math.max(0,v))*255).toString(16).padStart(2,'0')).join('');
+ css.setProperty('--top',toHex(target.top));css.setProperty('--hor',toHex(target.hor));css.setProperty('--wat',toHex(target.wat));
+ if(still&&prog)frame(performance.now());
+}
+$$('.modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('.modes button').forEach(x=>x.setAttribute('aria-pressed',x===b));updateTOD()});
 
-      <section id="demos">
-        <div class="wrap">
-          <div class="label" data-text="demoLabel">Дизайн үлгілері</div>
-          <h2 data-text="demoTitle">Дизайн <i>үлгілері</i></h2>
-          <p class="demo-lead" data-text="demoText">Әр дизайнды басып, тірі сайт сияқты ашып көріңіз.</p>
-          <div class="demos" id="demosGrid"></div>
-        </div>
-      </section>
+/* ═══════════ 2. WebGL мұхит ═══════════ */
+const cv=$('#sea');
+let gl=null;
+try{gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'high-performance',preserveDrawingBuffer:false})}catch(e){}
+const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS=`
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 uR;uniform float uT;uniform vec2 uM;uniform float uS;
+uniform vec3 uSun,uTop,uHor,uSunC,uWat;uniform float uNight;
+#define DEPTH 1.5
+#define DRAG 0.28
+#define ITER_M 12
+#define ITER_N 12
 
-      <section id="addons" class="alt">
-        <div class="wrap">
-          <div class="label" data-text="addLabel">Қосымша қызметтер</div>
-          <h2 data-text="addTitle">Кез келген пакетке қосуға болады</h2>
-          <a class="add-live" href="designs/features.html"><span class="dot"></span><span data-text="addLive">Барлығын тірі сынап көру: себет, Kaspi QR, бронь, админка…</span><b>→</b></a>
-          <div class="addons">
-            <div class="addon">
-              <div data-text="add1">Қосымша бет<small>пакет ішіндегі стильде</small></div>
-              <b>+15 000 ₸</b>
-            </div>
-            <a class="addon" href="designs/features.html#langs">
-              <div data-text="add2">Екінші тіл<small>қазақша / орысша / ағылшынша</small></div>
-              <b>+15 000 ₸</b>
-            </a>
-            <a class="addon" href="designs/features.html#tg">
-              <div data-text="add3">Telegram ботқа өтінім<small>форма → сіздің чатқа</small></div>
-              <b>+10–15 000 ₸</b>
-            </a>
-            <a class="addon" href="designs/tulpar-fit.html#wheel">
-              <div data-text="add4">Жеңілдік дөңгелегі немесе таймер<small>сатылымды арттыруға</small></div>
-              <b>+5–10 000 ₸</b>
-            </a>
-            <a class="addon" href="designs/features.html#cart">
-              <div data-text="add7">Себет + WhatsApp-қа тапсырыс<small>тізім мен сома иесіне дайын келеді</small></div>
-              <b>+10–15 000 ₸</b>
-            </a>
-            <a class="addon" href="designs/features.html#kaspi">
-              <div data-text="add8">Kaspi QR төлем<small>клиент бірден сайтта төлейді</small></div>
-              <b>+20–40 000 ₸</b>
-            </a>
-            <a class="addon" href="designs/features.html#booking">
-              <div data-text="add9">Нақты онлайн бронь<small>алынған уақыт басқаларға «бос емес»</small></div>
-              <b>+20–30 000 ₸</b>
-            </a>
-            <a class="addon" href="designs/features.html#admin">
-              <div data-text="add10">Админка<small>баға, фото, мәзірді өзіңіз өзгертесіз</small></div>
-              <b>+30–50 000 ₸</b>
-            </a>
-            <a class="addon" href="designs/features.html#promo-c">
-              <div data-text="add11">Промокод және жеңілдік<small>қай жарнама сататыны көрінеді</small></div>
-              <b>+10–20 000 ₸</b>
-            </a>
-            <a class="addon" href="designs/features.html#bonus">
-              <div data-text="add12">Бонус карта<small>«6-шы кофе тегін», кэшбэк</small></div>
-              <b>+15–25 000 ₸</b>
-            </a>
-            <a class="addon" href="designs/features.html#remind">
-              <div data-text="add13">Жазылуды еске салу<small>бір күн бұрын WhatsApp-қа хабар</small></div>
-              <b>+15–20 000 ₸</b>
-            </a>
-            <a class="addon" href="designs/features.html#reviews">
-              <div data-text="add14">Пікірлер (модерациямен)<small>клиенттер сайтта баға қояды</small></div>
-              <b>+15 000 ₸</b>
-            </a>
-            <a class="addon" href="designs/features.html#stats">
-              <div data-text="add15">Статистика<small>клиент қайдан келеді: Instagram, 2GIS, Google</small></div>
-              <b>+10 000 ₸</b>
-            </a>
-            <a class="addon" href="designs/features.html#qr">
-              <div data-text="add16">QR мәзір<small>үстелдегі QR → мәзір телефонда</small></div>
-              <b>+10–15 000 ₸</b>
-            </a>
-            <a class="addon" href="designs/features.html#pwa">
-              <div data-text="add17">Сайт → қосымша (PWA + push)<small>иконкамен орнатылады, push-хабарлама, офлайн жұмыс</small></div>
-              <b>+50–80 000 ₸</b>
-            </a>
-            <a class="addon" href="designs/features.html#map">
-              <div data-text="add18">2GIS маршрут батырмасы<small>бір басумен жол салады</small></div>
-              <b>+5 000 ₸</b>
-            </a>
-            <div class="addon">
-              <div data-text="add5">Домен .kz + хостинг<small>1 жылға, баптаумен</small></div>
-              <b>+15–20 000 ₸</b>
-            </div>
-            <div class="addon">
-              <div data-text="add6">Ай сайынғы қолдау<small>мәтін, фото, баға жаңарту</small></div>
-              <b data-text="add6p">10–15 000 ₸/ай</b>
-            </div>
-          </div>
-        </div>
-      </section>
+vec2 wdx(vec2 p,vec2 d,float f,float t){
+ float x=dot(d,p)*f+t;
+ float w=exp(sin(x)-1.);       // өткір ұшты толқын
+ return vec2(w,-w*cos(x));
+}
+float waves(vec2 p,int it){
+ float ph=length(p)*.1,a=0.,f=1.,tm=2.,w=1.,s=0.,sw=0.;
+ for(int i=0;i<14;i++){
+  if(i>=it)break;
+  vec2 d=vec2(sin(a),cos(a));
+  vec2 r=wdx(p,d,f,uT*tm+ph);
+  p+=d*r.y*w*DRAG;            // домен ығысады (choppy)
+  s+=r.x*w;sw+=w;
+  w*=.78;f*=1.22;tm*=1.07;a+=2.4; // алтын бұрыш
+ }
+ return s/sw;
+}
+float H(vec2 p){return waves(p,ITER_M)*DEPTH-DEPTH;}
+vec3 march(vec3 a,vec3 b){
+ vec3 p0=a,p1=a;
+ for(int i=1;i<=44;i++){
+  p1=mix(a,b,float(i)/44.);
+  if(H(p1.xz)>p1.y)break;
+  p0=p1;
+ }
+ for(int j=0;j<6;j++){
+  vec3 m=(p0+p1)*.5;
+  if(H(m.xz)>m.y)p1=m;else p0=m;
+ }
+ return (p0+p1)*.5;
+}
+vec3 nrm(vec2 p,float e){
+ float h=waves(p,ITER_N)*DEPTH;
+ vec3 a=vec3(p.x,h,p.y);
+ return normalize(cross(a-vec3(p.x-e,waves(p-vec2(e,0.),ITER_N)*DEPTH,p.y),a-vec3(p.x,waves(p+vec2(0.,e),ITER_N)*DEPTH,p.y+e)));
+}
+float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+vec3 sky(vec3 rd){
+ float y=max(rd.y,0.);
+ vec3 c=mix(uHor,uTop,pow(y,.42));
+ float sd=max(dot(rd,uSun),0.);
+ float day=1.-uNight*.7;
+ c+=uSunC*(pow(sd,1400.)*30.+pow(sd,90.)*.55*day+pow(sd,8.)*.22*day+pow(sd,2.)*.06);
+ c+=uSunC*.18*exp(-y*9.)*day;   // көкжиек жарқылы
+ if(uNight>.01){                // жұлдыздар
+  vec3 q=rd*260.;vec3 id=floor(q);float h=hash(id);
+  if(h>.985){float d=length(fract(q)-.5);float tw=.55+.45*sin(uT*(2.+h*5.)+h*60.);
+   c+=vec3(.9,.95,1.)*smoothstep(.22,0.,d)*tw*uNight*smoothstep(.02,.3,rd.y)*1.6;}
+ }
+ return c;
+}
+vec3 ocean(vec3 ro,vec3 rd){
+ if(rd.y>=-.002)return sky(rd);
+ vec3 a=ro.y>0.?ro+rd*(-ro.y/rd.y):ro;
+ vec3 b=ro+rd*((-DEPTH-ro.y)/rd.y);
+ vec3 hp=march(a,b);
+ float dist=distance(ro,hp);
+ vec3 N=nrm(hp.xz,.01);
+ N=normalize(mix(N,vec3(0.,1.,0.),.8*min(1.,sqrt(dist*.01)*1.1))); // алыста жұмсарт
+ vec3 Rf=reflect(rd,N);Rf.y=abs(Rf.y);
+ float fr=.04+.96*pow(1.-max(dot(N,-rd),0.),5.);
+ vec3 refl=sky(Rf);
+ float sp=max(dot(Rf,uSun),0.);
+ float day=1.-uNight*.75;
+ refl+=uSunC*(pow(sp,700.)*9.+pow(sp,40.)*.18)*day;
+ float hh=clamp((hp.y+DEPTH)/DEPTH,0.,1.);
+ vec3 deep=uWat*.55;
+ vec3 sss=uWat*1.25+vec3(.02,.24,.22)*(1.-uNight*.8)*pow(hh,3.)*(.45+.55*max(dot(rd,uSun),0.));
+ vec3 col=mix(deep+sss*.6,refl,fr);
+ float foam=smoothstep(.83,.98,hh)*exp(-dist*.06)*(.45+.55*smoothstep(.0,.6,1.-N.y+.3));
+ col+=foam*mix(vec3(.85,.93,1.),uSunC,.3)*(.55-uNight*.35);
+ float fog=exp(-dist*.011);
+ return mix(sky(normalize(vec3(rd.x,.0,rd.z))),col,fog);
+}
+vec3 under(vec3 ro,vec3 rd){     // су астынан
+ float up=rd.y;
+ vec3 c=mix(uWat*.18,mix(uWat*1.6,uHor*.5,.25),smoothstep(-.6,.9,up));
+ float win=smoothstep(.55,.8,up);
+ vec2 sp=rd.xz/max(up,.15)*2.+ro.xz*.25;
+ float ca=waves(sp,6);
+ c+=win*(mix(uHor,uTop,.35)*.55+pow(ca,3.)*.6*(1.-uNight*.7));
+ float x=rd.x/max(.2,1.-abs(rd.y))+uM.x*.2;
+ float ray=pow(max(0.,sin(x*7.+sin(x*3.1+uT*.35)*1.6+uT*.25)),10.)+pow(max(0.,sin(x*11.-uT*.2+1.7)),14.)*.6;
+ c+=ray*smoothstep(-.3,.8,up)*mix(uSunC,uHor,.4)*.14*(1.-uNight*.6);
+ return c;
+}
+void main(){
+ vec2 uv=(2.*gl_FragCoord.xy-uR)/uR.y;
+ float camY=mix(2.7,-2.6,uS);
+ vec3 ro=vec3(0.,camY,uT*2.4);
+ float yaw=uM.x*.27,pit=.07+uM.y*.08+uS*.35;
+ vec3 fw=normalize(vec3(sin(yaw)*cos(pit),sin(pit),cos(yaw)*cos(pit)));
+ vec3 rt=normalize(cross(vec3(0.,1.,0.),fw)),up=cross(fw,rt);
+ vec3 rd=normalize(fw*1.6+rt*uv.x+up*uv.y);
+ float hc=H(ro.xz);
+ float uw=smoothstep(hc+.12,hc-.12,ro.y);   // су астына өту
+ vec3 col=vec3(0.);
+ if(uw<1.)col=ocean(ro,rd);
+ if(uw>0.)col=mix(col,under(ro,rd),uw);
+ col=1.-exp(-col*1.35);                     // тонмаппинг
+ vec2 q=gl_FragCoord.xy/uR;
+ col*=.82+.18*pow(16.*q.x*q.y*(1.-q.x)*(1.-q.y),.18); // виньетка
+ gl_FragColor=vec4(col,1.);
+}`;
+let prog=null,U={},scale=mobile?.5:.62,baseScale=scale;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o}
+if(gl){
+ const v=sh(gl.VERTEX_SHADER,VS),f=sh(gl.FRAGMENT_SHADER,FS);
+ if(v&&f){prog=gl.createProgram();gl.attachShader(prog,v);gl.attachShader(prog,f);gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))prog=null}
+}
+if(!prog){document.documentElement.classList.add('nogl')}
+else{
+ gl.useProgram(prog);
+ const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ ['uR','uT','uM','uS','uSun','uTop','uHor','uSunC','uWat','uNight'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();running=false;document.documentElement.classList.add('nogl')});
+}
+function size(){
+ if(!prog)return;
+ const w=Math.max(2,Math.round((cv.clientWidth||innerWidth)*scale)),h=Math.max(2,Math.round((cv.clientHeight||innerHeight)*scale));
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
+}
+// тышқан мен скролл
+let mx=0,my=0,tmx=0,tmy=0,dive=0;
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tmx=e.clientX/innerWidth*2-1;tmy=-(e.clientY/innerHeight*2-1)}},{passive:true});
+const diveNow=()=>Math.min(1,Math.max(0,scrollY/(innerHeight*2.2)));
+// кадр
+const T0=performance.now();let last=T0,acc=0,cnt=0,running=false,raf=0;
+function frame(now){
+ if(!prog)return;
+ const dt=Math.min(.1,(now-last)/1000);last=now;
+ const k=still?1:1-Math.exp(-dt*3.2);         // ~1.5 с ішінде жұмсақ ауысу
+ cur=mixP(cur,target,k);
+ mx+=(tmx-mx)*(still?1:1-Math.exp(-dt*2.5));my+=(tmy-my)*(still?1:1-Math.exp(-dt*2.5));
+ dive+=(diveNow()-dive)*(still?1:1-Math.exp(-dt*6));
+ size();
+ const sn=cur.sun,l=Math.hypot(sn[0],sn[1],sn[2]);
+ gl.uniform2f(U.uR,cv.width,cv.height);
+ gl.uniform1f(U.uT,still?12.:((now-T0)/1000)%900);
+ gl.uniform2f(U.uM,mx,my);gl.uniform1f(U.uS,dive);
+ gl.uniform3f(U.uSun,sn[0]/l,sn[1]/l,sn[2]/l);
+ gl.uniform3fv(U.uTop,cur.top);gl.uniform3fv(U.uHor,cur.hor);gl.uniform3fv(U.uSunC,cur.sunc);gl.uniform3fv(U.uWat,cur.wat);
+ gl.uniform1f(U.uNight,cur.night);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+ if(still)return;
+ // адаптивті ажыратымдылық
+ acc+=dt*1000;cnt++;
+ if(cnt>=24){const avg=acc/cnt;acc=0;cnt=0;
+  if(avg>34&&scale>.26)scale=Math.max(.26,scale*.85);
+  else if(avg<17&&scale<Math.min(1,baseScale*1.35))scale=Math.min(1,baseScale*1.35,scale*1.07);}
+ if(running)raf=requestAnimationFrame(frame);
+}
+function start(){if(!prog||still||running)return;running=true;last=performance.now();acc=cnt=0;raf=requestAnimationFrame(frame)}
+function stop(){running=false;cancelAnimationFrame(raf)}
+document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+addEventListener('resize',()=>{if(still)frame(performance.now())},{passive:true});
+/* тәулік уақытын бастау: алдымен уақыт белдеуі, сосын сервердегі нақты қала */
+updateTOD();
+setInterval(updateTOD,60000);
+fetch('/api/geo',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+ if(j&&Number.isFinite(j.lat)&&Number.isFinite(j.lon)){geo.lat=j.lat;geo.lon=j.lon;geo.city=j.city||''}
+}).catch(()=>{}).finally(updateTOD);
+if(!still)start();
 
-      <section id="fullstack">
-        <div class="wrap">
-          <div class="label" data-text="fsLabel">Жаңа · Fullstack</div>
-          <h2 data-text="fsTitle">Сайт емес — толық <i>қосымша</i></h2>
-          <p class="demo-lead" data-text="fsLead">Клиенттеріңіз тіркеледі, тапсырыс береді, бонус жинайды — ал сіз бәрін телефондағы админкадан басқарасыз. Frontend, backend, дерекқор — бәрін бір қолдан жасаймын.</p>
-          <a class="fs-live" href="designs/app.html">
-            <span class="dot"></span>
-            <span><b data-text="fsDemo">Тірі демоны сынап көру</b><small data-text="fsDemoS">клиент қосымшасы + админка, нақты сервермен: тапсырыс беріп, өзіңіз қабылдаңыз</small></span>
-            <b class="ar">→</b>
-          </a>
-          <div class="fs-plans">
-            <article class="fs-plan">
-              <h3>Start App</h3>
-              <div class="fs-p">800 000 ₸</div>
-              <div class="fs-t" data-text="fs1t">Мерзімі: 2–3 апта</div>
-              <ul data-text="fs1f"><li>Телефонда иконкасы бар қосымша (PWA)</li><li>Клиенттің телефонмен тіркелуі</li><li>Мәзір / каталог + себет</li><li>Тапсырыстар дерекқорда сақталады</li><li>Админка: тапсырыс, баға, стоп-лист</li><li>Telegram-ға хабарлама</li></ul>
-            </article>
-            <article class="fs-plan rec">
-              <span class="fs-badge" data-text="fsRec">Ұсынамыз</span>
-              <h3>Business App</h3>
-              <div class="fs-p">1 200 000 ₸</div>
-              <div class="fs-t" data-text="fs2t">Мерзімі: 3–5 апта</div>
-              <ul data-text="fs2f"><li>Start App-тағының бәрі</li><li>Қосымша ішінде Kaspi / карта төлемі</li><li>Бонус, кэшбэк, промокод</li><li>Push-хабарлама: статус, акция</li><li>Есеп: түсім, орташа чек, хит тауар</li><li>Рөлдер: иесі, кассир, менеджер</li></ul>
-            </article>
-            <article class="fs-plan">
-              <h3>Pro App</h3>
-              <div class="fs-p" data-text="fs3p">2 000 000 ₸-дан</div>
-              <div class="fs-t" data-text="fs3t">Мерзімі: 1,5–2 ай</div>
-              <ul data-text="fs3f"><li>Business App-тағының бәрі</li><li>Жеткізу + курьерді бақылау</li><li>Бірнеше филиал бір админкада</li><li>Интеграция: 1С, iiko, Kaspi дүкен</li><li>Google Play-ге шығару</li><li>CRM және клиент базасына хабарлама</li></ul>
-            </article>
-          </div>
-          <p class="fs-fine" data-text="fsFine">Сервер, дерекқор және қолдау — 30–60 000 ₸/ай. Бағалар шамамен: нақты соманы тапсырманы талдаған соң айтамын.</p>
-        </div>
-      </section>
+/* ═══════════ 3. Шапка ═══════════ */
+const top=$('#top');let lastY=scrollY;
+function onScroll(){
+ const y=scrollY;
+ top.classList.toggle('solid',y>innerHeight*.75);
+ if(y>lastY+6&&y>120)top.classList.add('hide');else if(y<lastY-6||y<120)top.classList.remove('hide');
+ lastY=y;
+ if(still&&prog)frame(performance.now());
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+top.addEventListener('focusin',()=>top.classList.remove('hide'));
 
-      <section id="process">
-        <div
-          class="portalglow"
-          aria-hidden="true"
-          style="width: min(520px, 80vw); left: -200px; top: -80px"
-        ></div>
-        <div class="wrap">
-          <div class="label" data-text="procLabel">Қалай жұмыс істеймін</div>
-          <h2 data-text="procTitle">Өтінімнен сайтқа дейін</h2>
-          <div class="steps">
-            <div class="step">
-              <h3 data-text="st1h">Танысу</h3>
-              <p data-text="st1p">Бизнесіңіз бен мақсатыңызды сұраймын, пакет таңдаймыз</p>
-            </div>
-            <div class="step">
-              <h3 data-text="st2h">Алдын ала төлем</h3>
-              <p data-text="st2p">50% төлем, қалғаны тапсырғанда</p>
-            </div>
-            <div class="step">
-              <h3 data-text="st3h">Дизайн</h3>
-              <p data-text="st3p">150К-дан бастап Фигмада макет көрсетемін</p>
-            </div>
-            <div class="step">
-              <h3 data-text="st4h">Код</h3>
-              <p data-text="st4p">Сайтты жасап, телефонда тексеремін</p>
-            </div>
-            <div class="step">
-              <h3 data-text="st5h">Іске қосу</h3>
-              <p data-text="st5p">Доменге қосып, қалай өзгертуді үйретемін</p>
-            </div>
-          </div>
-        </div>
-      </section>
+/* ═══════════ 4. Пайда болу ═══════════ */
+if('IntersectionObserver' in window&&!still){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ $$('.rv').forEach(el=>io.observe(el));
+}else $$('.rv').forEach(el=>el.classList.add('in'));
 
-      <section id="faq" class="alt">
-        <div class="wrap">
-          <div class="label" data-text="faqLabel">Сұрақтар</div>
-          <h2 data-text="faqTitle">Жиі сұралатындар</h2>
-          <div class="faq">
-            <details>
-              <summary data-text="q1">Мәтін мен суретті кім дайындайды?</summary>
-              <p data-text="a1">
-                Негізгі мәтін мен фотоны сіз бересіз. Жоқ болса, мәтінді өзім жазып беремін, ал фото
-                үшін тегін фотобанктерді қолданамыз немесе фотограф ұсынамын.
-              </p>
-            </details>
-            <details>
-              <summary data-text="q2">Сайтты кейін өзім өзгерте аламын ба?</summary>
-              <p data-text="a2">
-                200К-дан бастап админка бар, мәтін мен тауарды өзіңіз өзгертесіз. Төменгі пакеттерде
-                маған жазасыз немесе ай сайынғы қолдауды аласыз.
-              </p>
-            </details>
-            <details>
-              <summary data-text="q3">Неше рет түзету енгізуге болады?</summary>
-              <p data-text="a3">
-                Әр пакетте 2 тегін түзету раунды бар. Одан кейінгі үлкен өзгерістер бөлек
-                бағаланады.
-              </p>
-            </details>
-            <details>
-              <summary data-text="q4">Хостинг ақылы ма?</summary>
-              <p data-text="a4">
-                50–150К сайттар тегін хостингте (Netlify, GitHub Pages) тұра алады. Тек .kz домені
-                жылына шамамен 5–10 000 ₸.
-              </p>
-            </details>
-            <details>
-              <summary data-text="q5">Төлемді қалай қабылдайсыз?</summary>
-              <p data-text="a5">
-                Kaspi аударымы немесе Visa / Mastercard картасы. 50% алдын ала, 50% сайт дайын
-                болғанда.
-              </p>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section id="insta">
-        <div class="ig-aurora" aria-hidden="true"></div>
-        <div class="wrap ig-wrap">
-          <div class="ig-copy">
-            <div class="label">Instagram</div>
-            <h2 data-text="igTitle">Сайттың <i>иесі</i></h2>
-            <p class="ig-lead" data-text="igText">Сайтты жасаған мен: Дастан. Instagram-да жазылыңыз, сұрағыңыз болса директке жазыңыз.</p>
-            <ul class="ig-points">
-              <li><b>👋</b><span data-text="igP1">Сайттың иесі және авторы: DASTAN</span></li>
-              <li><b>📸</b><span data-text="igP2">Жаңалықтар мен сторис: Instagram-да</span></li>
-              <li><b>💬</b><span data-text="igP3">Директке жазсаңыз, тез жауап беремін</span></li>
-            </ul>
-            <div class="ig-cta">
-              <a class="btn ig-btn" href="#" target="_blank" rel="noopener" data-ig-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="dot"/></svg><span data-text="igFollow">Жазылу</span></a>
-              <a class="ghostlink ig-dm" href="#" target="_blank" rel="noopener" data-ig-link data-text="igDm">Директке жазу →</a>
-            </div>
-            <div class="ig-hint" data-text="igHint">💡 Посттарды екі рет басып көріңіз</div>
-          </div>
-          <div class="ig-stage" id="igStage">
-            <div class="ig-floats" id="igFloats" aria-hidden="true"></div>
-            <div class="ig-phone" id="igPhone">
-              <div class="ig-island"></div>
-              <div class="ig-screen">
-                <div class="ig-status" aria-hidden="true"><span id="igClock">19:02</span><i>▂▄▆ ᯤ ▭</i></div>
-                <div class="iga" id="igProfile">
-                  <div class="iga-top iga-top2">
-                    <a href="#" target="_blank" rel="noopener" data-ig-link aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></a>
-                    <a class="iga-user" href="#" target="_blank" rel="noopener" data-ig-link><span data-ig-user>abzallovichh</span></a>
-                    <a href="#" target="_blank" rel="noopener" data-ig-link aria-label="Instagram" class="iga-dots"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></a>
-                  </div>
-
-                  <div class="iga-head">
-                    <a class="iga-ava" href="#" target="_blank" rel="noopener" data-ig-link aria-label="Instagram">
-                      <img src="img/ig-ava.jpg" alt="DASTAN" />
-                    </a>
-                    <div class="iga-right">
-                      <b class="iga-name">DASTAN</b>
-                      <ul class="iga-stats">
-                        <li><b data-ig-stat="posts">3</b><span>публикации</span></li>
-                        <li><b data-ig-stat="followers">103</b><span>подписчики</span></li>
-                        <li><b data-ig-stat="following">109</b><span>подписки</span></li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div class="iga-bio">SATBAYEV - ALMATY</div>
-
-                  <div class="iga-chips">
-                    <a href="#" target="_blank" rel="noopener" data-ig-link><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg>Напиши если скучаешь</a>
-                  </div>
-
-                  <div class="iga-btns">
-                    <a href="#" target="_blank" rel="noopener" data-ig-link class="blue">Подписаться</a>
-                    <a href="#" target="_blank" rel="noopener" data-ig-link>Сообщение</a>
-                    <a href="#" target="_blank" rel="noopener" data-ig-link class="sq" aria-label="Instagram"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><path d="M19 8v6M16 11h6"/></svg></a>
-                  </div>
-
-                  <div class="iga-hl">
-                    <a href="#" target="_blank" rel="noopener" data-ig-link><i><img src="img/ig-h1.jpg" alt="" /></i><span>MUN’S</span></a>
-                    <a href="#" target="_blank" rel="noopener" data-ig-link><i><img src="img/ig-h2.jpg" alt="" /></i><span>GOS</span></a>
-                    <a href="#" target="_blank" rel="noopener" data-ig-link><i><img src="img/ig-h3.jpg" alt="" /></i><span>SNTZ</span></a>
-                  </div>
-
-                  <div class="iga-tabs">
-                    <span class="on"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="4" height="4" rx=".5"/><rect x="10" y="4" width="4" height="4" rx=".5"/><rect x="16" y="4" width="4" height="4" rx=".5"/><rect x="4" y="10" width="4" height="4" rx=".5"/><rect x="10" y="10" width="4" height="4" rx=".5"/><rect x="16" y="10" width="4" height="4" rx=".5"/><rect x="4" y="16" width="4" height="4" rx=".5"/><rect x="10" y="16" width="4" height="4" rx=".5"/><rect x="16" y="16" width="4" height="4" rx=".5"/></svg></span>
-                    <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 9v6l5-3z"/></svg></span>
-                    <span><svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 0 1 3-3h13"/><path d="M7 21l-3-3 3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H4"/></svg></span>
-                    <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="11" r="3"/><path d="M7 20c.8-2.5 2.6-3.5 5-3.5s4.2 1 5 3.5"/><path d="M9 5l1.5-2h3L15 5"/></svg></span>
-                  </div>
-
-                  <div class="iga-grid">
-                    <a href="#" target="_blank" rel="noopener" data-ig-link><img src="img/ig-p1.jpg" alt="" loading="lazy" /><i class="iga-multi"></i></a>
-                    <a href="#" target="_blank" rel="noopener" data-ig-link><img src="img/ig-p2.jpg" alt="" loading="lazy" /><i class="iga-multi"></i></a>
-                    <a href="#" target="_blank" rel="noopener" data-ig-link><img src="img/ig-p3.jpg" alt="" loading="lazy" /></a>
-                  </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact">
-        <div
-          class="portalglow"
-          aria-hidden="true"
-          style="width: min(700px, 110vw); right: -120px; top: 10%"
-        ></div>
-        <div class="wrap contact">
-          <div>
-            <div class="label" data-text="contLabel">Байланыс</div>
-            <h2 data-text="contTitle">Сайтыңызды талқылайық</h2>
-            <p style="color: var(--muted)" data-text="contText">
-              Өтінім қалдырыңыз немесе тікелей жазыңыз. Әдетте бір сағат ішінде жауап беремін.
-            </p>
-            <div class="ways">
-              <div class="way">
-                <div><span data-text="tgDm">Telegram · бот</span><b id="tgm">@munsyzbayy19</b></div>
-                <div class="wbtns">
-                  <a class="wbtn" href="https://t.me/munsyzbayy19" target="_blank" rel="noopener"
-                    data-text="write"
-                    >Жазу</a
-                  ><button data-copy="tgm" data-text="copy">Көшіру</button>
-                </div>
-              </div>
-              
-            </div>
-            <div class="tgsub">
-              <div class="tgicon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path
-                    fill="#fff"
-                    d="M9.8 15.3 9.6 19c.4 0 .6-.2.8-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.7-12.8c.3-1.1-.4-1.6-1.1-1.3L3.7 10.8c-1.1.4-1.1 1-.2 1.3l4.1 1.3 9.5-6c.4-.3.9-.1.5.2z"
-                  />
-                </svg>
-              </div>
-              <div>
-                <b data-text="tgSubTitle">Telegram арнама жазылыңыз</b
-                ><span data-text="tgSubText"
-                  >Жаңа жұмыстар, жеңілдіктер мен сайт туралы кеңестер сонда. Пост ұнаса, ⭐
-                  жұлдызша қойып қолдаңыз.</span
-                >
-                                <a class="btn sm" href="https://t.me/munsyzbayy19" target="_blank" rel="noopener"
-                  data-text="tgSubBtn"
-                  >Арнаға жазылу</a
-                >
-              </div>
-            </div>
-          </div>
-          <form id="form" novalidate>
-            <div class="regt">
-              <b data-text="regTitle">Өтінім қалдыру</b
-              ><span data-text="regText">Атыңыз бен Telegram-ыңызды жазыңыз, Дастан өзі жазады</span>
-            </div>
-            <label for="n"
-              ><span data-text="fName">Аты</span><input id="n" required autocomplete="given-name" placeholder="Атыңыз" data-ph="phN"
-            /></label>
-            <label for="p"
-              ><span data-text="fPhone">Telegram</span><input
-                id="p"
-                required
-                placeholder="@username немесе +7 7__ ___ __ __"
-                data-ph="phTg"
-                autocomplete="off"
-                autocapitalize="off"
-                spellcheck="false"
-            /></label>
-            <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="nw-hp" />
-            <label for="t"><span data-text="fPack">Пакет</span><select id="t"></select></label>
-            <label for="m"
-              ><span data-text="fAbout">Бизнесіңіз туралы қысқаша</span><textarea
-                id="m"
-                placeholder="Мысалы: қаладағы барбершоп, бағалар мен жазылу керек"
-                data-ph="phAbout"
-              ></textarea>
-            </label>
-            <div class="err" id="err" hidden></div>
-            <button class="btn" type="submit" data-text="fSend">Өтінімді Telegram-ға жіберу</button>
-            <div class="ok" id="ok" hidden></div>
-          </form>
-        </div>
-      </section>
-    </main>
-
-    <footer class="gfoot" id="gfoot">
-      <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-        <filter id="liquid" x="-5%" y="-20%" width="110%" height="140%">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.008 0.02"
-            numOctaves="2"
-            seed="4"
-            result="n"
-          />
-          <feDisplacementMap
-            id="liqMap"
-            in="SourceGraphic"
-            in2="n"
-            scale="0"
-            xChannelSelector="R"
-            yChannelSelector="G"
-          />
-        </filter>
-        <filter id="liquidB">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.01 0.03"
-            numOctaves="2"
-            seed="7"
-            result="n"
-          />
-          <feDisplacementMap
-            id="liqMapB"
-            in="SourceGraphic"
-            in2="n"
-            scale="0"
-            xChannelSelector="R"
-            yChannelSelector="G"
-          />
-        </filter>
-      </svg>
-      <div class="gbg" aria-hidden="true">
-        <div class="slats"></div>
-        <i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i>
-      </div>
-      <div class="gwrap">
-        <div class="glass" data-glass>
-          <div class="gbrand"><svg class="wv" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 16c4 0 4-8 9-8s5 8 9 8 5-8 9-8 5 8 9 8"/><path d="M2 21c4 0 4-5 9-5s5 5 9 5 5-5 9-5 5 5 9 5" opacity=".45"/></svg>new<span>wave</span></div>
-          <p data-text="fText">Бизнесіңізге сайт. Жаңа жұмыстар мен пайдалы кеңестер әр апта Telegram арнада.</p>
-          <div class="gsub">
-            <span>t.me/munsyzbayy19</span
-            ><a href="https://t.me/munsyzbayy19" target="_blank" rel="noopener" data-text="subscribe">Жазылу</a>
-          </div>
-          <div class="gstar" data-text="fStar">⭐ Пост ұнаса, жұлдызша қойып қолдаңыз</div>
-        </div>
-        <div class="glass" data-glass>
-          <div class="gcols">
-            <div>
-              <b data-text="fPacks">Пакеттер</b><a href="#tier-0" data-text="fT0">Визитка</a><a href="#tier-1" data-text="fT1">Шағын сайт</a
-              ><a href="#tier-2" data-text="fT2">Корпоративтік</a><a href="#tier-3" data-text="fT3">Онлайн-дүкен</a
-              ><a href="#tier-4">Premium</a><a href="#tier-5" data-text="fT5">Lux <span class="tag">жаңа</span></a>
-            </div>
-            <div>
-              <b data-text="fSite">Сайт</b><a href="#prices" data-text="navPrices">Бағалар</a><a href="#picker" data-text="fPick">Пакет таңдау</a
-              ><a href="#addons" data-text="navAddons">Қосымша</a><a href="#process" data-text="navProcess">Кезеңдер</a
-              ><a href="#faq" data-text="navFaq">Сұрақтар</a>
-            </div>
-            <div>
-              <b data-text="contLabel">Байланыс</b
-              ><a href="https://t.me/munsyzbayy19" target="_blank" rel="noopener">Telegram</a
-              ><a href="https://t.me/munsyzbayy19" target="_blank" rel="noopener" data-text="fChannel">Арна</a
-              ><a href="#" target="_blank" rel="noopener" data-ig-link>Instagram</a
-              ><a href="#contact" data-text="fLead">Өтінім</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="gline">
-        <div class="glass" data-glass>
-          <span data-text="fCopy">© 2026 newwave · Мысал сайттар портфолио үшін жасалған</span
-          ><a href="#top" data-text="fUp">Жоғары ↑</a>
-        </div>
-      </div>
-      <div class="giant" aria-hidden="true" data-t="newwave">newwave</div>
-    </footer>
-
-    <div class="toast" id="toast" hidden></div>
-
-    <script src="js/script.js?v=202612161600"></script>
-    <script src="js/insta.js?v=202611221155"></script>
-    <script src="js/wow.js?v=202611221155"></script>
-    <script src="js/marketing.js?v=202612050010"></script>
-    <script src="js/try-site.js?v=202612042355"></script>
-    <script src="js/before-after.js?v=202612050000"></script>
-    <script src="js/backend.js?v=202612122010"></script>
-    <script src="js/nw.js?v=202612131600"></script>
-    <script src="js/fx3d.js?v=202612122200"></script>
-    <script src="js/wave3d.js?v=202612131700" defer></script>
-  <script src="js/emoji.js?v=202612121900" defer></script>
+/* ═══════════ 5. Өтінім ═══════════ */
+$$('[data-pkg]').forEach(a=>a.addEventListener('click',()=>{$('#fPkg').value=a.dataset.pkg;setTimeout(()=>$('#fName').focus({preventScroll:true}),600)}));
+$('#lead').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const f=e.target,msg=$('#fMsg'),btn=$('#fBtn');
+ const name=$('#fName').value.trim(),c=$('#fContact').value.trim();
+ msg.className='msg';$('#fcWrap').classList.remove('bad');
+ const user=c.replace(/^@/,'').replace(/^https?:\/\/t\.me\//,'');
+ const dg=c.replace(/\D/g,'');
+ const isTg=/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(user);
+ if(name.length<2){msg.textContent='Атыңызды жазыңыз';msg.classList.add('er');$('#fName').focus();return}
+ if(!isTg&&(dg.length<10||dg.length>12)){msg.textContent='Telegram атыңызды (@username) не телефон нөмірін толық жазыңыз';msg.classList.add('er');$('#fcWrap').classList.add('bad');$('#fContact').focus();return}
+ btn.disabled=true;btn.textContent='Жіберіліп жатыр…';
+ try{
+  const r=await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,tg:isTg?user:'',phone:isTg?'':c,pkg:$('#fPkg').value||'Кеңес керек',about:$('#fAbout').value.trim(),website:f.website.value,source:'newwave · Тірі мұхит'})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.ok)throw 0;
+  msg.textContent='✓ Өтінім жіберілді! Жақын арада хабарласамын.';msg.classList.add('ok');f.reset();
+ }catch(err){
+  msg.innerHTML='Жіберілмеді. Telegram-ға тікелей жазыңыз: <a href="https://t.me/munsyzbayy19" target="_blank" rel="noopener">@munsyzbayy19</a>';msg.classList.add('er');
+ }
+ btn.disabled=false;btn.textContent='Өтінімді жіберу';
+});
+})();
+</script>
 </body>
 </html>
