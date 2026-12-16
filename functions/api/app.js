@@ -1,8 +1,8 @@
-/* /api/app — Fullstack демо-қосымша «Dala Coffee» (designs/app.html).
-   Клиент тіркеледі, тапсырыс береді, бонус жинайды; админ тапсырысты қабылдап, статусын
-   ауыстырады, мәзірдегі бағаны/стоп-листті өзгертеді. Бәрі серверде (LEADS KV) сақталады.
+/* /api/app — Fullstack демо-қосымша «Tez Tamaq» (тамақ жеткізу) (designs/app.html).
+   Клиент тіркеледі, тапсырыс береді, бонус жинайды; ас үй тапсырысты дайындайды, курьер
+   алып кетіп жеткізеді, клиент курьерді картадан бақылайды; админ статусты, мәзірдегі бағаны/стоп-листті өзгертеді. Бәрі серверде (LEADS KV) сақталады.
 
-   Әр келуші өз «кофеханасын» ашады (r), админ кілті (k) тек соны ашқан адамда болады —
+   Әр келуші өз «мейрамханасын» ашады (r), админ кілті (k) тек соны ашқан адамда болады —
    басқалардың тапсырысы мен телефоны көрінбейді. Деректер 3 күннен соң өзі өшеді.
 
    GET  /api/app?r=ROOM[&t=TOKEN][&k=KEY]   → { ok, v, menu, me?, mine?, orders?, users? }
@@ -14,16 +14,17 @@
 import { json, clean } from "./_store.js";
 
 const MENU = [
-  { id: "latte", e: "☕", kk: "Латте", ru: "Латте", p: 1400 },
-  { id: "capp", e: "☕", kk: "Капучино", ru: "Капучино", p: 1300 },
-  { id: "raf", e: "🍯", kk: "Бал қосылған раф", ru: "Медовый раф", p: 1700 },
-  { id: "matcha", e: "🍵", kk: "Матча латте", ru: "Матча латте", p: 1800 },
-  { id: "ayran", e: "🥤", kk: "Айран-смузи", ru: "Смузи на айране", p: 1500 },
-  { id: "croissant", e: "🥐", kk: "Круассан", ru: "Круассан", p: 900 },
-  { id: "cheese", e: "🍰", kk: "Чизкейк", ru: "Чизкейк", p: 1800 },
-  { id: "baursak", e: "🍩", kk: "Бауырсақ · 5 дана", ru: "Баурсаки · 5 шт", p: 800 },
+  { id: "burger", e: "🍔", kk: "Дала бургер", ru: "Бургер «Дала»", p: 2900 },
+  { id: "lavash", e: "🌯", kk: "Тауық лаваш", ru: "Лаваш с курицей", p: 2200 },
+  { id: "pizza", e: "🍕", kk: "Пицца пепперони", ru: "Пицца пепперони", p: 4500 },
+  { id: "sushi", e: "🍣", kk: "Суши сет · 16 дана", ru: "Суши-сет · 16 шт", p: 5900 },
+  { id: "samsa", e: "🥟", kk: "Тандыр самса · 3", ru: "Самса тандырная · 3", p: 1500 },
+  { id: "fries", e: "🍟", kk: "Фри картоп", ru: "Картофель фри", p: 1200 },
+  { id: "cola", e: "🥤", kk: "Кола 0,5", ru: "Кола 0,5", p: 700 },
+  { id: "chak", e: "🍯", kk: "Шақ-шақ", ru: "Чак-чак", p: 1300 },
 ];
-const STATUS = ["new", "cook", "ready", "done", "cancel"];
+const ADDR = 6; // картадағы мекенжай нүктелері (клиент таңдайды)
+const STATUS = ["new", "cook", "ready", "way", "done", "cancel"];
 const TTL = 60 * 60 * 24 * 3;
 const BONUS = 0.05; // әр тапсырыстан 5% бонус
 const MAX_BONUS = 0.5; // бонуспен соманың жартысына дейін төлеуге болады
@@ -82,7 +83,7 @@ export async function onRequestGet({ request, env }) {
   if (!okRoom(r)) return json({ ok: false, error: "room" }, 400);
   const s = await load(env, r);
   if (!s) return json({ ok: false, error: "room" }, 404);
-  const out = { ok: true, v: s.v, menu: menuOf(s) };
+  const out = { ok: true, v: s.v, now: Date.now(), menu: menuOf(s) };
   const me = userByTok(s, u.searchParams.get("t"));
   if (me) {
     out.me = pubUser(me);
@@ -143,6 +144,7 @@ export async function onRequestPost({ request, env }) {
   if (d.a === "order") {
     const items = d.items && typeof d.items === "object" ? d.items : {};
     const note = clean(d.note, 120);
+    const addr = Math.max(0, Math.min(ADDR - 1, Math.floor(Number(d.addr) || 0)));
     const oid = rnd(8);
     const res = await mutate(
       env,
@@ -168,7 +170,7 @@ export async function onRequestPost({ request, env }) {
         me.n = (me.n || 0) + 1;
         s.n = (s.n || 100) + 1;
         const now = new Date().toISOString();
-        const o = { oid, no: s.n, uid: me.id, name: me.name, phone: me.phone, lines, sum, use, pay, earn, note, st: "new", at: now, upd: now };
+        const o = { oid, no: s.n, uid: me.id, name: me.name, phone: me.phone, lines, sum, use, pay, earn, note, addr, st: "new", at: now, upd: now };
         s.orders.unshift(o);
         s.orders = s.orders.slice(0, 60);
         return { order: o, me };
@@ -196,6 +198,7 @@ export async function onRequestPost({ request, env }) {
           }
           o.st = d.st;
           o.upd = new Date().toISOString();
+          if (d.st === "way") o.wayAt = Date.now();
           return {};
         }
         const m = MENU.find((x) => x.id === d.id);
