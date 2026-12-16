@@ -209,6 +209,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);fon
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script src="../js/icons.js?v=1"></script>
+<style>.toc a{display:inline-flex;align-items:center;gap:7px}.toc a .nwi{width:17px;height:17px}.btn .nwi{width:18px;height:18px;margin-right:2px}</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -223,20 +225,20 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);fon
  <h1><span data-ru="Что можно добавить">Сайтқа не</span> <em data-ru="на ваш сайт">қосуға болады</em></h1>
  <p class="lead" data-ru="Каждая функция ниже — живая мини-демо. Покажите клиенту, пусть сам нажмёт: так понятнее, чем любой прайс.">Төмендегі әр мүмкіндік — тірі мини-демо. Клиентке көрсетіңіз, өзі басып көрсін: кез келген прайстан түсінікті.</p>
  <nav class="toc" aria-label="Мазмұны">
-  <a href="#cart" data-ru="🛒 Корзина + WhatsApp">🛒 Себет + WhatsApp</a>
-  <a href="#kaspi" data-ru="💳 Kaspi QR">💳 Kaspi QR</a>
-  <a href="#promo-c" data-ru="🏷️ Промокод">🏷️ Промокод</a>
-  <a href="#bonus" data-ru="☕ Бонусная карта">☕ Бонус карта</a>
-  <a href="#booking" data-ru="📅 Онлайн-бронь">📅 Нақты бронь</a>
-  <a href="#admin" data-ru="⚙️ Админка">⚙️ Админка</a>
-  <a href="#tg" data-ru="🔔 Заявки в Telegram">🔔 Telegram хабар</a>
-  <a href="#remind" data-ru="⏰ Напоминание">⏰ Еске салу</a>
-  <a href="#stats" data-ru="📊 Статистика">📊 Статистика</a>
-  <a href="#reviews" data-ru="⭐ Отзывы">⭐ Пікірлер</a>
-  <a href="#map" data-ru="📍 2GIS">📍 2GIS</a>
-  <a href="#langs" data-ru="🌐 3 языка">🌐 3 тіл</a>
-  <a href="#qr" data-ru="📱 QR-меню">📱 QR мәзір</a>
-  <a href="#pwa" data-ru="📲 Приложение">📲 Қосымша (PWA)</a>
+  <a href="#cart"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-cart"/></svg><span data-ru="Корзина + WhatsApp">Себет + WhatsApp</span></a>
+  <a href="#kaspi"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-card"/></svg><span data-ru="Kaspi QR">Kaspi QR</span></a>
+  <a href="#promo-c"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-tag"/></svg><span data-ru="Промокод">Промокод</span></a>
+  <a href="#bonus"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-cup"/></svg><span data-ru="Бонусная карта">Бонус карта</span></a>
+  <a href="#booking"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-calendar"/></svg><span data-ru="Онлайн-бронь">Нақты бронь</span></a>
+  <a href="#admin"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-sliders"/></svg><span data-ru="Админка">Админка</span></a>
+  <a href="#tg"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-bell"/></svg><span data-ru="Заявки в Telegram">Telegram хабар</span></a>
+  <a href="#remind"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-alarm"/></svg><span data-ru="Напоминание">Еске салу</span></a>
+  <a href="#stats"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-chart"/></svg><span data-ru="Статистика">Статистика</span></a>
+  <a href="#reviews"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-star"/></svg><span data-ru="Отзывы">Пікірлер</span></a>
+  <a href="#map"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-pin"/></svg><span data-ru="2GIS">2GIS</span></a>
+  <a href="#langs"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-globe"/></svg><span data-ru="3 языка">3 тіл</span></a>
+  <a href="#qr"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-mobile"/></svg><span data-ru="QR-меню">QR мәзір</span></a>
+  <a href="#pwa"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-install"/></svg><span data-ru="Приложение">Қосымша (PWA)</span></a>
  </nav>
 </section>
 
@@ -256,7 +258,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);fon
   <div class="promo"><input class="inp" id="pc" placeholder="Промокод" aria-label="Промокод" autocomplete="off"><button class="btn o s" id="pcb" data-ru="Применить">Қолдану</button></div>
   <div class="pmsg" id="pm"></div>
   <div class="tot"><div><span data-ru="Сумма">Сомасы</span><span id="sub">0 ₸</span></div><div class="dis" id="disr" hidden><span id="disl"></span><span id="dis"></span></div><div class="big"><span data-ru="Итого">Барлығы</span><span id="tot">0 ₸</span></div></div>
-  <div class="acts"><button class="btn w" id="wa" disabled>💬 <span data-ru="Отправить в WhatsApp">WhatsApp-қа жіберу</span></button><button class="btn g" id="kq" disabled>💳 <span data-ru="Оплатить Kaspi QR">Kaspi QR-мен төлеу</span></button></div>
+  <div class="acts"><button class="btn w" id="wa" disabled><svg class="nwi" aria-hidden="true"><use href="#nwi-message"/></svg> <span data-ru="Отправить в WhatsApp">WhatsApp-қа жіберу</span></button><button class="btn g" id="kq" disabled><svg class="nwi" aria-hidden="true"><use href="#nwi-card"/></svg> <span data-ru="Оплатить Kaspi QR">Kaspi QR-мен төлеу</span></button></div>
   <div class="bubble" id="wab"></div>
   <p class="note" data-ru="Попробуйте промокоды: NAURYZ10 и NEWWAVE">Промокодтарды сынап көріңіз: NAURYZ10 және NEWWAVE</p>
  </div>
@@ -273,7 +275,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);fon
  </div>
  <div class="demo"><span class="tag" data-ru="Демо">Демо</span>
   <p class="muted" style="margin:0 0 12px" data-ru="Соберите корзину выше и нажмите «Оплатить Kaspi QR» — или откройте окно оплаты сразу:">Жоғарыдағы себетті жинап, «Kaspi QR-мен төлеу» басыңыз — немесе төлем терезесін бірден ашыңыз:</p>
-  <button class="btn g" id="kq2">💳 <span data-ru="Открыть оплату на 3 500 ₸">3 500 ₸ төлемін ашу</span></button>
+  <button class="btn g" id="kq2"><svg class="nwi" aria-hidden="true"><use href="#nwi-card"/></svg> <span data-ru="Открыть оплату на 3 500 ₸">3 500 ₸ төлемін ашу</span></button>
   <p class="note" data-ru="В демо деньги не списываются: QR — пример, оплата «проходит» через 4 секунды.">Демода ақша алынбайды: QR — мысал, төлем 4 секундтан соң «өтеді».</p>
  </div>
 </article>
@@ -305,7 +307,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);fon
   <div class="loy"><div class="row" style="justify-content:space-between"><h4>Dala Coffee</h4><small class="muted" id="lph">+7 7•• ••• 12 34</small></div>
    <div class="stamps" id="stamps"></div>
    <div class="pmsg" id="lmsg"></div></div>
-  <div class="acts" style="margin-top:12px"><button class="btn g" id="buy">☕ <span data-ru="Купить кофе">Кофе сатып алу</span></button><button class="btn o s" id="lreset" data-ru="Сначала">Басынан</button></div>
+  <div class="acts" style="margin-top:12px"><button class="btn g" id="buy"><svg class="nwi" aria-hidden="true"><use href="#nwi-cup"/></svg> <span data-ru="Купить кофе">Кофе сатып алу</span></button><button class="btn o s" id="lreset" data-ru="Сначала">Басынан</button></div>
  </div>
 </article>
 
@@ -418,7 +420,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);fon
  </div>
  <div class="demo"><span class="tag" data-ru="Демо">Демо</span>
   <div class="map" aria-hidden="true"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice"><rect width="400" height="190" fill="#e8eee2"/><path d="M0 120 L400 90" stroke="#fff" stroke-width="16"/><path d="M150 0 L190 190" stroke="#fff" stroke-width="12"/><path d="M300 0 L280 190" stroke="#fff" stroke-width="10"/><path d="M0 40 L400 30" stroke="#fff" stroke-width="7"/><rect x="20" y="55" width="110" height="50" rx="6" fill="#d6dfcd"/><rect x="215" y="105" width="55" height="70" rx="6" fill="#d6dfcd"/><rect x="310" y="40" width="80" height="40" rx="6" fill="#c9e3c2"/><path d="M40 180 C120 150 160 110 208 82" stroke="#22b8ff" stroke-width="5" fill="none" stroke-dasharray="10 8" stroke-linecap="round"/></svg><span class="pin">📍</span></div>
-  <div class="addr"><span><b>Dala Coffee</b><br><small class="muted" data-ru="Алматы, пр. Абая, 52">Алматы, Абай даңғылы, 52</small></span><a class="btn g" target="_blank" rel="noopener" href="https://2gis.kz/almaty/search/%D0%90%D0%B1%D0%B0%D1%8F%2052">🧭 <span data-ru="Построить маршрут">Маршрут салу</span></a></div>
+  <div class="addr"><span><b>Dala Coffee</b><br><small class="muted" data-ru="Алматы, пр. Абая, 52">Алматы, Абай даңғылы, 52</small></span><a class="btn g" target="_blank" rel="noopener" href="https://2gis.kz/almaty/search/%D0%90%D0%B1%D0%B0%D1%8F%2052"><svg class="nwi" aria-hidden="true"><use href="#nwi-compass"/></svg> <span data-ru="Построить маршрут">Маршрут салу</span></a></div>
  </div>
 </article>
 
@@ -459,12 +461,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);fon
  </div>
  <div class="demo"><span class="tag" data-ru="Можно установить эту страницу">Бұл бетті орнатуға болады</span>
   <div class="home" id="home"><span class="app"><i>📞</i>Phone</span><span class="app"><i>💬</i>Chat</span><span class="app"><i>📷</i>Camera</span><span class="app"><i>🗺️</i>Maps</span><span class="app"><i>🎵</i>Music</span><span class="app"><i>⚙️</i>Settings</span><span class="app nw" id="nwapp"><i>nw</i>newwave</span></div>
-  <div class="acts" style="margin-top:14px"><button class="btn g" id="inst">📲 <span data-ru="Добавить на главный экран">Басты экранға қосу</span></button></div>
+  <div class="acts" style="margin-top:14px"><button class="btn g" id="inst"><svg class="nwi" aria-hidden="true"><use href="#nwi-install"/></svg> <span data-ru="Добавить на главный экран">Басты экранға қосу</span></button></div>
   <p class="note" id="instn"></p>
  </div>
 </article>
 
-<a class="btn g" href="app.html" style="display:flex;margin:0 0 18px;min-height:64px;font-size:17px" data-ru="🚀 Нужно всё сразу? Fullstack-приложение: клиент + кухня + курьер + сервер →">🚀 Бәрі бірге керек пе? Fullstack қосымша: клиент + ас үй + курьер + сервер →</a>
+<a class="btn g" href="app.html" style="display:flex;margin:0 0 18px;min-height:64px;font-size:17px" data-ru="Нужно всё сразу? Fullstack-приложение: клиент + кухня + курьер + сервер →">Бәрі бірге керек пе? Fullstack қосымша: клиент + ас үй + курьер + сервер →</a>
 <div class="cta"><h2 data-ru="Выберите, что нужно вашему бизнесу — соберу в один сайт">Бизнесіңізге керегін таңдаңыз — бір сайтқа жинап беремін</h2><a class="btn g" href="/#form" data-ru="Оставить заявку →">Өтінім қалдыру →</a></div>
 </main>
 <footer><div class="wrap" data-ru="newwave · Все демо на этой странице — примеры. Цены ориентировочные, точная сумма — после обсуждения.">newwave · Бұл беттегі демолардың бәрі — мысал. Бағалар шамамен, нақты сома — талқылаудан кейін.</div></footer>

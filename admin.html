@@ -143,18 +143,18 @@ input,select,textarea{background:var(--bg);border:1px solid var(--line);border-r
     return `<div class="it st-${esc(x.status)}">
       <div><h3><span class="tag ${esc(x.type)}">${TY[x.type] || esc(x.type)}</span>${esc(x.name || "Аты жоқ")}${x.type === "order" ? ` · ${esc(x.pkg)} · ${money(x.price)}` : ""}</h3>
         <div class="meta">
-          ${x.tg ? `<span>✈️ <a href="https://t.me/${esc(x.tg)}" target="_blank" rel="noopener">@${esc(x.tg)}</a></span>` : ""}
-          ${digits ? `<span>📱 ${esc(x.phone)} · <a href="https://t.me/+${digits}" target="_blank" rel="noopener">Telegram</a> · <a href="https://wa.me/${digits}" target="_blank" rel="noopener">WhatsApp</a></span>` : ""}
-          ${x.pkg && x.type !== "order" ? `<span>📦 ${esc(x.pkg)}</span>` : ""}
-          ${x.extras && x.extras.length ? `<span>➕ ${esc(x.extras.join(", "))}</span>` : ""}
-          ${x.type === "order" ? `<span>💰 алдын ала ${money(x.prepay)}${x.claimed ? " · клиент «Төледім» басты" + (x.bank ? " (" + esc(x.bank) + ")" : "") : ""}</span>` : ""}
-          <span>🕒 ${when}${x.where ? " · 📍 " + esc(x.where) : ""} · #${esc(x.id)}</span>
-          ${x.source ? `<span>🔗 ${esc(x.source)}</span>` : ""}
+          ${x.tg ? `<span><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-send"/></svg> <a href="https://t.me/${esc(x.tg)}" target="_blank" rel="noopener">@${esc(x.tg)}</a></span>` : ""}
+          ${digits ? `<span><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-mobile"/></svg> ${esc(x.phone)} · <a href="https://t.me/+${digits}" target="_blank" rel="noopener">Telegram</a> · <a href="https://wa.me/${digits}" target="_blank" rel="noopener">WhatsApp</a></span>` : ""}
+          ${x.pkg && x.type !== "order" ? `<span><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-box"/></svg> ${esc(x.pkg)}</span>` : ""}
+          ${x.extras && x.extras.length ? `<span><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-plus"/></svg> ${esc(x.extras.join(", "))}</span>` : ""}
+          ${x.type === "order" ? `<span><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-coin"/></svg> алдын ала ${money(x.prepay)}${x.claimed ? " · клиент «Төледім» басты" + (x.bank ? " (" + esc(x.bank) + ")" : "") : ""}</span>` : ""}
+          <span><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-clock"/></svg> ${when}${x.where ? " · <svg class=\"nwi nwi-g\" aria-hidden=\"true\"><use href=\"#nwi-pin\"/></svg> " + esc(x.where) : ""} · #${esc(x.id)}</span>
+          ${x.source ? `<span><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-link"/></svg> ${esc(x.source)}</span>` : ""}
         </div>
         ${x.about ? `<div class="about">${esc(x.about)}</div>` : ""}</div>
       <div class="side"><select data-id="${esc(x.id)}">${Object.entries(ST).map(([k, v]) => `<option value="${k}" ${x.status === k ? "selected" : ""}>${v}</option>`).join("")}</select>
         <textarea data-id="${esc(x.id)}" placeholder="Ескертпе (тек сізге көрінеді)">${esc(x.note)}</textarea></div>
-      <button class="del" data-id="${esc(x.id)}" title="Өшіру">🗑</button></div>`;
+      <button class="del" data-id="${esc(x.id)}" title="Өшіру" aria-label="Өшіру"><svg class="nwi" aria-hidden="true"><use href="#nwi-trash"/></svg></button></div>`;
   }
 
   async function upd(id, patch) {
@@ -176,6 +176,6 @@ input,select,textarea{background:var(--bg);border:1px solid var(--line);border-r
   boot();
 })();
 </script>
-<script src="js/emoji.js?v=202612121900" defer></script>
+<script src="js/icons.js?v=1"></script>
 </body>
 </html>

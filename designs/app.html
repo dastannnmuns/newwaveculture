@@ -406,6 +406,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);fon
 @media (max-width:420px){.guide li{font-size:13px;padding:9px 10px}.who-tabs button{font-size:13px}.mrow{grid-template-columns:26px minmax(0,1fr) 80px 50px;gap:6px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script src="../js/icons.js?v=1"></script>
+<style>.who-tabs .nwi,.cap .nwi,.srv h3 .nwi,.db .nwi{width:1.1em;height:1.1em}.stk i .nwi{width:26px;height:26px}.tab i .nwi,[data-t] i .nwi{width:22px;height:22px}.flow b .nwi{width:20px;height:20px}</style>
 </head>
 <body data-w="c">
 <header><div class="wrap">
@@ -429,11 +431,11 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);fon
 </div></section>
 
 <section class="stage"><div class="wrap">
- <div class="who-tabs" role="tablist"><button type="button" data-w="c" class="on">📱 <span data-ru="Клиент">Клиент</span></button><button type="button" data-w="a">👨‍🍳 <span data-ru="Кухня">Ас үй</span><em id="wBadge"></em></button><button type="button" data-w="k">🛵 <span data-ru="Курьер">Курьер</span><em id="kBadge"></em></button></div>
+ <div class="who-tabs" role="tablist"><button type="button" data-w="c" class="on"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-mobile"/></svg> <span data-ru="Клиент">Клиент</span></button><button type="button" data-w="a"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-chef"/></svg> <span data-ru="Кухня">Ас үй</span><em id="wBadge"></em></button><button type="button" data-w="k"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-scooter"/></svg> <span data-ru="Курьер">Курьер</span><em id="kBadge"></em></button></div>
  <div class="phones">
   <!-- КЛИЕНТ -->
   <div class="pcol" id="colC">
-   <p class="cap">📱 <b data-ru="Телефон клиента">Клиенттің телефоны</b></p>
+   <p class="cap"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-mobile"/></svg> <b data-ru="Телефон клиента">Клиенттің телефоны</b></p>
    <div class="ph"><div class="scr">
     <div class="app c" id="appC">
      <div class="sbar"><span>9:41</span><span>●●● ▲ ▮</span></div>
@@ -466,9 +468,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);fon
      </div>
      <button class="cartbar" id="cartBar" type="button" hidden><span id="cartN"></span><span id="cartS"></span></button>
      <nav class="ctabs" id="cTabs" hidden>
-      <button type="button" data-t="menu" class="on"><i>🍔</i><span data-ru="Меню">Мәзір</span></button>
-      <button type="button" data-t="orders"><i>🧾</i><span data-ru="Заказы">Тапсырыстар</span></button>
-      <button type="button" data-t="prof"><i>👤</i><span data-ru="Профиль">Профиль</span></button>
+      <button type="button" data-t="menu" class="on"><i><svg class="nwi" aria-hidden="true"><use href="#nwi-utensils"/></svg></i><span data-ru="Меню">Мәзір</span></button>
+      <button type="button" data-t="orders"><i><svg class="nwi" aria-hidden="true"><use href="#nwi-receipt"/></svg></i><span data-ru="Заказы">Тапсырыстар</span></button>
+      <button type="button" data-t="prof"><i><svg class="nwi" aria-hidden="true"><use href="#nwi-user"/></svg></i><span data-ru="Профиль">Профиль</span></button>
      </nav>
      <div class="dim" id="dim"></div>
      <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shH">
@@ -489,7 +491,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);fon
 
   <!-- АС ҮЙ -->
   <div class="pcol" id="colA">
-   <p class="cap">👨‍🍳 <b data-ru="Кухня / админка">Ас үй / админка</b></p>
+   <p class="cap"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-chef"/></svg> <b data-ru="Кухня / админка">Ас үй / админка</b></p>
    <div class="ph"><div class="scr">
     <div class="app a" id="appA">
      <div class="sbar"><span>9:41</span><span>●●● ▲ ▮</span></div>
@@ -510,7 +512,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);fon
 
   <!-- КУРЬЕР -->
   <div class="pcol" id="colK">
-   <p class="cap">🛵 <b data-ru="Приложение курьера">Курьер қосымшасы</b></p>
+   <p class="cap"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-scooter"/></svg> <b data-ru="Приложение курьера">Курьер қосымшасы</b></p>
    <div class="ph"><div class="scr">
     <div class="app k" id="appK">
      <div class="sbar"><span>9:41</span><span>●●● ▲ ▮</span></div>
@@ -525,11 +527,11 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);fon
  <!-- СЕРВЕР -->
  <aside class="srv" aria-live="polite">
   <div>
-   <h3>⚙️ <span data-ru="Сервер">Сервер</span></h3>
+   <h3><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-server"/></svg> <span data-ru="Сервер">Сервер</span></h3>
    <p class="sub" data-ru="Каждое действие — настоящий запрос к API. Три приложения видят одни и те же данные.">Әр әрекет — API-ға нақты сұраныс. Үш қосымша да бір дерекқорды көреді.</p>
-   <div class="flow"><b>📱</b><span></span><b>☁️ API</b><span></span><b>👨‍🍳</b><span></span><b>🛵</b></div>
+   <div class="flow"><b><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-mobile"/></svg></b><span></span><b><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-cloud"/></svg> API</b><span></span><b><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-chef"/></svg></b><span></span><b><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-scooter"/></svg></b></div>
    <div class="sync" id="sync"><i></i><span id="syncT" data-ru="подключение…">қосылып жатыр…</span></div>
-   <div class="db">🗄️ <span><span data-ru="В базе:">Дерекқорда:</span> <b id="dbN">0</b> <span data-ru="заказов">тапсырыс</span> · <b id="dbU">0</b> <span data-ru="клиентов">клиент</span></span></div>
+   <div class="db"><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-db"/></svg> <span><span data-ru="В базе:">Дерекқорда:</span> <b id="dbN">0</b> <span data-ru="заказов">тапсырыс</span> · <b id="dbU">0</b> <span data-ru="клиентов">клиент</span></span></div>
   </div>
   <ol class="log" id="log"><li class="empty" data-ru="Пока пусто — войдите в приложение клиента и сделайте заказ">Әзірге бос — клиент қосымшасына кіріп, тапсырыс беріңіз</li></ol>
  </aside>
@@ -552,12 +554,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);fon
  <p class="lbl" data-ru="Что внутри">Ішінде не бар</p>
  <h2 class="h"><span data-ru="Не просто сайт —">Жай сайт емес —</span> <em data-ru="весь стек">толық стек</em></h2>
  <div class="stack">
-  <div class="stk"><i>📱</i><b data-ru="Приложение клиента">Клиент қосымшасы</b><p data-ru="Ставится на экран телефона иконкой (PWA): меню, корзина, бонусы, отслеживание курьера.">Телефон экранына иконкамен орнатылады (PWA): мәзір, себет, бонус, курьерді бақылау.</p></div>
-  <div class="stk"><i>👨‍🍳</i><b data-ru="Кухня и админка">Ас үй және админка</b><p data-ru="Новый заказ — со звуком. Принимаете, отмечаете «Готово», меняете цены и стоп-лист с телефона.">Жаңа тапсырыс — дыбыспен. Қабылдайсыз, «Дайын» белгілейсіз, баға мен стоп-листті телефоннан өзгертесіз.</p></div>
-  <div class="stk"><i>🛵</i><b data-ru="Приложение курьера">Курьер қосымшасы</b><p data-ru="Курьер видит готовые заказы, адрес и маршрут, а клиент — как курьер едет по карте.">Курьер дайын тапсырысты, мекенжай мен жолды көреді, ал клиент курьердің картада келе жатқанын көреді.</p></div>
-  <div class="stk"><i>☁️</i><b>Backend API</b><p data-ru="Цены и бонусы считает сервер, а не браузер — подделать заказ нельзя.">Баға мен бонусты браузер емес, сервер есептейді — тапсырысты жалған жасау мүмкін емес.</p></div>
-  <div class="stk"><i>🗄️</i><b data-ru="База данных">Дерекқор</b><p data-ru="Клиенты, заказы, адреса, история, бонусы — всё хранится и не теряется.">Клиенттер, тапсырыстар, мекенжай, тарих, бонус — бәрі сақталады, жоғалмайды.</p></div>
-  <div class="stk"><i>🔔</i><b data-ru="Уведомления">Хабарламалар</b><p data-ru="«Готовится», «Курьер выехал», «Доставлено» — клиенту приходит каждое изменение статуса.">«Дайындалуда», «Курьер шықты», «Жеткізілді» — клиентке әр статус хабар болып келеді.</p></div>
+  <div class="stk"><i><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-mobile"/></svg></i><b data-ru="Приложение клиента">Клиент қосымшасы</b><p data-ru="Ставится на экран телефона иконкой (PWA): меню, корзина, бонусы, отслеживание курьера.">Телефон экранына иконкамен орнатылады (PWA): мәзір, себет, бонус, курьерді бақылау.</p></div>
+  <div class="stk"><i><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-chef"/></svg></i><b data-ru="Кухня и админка">Ас үй және админка</b><p data-ru="Новый заказ — со звуком. Принимаете, отмечаете «Готово», меняете цены и стоп-лист с телефона.">Жаңа тапсырыс — дыбыспен. Қабылдайсыз, «Дайын» белгілейсіз, баға мен стоп-листті телефоннан өзгертесіз.</p></div>
+  <div class="stk"><i><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-scooter"/></svg></i><b data-ru="Приложение курьера">Курьер қосымшасы</b><p data-ru="Курьер видит готовые заказы, адрес и маршрут, а клиент — как курьер едет по карте.">Курьер дайын тапсырысты, мекенжай мен жолды көреді, ал клиент курьердің картада келе жатқанын көреді.</p></div>
+  <div class="stk"><i><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-cloud"/></svg></i><b>Backend API</b><p data-ru="Цены и бонусы считает сервер, а не браузер — подделать заказ нельзя.">Баға мен бонусты браузер емес, сервер есептейді — тапсырысты жалған жасау мүмкін емес.</p></div>
+  <div class="stk"><i><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-db"/></svg></i><b data-ru="База данных">Дерекқор</b><p data-ru="Клиенты, заказы, адреса, история, бонусы — всё хранится и не теряется.">Клиенттер, тапсырыстар, мекенжай, тарих, бонус — бәрі сақталады, жоғалмайды.</p></div>
+  <div class="stk"><i><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-bell"/></svg></i><b data-ru="Уведомления">Хабарламалар</b><p data-ru="«Готовится», «Курьер выехал», «Доставлено» — клиенту приходит каждое изменение статуса.">«Дайындалуда», «Курьер шықты», «Жеткізілді» — клиентке әр статус хабар болып келеді.</p></div>
  </div>
 </div></section>
 <section class="sec" id="plans"><div class="wrap">

@@ -140,7 +140,7 @@ const texts = {
     fAbout: "Бизнесіңіз туралы қысқаша",
     fSend: "Өтінімді жіберу",
     fText: "Бизнесіңізге сайт. Сұрағыңыз болса, Telegram-да тікелей жазыңыз.",
-    fStar: "💬 Әдетте бір сағат ішінде жауап беремін",
+    fStar: "<svg class=\"nwi nwi-g\" aria-hidden=\"true\"><use href=\"#nwi-message\"/></svg> Әдетте бір сағат ішінде жауап беремін",
     fPacks: "Пакеттер",
     fT0: "Визитка",
     fT1: "Шағын сайт",
@@ -341,7 +341,7 @@ const texts = {
     fAbout: "Коротко о вашем бизнесе",
     fSend: "Отправить заявку",
     fText: "Сайты для бизнеса. Есть вопрос — пишите напрямую в Telegram.",
-    fStar: "💬 Обычно отвечаю в течение часа",
+    fStar: "<svg class=\"nwi nwi-g\" aria-hidden=\"true\"><use href=\"#nwi-message\"/></svg> Обычно отвечаю в течение часа",
     fPacks: "Пакеты",
     fT0: "Визитка",
     fT1: "Небольшой сайт",
@@ -799,7 +799,7 @@ function renderTiers() {
   </div>
   <div class="body">
     <ul class="t2-list">${tierTx(i, "f").map((x) => `<li>${x}</li>`).join("")}</ul>
-    <div class="t2-be"><b>⚙️ ${tr("tBe")}</b><div>${(ru ? BE_RU : BE)[i].map((x) => `<span>${x}</span>`).join("")}</div></div>
+    <div class="t2-be"><b><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-server"/></svg> ${tr("tBe")}</b><div>${(ru ? BE_RU : BE)[i].map((x) => `<span>${x}</span>`).join("")}</div></div>
     <details class="t2-more"><summary>${tr("tPlus")}</summary><ul>${tierTx(i, "plus").map((x) => `<li>${x}</li>`).join("")}</ul></details>
   </div>
   ${ds.length ? `<div class="ex"><span>${tr("tEx")}</span>${ds.map((d) => `<a href="designs/${d.f}.html" target="_blank" rel="noopener">${demoName(d)} ↗</a>`).join("")}</div>` : ""}
