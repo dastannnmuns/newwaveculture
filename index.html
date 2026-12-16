@@ -480,28 +480,6 @@ footer a{color:inherit}
   </div>
  </section>
 
- <section class="s" id="ba">
-  <div class="wrap">
-   <div class="glass pad bag rv">
-    <div>
-     <p class="lbl">Бұрын және кейін</p>
-     <h2 data-ru="С сайтом клиент записывается <span class='gr'>сразу</span>">Сайтпен клиент <span class="gr">бірден</span> жазылады</h2>
-     <p class="lead">Сайт жоқта клиент директке жазып, жауап күтеді. Сайт болғанда бағаны, мекенжайды көріп, бірден жазылады — түнде де.</p>
-     <ul class="pts"><li><b>Бағасы бірден көрінеді</b>«Қанша тұрады?» деген сұраққа күн бойы жауап бермейсіз</li><li><b>Түнде де жазылады</b>Сіз ұйықтап жатқанда да өтінім Telegram-ға келеді</li><li><b>Сенім артады</b>Жеке сайты бар бизнес Instagram парақшасынан салмақты көрінеді</li></ul>
-    </div>
-    <div class="baw">
-     <div class="bap" id="bap" style="--x:50%">
-      <img src="img/works/batyr-m.jpg" alt="Batyr Barber сайты телефонда" width="300" height="650" loading="lazy">
-      <div class="dm"><div class="dmh">💬 Директ</div>
-       <p class="in">Сәлем, стрижка қанша тұрады?</p><p class="in">Ертең 18:00 бос па?</p><p class="in">Мекенжайыңыз қайда?</p><p class="in">???</p><small>Жауап: 4 сағаттан кейін…</small></div>
-      <span class="bal">⇆</span>
-      <span class="tagb l">Бұрын</span><span class="tagb r">Сайтпен</span>
-      <input type="range" id="bar" min="0" max="100" value="50" aria-label="Бұрын / кейін">
-     </div>
-    </div>
-   </div>
-  </div>
- </section>
 
  <section class="s" id="demos">
   <div class="wrap">
@@ -1083,8 +1061,6 @@ function rPick(){const lv=$$('#checks input').filter(c=>c.checked).reduce((m,c)=
  $('#recP').textContent=p[1];$('#recN').textContent=p[0]+' · '+t(p[2]);$('#recGo').dataset.pkg=p[0];$('#recGo').textContent=L==='ru'?'Заявка на '+p[0]:p[0]+' пакетіне өтінім'}
 onLang.push(rPick);
 $('#checks').onchange=rPick;rPick();
-// Бұрын / кейін
-$('#bar').oninput=e=>$('#bap').style.setProperty('--x',e.target.value+'%');
 // Дизайн үлгілері
 const DM=[['dala-coffee','dala-coffee','Dala Coffee кофеханасы','Мәзір · алдын ала тапсырыс','Business'],['nazik-beauty','nazik-beauty','Nazik Beauty салоны','Шеберлер · нақты онлайн жазылу','Store'],['tulpar-fit','tulpar-fit','Tulpar Fit клубы','Онлайн жазылу · жеңілдік дөңгелегі','Store'],['kiim-dukeni','kiim-dukeni','QALA Wear киім дүкені','Каталог · себет · жеткізу','Store'],['qaimaq','qaimaq','Qaimaq кондитерлік','Дүкен · себет · төлем','Store'],['shanyraq','shanyraq','Шаңырақ мейрамханасы','Мәзір · той · үстел брондау','Lux'],['lux-zhk','lux-zhk','Alatau Residence ТҮК','Пәтер таңдау · жоба · көру','Lux'],['sapar-tours','sapar-charyn','Sapar Tours турлары','Параллакс · тур сүзгісі · бронь','Lux'],['kok-burger','kok-burger','KÓK Burger','Мәзір · себет · акция таймері','Store'],['aq-tis','aq-smile','Aq Tis стоматологиясы','Баға калькуляторы · дәрігерлер','Pro'],['jol-auto','jol-car','Jol Auto автосервисі','Машинаны таңдау · уақыт брондау','Business'],['qurylys','qurylys','Berik Qurylys жөндеу','Калькулятор · жұмыстар · кепілдік','Pro'],['taza-ui','taza-ui','Taza Üi клининг','Қызметтер · бағалар · өтінім','Business'],['aru-nails','aru-nails','Aru Nails студиясы','Визитка · прайс · WhatsApp','Start']];
 const rDemos=()=>$('#demosG').innerHTML=DM.map(d=>`<a class="dmo glass rv in" href="/designs/${d[0]}" target="_blank" rel="noopener"><span class="ph"><img src="designs/img/${d[1]}.jpg" alt="" loading="lazy" decoding="async"></span><span class="mt"><b>${t(d[2])}</b><small>${t(d[3])}</small><span class="tr">${L==='ru'?`Пакет ${d[4]} · открыть ↗`:`${d[4]} пакеті · ашу ↗`}</span></span></a>`).join('');
