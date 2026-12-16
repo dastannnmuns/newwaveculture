@@ -11,9 +11,9 @@
 <link rel="apple-touch-icon" href="img/nw-app-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07070d;--s1:#121119;--s2:#1a1924;--s3:#23222f;--ink:#f3f1ec;--mut:#9a98a6;--line:#2a2936;--ac:#2ee6d6;--bl:#22b8ff;--vi:#6a4dff;--gold:#f6d27a;--good:#4cc488;--bad:#ff8a5c;--wave:linear-gradient(100deg,#5ff5dc 0%,#22b8ff 50%,#3b5bff 100%);--d:"Unbounded","Montserrat","Segoe UI",Arial,sans-serif;--b:"Onest","Segoe UI",Arial,sans-serif;color-scheme:dark}
+:root{--bg:#07070d;--s1:#121119;--s2:#1a1924;--s3:#23222f;--ink:#f3f1ec;--mut:#9a98a6;--line:#2a2936;--ac:#2ee6d6;--bl:#22b8ff;--vi:#6a4dff;--gold:#f6d27a;--good:#4cc488;--bad:#ff8a5c;--wave:linear-gradient(100deg,#5ff5dc 0%,#22b8ff 50%,#3b5bff 100%);--d:"Montserrat","Segoe UI",Arial,sans-serif;--b:"Onest","Segoe UI",Arial,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--b);-webkit-font-smoothing:antialiased}
@@ -451,10 +451,11 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);fon
 <!-- 14. PWA -->
 <article class="card" id="pwa">
  <div>
-  <h2 data-ru="Сайт как приложение (PWA)">Сайт қосымша сияқты (PWA)</h2>
+  <h2 data-ru="Сайт → приложение (PWA + push)">Сайт → қосымша (PWA + push)</h2>
   <p class="why" data-ru="Сайт устанавливается на главный экран телефона своей иконкой и открывается как приложение — без App Store и Play Market.">Сайт телефонның басты экранына өз иконкасымен орнатылып, қосымша сияқты ашылады — App Store мен Play Market-сыз.</p>
-  <ul><li data-ru="Открывается во весь экран, без адресной строки">Толық экранда, адрес жолағысыз ашылады</li><li data-ru="Клиент всегда в одном касании от заказа">Клиент тапсырыстан әрқашан бір басу қашықтықта</li></ul>
-  <span class="price"><b>+10 000 ₸</b><small data-ru="разово">бір рет</small></span>
+  <ul><li data-ru="Открывается во весь экран, без адресной строки">Толық экранда, адрес жолағысыз ашылады</li><li data-ru="Push-уведомления: акции, статус заказа">Push-хабарлама: акция, тапсырыс статусы</li><li data-ru="Работает даже без интернета (кэш)">Интернетсіз де ашылады (кэш)</li><li data-ru="Клиент всегда в одном касании от заказа">Клиент тапсырыстан әрқашан бір басу қашықтықта</li></ul>
+  <span class="price"><b>+50–80 000 ₸</b><small data-ru="разово">бір рет</small></span>
+  <a class="btn o s" href="app.html" style="margin-top:12px" data-ru="Нужно полноценное приложение? Живое демо →">Толық қосымша керек пе? Тірі демо →</a>
  </div>
  <div class="demo"><span class="tag" data-ru="Можно установить эту страницу">Бұл бетті орнатуға болады</span>
   <div class="home" id="home"><span class="app"><i>📞</i>Phone</span><span class="app"><i>💬</i>Chat</span><span class="app"><i>📷</i>Camera</span><span class="app"><i>🗺️</i>Maps</span><span class="app"><i>🎵</i>Music</span><span class="app"><i>⚙️</i>Settings</span><span class="app nw" id="nwapp"><i>nw</i>newwave</span></div>
@@ -463,6 +464,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);fon
  </div>
 </article>
 
+<a class="btn g" href="app.html" style="display:flex;margin:0 0 18px;min-height:64px;font-size:17px" data-ru="🚀 Нужно всё сразу? Fullstack-приложение: клиент + админка + сервер →">🚀 Бәрі бірге керек пе? Fullstack қосымша: клиент + админка + сервер →</a>
 <div class="cta"><h2 data-ru="Выберите, что нужно вашему бизнесу — соберу в один сайт">Бизнесіңізге керегін таңдаңыз — бір сайтқа жинап беремін</h2><a class="btn g" href="/#form" data-ru="Оставить заявку →">Өтінім қалдыру →</a></div>
 </main>
 <footer><div class="wrap" data-ru="newwave · Все демо на этой странице — примеры. Цены ориентировочные, точная сумма — после обсуждения.">newwave · Бұл беттегі демолардың бәрі — мысал. Бағалар шамамен, нақты сома — талқылаудан кейін.</div></footer>

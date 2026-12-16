@@ -271,3 +271,30 @@ a.addon:hover::after { opacity: 1; transform: translate(2px, -2px); }
 .add-live b { margin-left: auto; font-size: 1.3rem; color: var(--accent); }
 .add-live .dot { width: 9px; height: 9px; border-radius: 50%; background: #4cc488; flex: none; box-shadow: 0 0 0 0 #4cc48880; animation: addPing 1.8s infinite; }
 @keyframes addPing { 70% { box-shadow: 0 0 0 8px #4cc48800; } 100% { box-shadow: 0 0 0 0 #4cc48800; } }
+
+/* ---------- Қазақ әріптері толық болуы үшін: тақырыптар Montserrat ---------- */
+:root { --display: "Montserrat", "Segoe UI", Arial, sans-serif; }
+.logo { font-family: var(--display) !important; }
+
+/* ---------- Fullstack қосымша бөлімі ---------- */
+#fullstack { position: relative; }
+#fullstack h2 i { font-style: normal; background: var(--wave); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fs-live { display: flex; align-items: center; gap: 14px; margin: 6px 0 22px; padding: 18px 22px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(110deg, rgba(46,230,214,.14), rgba(59,91,255,.16)); text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s; }
+.fs-live:hover { border-color: var(--accent); transform: translateY(-2px); }
+.fs-live > span:not(.dot) { display: grid; gap: 2px; }
+.fs-live b { font-size: 1.08rem; }
+.fs-live small { color: var(--muted); font-size: .92rem; }
+.fs-live .ar { margin-left: auto; font-size: 1.5rem; color: var(--accent); }
+.fs-live .dot { width: 10px; height: 10px; border-radius: 50%; background: #4cc488; flex: none; animation: addPing 1.8s infinite; }
+.fs-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.fs-plan { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 26px 24px; display: flex; flex-direction: column; }
+.fs-plan.rec { border: 1.5px solid transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--wave) border-box; }
+.fs-badge { position: absolute; top: -12px; left: 22px; background: var(--wave); color: #04121a; font-weight: 800; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; }
+.fs-plan h3 { font-family: var(--display); font-size: 1.25rem; margin: 0 0 12px; }
+.fs-p { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 2.6vw, 2.2rem); letter-spacing: -.03em; line-height: 1; }
+.fs-t { color: var(--muted); font-size: .95rem; margin: 8px 0 16px; }
+.fs-plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.fs-plan li { display: flex; gap: 10px; font-size: .98rem; }
+.fs-plan li::before { content: "✓"; color: var(--good, #4cc488); font-weight: 800; flex: none; }
+.fs-fine { color: var(--muted); font-size: .95rem; margin: 16px 0 0; }
+@media (max-width: 900px) { .fs-plans { grid-template-columns: minmax(0, 1fr); } .fs-live { padding: 16px; } }
