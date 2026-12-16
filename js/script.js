@@ -414,7 +414,7 @@ try {
   lang = localStorage.getItem("nw-lang") || "kz";
 } catch (e) {}
 
-// tr("okLead", { name: "Айгерім" }) → мәтін {name} орнына қойылады
+// tr("okLead", { name: "Асқар" }) → мәтін {name} орнына қойылады
 const tr = (key, vars = {}) =>
   (texts[lang][key] ?? texts.kz[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 

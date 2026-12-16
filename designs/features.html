@@ -560,7 +560,7 @@ $('#tgf').addEventListener('submit',e=>{e.preventDefault();const n=$('#tgn').val
 
 /* ---------- reminder ---------- */
 function startRemind(){const b=$('#rmc');b.querySelectorAll('.msg').forEach(m=>m.remove());$('#rma').querySelectorAll('[data-a="1"],[data-a="2"]').forEach(x=>x.disabled=false);
- addMsg(b,T('Сәлеметсіз бе, Айгерім! 💅\nЕртең, 14:30-да сізді күтеміз:\nМаникюр + гель-лак · шебер Дана\n\nРастау үшін — 1\nБас тарту үшін — 2','Здравствуйте, Айгерим! 💅\nЖдём вас завтра в 14:30:\nМаникюр + гель-лак · мастер Дана\n\nПодтвердить — 1\nОтменить — 2'),'wa')}
+ addMsg(b,T('Сәлеметсіз бе! 💅\nЕртең, 14:30-да сізді күтеміз:\nМаникюр + гель-лак · шебер Дана\n\nРастау үшін — 1\nБас тарту үшін — 2','Здравствуйте! 💅\nЖдём вас завтра в 14:30:\nМаникюр + гель-лак · мастер Дана\n\nПодтвердить — 1\nОтменить — 2'),'wa')}
 $('#rma').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,box=$('#rmc');
  if(a==='0'){startRemind();return}
  addMsg(box,a,'out');$('#rma').querySelectorAll('[data-a="1"],[data-a="2"]').forEach(x=>x.disabled=true);

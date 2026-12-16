@@ -366,6 +366,9 @@ h2.h em{font-style:normal;background:var(--wave);-webkit-background-clip:text;ba
 .plan li{display:flex;gap:10px}
 .plan li::before{content:"✓";color:var(--good);font-weight:800;flex:none}
 .plan .btn{margin-top:auto}
+.whyp{margin-top:22px;background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:18px 20px}
+.whyp b{font:700 18px/1.25 var(--d);display:block;margin-bottom:6px}
+.whyp p{margin:0;color:var(--mut);font-size:15px}
 .fine{color:var(--mut);font-size:14px;margin:18px 0 0}
 .cta{margin:46px 0 60px;text-align:center;background:linear-gradient(120deg,rgba(46,230,214,.12),rgba(59,91,255,.14));border:1px solid var(--line);border-radius:30px;padding:clamp(26px,5vw,52px) 20px}
 .cta h2{font:800 clamp(24px,3.4vw,40px)/1.1 var(--d);letter-spacing:-.03em;margin:0 auto 18px;max-width:22ch}
@@ -443,7 +446,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);fon
         <h2 data-ru="Еда за 30 минут">Тамақ 30 минутта</h2>
         <p data-ru="Бургеры, пицца, суши, самса — курьер привезёт горячим">Бургер, пицца, суши, самса — курьер ыстықтай жеткізеді</p>
         <div class="gift" data-ru="🎁 При регистрации — 300 бонусов">🎁 Тіркелгенде — 300 бонус сыйлық</div>
-        <label class="fld"><span data-ru="Имя">Атыңыз</span><input id="lName" autocomplete="given-name" maxlength="40" data-ph-ru="Например, Айгерим" placeholder="Мысалы, Айгерім"></label>
+        <label class="fld"><span data-ru="Имя">Атыңыз</span><input id="lName" autocomplete="given-name" maxlength="40" data-ph-ru="Ваше имя" placeholder="Атыңызды жазыңыз"></label>
         <label class="fld"><span data-ru="Телефон">Телефон</span><input id="lPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+7 7__ ___ __ __"></label>
         <p class="err" id="lErr"></p>
         <button class="cbtn" id="lBtn" type="submit" data-ru="Войти">Кіру</button>
@@ -560,6 +563,10 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);fon
 <section class="sec" id="plans"><div class="wrap">
  <p class="lbl" data-ru="Пакеты">Пакеттер</p>
  <h2 class="h"><span data-ru="Сколько стоит">Қосымша</span> <em data-ru="приложение">қанша тұрады</em></h2>
+ <div class="whyp">
+  <b data-ru="Почему приложение дороже сайта?">Неге қосымша сайттан қымбат?</b>
+  <p data-ru="Сайт — одна страница для клиента (50–500 000 ₸). Backend добавляет к сайту базу и админку (+20–150 000 ₸). А приложение — это 3 отдельных приложения (клиент, кухня, курьер), сервер, база, бонусы, оплата и статусы в реальном времени. По объёму это как 10–15 сайтов, поэтому и цена другая. Небольшой бюджет — начните с сайта + backend, потом вырастем до приложения.">Сайт — клиентке арналған бір бет (50–500 000 ₸). Backend сайтқа дерекқор мен админка қосады (+20–150 000 ₸). Ал қосымша — 3 бөлек қосымша (клиент, ас үй, курьер), сервер, дерекқор, бонус, төлем және нақты уақыттағы статустар. Көлемі 10–15 сайттай, сондықтан бағасы да басқа. Бюджет аз болса — сайт + backend-тен бастап, кейін қосымшаға өсіреміз.</p>
+ </div>
  <div class="plans">
   <article class="plan">
    <h3>Start App</h3>
@@ -868,7 +875,7 @@ $('#cTabs').onclick=e=>{const b=e.target.closest('button[data-t]');if(b)ctab(b.d
 function ctab(t){cTab=t;closeSheet();if(D&&D.me)render();$('#cBody').scrollTop=0}
 
 /* кіру */
-$('#lDemo').onclick=()=>{$('#lName').value=T('Айгерім','Айгерим');$('#lPhone').value='+7 701 '+String(Math.floor(100+Math.random()*899))+' 45 67';$('#lErr').textContent=''};
+$('#lDemo').onclick=()=>{$('#lName').value=T('Демо клиент','Демо-клиент');$('#lPhone').value='+7 701 '+String(Math.floor(100+Math.random()*899))+' 45 67';$('#lErr').textContent=''};
 $('#loginF').onsubmit=async e=>{
  e.preventDefault();if(busy)return;
  const name=$('#lName').value.trim(),phone=$('#lPhone').value.trim();
