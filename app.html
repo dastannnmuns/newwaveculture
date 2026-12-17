@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>newwave — приложение</title>
+<meta name="description" content="Приложение newwave: закажите сайт или приложение для бизнеса за пару минут.">
+<meta name="theme-color" content="#050b18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="newwave">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050b18;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--mut:#8fa1c2;--tx:#eef4ff;--wave:linear-gradient(90deg,#36f1dc,#2fb6ff 50%,#2f5bff);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;overscroll-behavior-y:none}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(80% 40% at 80% -5%,rgba(47,91,255,.28),transparent 70%),radial-gradient(70% 35% at 0% 0%,rgba(54,241,220,.16),transparent 70%);pointer-events:none;z-index:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.g{background:var(--wave);-webkit-background-clip:text;background-clip:text;color:transparent}
+#app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:calc(var(--st) + 14px) 16px calc(var(--sb) + 96px)}
+header{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.lg{display:flex;align-items:center;gap:9px;font:800 20px Onest;text-decoration:none}
+.lg img{width:32px;height:32px}
+.lng{margin-left:auto;display:flex;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.lng button{border:0;background:none;padding:6px 11px;border-radius:999px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}
+.lng button.on{background:#f4f7ff;color:#07101f}
+.scr{display:none;animation:in .35s cubic-bezier(.2,.8,.2,1)}
+.scr.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{margin:4px 0 8px;font:900 34px/1.02 Montserrat,sans-serif;letter-spacing:-.04em}
+h2{margin:26px 0 12px;font:800 21px Onest;letter-spacing:-.02em}
+.lead{margin:0;color:#c3cfe6;line-height:1.5;font-size:15.5px}
+.hero{position:relative;overflow:hidden;padding:22px 18px 20px;border-radius:26px;background:linear-gradient(160deg,#10306a,#0a1a3e 55%,#071026);border:1px solid rgba(120,170,255,.18)}
+.hero:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-40px;height:120px;background:radial-gradient(60% 60% at 50% 100%,rgba(54,241,220,.35),transparent 70%);filter:blur(6px)}
+.hero .wv{position:absolute;left:0;right:0;bottom:0;height:70px;opacity:.55}
+.hero>*{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:rgba(54,241,220,.1);border:1px solid rgba(54,241,220,.28);font-size:12.5px;font-weight:700;color:#7ff5e6}
+.pill i{width:7px;height:7px;border-radius:50%;background:#36f1dc;box-shadow:0 0 8px #36f1dc}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.stats div{padding:11px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.stats b{display:block;font:800 16px Onest}.stats small{color:var(--mut);font-size:11.5px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:16px;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none}
+.btn.p{background:var(--wave);color:#04121c;box-shadow:0 10px 30px rgba(47,140,255,.35)}
+.btn.s{background:var(--card);border:1px solid var(--line);color:var(--tx)}
+.btn:active{transform:scale(.98)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sv{position:relative;padding:16px 14px;border-radius:20px;background:var(--card);border:1px solid var(--line);cursor:pointer;text-align:left}
+.sv:active{transform:scale(.98)}
+.sv .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(54,241,220,.18),rgba(47,91,255,.22));margin-bottom:12px}
+.sv .ic svg{width:22px;height:22px;stroke:#7fe9ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sv b{display:block;font-size:15.5px}.sv small{display:block;margin-top:3px;color:var(--mut);font-size:12.5px}
+.sv .pr{margin-top:10px;font-weight:800;font-size:14px}
+.card{padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.steps{display:grid;gap:10px}
+.st{display:flex;gap:12px;align-items:flex-start}
+.st .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--wave);color:#04121c;font-weight:900;font-size:14px}
+.st b{display:block;font-size:15px}.st small{color:var(--mut);font-size:13px;line-height:1.4}
+.work{display:block;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-decoration:none;margin-bottom:12px}
+.work img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0b1530}
+.work>div{display:flex;align-items:center;justify-content:space-between;padding:13px 15px}
+.work b{font-size:16px}.work small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.work span{font-size:13px;font-weight:700;color:#7fe9ff;white-space:nowrap}
+.seg{display:flex;padding:4px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:14px}
+.seg button{flex:1;border:0;background:none;padding:11px 6px;border-radius:12px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.seg button.on{background:#f4f7ff;color:#07101f}
+.pk{position:relative;padding:16px;border-radius:20px;background:var(--card);border:1.5px solid var(--line);margin-bottom:10px;cursor:pointer}
+.pk.on{border-color:#36f1dc;background:linear-gradient(160deg,rgba(54,241,220,.1),rgba(47,91,255,.1));box-shadow:0 0 0 4px rgba(54,241,220,.08)}
+.pk .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pk b{font-size:18px}.pk .pz{font-weight:900;font-size:18px}
+.pk .tm{margin-top:3px;color:#7fe9ff;font-size:13px;font-weight:700}
+.pk ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.pk li{display:flex;gap:8px;font-size:13.5px;color:#c3cfe6}
+.pk li:before{content:"";flex:none;width:16px;height:16px;margin-top:1px;border-radius:5px;background:var(--wave);-webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.5L12 5.5" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>') center/contain no-repeat;mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.5L12 5.5" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>') center/contain no-repeat}
+.pk .hot{position:absolute;top:-9px;right:14px;padding:3px 9px;border-radius:999px;background:var(--wave);color:#04121c;font-size:11px;font-weight:900}
+.ad{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;cursor:pointer}
+.ad .bx{flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid rgba(255,255,255,.25);display:grid;place-items:center}
+.ad.on .bx{background:var(--wave);border-color:transparent}
+.ad.on .bx:after{content:"✓";color:#04121c;font-weight:900;font-size:14px}
+.ad div{flex:1}.ad b{font-size:14.5px;display:block}.ad small{color:var(--mut);font-size:12.5px}
+.ad .ap{font-weight:800;font-size:14px;white-space:nowrap}
+.sum{position:sticky;bottom:calc(var(--sb) + 84px);margin-top:14px;padding:14px 16px;border-radius:20px;background:rgba(10,18,36,.92);border:1px solid rgba(54,241,220,.3);backdrop-filter:blur(12px);display:flex;align-items:center;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.sum div{flex:1}.sum small{color:var(--mut);font-size:12px;display:block}.sum b{font:900 22px Onest}
+.sum button{border:0;border-radius:14px;padding:13px 16px;background:var(--wave);color:#04121c;font-weight:800;cursor:pointer}
+label.f{display:block;margin-bottom:12px}
+label.f span{display:block;font-size:13px;font-weight:700;color:var(--mut);margin-bottom:6px}
+.in{width:100%;min-height:50px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);outline:none;font-size:16px}
+.in:focus{border-color:#36f1dc;box-shadow:0 0 0 4px rgba(54,241,220,.12)}
+textarea.in{min-height:96px;resize:vertical}
+select.in{appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><path d="M3 5l4 4 4-4" fill="none" stroke="%238fa1c2" stroke-width="1.8" stroke-linecap="round"/></svg>');background-repeat:no-repeat;background-position:right 14px center}
+select.in option{background:#0b1530}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{border:1px solid var(--line);background:var(--card);padding:9px 13px;border-radius:999px;font-weight:700;font-size:13.5px;cursor:pointer}
+.chips button.on{background:#f4f7ff;color:#07101f;border-color:#f4f7ff}
+.err{color:#ff8a9a;font-size:13.5px;margin:-4px 0 10px;display:none}
+.ok{text-align:center;padding:26px 8px}
+.ok .ck{width:76px;height:76px;margin:0 auto 14px;border-radius:24px;display:grid;place-items:center;background:var(--wave);color:#04121c;font-size:38px;font-weight:900;box-shadow:0 14px 40px rgba(47,182,255,.45);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.tl{position:relative;display:grid;gap:16px;padding-left:4px}
+.tl .it{display:flex;gap:12px;align-items:flex-start;position:relative}
+.tl .it:not(:last-child):before{content:"";position:absolute;left:13px;top:30px;bottom:-16px;width:2px;background:var(--line)}
+.tl .it.done:not(:last-child):before{background:linear-gradient(#36f1dc,#2f5bff)}
+.tl .dot{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:900;background:var(--bg)}
+.tl .done .dot{background:var(--wave);border-color:transparent;color:#04121c}
+.tl .now .dot{border-color:#36f1dc;box-shadow:0 0 0 5px rgba(54,241,220,.15)}
+.tl .now .dot:after{content:"";width:9px;height:9px;border-radius:50%;background:#36f1dc;animation:pl 1.4s infinite}
+@keyframes pl{50%{opacity:.3}}
+.tl b{display:block;font-size:15px}.tl small{color:var(--mut);font-size:13px}
+.empty{text-align:center;padding:30px 12px;color:var(--mut)}
+.empty .ei{width:64px;height:64px;margin:0 auto 12px;border-radius:20px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line)}
+.empty .ei svg{width:30px;height:30px;stroke:#7fe9ff;fill:none;stroke-width:1.8}
+.li{display:flex;align-items:center;gap:13px;padding:15px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:9px;text-decoration:none;cursor:pointer;width:100%;text-align:left}
+.li .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(54,241,220,.18),rgba(47,91,255,.22))}
+.li .ic svg{width:20px;height:20px;stroke:#7fe9ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.li div{flex:1}.li b{display:block;font-size:15px}.li small{color:var(--mut);font-size:12.5px}
+.li .ar{color:var(--mut)}
+nav.tb{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:8px 10px calc(var(--sb) + 8px);background:rgba(5,11,24,.88);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+nav.tb .in2{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tb button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;font-size:11px;font-weight:700;color:#6f7f9c;cursor:pointer}
+nav.tb svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tb button.on{color:#f4f7ff}
+nav.tb button.on svg{stroke:url(#tg)}
+nav.tb .mid{position:relative}
+nav.tb .mid span.c{width:48px;height:48px;margin-top:-22px;border-radius:16px;display:grid;place-items:center;background:var(--wave);box-shadow:0 8px 24px rgba(47,140,255,.45)}
+nav.tb .mid svg{stroke:#04121c!important}
+.inst{display:none;margin-top:14px;padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(54,241,220,.12),rgba(47,91,255,.14));border:1px solid rgba(54,241,220,.28);align-items:center;gap:12px}
+.inst.on{display:flex}
+.inst img{width:44px;height:44px;border-radius:12px}
+.inst div{flex:1;min-width:0}.inst b{display:block;font-size:14.5px}.inst small{color:#b9c6dd;font-size:12.5px}
+.inst button{flex:none;white-space:nowrap;border:0;border-radius:12px;padding:10px 12px;font-size:14px;background:#f4f7ff;color:#07101f;font-weight:800;cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:9;display:none;align-items:flex-end;background:rgba(0,0,0,.55)}
+.sheet.on{display:flex}
+.sheet .bd{width:100%;max-width:520px;margin:0 auto;padding:22px 18px calc(var(--sb) + 22px);border-radius:26px 26px 0 0;background:#0b1428;border-top:1px solid var(--line);animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.sheet ol{padding-left:20px;line-height:1.9;color:#c3cfe6}
+</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36f1dc"/><stop offset="1" stop-color="#2f5bff"/></linearGradient></defs></svg>
+<div id="app">
+ <header><a class="lg" href="/"><img src="favicon.svg?v=3" alt=""><span>new<span class="g">wave</span></span></a>
+  <div class="lng"><button data-l="kz">KZ</button><button data-l="ru">RU</button></div></header>
+
+ <!-- HOME -->
+ <section class="scr on" id="s-home">
+  <div class="hero">
+   <span class="pill"><i></i><span data-t="online">Онлайн · ответим за 15 минут</span></span>
+   <h1 style="margin-top:14px"><span data-t="h1a">Сайт и приложение</span><br><span class="g" data-t="h1b">для вашего бизнеса</span></h1>
+   <p class="lead" data-t="lead">Заказ за 2 минуты прямо в приложении. Дизайн, код, хостинг и запуск — всё делаем сами.</p>
+   <div class="stats"><div><b data-t="s1">от 1 дня</b><small data-t="s1s">срок</small></div><div><b data-t="s2">50 000 ₸</b><small data-t="s2s">сайт от</small></div><div><b>KZ + RU</b><small data-t="s3s">два языка</small></div></div>
+   <div class="row2"><button class="btn p" data-go="order" data-t="cta">Заказать</button><button class="btn s" data-go="price" data-t="calc">Цены</button></div>
+   <svg class="wv" viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M0 40 C60 20 100 55 160 40 C220 25 260 55 320 38 C360 28 380 34 400 30 V70 H0Z" fill="rgba(47,182,255,.25)"/><path d="M0 52 C70 38 120 64 190 50 C250 38 300 64 400 46 V70 H0Z" fill="rgba(54,241,220,.2)"/></svg>
+  </div>
+  <div class="inst" id="inst"><img src="apple-touch-icon.png?v=3" alt=""><div><b data-t="instB">Установите newwave</b><small data-t="instS">Приложение на главном экране</small></div><button id="instBtn" data-t="instBtn">Установить</button></div>
+  <h2 data-t="whatH">Что сделаем?</h2>
+  <div class="svc" id="svc"></div>
+  <h2 data-t="howH">Как это работает</h2>
+  <div class="card steps" id="how"></div>
+  <h2 data-t="worksH">Их сайты уже работают</h2>
+  <div id="worksMini"></div>
+  <button class="btn s" data-go="works" data-t="allWorks">Все работы →</button>
+ </section>
+
+ <!-- WORKS -->
+ <section class="scr" id="s-works">
+  <h1 data-t="worksT">Работы</h1>
+  <p class="lead" data-t="worksL" style="margin-bottom:16px">Живые сайты наших клиентов — откройте и потрогайте.</p>
+  <div id="worksAll"></div>
+  <h2 data-t="demoH">Живые демо newwave</h2>
+  <a class="li" href="/designs/app"><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div><b data-t="d1">Fullstack-приложение доставки</b><small data-t="d1s">Клиент, кухня и курьер — один сервер</small></div><span class="ar">›</span></a>
+  <a class="li" href="/#pay"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></span><div><b data-t="d2">Оплата картой на сайте</b><small data-t="d2s">Живая демонстрация оплаты</small></div><span class="ar">›</span></a>
+  <a class="li" href="/build"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 14l3 3-3 3"/></svg></span><div><b data-t="d3">Как мы собираем сайт</b><small data-t="d3s">Анимация сборки newwave</small></div><span class="ar">›</span></a>
+ </section>
+
+ <!-- PRICE / CALC -->
+ <section class="scr" id="s-price">
+  <h1 data-t="priceT">Цены</h1>
+  <p class="lead" data-t="priceL" style="margin-bottom:16px">Выберите пакет и допы — цена посчитается сразу. Без скрытых платежей.</p>
+  <div class="seg" id="kind"><button data-k="site" class="on" data-t="kSite">Сайт</button><button data-k="app" data-t="kApp">Приложение</button></div>
+  <div id="pkgs"></div>
+  <h2 data-t="addH">Дополнительно</h2>
+  <div id="adds"></div>
+  <div class="sum"><div><small data-t="total">Итого</small><b id="tot">50 000 ₸</b><small id="totT"></small></div><button id="toOrder" data-t="cta">Заказать</button></div>
+ </section>
+
+ <!-- ORDER -->
+ <section class="scr" id="s-order">
+  <div id="oForm">
+   <h1 data-t="orderT">Заявка</h1>
+   <p class="lead" data-t="orderL" style="margin-bottom:18px">Заполните — свяжемся в Telegram или по телефону в течение 15 минут.</p>
+   <label class="f"><span data-t="fWhat">Что нужно?</span></label>
+   <div class="chips" id="oKind"></div>
+   <label class="f"><span data-t="fPkg">Пакет</span><select class="in" id="oPkg"></select></label>
+   <label class="f"><span data-t="fName">Ваше имя</span><input class="in" id="oName" autocomplete="name"></label>
+   <label class="f"><span data-t="fCont">Telegram или телефон</span><input class="in" id="oCont" inputmode="text" placeholder="@username / +7 7__ ___ __ __"></label>
+   <label class="f"><span data-t="fBiz">О бизнесе</span><textarea class="in" id="oAbout"></textarea></label>
+   <input type="text" id="oHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+   <div class="err" id="oErr"></div>
+   <button class="btn p" id="oSend" data-t="send">Отправить заявку</button>
+   <p style="text-align:center;color:var(--mut);font-size:12.5px;margin-top:12px" data-t="priv">Данные видит только команда newwave</p>
+  </div>
+  <div id="oDone" class="ok" style="display:none">
+   <div class="ck">✓</div>
+   <h1 data-t="okT">Заявка отправлена!</h1>
+   <p class="lead" data-t="okL">Напишем вам в течение 15 минут. Статус — во вкладке «Проект».</p>
+   <div class="row2"><button class="btn p" data-go="proj" data-t="toProj">Мой проект</button><a class="btn s" href="https://t.me/munsyzbayy19" target="_blank" rel="noopener" data-t="tgNow">Telegram</a></div>
+  </div>
+ </section>
+
+ <!-- PROJECT -->
+ <section class="scr" id="s-proj">
+  <h1 data-t="projT">Мой проект</h1>
+  <div id="projBox"></div>
+ </section>
+
+ <!-- MORE -->
+ <section class="scr" id="s-more">
+  <h1 data-t="moreT">Ещё</h1>
+  <a class="li" href="https://t.me/munsyzbayy19" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg></span><div><b>Telegram</b><small>@munsyzbayy19</small></div><span class="ar">›</span></a>
+  <a class="li" href="https://instagram.com/abzallovichh/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></span><div><b>Instagram</b><small data-t="igS">Автор сайтов — DASTAN</small></div><span class="ar">›</span></a>
+  <a class="li" href="/"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><div><b>newwave.website</b><small data-t="siteS">Полный сайт студии</small></div><span class="ar">›</span></a>
+  <button class="li" id="instMore"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></span><div><b data-t="instB">Установите newwave</b><small data-t="instS">Приложение на главном экране</small></div><span class="ar">›</span></button>
+  <h2 data-t="faqH">Частые вопросы</h2>
+  <div id="faq"></div>
+  <p style="text-align:center;color:var(--mut);font-size:12.5px;margin-top:24px">© newwave · Алматы, Қазақстан</p>
+ </section>
+</div>
+
+<nav class="tb"><div class="in2">
+ <button data-go="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="tHome">Главная</span></button>
+ <button data-go="works"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-t="tWorks">Работы</span></button>
+ <button data-go="order" class="mid"><span class="c"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span data-t="tOrder">Заказ</span></button>
+ <button data-go="proj"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg><span data-t="tProj">Проект</span></button>
+ <button data-go="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span data-t="tMore">Ещё</span></button>
+</div></nav>
+
+<div class="sheet" id="iosSheet"><div class="bd"><h2 style="margin-top:0" data-t="iosH">Установить на iPhone</h2><ol><li data-t="ios1">Нажмите «Поделиться» внизу Safari</li><li data-t="ios2">Выберите «На экран Домой»</li><li data-t="ios3">Нажмите «Добавить»</li></ol><button class="btn p" id="iosOk">OK</button></div></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let L=store.get('nw-lang-app',null)||(()=>{try{return localStorage.getItem('nw-lang')||'ru'}catch(e){return 'ru'}})();
+if(L!=='kz'&&L!=='ru')L='ru';
+const RU={online:'Онлайн · ответим за 15 минут',h1a:'Сайт и приложение',h1b:'для вашего бизнеса',lead:'Заказ за 2 минуты прямо в приложении. Дизайн, код, хостинг и запуск — всё делаем сами.',s1:'от 1 дня',s1s:'срок',s2:'50 000 ₸',s2s:'сайт от',s3s:'два языка',cta:'Заказать',calc:'Цены',instB:'Установите newwave',instS:'Приложение на главном экране',instBtn:'Установить',whatH:'Что сделаем?',howH:'Как это работает',worksH:'Их сайты уже работают',allWorks:'Все работы →',worksT:'Работы',worksL:'Живые сайты наших клиентов — откройте и потрогайте.',demoH:'Живые демо newwave',d1:'Fullstack-приложение доставки',d1s:'Клиент, кухня и курьер — один сервер',d2:'Оплата картой на сайте',d2s:'Живая демонстрация оплаты',d3:'Как мы собираем сайт',d3s:'Анимация сборки newwave',priceT:'Цены',priceL:'Выберите пакет и допы — цена посчитается сразу. Без скрытых платежей.',kSite:'Сайт',kApp:'Приложение',addH:'Дополнительно',total:'Итого',orderT:'Заявка',orderL:'Заполните — свяжемся в Telegram или по телефону в течение 15 минут.',fWhat:'Что нужно?',fPkg:'Пакет',fName:'Ваше имя',fCont:'Telegram или телефон',fBiz:'О бизнесе',send:'Отправить заявку',priv:'Данные видит только команда newwave',okT:'Заявка отправлена!',okL:'Напишем вам в течение 15 минут. Статус — во вкладке «Проект».',toProj:'Мой проект',tgNow:'Telegram',projT:'Мой проект',moreT:'Ещё',igS:'Автор сайтов — DASTAN',siteS:'Полный сайт студии',faqH:'Частые вопросы',tHome:'Главная',tWorks:'Работы',tOrder:'Заказ',tProj:'Проект',tMore:'Ещё',iosH:'Установить на iPhone',ios1:'Нажмите «Поделиться» внизу Safari',ios2:'Выберите «На экран Домой»',ios3:'Нажмите «Добавить»'};
+const KZ={online:'Онлайн · 15 минутта жауап береміз',h1a:'Бизнесіңізге',h1b:'сайт пен қосымша',lead:'Қосымшаның ішінде 2 минутта тапсырыс. Дизайн, код, хостинг және іске қосу — бәрін өзіміз жасаймыз.',s1:'1 күннен',s1s:'мерзімі',s2:'50 000 ₸',s2s:'сайт бағасы',s3s:'екі тіл',cta:'Тапсырыс',calc:'Бағалар',instB:'newwave орнатыңыз',instS:'Басты экрандағы қосымша',instBtn:'Орнату',whatH:'Не жасаймыз?',howH:'Қалай жұмыс істейді',worksH:'Олардың сайттары жұмыс істеп тұр',allWorks:'Барлық жұмыстар →',worksT:'Жұмыстар',worksL:'Клиенттеріміздің тірі сайттары — ашып көріңіз.',demoH:'newwave тірі демолары',d1:'Fullstack жеткізу қосымшасы',d1s:'Клиент, кухня, курьер — бір сервер',d2:'Сайтта картамен төлем',d2s:'Төлемнің тірі демосы',d3:'Сайтты қалай жинаймыз',d3s:'newwave жиналу анимациясы',priceT:'Бағалар',priceL:'Пакет пен қосымшаларды таңдаңыз — баға бірден есептеледі. Жасырын төлем жоқ.',kSite:'Сайт',kApp:'Қосымша',addH:'Қосымша мүмкіндіктер',total:'Барлығы',orderT:'Өтінім',orderL:'Толтырыңыз — 15 минутта Telegram немесе телефон арқылы хабарласамыз.',fWhat:'Не керек?',fPkg:'Пакет',fName:'Атыңыз',fCont:'Telegram немесе телефон',fBiz:'Бизнесіңіз туралы',send:'Өтінім жіберу',priv:'Деректерді тек newwave командасы көреді',okT:'Өтінім жіберілді!',okL:'15 минутта жазамыз. Статусы — «Жоба» бетінде.',toProj:'Менің жобам',tgNow:'Telegram',projT:'Менің жобам',moreT:'Тағы',igS:'Сайттар авторы — DASTAN',siteS:'Студияның толық сайты',faqH:'Жиі қойылатын сұрақтар',tHome:'Басты',tWorks:'Жұмыстар',tOrder:'Тапсырыс',tProj:'Жоба',tMore:'Тағы',iosH:'iPhone-ға орнату',ios1:'Safari-де «Бөлісу» батырмасын басыңыз',ios2:'«Басты экранға» таңдаңыз',ios3:'«Қосу» басыңыз'};
+const T=k=>(L==='kz'?KZ:RU)[k]||RU[k]||k;
+const tr=(kz,ru)=>L==='kz'?kz:ru;
+const fmt=n=>n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' ₸';
+const IC={site:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/>',app:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',bot:'<path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/>',card:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>'};
+const SVC=()=>[
+ {k:'site',ic:'site',b:tr('Сайт','Сайт'),s:tr('Визитка, лендинг, дүкен','Визитка, лендинг, магазин'),p:tr('50 000 ₸-ден','от 50 000 ₸')},
+ {k:'app',ic:'app',b:tr('Қосымша','Приложение'),s:tr('iOS / Android / PWA','iOS / Android / PWA'),p:tr('800 000 ₸-ден','от 800 000 ₸')},
+ {k:'site',ic:'bot',b:tr('Telegram-бот','Telegram-бот'),s:tr('Өтінімдер мен тапсырыстар','Заявки и заказы'),p:'+15 000 ₸',add:'bot'},
+ {k:'site',ic:'card',b:tr('Картамен төлем','Оплата картой'),s:'Kaspi, Visa, Mastercard',p:tr('Store пакетінде','в пакете Store'),pkg:'store'}];
+const PK={site:()=>[
+ {id:'start',n:'Start',p:50000,t:tr('1 күн','1 день'),f:tr(['Бір беттік визитка немесе лендинг','Прайс, мекенжай, жұмыс уақыты','WhatsApp / Telegram батырмасы','Мобильдік нұсқа'],['Одностраничная визитка или лендинг','Прайс, адрес, время работы','Кнопка WhatsApp / Telegram','Мобильная версия'])},
+ {id:'business',n:'Business',p:100000,t:tr('3 күн','3 дня'),hot:1,f:tr(['Басты бет, қызметтер, прайс, байланыс','Өтінім формасы Telegram-ға келеді','Қазақша + орысша','Галерея және жеңіл SEO'],['Главная, услуги, прайс, контакты','Заявки с формы — в Telegram','Казахский + русский','Галерея и базовое SEO'])},
+ {id:'pro',n:'Pro',p:150000,t:tr('1 апта','1 неделя'),f:tr(['Figma-да жеке макет','Калькулятор, фильтр немесе кесте','FAQ, пікірлер, портфолио','Аналитика + 1 ай қолдау'],['Индивидуальный макет в Figma','Калькулятор, фильтр или таблица','FAQ, отзывы, портфолио','Аналитика + 1 месяц поддержки'])},
+ {id:'store',n:'Store',p:200000,t:tr('7–8 күн','7–8 дней'),f:tr(['Каталог, фильтр, сұрыптау','Себет + Kaspi, Visa, Mastercard','Онлайн жазылу немесе бронь','Админка: тауарды өзіңіз қосасыз'],['Каталог, фильтры, сортировка','Корзина + Kaspi, Visa, Mastercard','Онлайн-запись или бронь','Админка: товары добавляете сами'])},
+ {id:'lux',n:'Lux',p:500000,t:tr('8–9 күн','8–9 дней'),f:tr(['Бренд үшін бірегей интерактив','3D және карусель эффектілері','Дүкен + төлем + админка','Жеке анимациялар'],['Уникальный интерактив для бренда','3D и эффекты карусели','Магазин + оплата + админка','Авторские анимации'])}],
+ app:()=>[
+ {id:'sapp',n:'Start App',p:800000,t:tr('1 апта','1 неделя'),f:tr(['Бір қосымша: каталог, себет, тапсырыс','Клиент кабинеті және бонустар','Push-хабарламалар','iOS / Android / PWA'],['Одно приложение: каталог, корзина, заказ','Кабинет клиента и бонусы','Push-уведомления','iOS / Android / PWA'])},
+ {id:'bapp',n:'Business App',p:1200000,t:tr('1–2 апта','1–2 недели'),hot:1,f:tr(['Клиент + админка + курьер','Нақты уақыттағы статустар','Картамен / Kaspi төлем','Есептер мен аналитика'],['Клиент + админка + курьер','Статусы в реальном времени','Оплата картой / Kaspi','Отчёты и аналитика'])},
+ {id:'papp',n:'Pro App',p:2000000,t:tr('2–3 апта','2–3 недели'),pre:1,f:tr(['Күрделі логика және интеграциялар','Карта, трекинг, чат','Бірнеше рөл және филиал','Жеке дизайн-жүйе'],['Сложная логика и интеграции','Карта, трекинг, чат','Несколько ролей и филиалов','Собственная дизайн-система'])}]};
+const ADD=()=>[
+ {id:'bot',n:tr('Telegram-бот','Telegram-бот'),s:tr('Өтінім мен тапсырыстар ботқа','Заявки и заказы в бот'),p:15000},
+ {id:'cab',n:tr('Жеке кабинет','Личный кабинет'),s:tr('Тарих, бонустар, профиль','История, бонусы, профиль'),p:35000},
+ {id:'crm',n:'CRM',s:tr('Мәртебелер, табыс, клиенттер','Статусы, выручка, клиенты'),p:25000},
+ {id:'domain',n:tr('Домен + пошта','Домен + почта'),s:tr('Сіздің атыңыздағы .kz домен','Домен .kz на ваше имя'),p:12000},
+ {id:'logo',n:tr('Логотип','Логотип'),s:tr('3 нұсқа, файлдар','3 варианта, исходники'),p:20000}];
+const WORKS=()=>[{n:'Neon Ömir',s:tr('Ойын-сауық орталығы','Развлекательный центр'),u:'https://neonomirkz.vercel.app/',i:'img/works/neon.jpg'},{n:'Billion Co',s:tr('Компания сайты','Сайт компании'),u:'https://billionco.pages.dev/',i:'img/works/billionco.jpg'},{n:'Batyr Barber',s:tr('Барбершоп, онлайн-жазылу','Барбершоп, онлайн-запись'),u:'https://batyrbarber.pages.dev/',i:'img/works/batyr.jpg'}];
+const FAQ=()=>[[tr('Сайт қанша уақытта дайын болады?','Сколько делается сайт?'),tr('Start — 1 күн, Business — 3 күн, Pro — 1 апта, дүкен — 7–8 күн.','Start — 1 день, Business — 3 дня, Pro — неделя, магазин — 7–8 дней.')],[tr('Төлем қалай?','Как оплата?'),tr('50% бастарда, 50% іске қосқанда. Kaspi немесе аударым.','50% на старте, 50% при запуске. Kaspi или перевод.')],[tr('Кейін өзгертуге бола ма?','Можно потом менять?'),tr('Иә. Админка болса — өзіңіз, болмаса — біз тез түзетеміз.','Да. С админкой — сами, без неё — быстро поправим мы.')],[tr('Хостинг пен домен?','Хостинг и домен?'),tr('Хостинг бағаға кіреді. Домен — +12 000 ₸.','Хостинг входит в цену. Домен — +12 000 ₸.')]];
+// state
+let kind='site',pkg='business',adds=new Set();
+function goto(s){$$('.scr').forEach(e=>e.classList.toggle('on',e.id==='s-'+s));$$('nav.tb button').forEach(b=>b.classList.toggle('on',b.dataset.go===s));scrollTo({top:0});if(s==='proj')renderProj();try{history.replaceState(null,'','#'+s)}catch(e){}}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();goto(g.dataset.go);}});
+function renderHome(){
+ $('#svc').innerHTML=SVC().map((v,i)=>`<button class="sv" data-i="${i}"><span class="ic"><svg viewBox="0 0 24 24">${IC[v.ic]}</svg></span><b>${v.b}</b><small>${v.s}</small><div class="pr g">${v.p}</div></button>`).join('');
+ $$('#svc .sv').forEach(b=>b.onclick=()=>{const v=SVC()[b.dataset.i];kind=v.k;pkg=v.pkg||(kind==='app'?'bapp':'business');if(v.add)adds.add(v.add);renderPrice();goto('price');});
+ $('#how').innerHTML=[[tr('Өтінім','Заявка'),tr('Қосымшада 2 минут','2 минуты в приложении')],[tr('Дизайн','Дизайн'),tr('Макетті көрсетеміз, бекітесіз','Показываем макет, вы утверждаете')],[tr('Іске қосу','Запуск'),tr('1 күннен бастап — сайт жұмыс істейді','От 1 дня — сайт работает')]].map((s,i)=>`<div class="st"><span class="n">${i+1}</span><div><b>${s[0]}</b><small>${s[1]}</small></div></div>`).join('');
+ const wk=w=>`<a class="work" href="${w.u}" target="_blank" rel="noopener"><img src="${w.i}" alt="${w.n}" loading="lazy"><div><div><b>${w.n}</b><small>${w.s}</small></div><span>${tr('Ашу ↗','Открыть ↗')}</span></div></a>`;
+ $('#worksMini').innerHTML=wk(WORKS()[0]);$('#worksAll').innerHTML=WORKS().map(wk).join('');
+ $('#faq').innerHTML=FAQ().map(f=>`<details class="card" style="margin-bottom:8px"><summary style="font-weight:700;cursor:pointer">${f[0]}</summary><p style="color:#c3cfe6;margin:10px 0 0;line-height:1.5">${f[1]}</p></details>`).join('');
+}
+function price(){const p=PK[kind]().find(x=>x.id===pkg)||PK[kind]()[0];let s=p.p;ADD().forEach(a=>{if(adds.has(a.id))s+=a.p});return {p,s};}
+function renderPrice(){
+ $$('#kind button').forEach(b=>b.classList.toggle('on',b.dataset.k===kind));
+ const list=PK[kind]();if(!list.find(x=>x.id===pkg))pkg=list[kind==='app'?1:1].id;
+ $('#pkgs').innerHTML=list.map(p=>`<div class="pk${p.id===pkg?' on':''}" data-id="${p.id}">${p.hot?`<span class="hot">${tr('Жиі таңдалады','Хит')}</span>`:''}<div class="top"><b>${p.n}</b><span class="pz">${p.pre?tr('','от '):''}${fmt(p.p)}${p.pre&&L==='kz'?'-ден':''}</span></div><div class="tm">⏱ ${p.t}</div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+ $$('#pkgs .pk').forEach(e=>e.onclick=()=>{pkg=e.dataset.id;renderPrice();});
+ $('#adds').innerHTML=ADD().map(a=>`<div class="ad${adds.has(a.id)?' on':''}" data-id="${a.id}"><span class="bx"></span><div><b>${a.n}</b><small>${a.s}</small></div><span class="ap">+${fmt(a.p)}</span></div>`).join('');
+ $$('#adds .ad').forEach(e=>e.onclick=()=>{adds.has(e.dataset.id)?adds.delete(e.dataset.id):adds.add(e.dataset.id);renderPrice();});
+ const {p,s}=price();$('#tot').textContent=(p.pre?tr('','от '):'')+fmt(s);$('#totT').textContent=`${p.n} · ⏱ ${p.t}`;
+}
+$$('#kind button').forEach(b=>b.onclick=()=>{kind=b.dataset.k;pkg=kind==='app'?'bapp':'business';renderPrice();});
+$('#toOrder').onclick=()=>{renderOrder();goto('order');};
+function renderOrder(){
+ $('#oKind').innerHTML=[['site',T('kSite')],['app',T('kApp')],['consult',tr('Кеңес керек','Нужна консультация')]].map(k=>`<button data-k="${k[0]}" class="${(k[0]===kind)?'on':''}">${k[1]}</button>`).join('');
+ $$('#oKind button').forEach(b=>b.onclick=()=>{if(b.dataset.k!=='consult'){kind=b.dataset.k;pkg=kind==='app'?'bapp':'business';}$$('#oKind button').forEach(x=>x.classList.toggle('on',x===b));fillPkg(b.dataset.k==='consult');});
+ fillPkg(false);
+}
+function fillPkg(consult){const list=consult?[]:PK[kind]();const {s}=price();
+ $('#oPkg').innerHTML=(consult?`<option value="">${tr('Кеңес керек','Нужна консультация')}</option>`:'')+list.map(p=>`<option value="${p.id}" ${p.id===pkg?'selected':''}>${p.n} — ${fmt(p.p)} · ${p.t}</option>`).join('')+(consult?'':`<option value="">${tr('Білмеймін — кеңес керек','Не знаю — нужна консультация')}</option>`);}
+$('#oPkg').onchange=e=>{if(e.target.value)pkg=e.target.value;};
+$('#oSend').onclick=async()=>{
+ const err=m=>{const e=$('#oErr');e.textContent=m;e.style.display=m?'block':'none';};
+ const name=$('#oName').value.trim(),c=$('#oCont').value.trim();
+ if(name.length<2){err(tr('Атыңызды жазыңыз','Укажите имя'));return;}
+ const user=c.replace(/^@/,'').replace(/^(https?:\/\/)?t\.me\//,'');const isTg=/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(user);const dg=c.replace(/\D/g,'');
+ if(!isTg&&(dg.length<10||dg.length>12)){err(tr('Telegram @username немесе телефон нөмірін жазыңыз','Укажите Telegram @username или номер телефона'));return;}
+ err('');const b=$('#oSend');b.disabled=true;b.textContent='…';
+ const sel=$('#oPkg').value;const pk=sel?PK[kind]().find(p=>p.id===sel):null;
+ const extra=[...adds].map(id=>ADD().find(a=>a.id===id)?.n).filter(Boolean);
+ const pkgTxt=pk?`${pk.n} (${fmt(pk.p)})${extra.length?' + '+extra.join(', '):''}`:'Кеңес керек';
+ try{
+  const r=await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,tg:isTg?user:'',phone:isTg?'':c,pkg:pkgTxt,about:$('#oAbout').value.trim(),website:$('#oHp').value,source:'newwave app'+(L==='ru'?' (RU)':' (KZ)')})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.ok)throw new Error('x');
+  store.set('nw-proj',{name,pkg:pkgTxt,total:pk?price().s:0,at:Date.now()});
+  $('#oForm').style.display='none';$('#oDone').style.display='block';
+ }catch(e){err(tr('Жіберілмеді. Интернетті тексеріп, қайталаңыз немесе Telegram-ға жазыңыз.','Не отправилось. Проверьте интернет и повторите или напишите в Telegram.'));}
+ b.disabled=false;b.textContent=T('send');
+};
+function renderProj(){
+ const p=store.get('nw-proj',null);const box=$('#projBox');
+ if(!p){box.innerHTML=`<div class="empty"><div class="ei"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg></div><b style="color:#fff;display:block;font-size:17px;margin-bottom:6px">${tr('Әзірге жоба жоқ','Пока нет проекта')}</b>${tr('Өтінім жіберіңіз — жобаңыздың барысы осында көрінеді.','Отправьте заявку — здесь появится ход вашего проекта.')}<div style="margin-top:16px"><button class="btn p" data-go="order">${T('cta')}</button></div></div>`;return;}
+ const h=(Date.now()-p.at)/36e5;const stage=h<.25?1:h<24?2:2;
+ const S=[[tr('Өтінім жіберілді','Заявка отправлена'),new Date(p.at).toLocaleString(L==='kz'?'kk-KZ':'ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})],[tr('Менеджер хабарласады','Менеджер свяжется'),tr('15 минут ішінде Telegram немесе телефон','В течение 15 минут — Telegram или телефон')],[tr('Бриф және дизайн','Бриф и дизайн'),tr('Макетті көрсетеміз','Покажем макет')],[tr('Әзірлеу','Разработка'),tr('Код, мазмұн, тексеру','Код, контент, проверка')],[tr('Іске қосу 🚀','Запуск 🚀'),tr('Сайт жұмыс істейді','Сайт работает')]];
+ box.innerHTML=`<div class="card" style="margin-bottom:14px"><small style="color:var(--mut)">${tr('Пакет','Пакет')}</small><div style="font-weight:800;font-size:17px;margin-top:3px">${p.pkg.replace(/</g,'&lt;')}</div>${p.total?`<div class="g" style="font:900 24px Onest;margin-top:6px">${fmt(p.total)}</div>`:''}</div>
+ <div class="card"><div class="tl">${S.map((s,i)=>`<div class="it ${i<stage?'done':i===stage?'now':''}"><span class="dot">${i<stage?'✓':''}</span><div><b>${s[0]}</b><small>${s[1]}</small></div></div>`).join('')}</div></div>
+ <div class="row2"><a class="btn p" href="https://t.me/munsyzbayy19" target="_blank" rel="noopener">${tr('Telegram-ға жазу','Написать в Telegram')}</a><button class="btn s" id="newO">${tr('Жаңа өтінім','Новая заявка')}</button></div>`;
+ $('#newO').onclick=()=>{$('#oForm').style.display='';$('#oDone').style.display='none';renderOrder();goto('order');};
+}
+function applyLang(){document.documentElement.lang=L==='kz'?'kk':'ru';$$('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));$$('.lng button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));renderHome();renderPrice();renderOrder();if($('#s-proj').classList.contains('on'))renderProj();}
+$$('.lng button').forEach(b=>b.onclick=()=>{L=b.dataset.l;store.set('nw-lang-app',L);applyLang();});
+// install
+let deferred=null;const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone)$('#inst').classList.add('on');});
+if(isIOS&&!standalone)$('#inst').classList.add('on');
+const doInstall=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('#inst').classList.remove('on');}else $('#iosSheet').classList.add('on');};
+$('#instBtn').onclick=doInstall;$('#instMore').onclick=doInstall;$('#iosOk').onclick=()=>$('#iosSheet').classList.remove('on');
+$('#iosSheet').onclick=e=>{if(e.target.id==='iosSheet')e.currentTarget.classList.remove('on')};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/app-sw.js').catch(()=>{});
+applyLang();
+const h=location.hash.slice(1);if(['home','works','price','order','proj','more'].includes(h))goto(h);
+})();
+</script>
+</body></html>
