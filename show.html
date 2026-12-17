@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>newwave — режим съёмки</title>
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#03060d;color:#fff;font-family:Onest,system-ui,sans-serif}
+body.run{cursor:none}
+#wrap{position:fixed;inset:0;overflow:hidden;background:#03060d}
+#st{position:absolute;left:50%;top:50%;width:1280px;height:800px;transform-origin:0 0;perspective:1400px;overflow:hidden;background:#03060d}
+.g{background:linear-gradient(90deg,#36f1dc,#2fb6ff 45%,#2f5bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* editor */
+#code{position:absolute;inset:0;background:radial-gradient(70% 60% at 80% 0%,rgba(47,91,255,.22),transparent 70%),radial-gradient(60% 50% at 0% 100%,rgba(54,241,220,.14),transparent 70%),#050a15;display:grid;grid-template-columns:230px 1fr}
+#code .side{border-right:1px solid rgba(255,255,255,.07);padding:22px 18px;font:500 14px/2.1 'JetBrains Mono',monospace;color:#6f7f9c;background:rgba(255,255,255,.015)}
+#code .side b{display:flex;align-items:center;gap:10px;font:800 18px Onest;color:#fff;margin-bottom:18px}
+#code .side b img{width:26px;height:26px}
+#code .side .on{color:#e8f1ff;background:rgba(54,241,220,.1);border-radius:6px;margin:0 -8px;padding:0 8px}
+#code .main{position:relative;display:flex;flex-direction:column}
+#code .tabs{height:52px;display:flex;align-items:center;gap:6px;padding:0 18px;border-bottom:1px solid rgba(255,255,255,.07)}
+#code .tabs span{padding:8px 14px;border-radius:8px;font:500 14px 'JetBrains Mono',monospace;color:#6f7f9c}
+#code .tabs span.on{background:rgba(255,255,255,.06);color:#e8f1ff}
+#code .tabs .live{margin-left:auto;display:flex;align-items:center;gap:8px;font:700 14px Onest;color:#36f1dc}
+#code .tabs .live i{width:9px;height:9px;border-radius:50%;background:#36f1dc;box-shadow:0 0 12px #36f1dc}
+#pre{margin:0;padding:22px 26px;font:500 21px/1.62 'JetBrains Mono',monospace;color:#d6e2f5;white-space:pre;flex:1}
+#pre .ln{display:inline-block;width:40px;color:#2f3c55}
+.k{color:#ff7ab6}.s{color:#7ee8ff}.t{color:#36f1dc}.f{color:#a99bff}.c{color:#4b5d7e}.a{color:#7fb2ff}.o{color:#ffc46b}
+.cur{display:inline-block;width:11px;height:23px;vertical-align:-4px;background:linear-gradient(#36f1dc,#2f5bff);box-shadow:0 0 14px rgba(54,241,220,.8)}
+#code .prog{margin:0 26px 26px;padding:16px 20px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:18px;font:600 16px Onest}
+#code .prog .bar{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+#code .prog .bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#36f1dc,#2fb6ff,#2f5bff);box-shadow:0 0 16px rgba(47,182,255,.7)}
+#code .prog b{font:700 16px 'JetBrains Mono',monospace;color:#36f1dc;min-width:52px;text-align:right}
+/* sites */
+.site{position:absolute;left:0;top:0;width:1280px;display:none;will-change:transform}
+.site img{display:block;width:1280px}
+#dim{position:absolute;inset:0;background:#02050c;opacity:0;pointer-events:none}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#pops{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.pop{position:absolute;background-repeat:no-repeat;background-size:1280px auto;opacity:0;border-radius:8px;will-change:transform,opacity}
+.pop.sh{box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.22),0 0 60px rgba(47,182,255,.25)}
+/* end */
+#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;background:#03060d}
+#end .bg{position:absolute;inset:-40px;background:url(img/show/nw.webp) center/cover;filter:blur(18px) brightness(.45) saturate(1.2)}
+#end .bg2{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 45%,rgba(3,6,13,.1),rgba(3,6,13,.85))}
+#end>*:not(.bg):not(.bg2){position:relative}
+#end .logo{width:96px;height:96px;margin-bottom:10px;filter:drop-shadow(0 0 24px rgba(54,241,220,.55))}
+#end h1{margin:0;font:900 150px/1 Montserrat,sans-serif;letter-spacing:-.05em}
+#end h1 span{color:#f5f8ff}
+#end .sub{margin-top:14px;font-size:30px;font-weight:600;color:#dbe6fa}
+#end .chips{display:flex;gap:12px;margin-top:28px}
+#end .chips span{padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:21px;font-weight:700;backdrop-filter:blur(10px)}
+#end .url{margin-top:30px;font:800 44px Onest;letter-spacing:-.02em}
+#end .cta{margin-top:18px;padding:16px 30px;border-radius:18px;background:linear-gradient(90deg,#36f1dc,#2fb6ff,#2f5bff);color:#04121c;font-weight:800;font-size:26px;box-shadow:0 14px 40px rgba(47,140,255,.5)}
+/* step label */
+#lbl{position:absolute;left:28px;bottom:26px;display:flex;align-items:center;gap:10px;padding:11px 18px;border-radius:999px;background:rgba(4,9,20,.72);border:1px solid rgba(255,255,255,.14);font-size:18px;font-weight:700;backdrop-filter:blur(10px);opacity:0}
+#lbl i{width:9px;height:9px;border-radius:50%;background:#36f1dc;box-shadow:0 0 12px #36f1dc}
+#lbl.hide{display:none}
+#wm{position:absolute;right:26px;bottom:24px;display:flex;align-items:center;gap:9px;font:800 20px Onest;opacity:.9;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+#wm img{width:28px;height:28px}
+/* start overlay */
+#ov{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:rgba(3,6,13,.82);backdrop-filter:blur(8px)}
+#ov .box{max-width:520px;padding:34px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);text-align:center}
+#ov h2{margin:0 0 8px;font-size:30px;letter-spacing:-.02em}
+#ov p{margin:0 0 22px;color:#a9b7d0;line-height:1.5}
+#ov button{border:0;cursor:pointer;padding:16px 28px;border-radius:16px;font:800 18px Onest;color:#04121c;background:linear-gradient(90deg,#36f1dc,#2fb6ff,#2f5bff)}
+#ov .keys{margin-top:20px;font-size:14px;color:#7f8eaa;line-height:1.9}
+#ov kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.1);font:600 13px 'JetBrains Mono',monospace;color:#fff}
+#ov .ld{margin-top:14px;font-size:13px;color:#36f1dc}
+</style>
+</head><body>
+<div id="wrap"><div id="st">
+ <div id="code">
+  <div class="side"><b><img src="favicon.svg?v=3" alt="">newwave</b>
+   <div>▾ src</div><div class="on">&nbsp;&nbsp;index.html</div><div>&nbsp;&nbsp;style.css</div><div>&nbsp;&nbsp;app.js</div><div>▾ api</div><div>&nbsp;&nbsp;order.js</div><div>&nbsp;&nbsp;telegram.js</div><div>▾ admin</div><div>&nbsp;&nbsp;dashboard.js</div></div>
+  <div class="main"><div class="tabs"><span class="on">index.html</span><span>app.js</span><span>order.js</span><span class="live"><i></i>newwave build</span></div><pre id="pre"></pre>
+   <div class="prog"><span id="pt">Собираем сайт</span><div class="bar"><i id="pb"></i></div><b id="pp">0%</b></div></div>
+ </div>
+ <div id="sites"></div>
+ <div id="dim"></div>
+ <div id="pops"></div>
+ <div id="end"><div class="bg"></div><div class="bg2"></div>
+  <img class="logo" src="favicon.svg?v=3" alt="">
+  <h1><span>new</span><span class="g">wave</span></h1>
+  <div class="sub" id="eSub">Сайты, приложения и боты для бизнеса</div>
+  <div class="chips"><span id="c1">от 1 дня</span><span id="c2">от 50 000 ₸</span><span>KZ / RU</span></div>
+  <div class="url g">newwave.website</div>
+  <div class="cta" id="eCta">Напиши «САЙТ» в директ</div>
+ </div>
+ <div id="flash"></div>
+ <div id="lbl"><i></i><span id="lt"></span></div>
+ <div id="wm"><img src="favicon.svg?v=3" alt="">newwave</div>
+</div></div>
+<div id="ov"><div class="box">
+ <h2>newwave · <span class="g">режим съёмки</span></h2>
+ <p id="ovp">Откройте на ноутбуке, нажмите «Старт» — анимация пойдёт на весь экран по кругу. Снимайте экран на телефон.</p>
+ <button id="go">Старт на весь экран</button>
+ <div class="keys"><kbd>Пробел</kbd> пауза · <kbd>←</kbd> <kbd>→</kbd> сцены · <kbd>H</kbd> скрыть подписи · <kbd>Esc</kbd> меню</div>
+ <div class="ld" id="ld">Загрузка…</div>
+</div></div>
+<script>
+(()=>{
+const KZ=/[?&]lang=kz/.test(location.search);
+const TX=KZ?{caps:['Кодты нөлден жазамыз','Дизайнды жинаймыз','Қазақстан бизнесіне сайттар','Сататын дизайн','Сайт + қосымша + админка','Fullstack-студия newwave'],
+ prog:['Сайтты жинаймыз','Дайын ✓'],sub:'Бизнеске сайт, қосымша және бот',c1:'1 күннен',c2:'50 000 ₸-ден',cta:'Директке «САЙТ» деп жаз'}
+:{caps:['Пишем код с нуля','Собираем дизайн','Сайты для бизнеса Казахстана','Дизайн, который продаёт','Сайт + приложение + админка','Fullstack-студия newwave'],
+ prog:['Собираем сайт','Готово ✓'],sub:'Сайты, приложения и боты для бизнеса',c1:'от 1 дня',c2:'от 50 000 ₸',cta:'Напиши «САЙТ» в директ'};
+const $=id=>document.getElementById(id);
+$('eSub').textContent=TX.sub;$('c1').textContent=TX.c1;$('c2').textContent=TX.c2;$('eCta').textContent=TX.cta;
+const IMG=n=>'img/show/'+n+'.webp';
+const SITES={nw:800,burger:2040,nails:1927,fit:2121,coffee:1287,auto:2600,wear:2204,lux:1201,tours:2600,beauty:1410,build:1413,taza:1772,shan:1648,app:800};
+const SE={};for(const k in SITES){const d=document.createElement('div');d.className='site';d.innerHTML=`<img src="${IMG(k)}" alt="">`;$('sites').appendChild(d);SE[k]=d;}
+function mk(img,[x,y,w,h],sh,rad){const d=document.createElement('div');d.className='pop'+(sh?' sh':'');
+ d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;background-image:url(${IMG(img)});background-position:${-x}px ${-y}px`+(rad?`;border-radius:${rad}`:'');$('pops').appendChild(d);return d;}
+const ASM=[[140,215,1000,160],[340,392,600,80],[495,488,290,72],[435,585,412,118],[40,10,180,50],[905,8,330,52]].map(r=>mk('nw',r,false));
+const BUR=[mk('burger',[86,148,566,330],true),mk('burger',[636,126,590,590],true,'26px'),mk('burger',[1042,160,142,142],true,'50%')];
+const APP=[[80,100,356,700],[462,100,356,700],[844,100,356,700]].map(r=>mk('app',r,true,'44px'));
+const CODE=[
+ [['c','<!-- newwave · сайт для бизнеса -->']],
+ [['k','<section'],['a',' class'],['','='],['s','"hero"'],['k','>']],
+ [['','  '],['k','<h1>'],['','Сайт, который продаёт'],['k','</h1>']],
+ [['','  '],['k','<button'],['a',' onclick'],['','='],['s','"order()"'],['k','>'],['','Заказать'],['k','</button>']],
+ [['k','</section>']],
+ [['','']],
+ [['k','const'],['',' app = '],['f','createApp'],['','({ menu, cart, '],['o','kaspi'],['',' })']],
+ [['','app.'],['f','post'],['','('],['s',"'/api/order'"],['',', '],['k','async'],['',' (req) => {']],
+ [['','  '],['k','const'],['',' order = '],['k','await'],['',' db.orders.'],['f','insert'],['','(req.body)']],
+ [['','  telegram.'],['f','send'],['','('],['s','`Новый заказ #${order.id}`'],['',')']],
+ [['','  '],['k','return'],['',' { ok: '],['o','true'],['',' }']],
+ [['','})']],
+ [['','']],
+ [['f','deploy'],['','('],['s',"'newwave.website'"],['',') '],['t','// ✓ готово за 1 день']],
+];
+const TOT=CODE.reduce((a,l)=>a+l.reduce((b,s)=>b+s[1].length,0)+1,0);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function codeHTML(n,cur){let out='',c=n;for(let i=0;i<CODE.length;i++){let line=`<span class="ln">${i+1}</span>`,done=true;
+ for(const [cl,tx] of CODE[i]){if(c<=0){done=false;break}const p=tx.slice(0,c);c-=p.length;line+=cl?`<span class="${cl}">${esc(p)}</span>`:esc(p);if(p.length<tx.length){done=false;break}}
+ if(!done||c===0){out+=line+(cur?'<span class="cur"></span>':'')+'\n';break}c-=1;out+=line+'\n';}return out;}
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ss=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)};
+const eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);return 1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
+const TL=[];let T0=0;const seg=(site,d,sf=0,st=0)=>{TL.push({site,t0:T0,t1:T0+d,sf,st});T0+=d;};
+seg('code',4.6);
+seg('nw',1.6);
+['nails','fit','coffee','auto','wear'].forEach((k,i)=>seg(k,.55,0,380+i*60));
+seg('burger',3.6);
+['lux','tours','beauty','build','taza'].forEach((k,i)=>seg(k,.55,40,420));
+seg('app',3.8);
+seg('shan',.55,0,380);
+seg('end',4.6);
+const DUR=T0;
+const S=(n)=>TL.filter(s=>s.site===n)[0];
+const sB=S('burger').t0,sA=S('app').t0,sE=S('end').t0,sN=S('nw').t0;
+const CAPS=[[0,sN,0],[sN,sN+1.6,1],[sN+1.6,sB,2],[sB,sB+3.6,3],[sB+3.6,sA,2],[sA,sA+3.8,4],[sA+3.8,sE,5]];
+let lastCut=-1;
+function render(t){
+ const cur=TL.find(s=>t>=s.t0&&t<s.t1)||TL[TL.length-1];
+ // editor
+ const inCode=cur.site==='code';
+ $('code').style.display=inCode?'grid':'none';
+ if(inCode){const u=cl((t-.3)/3.4);const n=Math.floor(TOT*u);$('pre').innerHTML=codeHTML(n,n<TOT||Math.floor(t*2.5)%2===0);
+  const pct=Math.round(100*ss(.2,4.2,t));$('pb').style.width=pct+'%';$('pp').textContent=pct+'%';$('pt').textContent=pct>=100?TX.prog[1]:TX.prog[0];
+  $('code').style.filter=`blur(${ss(3.9,4.6,t)*6}px) brightness(${1-ss(3.9,4.6,t)*.5})`;}
+ for(const k in SE)SE[k].style.display=k===cur.site?'block':'none';
+ if(inCode){const f=ss(4.25,4.6,t);if(f>0){SE.nw.style.display='block';SE.nw.style.opacity=f;SE.nw.style.transform='none'}}else SE.nw.style.opacity=1;
+ if(SE[cur.site]){const u=(t-cur.t0)/(cur.t1-cur.t0);const sc=cur.sf+(cur.st-cur.sf)*ss(0,1,u);const punch=cur.t1-cur.t0<1?1+.05*(1-eo((t-cur.t0)/.3)):1;
+  SE[cur.site].style.transform=`translateY(${-sc}px) scale(${punch})`;SE[cur.site].style.transformOrigin=`50% ${sc+400}px`;}
+ // flashes
+ let fl=0;for(const s of TL){const d=t-s.t0;if(s.t0>0&&d>=0&&d<.18)fl=Math.max(fl,(1-d/.18)*(s.t1-s.t0<1?.32:.5));}$('flash').style.opacity=fl;
+ // assembly: pieces fly in over the editor
+ ASM.forEach((p,i)=>{const a=2.9+i*.2,u=eo((t-a)/.8),on=t<a?0:cl((t-a)/.2)*(1-ss(4.5,4.7,t));
+  p.style.opacity=on;p.style.filter=`blur(${(1-u)*10}px)`;p.style.transform=`translate3d(${(1-u)*(i%2?120:-120)}px,${(1-u)*-60}px,${(1-u)*700}px) rotateX(${(1-u)*-20}deg) rotateY(${(1-u)*(i%2?-25:25)}deg)`;});
+ // burger lift
+ const bo=[[110,-6,12,-2,50,-6],[170,3,-10,2,10,6],[250,0,-4,14,-40,-20]];
+ BUR.forEach((p,i)=>{const a=sB+.5+i*.25,u=back((t-a)/.85),r=1-ss(sB+3.0,sB+3.55,t),k=t<a?0:u*r,o=bo[i],w=Math.sin((t-a)*2+i)*8*k;
+  p.style.opacity=(t>=a&&t<sB+3.6)?1:0;p.style.transform=`translate3d(${o[4]*k}px,${o[5]*k+w}px,${o[0]*k+w}px) rotateX(${o[1]*k}deg) rotateY(${o[2]*k+Math.sin(t*1.4+i)*3*k}deg) rotateZ(${o[3]*k}deg)`;});
+ const ao=[[140,16,-30,8],[210,0,0,-16],[140,-16,30,8]];
+ APP.forEach((p,i)=>{const a=sA+.5+i*.25,u=back((t-a)/.9),r=1-ss(sA+3.2,sA+3.75,t),k=t<a?0:u*r,o=ao[i],w=Math.sin((t-a)*1.8+i*1.3)*9*k;
+  p.style.opacity=(t>=a&&t<sA+3.8)?1:0;p.style.transform=`translate3d(${o[2]*k}px,${o[3]*k+w}px,${o[0]*k+w}px) rotateX(${4*k}deg) rotateY(${o[1]*k}deg)`;});
+ $('dim').style.opacity=Math.max(ss(sB+.5,sB+1.1,t)*(1-ss(sB+3,sB+3.5,t)),ss(sA+.5,sA+1.1,t)*(1-ss(sA+3.2,sA+3.7,t)))*.6;
+ // end card
+ const e=cur.site==='end';$('end').style.display=e?'flex':'none';
+ if(e){const u=t-sE;$('end').style.opacity=cl(u/.4)*(1-ss(DUR-.35,DUR,t));
+  [...$('end').children].forEach((c,i)=>{if(i<2)return;const v=eo((u-.1-(i-2)*.12)/.6);c.style.opacity=v;c.style.transform=`translateY(${(1-v)*30}px)`;});
+  $('end').querySelector('.bg').style.transform=`scale(${1.05+u*.02})`;}
+ $('wm').style.display=e?'none':'flex';
+ // labels
+ const c=CAPS.find(c=>t>=c[0]&&t<c[1]);
+ if(c){$('lt').textContent=TX.caps[c[2]];$('lbl').style.opacity=cl((t-c[0])/.25)*cl((c[1]-t)/.2);}else $('lbl').style.opacity=0;
+}
+// clock
+let playing=false,base=0,acc=0,raf=0;
+const now=()=>playing?acc+(performance.now()-base)/1000:acc;
+function loop(){if(!window.__freeze)render(now()%DUR);raf=requestAnimationFrame(loop)}
+function fit(){const s=Math.max(innerWidth/1280,innerHeight/800);const st=$('st');st.style.transform=`scale(${s}) translate(-50%,-50%)`;}
+addEventListener('resize',fit);fit();render(0);
+function play(){if(playing)return;playing=true;base=performance.now();}
+function pause(){if(!playing)return;acc=now();playing=false;}
+function seek(d){const t=now()%DUR;const starts=TL.filter(s=>s.t1-s.t0>1).map(s=>s.t0);let tgt;
+ if(d>0)tgt=starts.find(s=>s>t+.05);else tgt=[...starts].reverse().find(s=>s<t-.4);if(tgt==null)tgt=d>0?0:starts[starts.length-1];
+ acc=tgt+Math.floor(now()/DUR)*DUR;base=performance.now();}
+$('go').onclick=async()=>{try{await document.documentElement.requestFullscreen()}catch(e){}$('ov').style.display='none';document.body.classList.add('run');acc=0;playing=false;play();};
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();playing?pause():play();}
+ else if(e.key==='ArrowRight')seek(1);else if(e.key==='ArrowLeft')seek(-1);
+ else if(e.key==='h'||e.key==='H'||e.key==='р'||e.key==='Р'){$('lbl').classList.toggle('hide');$('wm').style.visibility=$('wm').style.visibility==='hidden'?'':'hidden';}
+ else if(e.key==='Escape'){pause();$('ov').style.display='flex';document.body.classList.remove('run');}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&playing){}});
+// preload
+const all=[...document.images].map(i=>i.decode().catch(()=>{}));
+Promise.all([document.fonts.ready,...all]).then(()=>{$('ld').textContent=KZ?'Дайын ✓':'Готово ✓';});
+if(KZ){$('ovp').textContent='Ноутбукта ашып, «Старт» басыңыз — анимация толық экранда қайталанып жүреді. Экранды телефонмен түсіріңіз.';$('go').textContent='Толық экранда бастау';}
+cancelAnimationFrame(raf);loop();
+window.__render=render;window.__DUR=DUR;
+})();
+</script>
+</body></html>
