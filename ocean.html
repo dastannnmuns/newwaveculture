@@ -19,6 +19,7 @@
 <meta name="twitter:image" content="https://newwave.website/img/og.jpg">
 <meta name="theme-color" content="#030c1e">
 <script src="js/icons.js?v=1"></script>
+<script src="js/paycard.js?v=1"></script>
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -241,6 +242,7 @@ a.ad:hover{border-color:rgba(54,241,220,.55)}
 .ad small{display:block;color:var(--mut);font-weight:400;font-size:14px;margin-top:4px}
 .ad b{align-self:flex-start;font-size:15px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1)}
 .bko{display:grid;gap:8px}
+.payl{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}.payl li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.45}.payl .nwi{width:20px;height:20px;margin-top:1px}.payc{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}#payDemo{min-width:0}
 .bko label{display:grid;grid-template-columns:22px 28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);cursor:pointer;min-height:44px}
 .bko label:has(input:checked){border-color:rgba(54,241,220,.6);background:rgba(54,241,220,.08)}
 .bko input{width:20px;height:20px;accent-color:#36f1dc;margin:0}
@@ -543,6 +545,26 @@ footer a{color:inherit}
   </div>
  </section>
 
+ <section class="s" id="pay">
+  <div class="wrap">
+   <div class="glass pad bk payb rv">
+    <div>
+     <p class="lbl">Онлайн төлем · тірі демо</p>
+     <h2 data-ru="Оплата картой <span class='gr'>прямо на сайте</span>">Карта төлемі <span class="gr">сайттың өзінде</span></h2>
+     <p class="lead">Клиент сайттан шықпай-ақ төлейді: карта нөмірін терген сайын карта жанданады, ал төлем түскен сәтте сізге хабар келеді.</p>
+     <ul class="payl">
+      <li><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-check"/></svg><span>Kaspi, Visa, Mastercard — кез келген карта</span></li>
+      <li><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-check"/></svg><span>Ақша тікелей сіздің шотыңызға түседі</span></li>
+      <li><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-check"/></svg><span>Төлем түскені бірден Telegram-ға келеді</span></li>
+      <li><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-check"/></svg><span>Нақты жобада — Kaspi Pay, Halyk ePay не CloudPayments арқылы қауіпсіз</span></li>
+     </ul>
+     <div class="payc"><button type="button" class="btn p" id="payGo">Демоны көру</button><a class="btn g" href="#form">Сайтыма төлем қосу</a></div>
+    </div>
+    <div id="payDemo" data-dyn></div>
+   </div>
+  </div>
+ </section>
+
  <section class="s" id="fullstack">
   <div class="wrap">
    <div class="rv"><p class="lbl">Жаңа · Fullstack</p><h2 data-ru="Не сайт, а полноценное <span class='gr'>приложение</span>">Сайт емес — толық <span class="gr">қосымша</span></h2><p class="lead" style="text-shadow:0 2px 14px rgba(1,6,20,.8)">Клиенттеріңіз тіркеледі, тапсырыс береді, бонус жинайды — ал сіз бәрін телефондағы админкадан басқарасыз.</p></div>
@@ -652,6 +674,14 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ═══════════ 0. Тіл: KZ / RU ═══════════ */
 const RU={
+'Онлайн төлем · тірі демо':'Онлайн-оплата · живое демо',
+'Клиент сайттан шықпай-ақ төлейді: карта нөмірін терген сайын карта жанданады, ал төлем түскен сәтте сізге хабар келеді.':'Клиент платит, не уходя с сайта: карта оживает, пока он вводит номер, а в момент оплаты вам приходит уведомление.',
+'Kaspi, Visa, Mastercard — кез келген карта':'Kaspi, Visa, Mastercard — любые карты',
+'Ақша тікелей сіздің шотыңызға түседі':'Деньги приходят прямо на ваш счёт',
+'Төлем түскені бірден Telegram-ға келеді':'Об оплате сразу приходит сообщение в Telegram',
+'Нақты жобада — Kaspi Pay, Halyk ePay не CloudPayments арқылы қауіпсіз':'В реальном проекте — безопасно через Kaspi Pay, Halyk ePay или CloudPayments',
+'Демоны көру':'Смотреть демо',
+'Сайтыма төлем қосу':'Добавить оплату на мой сайт',
 'Негізгі':'Основное','Тіл / Язык':'Тіл / Язык','Кабинет':'Кабинет',
 'Тірі мұхит сияқты сайттар — бизнесіңізге жаңа толқын әкеледі':'Сайты как живой океан — приносят вашему бизнесу новую волну',
 'Сайтқа өтінім':'Заявка на сайт','Бағалар':'Цены','Мұхиттағы тәулік уақыты':'Время суток в океане',
@@ -1114,6 +1144,14 @@ rBkUI();
 function rBk(){const ch=BK.filter(b=>$(`#bkG input[value="${b[0]}"]`).checked);bkOn.clear();ch.forEach(b=>bkOn.add(b[0]));$('#bkT').textContent=ch.length?money(ch.reduce((s,b)=>s+b[4],0)):'—';$('#bkN').textContent=ch.length?(L==='ru'?`Выбрано модулей: ${ch.length}`:`${ch.length} модуль таңдалды`):t('Ештеңе таңдалмады');$('#bkGo').dataset.names=ch.map(b=>t(b[2])).join(', ')}
 $('#bkG').onchange=rBk;rBk();onLang.push(()=>{rBkUI();rBk()});
 $('#bkGo').addEventListener('click',()=>{const n=$('#bkGo').dataset.names;if(n)$('#fAbout').value=(L==='ru'?'Нужен backend: ':'Backend керек: ')+n+'. '+$('#fAbout').value});
+/* Онлайн төлем демосы */
+if(window.NWPay&&$('#payDemo')){
+ const PAY=NWPay.mount($('#payDemo'),{lang:L==='ru'?'ru':'kz',amount:50000,title:'newwave · Start'});
+ onLang.push(()=>PAY.setLang(L==='ru'?'ru':'kz'));
+ $('#payGo').addEventListener('click',()=>PAY.demo());
+ let seen=false;
+ if('IntersectionObserver' in window)new IntersectionObserver((es,ob)=>{es.forEach(e=>{if(e.isIntersecting&&!seen){seen=true;ob.disconnect();setTimeout(()=>PAY.demo(),400)}})},{threshold:.45}).observe($('#payDemo'));
+}
 $('#recGo').addEventListener('click',()=>{$('#fPkg').value=$('#recGo').dataset.pkg});
 
 /* ═══════════ 5. Өтінім ═══════════ */
