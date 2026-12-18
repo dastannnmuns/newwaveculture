@@ -183,6 +183,7 @@ footer{padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--m
 .try,.pick,.bag,.bk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:center}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);font-weight:600;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.chips button .nic{width:18px;height:18px;margin-right:7px;vertical-align:-3.5px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
 .chips button[aria-pressed="true"]{background:#fff;color:#03121f;border-color:#fff}
 .sw{display:flex;gap:10px;flex-wrap:wrap}
 .sw button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
@@ -192,7 +193,7 @@ footer{padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--m
 .mscr .mn{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 10px;font:800 15px/1 var(--h)}
 .mscr .mn i{width:18px;height:2px;background:currentColor;box-shadow:0 5px 0 currentColor;display:block}
 .mscr .mh{margin:0 12px;border-radius:20px;padding:22px 16px;color:#fff;min-height:42%;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;position:relative;overflow:hidden}
-.mscr .mh::after{content:attr(data-e);position:absolute;right:10px;top:6px;font-size:64px;opacity:.9}
+.mscr .mh .nic{position:absolute;right:14px;top:14px;width:58px;height:58px;padding:12px;border-radius:18px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 .mscr .mh b{font:900 24px/1.05 var(--h);letter-spacing:-.03em;word-break:break-word;position:relative;z-index:1}
 .mscr .mh small{opacity:.9;position:relative;z-index:1}
 .mscr .ml{padding:12px;display:grid;gap:8px}
@@ -1106,16 +1107,18 @@ if('IntersectionObserver' in window&&!still){
 /* ═══════════ 6. Қосылған бөлімдер ═══════════ */
 const esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 // Сайтыңызды 5 секундта
-const NICHE=[['beauty','💅','Сұлулық салоны',[['Маникюр','6 000 ₸'],['Педикюр','8 000 ₸'],['Қас','4 000 ₸']],'Жазылу'],['food','🍔','Кафе',[['Бургер','2 500 ₸'],['Лаваш','1 900 ₸'],['Кофе','1 200 ₸']],'Тапсырыс беру'],['auto','🚗','Автосервис',[['Май ауыстыру','8 000 ₸'],['Диагностика','5 000 ₸'],['Жуу','3 000 ₸']],'Уақыт брондау'],['shop','👗','Дүкен',[['Көйлек','18 000 ₸'],['Худи','15 000 ₸'],['Кепка','6 000 ₸']],'Себетке'],['edu','📚','Оқу орталығы',[['Ағылшын','25 000 ₸/ай'],['Математика','20 000 ₸/ай'],['IELTS','35 000 ₸/ай']],'Сынақ сабақ']];
+const NICHE=[['beauty','','Сұлулық салоны',[['Маникюр','6 000 ₸'],['Педикюр','8 000 ₸'],['Қас','4 000 ₸']],'Жазылу'],['food','','Кафе',[['Бургер','2 500 ₸'],['Лаваш','1 900 ₸'],['Кофе','1 200 ₸']],'Тапсырыс беру'],['auto','','Автосервис',[['Май ауыстыру','8 000 ₸'],['Диагностика','5 000 ₸'],['Жуу','3 000 ₸']],'Уақыт брондау'],['shop','','Дүкен',[['Көйлек','18 000 ₸'],['Худи','15 000 ₸'],['Кепка','6 000 ₸']],'Себетке'],['edu','','Оқу орталығы',[['Ағылшын','25 000 ₸/ай'],['Математика','20 000 ₸/ай'],['IELTS','35 000 ₸/ай']],'Сынақ сабақ']];
+const NIC={beauty:'<path d="M12 3c-1.5 2.5-2 4.5-2 6a2 2 0 0 0 4 0c0-1.5-.5-3.5-2-6z"/><rect x="9" y="11" width="6" height="10" rx="2"/><path d="M9 15h6"/>',food:'<path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14h18"/><path d="M4 17h16v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>',auto:'<path d="M5 16V12l2-5h10l2 5v4"/><path d="M3 16h18v2H3z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/><path d="M5 12h14"/>',shop:'<path d="M6 7h12l1 13H5z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>',edu:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>'};
+const nIco=(k,c)=>`<svg class="nic" viewBox="0 0 24 24" aria-hidden="true">${NIC[k]}</svg>`;
 const COL=['#2f5bff','#e4407b','#0fae8a','#f08a24','#111827'];
 let tn=0,tc=0;
 function rTry(){
  const n=NICHE[tn],c=COL[tc],name=($('#tName').value.trim()||t('Сіздің бизнес'));
- $('#tScr').innerHTML=`<div class="mn" style="color:${c}">${esc(name)}<i></i></div><div class="mh" data-e="${n[1]}" style="background:linear-gradient(140deg,${c},${c}bb)"><small>${t(n[2])}</small><b>${esc(name)}</b><small>${t('Алматы · күн сайын 10:00–21:00')}</small></div><div class="ml">${n[3].map(x=>`<div><span>${t(x[0])}</span><span>${x[1].replace('/ай',L==='ru'?'/мес':'/ай')}</span></div>`).join('')}</div><div class="mb" style="background:${c}">${t(n[4])} →</div>`;
+ $('#tScr').innerHTML=`<div class="mn" style="color:${c}">${esc(name)}<i></i></div><div class="mh" style="background:linear-gradient(140deg,${c},${c}bb)">${nIco(n[0])}<small>${t(n[2])}</small><b>${esc(name)}</b><small>${t('Алматы · күн сайын 10:00–21:00')}</small></div><div class="ml">${n[3].map(x=>`<div><span>${t(x[0])}</span><span>${x[1].replace('/ай',L==='ru'?'/мес':'/ай')}</span></div>`).join('')}</div><div class="mb" style="background:${c}">${t(n[4])} →</div>`;
  $('#tGo').href='https://t.me/munsyzbayy19?text='+encodeURIComponent(L==='ru'?`Здравствуйте! Нужен сайт для «${name}» (${t(n[2])}).`:`Сәлеметсіз бе! «${name}» (${n[2]}) үшін сайт керек.`);
 }
 function rTryUI(){
-$('#tNiche').innerHTML=NICHE.map((n,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===tn}">${n[1]} ${t(n[2])}</button>`).join('');
+$('#tNiche').innerHTML=NICHE.map((n,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===tn}">${nIco(n[0])}${t(n[2])}</button>`).join('');
 $('#tColor').innerHTML=COL.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===tc}" style="background:${c}" aria-label="${L==='ru'?'Цвет':'Түс'} ${i+1}"></button>`).join('');}
 rTryUI();onLang.push(()=>{rTryUI();rTry()});
 $('#tNiche').onclick=e=>{const b=e.target.closest('button');if(!b)return;tn=+b.dataset.i;$$('#tNiche button').forEach(x=>x.setAttribute('aria-pressed',x===b));rTry()};
