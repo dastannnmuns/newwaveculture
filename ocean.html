@@ -1085,7 +1085,7 @@ else{
  gl.useProgram(prog);
  const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
  const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
- ['uR','uT','uM','uS','uSun','uTop','uHor','uSunC','uWat','uNight','uGn','uPx'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));U.uG=gl.getUniformLocation(prog,'uG[0]');U.uGr=gl.getUniformLocation(prog,'uGr[0]');document.documentElement.classList.add('rg');
+ ['uR','uT','uM','uS','uSun','uTop','uHor','uSunC','uWat','uNight','uGn','uPx'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));U.uG=gl.getUniformLocation(prog,'uG[0]');U.uGr=gl.getUniformLocation(prog,'uGr[0]');if(!mobile)document.documentElement.classList.add('rg');
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();running=false;document.documentElement.classList.add('nogl')});
 }
 function size(){
@@ -1131,7 +1131,7 @@ function frame(now){
 /* real glass: .glass карточкалардың орны шейдерге беріледі */
 const GSEL='.rg .glass:not(.hot)';
 const GA=new Float32Array(64),GR=new Float32Array(16);
-function glassU(){if(document.documentElement.classList.contains('lowfx')){document.documentElement.classList.remove('rg');gl.uniform1f(U.uGn,0);return}const cw=cv.clientWidth||innerWidth,ch=cv.clientHeight||innerHeight,sx=cv.width/cw,sy=cv.height/ch,H=cv.height;let n=0;
+function glassU(){if(mobile||document.documentElement.classList.contains('lowfx')){document.documentElement.classList.remove('rg');gl.uniform1f(U.uGn,0);return}const cw=cv.clientWidth||innerWidth,ch=cv.clientHeight||innerHeight,sx=cv.width/cw,sy=cv.height/ch,H=cv.height;let n=0;
  for(const el of document.querySelectorAll(GSEL)){if(n>=16)break;const r=el.getBoundingClientRect();if(r.bottom<0||r.top>ch||r.width<8||r.height<8)continue;
   GA[n*4]=(r.left+r.width/2)*sx;GA[n*4+1]=H-(r.top+r.height/2)*sy;GA[n*4+2]=r.width/2*sx;GA[n*4+3]=r.height/2*sy;
   GR[n]=(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0)*sx;n++}
