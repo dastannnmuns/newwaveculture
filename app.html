@@ -600,12 +600,18 @@ function frame(now){if(!prog)return;
  if(running)raf=requestAnimationFrame(frame)}
 const GSEL='.rg .hero,.rg .card,.rg .sv,.rg .pk,.rg .li,.rg .inst.on,.rg .seg,.rg .ad,.rg .sum,.rg .work,.rg nav.tb .in2,.rg .lng,.rg .thb,.rg .stats div,.rg .empty .ei';
 const GA=new Float32Array(64),GR=new Float32Array(16);
-function glassU(){const sx=cv.width/innerWidth,sy=cv.height/innerHeight,H=cv.height;let n=0;
- for(const el of document.querySelectorAll(GSEL)){if(n>=16)break;const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.width<8||!el.offsetParent&&getComputedStyle(el).position!=='fixed')continue;
+function glassU(){const cw=cv.clientWidth||innerWidth,ch=cv.clientHeight||innerHeight,sx=cv.width/cw,sy=cv.height/ch,H=cv.height;let n=0;
+ for(const el of document.querySelectorAll(GSEL)){if(n>=16)break;const r=el.getBoundingClientRect();if(r.bottom<0||r.top>ch||r.width<8||!el.offsetParent&&getComputedStyle(el).position!=='fixed')continue;
   GA[n*4]=(r.left+r.width/2)*sx;GA[n*4+1]=H-(r.top+r.height/2)*sy;GA[n*4+2]=r.width/2*sx;GA[n*4+3]=r.height/2*sy;
   GR[n]=(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0)*sx;n++}
  gl.uniform4fv(U.uG,GA);gl.uniform1fv(U.uGr,GR);gl.uniform1f(U.uGn,n);gl.uniform1f(U.uPx,sx)}
-let scrT=0;addEventListener('scroll',()=>{scrT=performance.now()},{passive:true});
+let scrT=0,kq=0;const kick=()=>{if(prog&&!running&&!kq)kq=requestAnimationFrame(t=>{kq=0;frame(t)})};
+addEventListener('scroll',()=>{scrT=performance.now();kick()},{passive:true});
+addEventListener('resize',kick,{passive:true});
+document.addEventListener('click',()=>{kick();setTimeout(kick,60);setTimeout(kick,400)});
+document.addEventListener('toggle',kick,true);
+try{new ResizeObserver(kick).observe(document.getElementById('app'))}catch(e){}
+document.addEventListener('animationend',kick,true);document.addEventListener('transitionend',kick,true);
 const start=()=>{if(!prog||still||running)return;running=true;last=performance.now();acc=cnt=0;raf=requestAnimationFrame(frame)};
 const stop=()=>{running=false;cancelAnimationFrame(raf)};
 document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
