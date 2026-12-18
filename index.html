@@ -188,12 +188,17 @@ footer{padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--m
 .sw{display:flex;gap:10px;flex-wrap:wrap}
 .sw button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
 .sw button[aria-pressed="true"]{border-color:#fff}
+.sw .cpk{position:relative;height:44px;padding:0 14px 0 46px;border-radius:999px;display:inline-flex;align-items:center;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);cursor:pointer;color:var(--ink)}
+.sw .cpk:before{content:"";position:absolute;left:5px;top:5px;width:34px;height:34px;border-radius:50%;background:conic-gradient(#ff3b3b,#ffb300,#ffe600,#2ee66b,#00c2ff,#3b5bff,#b03bff,#ff3b9a,#ff3b3b)}
+.sw .cpk:after{content:"";position:absolute;left:14px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--cc);box-shadow:0 0 0 2px #fff}
+.sw .cpk[aria-pressed="true"]{border-color:#fff;background:rgba(255,255,255,.14)}
+.sw .cpk input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
 .mph{justify-self:center;width:min(290px,100%);aspect-ratio:9/18.5;border-radius:38px;padding:10px;background:#050a16;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
 .mscr{height:100%;border-radius:30px;overflow:hidden;background:#fff;color:#111;display:flex;flex-direction:column;font-size:13px;transition:background .3s}
 .mscr .mn{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 10px;font:800 15px/1 var(--h)}
 .mscr .mn i{width:18px;height:2px;background:currentColor;box-shadow:0 5px 0 currentColor;display:block}
 .mscr .mh{margin:0 12px;border-radius:20px;padding:22px 16px;color:#fff;min-height:42%;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;position:relative;overflow:hidden}
-.mscr .mh .nic{position:absolute;right:14px;top:14px;width:58px;height:58px;padding:12px;border-radius:18px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.mscr .mh .nic{position:absolute;right:14px;top:14px;width:58px;height:58px;padding:12px;border-radius:18px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 .mscr .mh b{font:900 24px/1.05 var(--h);letter-spacing:-.03em;word-break:break-word;position:relative;z-index:1}
 .mscr .mh small{opacity:.9;position:relative;z-index:1}
 .mscr .ml{padding:12px;display:grid;gap:8px}
@@ -1119,19 +1124,21 @@ const esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;',
 const NICHE=[['beauty','','Сұлулық салоны',[['Маникюр','6 000 ₸'],['Педикюр','8 000 ₸'],['Қас','4 000 ₸']],'Жазылу'],['food','','Кафе',[['Бургер','2 500 ₸'],['Лаваш','1 900 ₸'],['Кофе','1 200 ₸']],'Тапсырыс беру'],['auto','','Автосервис',[['Май ауыстыру','8 000 ₸'],['Диагностика','5 000 ₸'],['Жуу','3 000 ₸']],'Уақыт брондау'],['shop','','Дүкен',[['Көйлек','18 000 ₸'],['Худи','15 000 ₸'],['Кепка','6 000 ₸']],'Себетке'],['edu','','Оқу орталығы',[['Ағылшын','25 000 ₸/ай'],['Математика','20 000 ₸/ай'],['IELTS','35 000 ₸/ай']],'Сынақ сабақ']];
 const NIC={beauty:'<path d="M12 3c-1.5 2.5-2 4.5-2 6a2 2 0 0 0 4 0c0-1.5-.5-3.5-2-6z"/><rect x="9" y="11" width="6" height="10" rx="2"/><path d="M9 15h6"/>',food:'<path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14h18"/><path d="M4 17h16v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>',auto:'<path d="M5 16V12l2-5h10l2 5v4"/><path d="M3 16h18v2H3z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/><path d="M5 12h14"/>',shop:'<path d="M6 7h12l1 13H5z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>',edu:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>'};
 const nIco=(k,c)=>`<svg class="nic" viewBox="0 0 24 24" aria-hidden="true">${NIC[k]}</svg>`;
-const COL=['#2f5bff','#e4407b','#0fae8a','#f08a24','#111827'];
+const COL=['#2f5bff','#e4407b','#0fae8a','#f08a24','#7c3aed','#f5c400','#8b5e3c','#111827'];let cc='#00b4d8';
+const lum=h=>{const n=parseInt(h.slice(1),16),f=v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4;return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255)};
 let tn=0,tc=0;
 function rTry(){
- const n=NICHE[tn],c=COL[tc],name=($('#tName').value.trim()||t('Сіздің бизнес'));
- $('#tScr').innerHTML=`<div class="mn" style="color:${c}">${esc(name)}<i></i></div><div class="mh" style="background:linear-gradient(140deg,${c},${c}bb)">${nIco(n[0])}<small>${t(n[2])}</small><b>${esc(name)}</b><small>${t('Алматы · күн сайын 10:00–21:00')}</small></div><div class="ml">${n[3].map(x=>`<div><span>${t(x[0])}</span><span>${x[1].replace('/ай',L==='ru'?'/мес':'/ай')}</span></div>`).join('')}</div><div class="mb" style="background:${c}">${t(n[4])} →</div>`;
- $('#tGo').href='https://t.me/munsyzbayy19?text='+encodeURIComponent(L==='ru'?`Здравствуйте! Нужен сайт для «${name}» (${t(n[2])}).`:`Сәлеметсіз бе! «${name}» (${n[2]}) үшін сайт керек.`);
+ const n=NICHE[tn],c=tc<0?cc:COL[tc],lt=lum(c)>.45,fg=lt?'#111':'#fff',hc=lum(c)>.45?'#111':c,name=($('#tName').value.trim()||t('Сіздің бизнес'));
+ $('#tScr').innerHTML=`<div class="mn" style="color:${hc}">${esc(name)}<i></i></div><div class="mh" style="background:linear-gradient(140deg,${c},${c}bb);color:${fg}">${nIco(n[0])}<small>${t(n[2])}</small><b>${esc(name)}</b><small>${t('Алматы · күн сайын 10:00–21:00')}</small></div><div class="ml">${n[3].map(x=>`<div><span>${t(x[0])}</span><span>${x[1].replace('/ай',L==='ru'?'/мес':'/ай')}</span></div>`).join('')}</div><div class="mb" style="background:${c};color:${fg}">${t(n[4])} →</div>`;
+ $('#tGo').href='https://t.me/munsyzbayy19?text='+encodeURIComponent(L==='ru'?`Здравствуйте! Нужен сайт для «${name}» (${t(n[2])}), цвет ${c}.`:`Сәлеметсіз бе! «${name}» (${n[2]}) үшін сайт керек, түсі ${c}.`);
 }
 function rTryUI(){
 $('#tNiche').innerHTML=NICHE.map((n,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===tn}">${nIco(n[0])}${t(n[2])}</button>`).join('');
-$('#tColor').innerHTML=COL.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===tc}" style="background:${c}" aria-label="${L==='ru'?'Цвет':'Түс'} ${i+1}"></button>`).join('');}
+$('#tColor').innerHTML=COL.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===tc}" style="background:${c}" aria-label="${L==='ru'?'Цвет':'Түс'} ${i+1}"></button>`).join('')+`<label class="cpk" aria-pressed="${tc<0}" style="--cc:${cc}" title="${L==='ru'?'Свой цвет':'Өз түсіңіз'}"><input type="color" id="tCust" value="${cc}" aria-label="${L==='ru'?'Выбрать свой цвет':'Өз түсіңізді таңдау'}"><span>${L==='ru'?'Свой':'Өзім'}</span></label>`;
+$('#tCust').oninput=e=>{cc=e.target.value;tc=-1;const l=$('#tColor .cpk');l.style.setProperty('--cc',cc);l.setAttribute('aria-pressed','true');$$('#tColor button').forEach(x=>x.setAttribute('aria-pressed','false'));rTry()};}
 rTryUI();onLang.push(()=>{rTryUI();rTry()});
 $('#tNiche').onclick=e=>{const b=e.target.closest('button');if(!b)return;tn=+b.dataset.i;$$('#tNiche button').forEach(x=>x.setAttribute('aria-pressed',x===b));rTry()};
-$('#tColor').onclick=e=>{const b=e.target.closest('button');if(!b)return;tc=+b.dataset.i;$$('#tColor button').forEach(x=>x.setAttribute('aria-pressed',x===b));rTry()};
+$('#tColor').onclick=e=>{const b=e.target.closest('button');if(!b)return;tc=+b.dataset.i;$$('#tColor button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#tColor .cpk').setAttribute('aria-pressed','false');rTry()};
 $('#tName').oninput=rTry;rTry();
 // Пакет таңдағыш
 const PK=[['Start','50 000 ₸','1 күн'],['Business','100 000 ₸','3 күн'],['Pro','150 000 ₸','1 апта'],['Store','200 000 ₸','7–8 күн'],['Lux','500 000 ₸','8–9 күн']];
