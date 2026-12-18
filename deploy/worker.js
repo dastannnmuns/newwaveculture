@@ -37,6 +37,25 @@ function candidates(path) {
   return out;
 }
 
+// Range сұранысы (iPhone Safari видеоны тек осылай ойнатады)
+async function ranged(request, res) {
+  const range = request.headers.get("range");
+  const h = new Headers(res.headers);
+  h.set("accept-ranges", "bytes");
+  if (!range || res.status !== 200) return request.method === "HEAD" ? new Response(null, { status: res.status, headers: h }) : new Response(res.body, { status: res.status, headers: h });
+  const buf = await res.arrayBuffer();
+  const size = buf.byteLength;
+  const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  if (!m || (m[1] === "" && m[2] === "")) { h.set("content-range", "bytes */" + size); return new Response(null, { status: 416, headers: h }); }
+  let start, end;
+  if (m[1] === "") { const n = Math.min(size, parseInt(m[2], 10)); start = size - n; end = size - 1; }
+  else { start = parseInt(m[1], 10); end = m[2] === "" ? size - 1 : Math.min(size - 1, parseInt(m[2], 10)); }
+  if (start >= size || start > end) { h.set("content-range", "bytes */" + size); return new Response(null, { status: 416, headers: h }); }
+  h.set("content-range", "bytes " + start + "-" + end + "/" + size);
+  h.set("content-length", String(end - start + 1));
+  return new Response(request.method === "HEAD" ? null : buf.slice(start, end + 1), { status: 206, headers: h });
+}
+
 async function asset(request, env, ctx) {
   const url = new URL(request.url);
   if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method Not Allowed", { status: 405 });
@@ -50,7 +69,7 @@ async function asset(request, env, ctx) {
   const cache = caches.default;
   const ckey = new Request(url.origin + url.pathname + "?__v=" + VERSION + "&" + url.search.slice(1), { method: "GET" });
   let hit = await cache.match(ckey);
-  if (hit) return request.method === "HEAD" ? new Response(null, hit) : hit;
+  if (hit) return ranged(request, hit);
 
   for (const key of candidates(url.pathname)) {
     const h = MANIFEST[key];
@@ -70,7 +89,7 @@ async function asset(request, env, ctx) {
       },
     });
     ctx.waitUntil(cache.put(ckey, res.clone()));
-    return request.method === "HEAD" ? new Response(null, res) : res;
+    return ranged(request, res);
   }
   const nf = MANIFEST["404.html"] ? await env.SITE.get("h:" + MANIFEST["404.html"], { type: "arrayBuffer" }) : null;
   return new Response(nf || "404 — бет табылмады", { status: 404, headers: { "content-type": "text/html; charset=utf-8" } });
