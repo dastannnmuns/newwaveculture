@@ -1065,12 +1065,12 @@ void main(){
  vec3 col=scene(fc+off);
  if(inG>0.){
   vec3 gc=col*.6+vec3(.01,.02,.04);                         // жұқа қараңғы тинт (оқу үшін)
-  gc+=vec3(.9,.97,1.)*spec*.55;                                // жоғарғы-сол жақ жарық
-  gc+=vec3(.55,.8,1.)*pow(rim,4.)*.18;                         // шеттегі жарқыл
+  gc+=vec3(.9,.97,1.)*spec*.2;                                // жоғарғы-сол жақ жарық
+  gc+=vec3(.55,.8,1.)*pow(rim,4.)*.06;                         // шеттегі жарқыл
   gc.r*=1.+.18*rim*gd.x;gc.b*=1.-.18*rim*gd.x;                 // дисперсия
   col=mix(col,gc,inG);
  }
- col+=vec3(.85,.93,1.)*line*.35;
+ col+=vec3(.85,.93,1.)*line*.1;
  gl_FragColor=vec4(col,1.);
 }`;
 let prog=null,U={},scale=mobile?Math.min(.8,.42*Math.max(1,Math.min(devicePixelRatio||1,2))):.6,baseScale=scale;
