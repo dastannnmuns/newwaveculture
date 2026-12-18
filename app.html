@@ -568,9 +568,9 @@ void main(){
  col+=vec3(.85,.93,1.)*line*.35;
  gl_FragColor=vec4(col,1.);
 }`;
-let prog=null,U={},scale=mobile?Math.min(.55,.32*Math.max(1,Math.min(devicePixelRatio||1,2))):.6,baseScale=scale;
+let prog=null,U={},scale=mobile?Math.min(.55,.32*Math.max(1,Math.min(devicePixelRatio||1,2))):.45,baseScale=scale;
 const shd=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null};
-if(gl){const FSx=mobile?FS.replace('#define ITER_M 12','#define ITER_M 7').replace('#define ITER_N 12','#define ITER_N 6').replace('i<=44;','i<=22;').replace('float(i)/44.','float(i)/22.').replace('for(int j=0;j<6;j++)','for(int j=0;j<4;j++)'):FS;
+if(gl){const FSx=true?FS.replace('#define ITER_M 12','#define ITER_M 7').replace('#define ITER_N 12','#define ITER_N 6').replace('i<=44;','i<=22;').replace('float(i)/44.','float(i)/22.').replace('for(int j=0;j<6;j++)','for(int j=0;j<4;j++)'):FS;
  const v=shd(gl.VERTEX_SHADER,VS),f=shd(gl.FRAGMENT_SHADER,FSx);
  if(v&&f){prog=gl.createProgram();gl.attachShader(prog,v);gl.attachShader(prog,f);gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))prog=null}}
 if(!prog)document.documentElement.classList.add('nogl');
@@ -585,8 +585,8 @@ addEventListener('deviceorientation',e=>{if(e.gamma!=null){tmx=Math.max(-1,Math.
 const diveNow=()=>Math.min(1,Math.max(0,scrollY/(innerHeight*2.4)));
 const T0=performance.now();let last=T0,acc=0,cnt=0,running=false,raf=0;
 function frame(now){if(!prog)return;
- const cap=mobile?32:0;
- if(mobile&&!still&&running&&performance.now()-scrT<180){last=now;raf=requestAnimationFrame(frame);return}
+ const cap=32;
+ if(!still&&running&&performance.now()-scrT<180){last=now;raf=requestAnimationFrame(frame);return}
  if(!still&&running&&cap&&now-last<cap){raf=requestAnimationFrame(frame);return}
  const dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now;
  cur=mixP(cur,target,still?1:1-Math.exp(-dt*2.6));
