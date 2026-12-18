@@ -116,7 +116,7 @@ h2{font:800 clamp(28px,4.6vw,56px)/1.06 var(--h);letter-spacing:-.035em;margin:0
 .pk{display:flex;flex-direction:column;padding:22px 18px;border-radius:26px;position:relative}
 .pk h3{font:800 20px/1.1 var(--h);margin:0 0 12px;letter-spacing:-.02em}
 .pk .pr{font:800 clamp(22px,2.2vw,28px)/1 var(--h);letter-spacing:-.03em;margin:0}
-.pk .tm{display:inline-flex;align-self:flex-start;gap:6px;margin:10px 0 16px;font-size:13.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1)}
+.pk .tm{display:inline-flex;align-items:center;align-self:flex-start;gap:6px;margin:10px 0 16px;font-size:13.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1)}
 .pk ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px;font-size:14.5px;line-height:1.4;color:var(--mut)}
 .pk li{display:flex;gap:8px}
 .pk li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--c1);margin-top:.5em}
@@ -325,7 +325,8 @@ a.ad:hover{border-color:rgba(54,241,220,.55)}
 .cc{border:1px solid var(--line);border-radius:22px;padding:18px;background:rgba(255,255,255,.04)}
 .cc small{display:block;color:var(--mut);font-weight:600;font-size:14px}
 .cc b{display:block;font:800 22px/1.2 var(--h);margin:4px 0 2px}
-.cc .tm{font-size:14px;color:var(--mut)}
+.cc .tm{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
+.pk .tm:before,.cc .tm:before{content:"";width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg>') center/contain no-repeat;mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg>') center/contain no-repeat}
 .cc ul{margin:12px 0 0;padding:0 0 0 18px;font-size:15px;display:grid;gap:5px}
 .cc.hot{border-color:transparent;background:linear-gradient(rgba(3,12,30,.6),rgba(3,12,30,.6)) padding-box,var(--wave) border-box;border:1.5px solid transparent}
 .cmpn{margin:16px 0 0;font-size:15.5px;color:var(--mut);background:rgba(255,255,255,.05);border-radius:16px;padding:12px 14px}
@@ -475,28 +476,28 @@ footer a{color:inherit}
    </div>
    <div class="packs">
     <article class="pk glass rv">
-     <h3>Start</h3><p class="pr">50 000 ₸</p><span class="tm">⏱ 1 күн</span>
+     <h3>Start</h3><p class="pr">50 000 ₸</p><span class="tm">1 күн</span>
      <ul><li>Бір беттік визитка немесе лендинг</li><li>Прайс, мекенжай, жұмыс уақыты</li><li>WhatsApp / Telegram батырмасы</li><li>Мобильдік нұсқа</li></ul>
      <a class="btn g" href="#form" data-pkg="Start">Тапсырыс беру</a>
     </article>
     <article class="pk glass hot rv">
      <span class="badge">Ең көп таңдалады</span>
-     <h3>Business</h3><p class="pr">100 000 ₸</p><span class="tm">⏱ 3 күн</span>
+     <h3>Business</h3><p class="pr">100 000 ₸</p><span class="tm">3 күн</span>
      <ul><li>Басты бет, қызметтер, прайс, байланыс</li><li>Өтінім формасы Telegram-ға келеді</li><li>Қазақша + орысша</li><li>Галерея және жеңіл SEO</li></ul>
      <a class="btn" href="#form" data-pkg="Business">Тапсырыс беру</a>
     </article>
     <article class="pk glass rv">
-     <h3>Pro</h3><p class="pr">150 000 ₸</p><span class="tm">⏱ 1 апта</span>
+     <h3>Pro</h3><p class="pr">150 000 ₸</p><span class="tm">1 апта</span>
      <ul><li>Figma-да жеке макет</li><li>Калькулятор, фильтр немесе кесте</li><li>FAQ, пікірлер, портфолио</li><li>Аналитика + 1 ай қолдау</li></ul>
      <a class="btn g" href="#form" data-pkg="Pro">Тапсырыс беру</a>
     </article>
     <article class="pk glass rv">
-     <h3>Store</h3><p class="pr">200 000 ₸</p><span class="tm">⏱ 7–8 күн</span>
+     <h3>Store</h3><p class="pr">200 000 ₸</p><span class="tm">7–8 күн</span>
      <ul><li>Каталог, фильтр, сұрыптау</li><li>Себет + Kaspi, Visa, Mastercard</li><li>Онлайн жазылу немесе бронь</li><li>Админка: тауарды өзіңіз қосасыз</li></ul>
      <a class="btn g" href="#form" data-pkg="Store">Тапсырыс беру</a>
     </article>
     <article class="pk glass rv">
-     <h3>Lux</h3><p class="pr">500 000 ₸</p><span class="tm">⏱ 8–9 күн</span>
+     <h3>Lux</h3><p class="pr">500 000 ₸</p><span class="tm">8–9 күн</span>
      <ul><li>Бренд үшін бірегей интерактив</li><li>3D және карусель эффектілері</li><li>Дүкен + төлем + админка</li><li>Жеке анимациялар</li></ul>
      <a class="btn g" href="#form" data-pkg="Lux">Тапсырыс беру</a>
     </article>
@@ -588,16 +589,16 @@ footer a{color:inherit}
     <h3 data-ru="Почему приложение <span class='gr'>дороже сайта?</span>">Неге қосымша <span class="gr">сайттан қымбат?</span></h3>
     <p class="lead">Сайт пен backend арзан, ал қосымша қымбат — себебі бұлар көлемі мүлдем басқа жұмыс. Салыстырып көріңіз:</p>
     <div class="cmpg">
-     <div class="cc"><small>Сайт</small><b>50–500 000 ₸</b><span class="tm">⏱ 1–9 күн</span><ul><li>1 қосымша: клиент көретін бет</li><li>Ақпарат, баға, байланыс, өтінім</li><li>Деректерді сақтамайды</li></ul></div>
-     <div class="cc"><small>Сайт + backend</small><b>+20–150 000 ₸</b><span class="tm">⏱ +2–7 күн</span><ul><li>Өтінім мен тапсырыс базада сақталады</li><li>Админка: баға мен тауарды өзгертесіз</li><li>Бір сайт, бір рөл — сіз</li></ul></div>
-     <div class="cc hot"><small>Fullstack қосымша</small><b>800 000 ₸-дан</b><span class="tm">⏱ 1–3 апта</span><ul><li>3 бөлек қосымша: клиент, ас үй / админ, курьер</li><li>Тіркелу, бонус, төлем, push-хабарлама</li><li>Статус бәріне нақты уақытта жетеді</li><li>Баға, бонус, қауіпсіздік — серверде</li><li>Әр экран телефонда тестіленеді</li></ul></div>
+     <div class="cc"><small>Сайт</small><b>50–500 000 ₸</b><span class="tm">1–9 күн</span><ul><li>1 қосымша: клиент көретін бет</li><li>Ақпарат, баға, байланыс, өтінім</li><li>Деректерді сақтамайды</li></ul></div>
+     <div class="cc"><small>Сайт + backend</small><b>+20–150 000 ₸</b><span class="tm">+2–7 күн</span><ul><li>Өтінім мен тапсырыс базада сақталады</li><li>Админка: баға мен тауарды өзгертесіз</li><li>Бір сайт, бір рөл — сіз</li></ul></div>
+     <div class="cc hot"><small>Fullstack қосымша</small><b>800 000 ₸-дан</b><span class="tm">1–3 апта</span><ul><li>3 бөлек қосымша: клиент, ас үй / админ, курьер</li><li>Тіркелу, бонус, төлем, push-хабарлама</li><li>Статус бәріне нақты уақытта жетеді</li><li>Баға, бонус, қауіпсіздік — серверде</li><li>Әр экран телефонда тестіленеді</li></ul></div>
     </div>
     <p class="cmpn"><svg class="ic ici" aria-hidden="true"><use href="#i-spark"/></svg> Қарапайым есеп: Business сайт — шамамен 3 күндік жұмыс, Business App — 1–2 апта толық командалық жұмыс. Баға жұмыс көлеміне сәйкес. Бюджет аз болса — сайт + backend-тен бастаңыз, кейін қосымшаға өсіреміз: бұрын жасалғаны жоғалмайды.</p>
    </div>
    <div class="packs fs">
-    <article class="pk glass rv"><h3>Start App</h3><p class="pr">800 000 ₸</p><span class="tm">⏱ 1 апта</span><ul><li>Телефонда иконкасы бар қосымша (PWA)</li><li>Клиенттің телефонмен тіркелуі</li><li>Мәзір / каталог + себет</li><li>Тапсырыстар дерекқорда</li><li>Админка: тапсырыс, баға, стоп-лист</li><li>Telegram-ға хабарлама</li></ul><a class="btn g" href="#form" data-pkg="Start App">Тапсырыс беру</a></article>
-    <article class="pk glass hot rv"><span class="badge">Ұсынамыз</span><h3>Business App</h3><p class="pr">1 200 000 ₸</p><span class="tm">⏱ 1–2 апта</span><ul><li>Start App-тағының бәрі</li><li>Kaspi / карта төлемі қосымша ішінде</li><li>Бонус, кэшбэк, промокод</li><li>Push-хабарлама: статус, акция</li><li>Есеп: түсім, орташа чек, хиттер</li><li>Рөлдер: иесі, кассир, менеджер</li></ul><a class="btn" href="#form" data-pkg="Business App">Тапсырыс беру</a></article>
-    <article class="pk glass rv"><h3>Pro App</h3><p class="pr">2 000 000 ₸-дан</p><span class="tm">⏱ 2–3 апта</span><ul><li>Business App-тағының бәрі</li><li>Жеткізу + курьерді бақылау</li><li>Бірнеше филиал бір админкада</li><li>1С, iiko, Kaspi дүкен интеграциясы</li><li>Google Play-ге шығару</li><li>CRM және клиенттерге хабарлама</li></ul><a class="btn g" href="#form" data-pkg="Pro App">Тапсырыс беру</a></article>
+    <article class="pk glass rv"><h3>Start App</h3><p class="pr">800 000 ₸</p><span class="tm">1 апта</span><ul><li>Телефонда иконкасы бар қосымша (PWA)</li><li>Клиенттің телефонмен тіркелуі</li><li>Мәзір / каталог + себет</li><li>Тапсырыстар дерекқорда</li><li>Админка: тапсырыс, баға, стоп-лист</li><li>Telegram-ға хабарлама</li></ul><a class="btn g" href="#form" data-pkg="Start App">Тапсырыс беру</a></article>
+    <article class="pk glass hot rv"><span class="badge">Ұсынамыз</span><h3>Business App</h3><p class="pr">1 200 000 ₸</p><span class="tm">1–2 апта</span><ul><li>Start App-тағының бәрі</li><li>Kaspi / карта төлемі қосымша ішінде</li><li>Бонус, кэшбэк, промокод</li><li>Push-хабарлама: статус, акция</li><li>Есеп: түсім, орташа чек, хиттер</li><li>Рөлдер: иесі, кассир, менеджер</li></ul><a class="btn" href="#form" data-pkg="Business App">Тапсырыс беру</a></article>
+    <article class="pk glass rv"><h3>Pro App</h3><p class="pr">2 000 000 ₸-дан</p><span class="tm">2–3 апта</span><ul><li>Business App-тағының бәрі</li><li>Жеткізу + курьерді бақылау</li><li>Бірнеше филиал бір админкада</li><li>1С, iiko, Kaspi дүкен интеграциясы</li><li>Google Play-ге шығару</li><li>CRM және клиенттерге хабарлама</li></ul><a class="btn g" href="#form" data-pkg="Pro App">Тапсырыс беру</a></article>
    </div>
    <p class="lead" style="margin-top:14px;text-shadow:0 2px 14px rgba(1,6,20,.8)">Сервер, дерекқор және қолдау — 30–60 000 ₸/ай.</p>
   </div>
@@ -724,7 +725,7 @@ const RU={
 'Сізге лайық пакет':'Вам подходит пакет','Осы пакетке өтінім':'Заявка на этот пакет',
 'Пакеттер':'Пакеты',
 'Бағаның ішінде дизайн, мобильдік нұсқа, хостинг және іске қосу бар. Жасырын төлем жоқ.':'В цену входят дизайн, мобильная версия, хостинг и запуск. Скрытых платежей нет.',
-'⏱ 1 күн':'⏱ 1 день','⏱ 3 күн':'⏱ 3 дня','⏱ 1 апта':'⏱ 1 неделя','⏱ 7–8 күн':'⏱ 7–8 дней','⏱ 8–9 күн':'⏱ 8–9 дней',
+'1 күн':'1 день','3 күн':'3 дня','1 апта':'1 неделя','7–8 күн':'7–8 дней','8–9 күн':'8–9 дней',
 'Бір беттік визитка немесе лендинг':'Одностраничная визитка или лендинг','Прайс, мекенжай, жұмыс уақыты':'Прайс, адрес, часы работы',
 'WhatsApp / Telegram батырмасы':'Кнопка WhatsApp / Telegram','Мобильдік нұсқа':'Мобильная версия','Тапсырыс беру':'Заказать',
 'Ең көп таңдалады':'Выбирают чаще всего',
@@ -747,7 +748,7 @@ const RU={
 'Бағасы бірден көрінеді':'Цены видны сразу','«Қанша тұрады?» деген сұраққа күн бойы жауап бермейсіз':'Не нужно весь день отвечать на «Сколько стоит?»',
 'Түнде де жазылады':'Записываются даже ночью','Сіз ұйықтап жатқанда да өтінім Telegram-ға келеді':'Пока вы спите, заявки приходят в Telegram',
 'Сенім артады':'Больше доверия','Жеке сайты бар бизнес Instagram парақшасынан салмақты көрінеді':'Бизнес со своим сайтом выглядит солиднее, чем просто страница в Instagram',
-'Batyr Barber сайты телефонда':'Сайт Batyr Barber на телефоне','💬 Директ':'💬 Директ',
+'Batyr Barber сайты телефонда':'Сайт Batyr Barber на телефоне','Директ':'Директ',
 'Сәлем, стрижка қанша тұрады?':'Здравствуйте, сколько стоит стрижка?','Ертең 18:00 бос па?':'Завтра в 18:00 свободно?','Мекенжайыңыз қайда?':'Где вы находитесь?',
 'Жауап: 4 сағаттан кейін…':'Ответ: через 4 часа…','Бұрын':'До','Сайтпен':'С сайтом','Бұрын / кейін':'До / после',
 'Дизайн үлгілері':'Примеры дизайна','Басып, тірі сайт сияқты ашып көріңіз.':'Нажмите — откроется как живой сайт.',
@@ -759,24 +760,24 @@ const RU={
 'Клиенттеріңіз тіркеледі, тапсырыс береді, бонус жинайды — ал сіз бәрін телефондағы админкадан басқарасыз.':'Ваши клиенты регистрируются, заказывают, копят бонусы — а вы управляете всем из админки в телефоне.',
 'Тірі демо: тамақ жеткізу қосымшасы — клиент, ас үй және курьер. Тапсырыс беріп, курьерді картадан бақылаңыз':'Живое демо: приложение доставки еды — клиент, кухня и курьер. Сделайте заказ и следите за курьером на карте',
 'Сайт пен backend арзан, ал қосымша қымбат — себебі бұлар көлемі мүлдем басқа жұмыс. Салыстырып көріңіз:':'Сайт и backend недорогие, а приложение дорогое — потому что это работа совсем другого объёма. Сравните:',
-'Сайт':'Сайт','⏱ 1–9 күн':'⏱ 1–9 дней','1 қосымша: клиент көретін бет':'1 приложение: страница, которую видит клиент',
+'Сайт':'Сайт','1–9 күн':'1–9 дней','1 қосымша: клиент көретін бет':'1 приложение: страница, которую видит клиент',
 'Ақпарат, баға, байланыс, өтінім':'Информация, цены, контакты, заявка','Деректерді сақтамайды':'Данные не хранит',
-'Сайт + backend':'Сайт + backend','⏱ +2–7 күн':'⏱ +2–7 дней','Өтінім мен тапсырыс базада сақталады':'Заявки и заказы хранятся в базе',
+'Сайт + backend':'Сайт + backend','+2–7 күн':'+2–7 дней','Өтінім мен тапсырыс базада сақталады':'Заявки и заказы хранятся в базе',
 'Админка: баға мен тауарды өзгертесіз':'Админка: меняете цены и товары','Бір сайт, бір рөл — сіз':'Один сайт, одна роль — вы',
-'Fullstack қосымша':'Fullstack-приложение','800 000 ₸-дан':'от 800 000 ₸','⏱ 1–3 апта':'⏱ 1–3 недели',
+'Fullstack қосымша':'Fullstack-приложение','800 000 ₸-дан':'от 800 000 ₸','1–3 апта':'1–3 недели',
 '3 бөлек қосымша: клиент, ас үй / админ, курьер':'3 отдельных приложения: клиент, кухня / админ, курьер',
 'Тіркелу, бонус, төлем, push-хабарлама':'Регистрация, бонусы, оплата, push-уведомления',
 'Статус бәріне нақты уақытта жетеді':'Статус доходит до всех в реальном времени',
 'Баға, бонус, қауіпсіздік — серверде':'Цены, бонусы, безопасность — на сервере','Әр экран телефонда тестіленеді':'Каждый экран тестируется на телефоне',
 'Қарапайым есеп: Business сайт — шамамен 3 күндік жұмыс, Business App — 1–2 апта толық командалық жұмыс. Баға жұмыс көлеміне сәйкес. Бюджет аз болса — сайт + backend-тен бастаңыз, кейін қосымшаға өсіреміз: бұрын жасалғаны жоғалмайды.':'Простой расчёт: сайт Business — примерно 3 дня работы, Business App — 1–2 недели работы всей команды. Цена соответствует объёму работы. Если бюджет небольшой — начните с сайта + backend, потом вырастем до приложения: сделанное раньше не пропадёт.',
-'⏱ 1 апта':'⏱ 1 неделя','Телефонда иконкасы бар қосымша (PWA)':'Приложение с иконкой на телефоне (PWA)',
+'1 апта':'1 неделя','Телефонда иконкасы бар қосымша (PWA)':'Приложение с иконкой на телефоне (PWA)',
 'Клиенттің телефонмен тіркелуі':'Регистрация клиента по телефону','Мәзір / каталог + себет':'Меню / каталог + корзина',
 'Тапсырыстар дерекқорда':'Заказы в базе данных','Админка: тапсырыс, баға, стоп-лист':'Админка: заказы, цены, стоп-лист',
-'Telegram-ға хабарлама':'Уведомления в Telegram','Ұсынамыз':'Рекомендуем','⏱ 1–2 апта':'⏱ 1–2 недели',
+'Telegram-ға хабарлама':'Уведомления в Telegram','Ұсынамыз':'Рекомендуем','1–2 апта':'1–2 недели',
 'Start App-тағының бәрі':'Всё из Start App','Kaspi / карта төлемі қосымша ішінде':'Оплата Kaspi / картой в приложении',
 'Бонус, кэшбэк, промокод':'Бонусы, кешбэк, промокоды','Push-хабарлама: статус, акция':'Push-уведомления: статус, акции',
 'Есеп: түсім, орташа чек, хиттер':'Отчёты: выручка, средний чек, хиты','Рөлдер: иесі, кассир, менеджер':'Роли: владелец, кассир, менеджер',
-'2 000 000 ₸-дан':'от 2 000 000 ₸','⏱ 2–3 апта':'⏱ 2–3 недели','Business App-тағының бәрі':'Всё из Business App',
+'2 000 000 ₸-дан':'от 2 000 000 ₸','2–3 апта':'2–3 недели','Business App-тағының бәрі':'Всё из Business App',
 'Жеткізу + курьерді бақылау':'Доставка + отслеживание курьера','Бірнеше филиал бір админкада':'Несколько филиалов в одной админке',
 '1С, iiko, Kaspi дүкен интеграциясы':'Интеграция с 1С, iiko, Kaspi-магазином','Google Play-ге шығару':'Публикация в Google Play',
 'CRM және клиенттерге хабарлама':'CRM и рассылки клиентам','Сервер, дерекқор және қолдау — 30–60 000 ₸/ай.':'Сервер, база данных и поддержка — 30–60 000 ₸/мес.',

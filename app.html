@@ -13,7 +13,6 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script>try{var th=localStorage.getItem("nw-theme");if(!th)th=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.th=th}catch(e){}</script>
 <style>
 :root{--bg:#050b18;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--mut:#8fa1c2;--tx:#eef4ff;--lead:#c3cfe6;--acc:#7fe9ff;--wave:linear-gradient(90deg,#36f1dc,#2fb6ff 50%,#2f5bff);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -74,7 +73,8 @@ h2{margin:26px 0 12px;font:800 21px Onest;letter-spacing:-.02em}
 .pk.on{border-color:#36f1dc;background:linear-gradient(160deg,rgba(54,241,220,.1),rgba(47,91,255,.1));box-shadow:0 0 0 4px rgba(54,241,220,.08)}
 .pk .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .pk b{font-size:18px}.pk .pz{font-weight:900;font-size:18px}
-.pk .tm{margin-top:3px;color:var(--acc);font-size:13px;font-weight:700}
+.pk .tm{margin-top:3px;color:var(--acc);font-size:13px;font-weight:700;display:flex;align-items:center;gap:5px}
+.pk .tm:before{content:"";width:13px;height:13px;flex:none;background:currentColor;-webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg>') center/contain no-repeat;mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg>') center/contain no-repeat}
 .pk ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:5px}
 .pk li{display:flex;gap:8px;font-size:13.5px;color:var(--lead)}
 .pk li:before{content:"";flex:none;width:16px;height:16px;margin-top:1px;border-radius:5px;background:var(--wave);-webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.5L12 5.5" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>') center/contain no-repeat;mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.5L12 5.5" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>') center/contain no-repeat}
@@ -150,54 +150,36 @@ nav.tb button:active{transform:scale(.94)}
 .sheet .bd{width:100%;max-width:520px;margin:0 auto;padding:22px 18px calc(var(--sb) + 22px);border-radius:26px 26px 0 0;background:#0b1428;border-top:1px solid var(--line);animation:up .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(100%)}}
 .sheet ol{padding-left:20px;line-height:1.9;color:var(--lead)}
-/* animated background */
-.bgfx{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.bgfx i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform}
-.bgfx .b1{width:70vw;height:70vw;max-width:520px;max-height:520px;left:-20vw;top:-10vh;background:#36f1dc;opacity:.22;animation:bf1 18s ease-in-out infinite alternate}
-.bgfx .b2{width:80vw;height:80vw;max-width:600px;max-height:600px;right:-30vw;top:20vh;background:#2f5bff;opacity:.3;animation:bf2 22s ease-in-out infinite alternate}
-.bgfx .b3{width:60vw;height:60vw;max-width:460px;max-height:460px;left:10vw;bottom:-20vh;background:#8b5cf6;opacity:.18;animation:bf3 26s ease-in-out infinite alternate}
-@keyframes bf1{to{transform:translate(35vw,25vh) scale(1.2)}}
-@keyframes bf2{to{transform:translate(-40vw,30vh) scale(.85)}}
-@keyframes bf3{to{transform:translate(30vw,-35vh) scale(1.15)}}
-.bgfx .wvs{position:absolute;left:0;bottom:0;width:200%;height:180px;opacity:.5;animation:wvx 16s linear infinite}
-.bgfx .w1{fill:rgba(54,241,220,.07)}.bgfx .w2{fill:rgba(47,91,255,.08);animation:wvy 7s ease-in-out infinite alternate}
-@keyframes wvx{to{transform:translateX(-37.5%)}}
-@keyframes wvy{to{transform:translateY(16px)}}
-@media (prefers-reduced-motion:reduce){.bgfx i,.bgfx .wvs,.bgfx .w2{animation:none}}
-.thb{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--tx);overflow:hidden}
-.thb svg{grid-area:1/1;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;transition:transform .5s cubic-bezier(.34,1.5,.5,1),opacity .3s}
-.thb .moon{fill:currentColor;stroke:none}
-html[data-th=dark] .thb .sun{transform:rotate(-90deg) scale(.3);opacity:0}
-html[data-th=light] .thb .moon{transform:rotate(90deg) scale(.3);opacity:0}
-html.thx,html.thx *{transition:background-color .45s,color .45s,border-color .45s!important}
-/* light theme */
-html[data-th=light]{--bg:#f2f6fd;--card:rgba(255,255,255,.78);--line:rgba(16,36,80,.1);--mut:#5d6d8c;--tx:#0b1630;--lead:#46557a;--acc:#0a8fd0}
-html[data-th=light] body:before{background:radial-gradient(80% 40% at 80% -5%,rgba(47,91,255,.12),transparent 70%),radial-gradient(70% 35% at 0% 0%,rgba(54,241,220,.14),transparent 70%)}
-html[data-th=light] .bgfx .b1{opacity:.28}html[data-th=light] .bgfx .b2{opacity:.18}html[data-th=light] .bgfx .b3{opacity:.14}
-html[data-th=light] .bgfx .w1{fill:rgba(54,241,220,.14)}html[data-th=light] .bgfx .w2{fill:rgba(47,91,255,.1)}
-html[data-th=light] .hero{color:#eef4ff;--lead:#c3cfe6;--mut:#a9b8d6;--line:rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(16,48,106,.25)}
-html[data-th=light] .card,html[data-th=light] .sv,html[data-th=light] .pk,html[data-th=light] .ad,html[data-th=light] .li,html[data-th=light] .work{box-shadow:0 6px 20px rgba(20,44,100,.07);backdrop-filter:blur(10px)}
-html[data-th=light] .lng button.on,html[data-th=light] .seg button.on,html[data-th=light] .chips button.on,html[data-th=light] .inst button{background:#0b1630;color:#fff;border-color:#0b1630}
-html[data-th=light] .hero .btn.s{background:rgba(255,255,255,.08);color:#eef4ff;border-color:rgba(255,255,255,.14)}
-html[data-th=light] .sum{background:rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(20,44,100,.15)}
-html[data-th=light] .in{background:#fff}
-html[data-th=light] select.in option{background:#fff}
-html[data-th=light] .ad .bx{border-color:rgba(16,36,80,.25)}
-html[data-th=light] .inst small{color:var(--mut)}
-html[data-th=light] .sheet .bd{background:#fff}
-html[data-th=light] .work img{background:#e4ebf7}
-html[data-th=light] nav.tb .in2{background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.6));border-color:rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 14px 34px rgba(20,44,100,.18)}
-html[data-th=light] nav.tb .in2:before{background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.6) 45%,transparent 60%)}
-html[data-th=light] nav.tb .lens{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(225,240,255,.7));border-color:rgba(47,140,255,.25);box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(47,110,255,.2)}
-html[data-th=light] nav.tb button{color:#7383a3}
-html[data-th=light] nav.tb button.on{color:#0b1630}
+/* live ocean */
+#sea{position:fixed;inset:0;width:100%;height:100%;height:100lvh;display:block;z-index:0;pointer-events:none}
+.seaov{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(3,8,20,.55),rgba(3,8,20,.12) 22%,rgba(3,8,20,.05) 55%,rgba(3,8,20,.5))}
+.nogl .seaov{background:radial-gradient(80% 40% at 80% -5%,rgba(47,91,255,.28),transparent 70%),radial-gradient(70% 35% at 0% 0%,rgba(54,241,220,.16),transparent 70%)}
+body:before{display:none}
+.card,.sv,.pk,.ad,.li,.work,.stats div,.seg,.in,.inst,.empty .ei{background:rgba(6,14,32,.5);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border-color:rgba(255,255,255,.13)}
+.hero{background:linear-gradient(160deg,rgba(16,48,106,.42),rgba(6,16,40,.22) 60%,rgba(5,11,24,.4));-webkit-backdrop-filter:blur(6px) saturate(150%);backdrop-filter:blur(6px) saturate(150%);border-color:rgba(160,200,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 20px 50px rgba(0,0,0,.35)}
+.lng{background:rgba(6,14,32,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+h1,h2,.scr>h1,.lead{text-shadow:0 2px 16px rgba(2,6,18,.6)}
+.thb{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(6,14,32,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:grid;place-items:center;cursor:pointer;color:var(--tx);padding:0}
+.thb svg{width:21px;height:21px;fill:none;stroke:url(#tg);stroke-width:2;stroke-linecap:round}
+.thp{position:absolute;right:0;top:50px;width:264px;padding:14px;border-radius:22px;background:rgba(8,16,36,.82);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:0 20px 50px rgba(0,0,0,.45);opacity:0;transform:translateY(-8px) scale(.96);transform-origin:top right;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.34,1.45,.5,1)}
+.thp.on{opacity:1;transform:none;pointer-events:auto}
+.thp small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.thr{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.thr button,.thr label{position:relative;border:1.5px solid rgba(255,255,255,.12);background:none;border-radius:15px;padding:6px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--tx);cursor:pointer;overflow:hidden}
+.thr i{width:42px;height:42px;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.thr .on{border-color:#36f1dc;box-shadow:0 0 0 3px rgba(54,241,220,.18)}
+.thr label input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+header{position:relative;z-index:6}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36f1dc"/><stop offset="1" stop-color="#2f5bff"/></linearGradient></defs></svg>
-<div class="bgfx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><svg class="wvs" viewBox="0 0 1200 200" preserveAspectRatio="none"><path class="w1" d="M0 120 C150 70 300 170 450 120 S750 70 900 120 S1200 170 1350 120 V200 H0Z"/><path class="w2" d="M0 140 C150 100 300 180 450 140 S750 100 900 140 S1200 180 1350 140 V200 H0Z"/></svg></div>
+<canvas id="sea" aria-hidden="true"></canvas><div class="seaov"></div>
 <div id="app">
  <header><a class="lg" href="/"><img src="favicon.svg?v=3" alt=""><span>new<span class="g">wave</span></span></a>
-  <div class="lng"><button data-l="kz">KZ</button><button data-l="ru">RU</button></div><button class="thb" id="thb" aria-label="Тема"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></header>
+  <div class="lng"><button data-l="kz">KZ</button><button data-l="ru">RU</button></div><button class="thb" id="thb" aria-label="Ocean"><svg viewBox="0 0 24 24"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 19.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M8 9.5c.5-3 3-5 6-5 1.5 0 2.8.5 3.8 1.3"/></svg></button>
+  <div class="thp" id="thp" role="dialog"><small data-t="seaH">Цвет океана</small>
+   <div class="thr"><button data-sea="brand"><i style="background:linear-gradient(180deg,#0b0d45,#2fb6ff 62%,#05284a 64%,#0b3a5e)"></i><span>newwave</span></button><button data-sea="sunset"><i style="background:linear-gradient(180deg,#16234f,#ff8752 62%,#0b2a45 64%,#123a55)"></i><span data-t="seaS">Закат</span></button><button data-sea="night"><i style="background:linear-gradient(180deg,#01030b,#0d1b3d 62%,#020d1c 64%,#04182c)"></i><span data-t="seaN">Ночь</span></button><label data-sea="custom"><i id="seaCi" style="background:conic-gradient(#ff3b3b,#ffb300,#ffe600,#2ee66b,#00c2ff,#3b5bff,#b03bff,#ff3b9a,#ff3b3b)"></i><span data-t="seaC">Свой</span><input type="color" id="seaCust" value="#8b5cf6" aria-label="color"></label></div>
+  </div></header>
 
  <!-- HOME -->
  <section class="scr on" id="s-home">
@@ -300,8 +282,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let L=store.get('nw-lang-app',null)||(()=>{try{return localStorage.getItem('nw-lang')||'ru'}catch(e){return 'ru'}})();
 if(L!=='kz'&&L!=='ru')L='ru';
-const RU={online:'Онлайн · ответим за 15 минут',h1a:'Сайт и приложение',h1b:'для вашего бизнеса',lead:'Заказ за 2 минуты прямо в приложении. Дизайн, код, хостинг и запуск — всё делаем сами.',s1:'от 1 дня',s1s:'срок',s2:'50 000 ₸',s2s:'сайт от',s3s:'два языка',cta:'Заказать',calc:'Цены',instB:'Установите newwave',instS:'Приложение на главном экране',instBtn:'Установить',whatH:'Что сделаем?',howH:'Как это работает',worksH:'Их сайты уже работают',allWorks:'Все работы →',worksT:'Работы',worksL:'Живые сайты наших клиентов — откройте и потрогайте.',demoH:'Живые демо newwave',d1:'Fullstack-приложение доставки',d1s:'Клиент, кухня и курьер — один сервер',d2:'Оплата картой на сайте',d2s:'Живая демонстрация оплаты',d3:'Как мы собираем сайт',d3s:'Анимация сборки newwave',priceT:'Цены',priceL:'Выберите пакет и допы — цена посчитается сразу. Без скрытых платежей.',kSite:'Сайт',kApp:'Приложение',addH:'Дополнительно',total:'Итого',orderT:'Заявка',orderL:'Заполните — свяжемся в Telegram или по телефону в течение 15 минут.',fWhat:'Что нужно?',fPkg:'Пакет',fName:'Ваше имя',fCont:'Telegram или телефон',fBiz:'О бизнесе',send:'Отправить заявку',priv:'Данные видит только команда newwave',okT:'Заявка отправлена!',okL:'Напишем вам в течение 15 минут. Статус — во вкладке «Проект».',toProj:'Мой проект',tgNow:'Telegram',projT:'Мой проект',moreT:'Ещё',igS:'Автор сайтов — DASTAN',siteS:'Полный сайт студии',faqH:'Частые вопросы',tHome:'Главная',tWorks:'Работы',tOrder:'Заказ',tProj:'Проект',tMore:'Ещё',iosH:'Установить на iPhone',ios1:'Нажмите «Поделиться» внизу Safari',ios2:'Выберите «На экран Домой»',ios3:'Нажмите «Добавить»'};
-const KZ={online:'Онлайн · 15 минутта жауап береміз',h1a:'Бизнесіңізге',h1b:'сайт пен қосымша',lead:'Қосымшаның ішінде 2 минутта тапсырыс. Дизайн, код, хостинг және іске қосу — бәрін өзіміз жасаймыз.',s1:'1 күннен',s1s:'мерзімі',s2:'50 000 ₸',s2s:'сайт бағасы',s3s:'екі тіл',cta:'Тапсырыс',calc:'Бағалар',instB:'newwave орнатыңыз',instS:'Басты экрандағы қосымша',instBtn:'Орнату',whatH:'Не жасаймыз?',howH:'Қалай жұмыс істейді',worksH:'Олардың сайттары жұмыс істеп тұр',allWorks:'Барлық жұмыстар →',worksT:'Жұмыстар',worksL:'Клиенттеріміздің тірі сайттары — ашып көріңіз.',demoH:'newwave тірі демолары',d1:'Fullstack жеткізу қосымшасы',d1s:'Клиент, кухня, курьер — бір сервер',d2:'Сайтта картамен төлем',d2s:'Төлемнің тірі демосы',d3:'Сайтты қалай жинаймыз',d3s:'newwave жиналу анимациясы',priceT:'Бағалар',priceL:'Пакет пен қосымшаларды таңдаңыз — баға бірден есептеледі. Жасырын төлем жоқ.',kSite:'Сайт',kApp:'Қосымша',addH:'Қосымша мүмкіндіктер',total:'Барлығы',orderT:'Өтінім',orderL:'Толтырыңыз — 15 минутта Telegram немесе телефон арқылы хабарласамыз.',fWhat:'Не керек?',fPkg:'Пакет',fName:'Атыңыз',fCont:'Telegram немесе телефон',fBiz:'Бизнесіңіз туралы',send:'Өтінім жіберу',priv:'Деректерді тек newwave командасы көреді',okT:'Өтінім жіберілді!',okL:'15 минутта жазамыз. Статусы — «Жоба» бетінде.',toProj:'Менің жобам',tgNow:'Telegram',projT:'Менің жобам',moreT:'Тағы',igS:'Сайттар авторы — DASTAN',siteS:'Студияның толық сайты',faqH:'Жиі қойылатын сұрақтар',tHome:'Басты',tWorks:'Жұмыстар',tOrder:'Тапсырыс',tProj:'Жоба',tMore:'Тағы',iosH:'iPhone-ға орнату',ios1:'Safari-де «Бөлісу» батырмасын басыңыз',ios2:'«Басты экранға» таңдаңыз',ios3:'«Қосу» басыңыз'};
+const RU={seaH:'Цвет океана',seaS:'Закат',seaN:'Ночь',seaC:'Свой',online:'Онлайн · ответим за 15 минут',h1a:'Сайт и приложение',h1b:'для вашего бизнеса',lead:'Заказ за 2 минуты прямо в приложении. Дизайн, код, хостинг и запуск — всё делаем сами.',s1:'от 1 дня',s1s:'срок',s2:'50 000 ₸',s2s:'сайт от',s3s:'два языка',cta:'Заказать',calc:'Цены',instB:'Установите newwave',instS:'Приложение на главном экране',instBtn:'Установить',whatH:'Что сделаем?',howH:'Как это работает',worksH:'Их сайты уже работают',allWorks:'Все работы →',worksT:'Работы',worksL:'Живые сайты наших клиентов — откройте и потрогайте.',demoH:'Живые демо newwave',d1:'Fullstack-приложение доставки',d1s:'Клиент, кухня и курьер — один сервер',d2:'Оплата картой на сайте',d2s:'Живая демонстрация оплаты',d3:'Как мы собираем сайт',d3s:'Анимация сборки newwave',priceT:'Цены',priceL:'Выберите пакет и допы — цена посчитается сразу. Без скрытых платежей.',kSite:'Сайт',kApp:'Приложение',addH:'Дополнительно',total:'Итого',orderT:'Заявка',orderL:'Заполните — свяжемся в Telegram или по телефону в течение 15 минут.',fWhat:'Что нужно?',fPkg:'Пакет',fName:'Ваше имя',fCont:'Telegram или телефон',fBiz:'О бизнесе',send:'Отправить заявку',priv:'Данные видит только команда newwave',okT:'Заявка отправлена!',okL:'Напишем вам в течение 15 минут. Статус — во вкладке «Проект».',toProj:'Мой проект',tgNow:'Telegram',projT:'Мой проект',moreT:'Ещё',igS:'Автор сайтов — DASTAN',siteS:'Полный сайт студии',faqH:'Частые вопросы',tHome:'Главная',tWorks:'Работы',tOrder:'Заказ',tProj:'Проект',tMore:'Ещё',iosH:'Установить на iPhone',ios1:'Нажмите «Поделиться» внизу Safari',ios2:'Выберите «На экран Домой»',ios3:'Нажмите «Добавить»'};
+const KZ={seaH:'Мұхит түсі',seaS:'Күн бату',seaN:'Түн',seaC:'Өзім',online:'Онлайн · 15 минутта жауап береміз',h1a:'Бизнесіңізге',h1b:'сайт пен қосымша',lead:'Қосымшаның ішінде 2 минутта тапсырыс. Дизайн, код, хостинг және іске қосу — бәрін өзіміз жасаймыз.',s1:'1 күннен',s1s:'мерзімі',s2:'50 000 ₸',s2s:'сайт бағасы',s3s:'екі тіл',cta:'Тапсырыс',calc:'Бағалар',instB:'newwave орнатыңыз',instS:'Басты экрандағы қосымша',instBtn:'Орнату',whatH:'Не жасаймыз?',howH:'Қалай жұмыс істейді',worksH:'Олардың сайттары жұмыс істеп тұр',allWorks:'Барлық жұмыстар →',worksT:'Жұмыстар',worksL:'Клиенттеріміздің тірі сайттары — ашып көріңіз.',demoH:'newwave тірі демолары',d1:'Fullstack жеткізу қосымшасы',d1s:'Клиент, кухня, курьер — бір сервер',d2:'Сайтта картамен төлем',d2s:'Төлемнің тірі демосы',d3:'Сайтты қалай жинаймыз',d3s:'newwave жиналу анимациясы',priceT:'Бағалар',priceL:'Пакет пен қосымшаларды таңдаңыз — баға бірден есептеледі. Жасырын төлем жоқ.',kSite:'Сайт',kApp:'Қосымша',addH:'Қосымша мүмкіндіктер',total:'Барлығы',orderT:'Өтінім',orderL:'Толтырыңыз — 15 минутта Telegram немесе телефон арқылы хабарласамыз.',fWhat:'Не керек?',fPkg:'Пакет',fName:'Атыңыз',fCont:'Telegram немесе телефон',fBiz:'Бизнесіңіз туралы',send:'Өтінім жіберу',priv:'Деректерді тек newwave командасы көреді',okT:'Өтінім жіберілді!',okL:'15 минутта жазамыз. Статусы — «Жоба» бетінде.',toProj:'Менің жобам',tgNow:'Telegram',projT:'Менің жобам',moreT:'Тағы',igS:'Сайттар авторы — DASTAN',siteS:'Студияның толық сайты',faqH:'Жиі қойылатын сұрақтар',tHome:'Басты',tWorks:'Жұмыстар',tOrder:'Тапсырыс',tProj:'Жоба',tMore:'Тағы',iosH:'iPhone-ға орнату',ios1:'Safari-де «Бөлісу» батырмасын басыңыз',ios2:'«Басты экранға» таңдаңыз',ios3:'«Қосу» басыңыз'};
 const T=k=>(L==='kz'?KZ:RU)[k]||RU[k]||k;
 const tr=(kz,ru)=>L==='kz'?kz:ru;
 const fmt=n=>n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' ₸';
@@ -349,11 +331,11 @@ function price(){const p=PK[kind]().find(x=>x.id===pkg)||PK[kind]()[0];let s=p.p
 function renderPrice(){
  $$('#kind button').forEach(b=>b.classList.toggle('on',b.dataset.k===kind));
  const list=PK[kind]();if(!list.find(x=>x.id===pkg))pkg=list[kind==='app'?1:1].id;
- $('#pkgs').innerHTML=list.map(p=>`<div class="pk${p.id===pkg?' on':''}" data-id="${p.id}">${p.hot?`<span class="hot">${tr('Жиі таңдалады','Хит')}</span>`:''}<div class="top"><b>${p.n}</b><span class="pz">${p.pre?tr('','от '):''}${fmt(p.p)}${p.pre&&L==='kz'?'-ден':''}</span></div><div class="tm">⏱ ${p.t}</div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+ $('#pkgs').innerHTML=list.map(p=>`<div class="pk${p.id===pkg?' on':''}" data-id="${p.id}">${p.hot?`<span class="hot">${tr('Жиі таңдалады','Хит')}</span>`:''}<div class="top"><b>${p.n}</b><span class="pz">${p.pre?tr('','от '):''}${fmt(p.p)}${p.pre&&L==='kz'?'-ден':''}</span></div><div class="tm">${p.t}</div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
  $$('#pkgs .pk').forEach(e=>e.onclick=()=>{pkg=e.dataset.id;renderPrice();});
  $('#adds').innerHTML=ADD().map(a=>`<div class="ad${adds.has(a.id)?' on':''}" data-id="${a.id}"><span class="bx"></span><div><b>${a.n}</b><small>${a.s}</small></div><span class="ap">+${fmt(a.p)}</span></div>`).join('');
  $$('#adds .ad').forEach(e=>e.onclick=()=>{adds.has(e.dataset.id)?adds.delete(e.dataset.id):adds.add(e.dataset.id);renderPrice();});
- const {p,s}=price();$('#tot').textContent=(p.pre?tr('','от '):'')+fmt(s);$('#totT').textContent=`${p.n} · ⏱ ${p.t}`;
+ const {p,s}=price();$('#tot').textContent=(p.pre?tr('','от '):'')+fmt(s);$('#totT').textContent=`${p.n} · ${p.t}`;
 }
 $$('#kind button').forEach(b=>b.onclick=()=>{kind=b.dataset.k;pkg=kind==='app'?'bapp':'business';renderPrice();});
 $('#toOrder').onclick=()=>{renderOrder();goto('order');};
@@ -388,7 +370,7 @@ function renderProj(){
  const p=store.get('nw-proj',null);const box=$('#projBox');
  if(!p){box.innerHTML=`<div class="empty"><div class="ei"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg></div><b style="color:var(--tx);display:block;font-size:17px;margin-bottom:6px">${tr('Әзірге жоба жоқ','Пока нет проекта')}</b>${tr('Өтінім жіберіңіз — жобаңыздың барысы осында көрінеді.','Отправьте заявку — здесь появится ход вашего проекта.')}<div style="margin-top:16px"><button class="btn p" data-go="order">${T('cta')}</button></div></div>`;return;}
  const h=(Date.now()-p.at)/36e5;const stage=h<.25?1:h<24?2:2;
- const S=[[tr('Өтінім жіберілді','Заявка отправлена'),new Date(p.at).toLocaleString(L==='kz'?'kk-KZ':'ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})],[tr('Менеджер хабарласады','Менеджер свяжется'),tr('15 минут ішінде Telegram немесе телефон','В течение 15 минут — Telegram или телефон')],[tr('Бриф және дизайн','Бриф и дизайн'),tr('Макетті көрсетеміз','Покажем макет')],[tr('Әзірлеу','Разработка'),tr('Код, мазмұн, тексеру','Код, контент, проверка')],[tr('Іске қосу 🚀','Запуск 🚀'),tr('Сайт жұмыс істейді','Сайт работает')]];
+ const S=[[tr('Өтінім жіберілді','Заявка отправлена'),new Date(p.at).toLocaleString(L==='kz'?'kk-KZ':'ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})],[tr('Менеджер хабарласады','Менеджер свяжется'),tr('15 минут ішінде Telegram немесе телефон','В течение 15 минут — Telegram или телефон')],[tr('Бриф және дизайн','Бриф и дизайн'),tr('Макетті көрсетеміз','Покажем макет')],[tr('Әзірлеу','Разработка'),tr('Код, мазмұн, тексеру','Код, контент, проверка')],[tr('Іске қосу','Запуск'),tr('Сайт жұмыс істейді','Сайт работает')]];
  box.innerHTML=`<div class="card" style="margin-bottom:14px"><small style="color:var(--mut)">${tr('Пакет','Пакет')}</small><div style="font-weight:800;font-size:17px;margin-top:3px">${p.pkg.replace(/</g,'&lt;')}</div>${p.total?`<div class="g" style="font:900 24px Onest;margin-top:6px">${fmt(p.total)}</div>`:''}</div>
  <div class="card"><div class="tl">${S.map((s,i)=>`<div class="it ${i<stage?'done':i===stage?'now':''}"><span class="dot">${i<stage?'✓':''}</span><div><b>${s[0]}</b><small>${s[1]}</small></div></div>`).join('')}</div></div>
  <div class="row2"><a class="btn p" href="https://t.me/munsyzbayy19" target="_blank" rel="noopener">${tr('Telegram-ға жазу','Написать в Telegram')}</a><button class="btn s" id="newO">${tr('Жаңа өтінім','Новая заявка')}</button></div>`;
@@ -404,8 +386,180 @@ const doInstall=async()=>{if(deferred){deferred.prompt();await deferred.userChoi
 $('#instBtn').onclick=doInstall;$('#instMore').onclick=doInstall;$('#iosOk').onclick=()=>$('#iosSheet').classList.remove('on');
 $('#iosSheet').onclick=e=>{if(e.target.id==='iosSheet')e.currentTarget.classList.remove('on')};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/app-sw.js').catch(()=>{});
-const thb=$('#thb');thb.onclick=()=>{const h=document.documentElement,n=h.dataset.th==='light'?'dark':'light';h.classList.add('thx');h.dataset.th=n;try{localStorage.setItem('nw-theme',n)}catch(e){}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=n==='light'?'#f2f6fd':'#050b18';setTimeout(()=>h.classList.remove('thx'),500)};
-{const m=document.querySelector('meta[name=theme-color]');if(m&&document.documentElement.dataset.th==='light')m.content='#f2f6fd';}
+const thb=$('#thb'),thp=$('#thp');
+thb.onclick=e=>{e.stopPropagation();thp.classList.toggle('on')};
+document.addEventListener('click',()=>thp.classList.remove('on'));
+/* ═══ live ocean ═══ */
+const hex=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
+const SP={brand:{sun:[0,.11,1],top:'#0b0d45',hor:'#2fb6ff',sunc:'#5ff5dc',wat:'#05284a',night:.35},
+ sunset:{sun:[.42,.03,1],top:'#16234f',hor:'#ff8752',sunc:'#ffae5c',wat:'#0b2a45',night:0},
+ night:{sun:[.28,.2,1],top:'#01030b',hor:'#0d1b3d',sunc:'#a9bcff',wat:'#020d1c',night:1}};
+const mul=(c,k)=>c.map(v=>Math.min(1,v*k)),lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const palOf=k=>{if(k&&k[0]==='#'){const c=hex(k);return{sun:[.1,.08,1],top:mul(c,.16),hor:lerp(c,[1,1,1],.12),sunc:lerp(c,[1,1,1],.55),wat:mul(c,.3),night:.25}}
+ const p=SP[k]||SP.brand;return{sun:p.sun.slice(),top:hex(p.top),hor:hex(p.hor),sunc:hex(p.sunc),wat:hex(p.wat),night:p.night}};
+const mixP=(a,b,t)=>{const o={};for(const k in a)o[k]=Array.isArray(a[k])?a[k].map((v,i)=>v+(b[k][i]-v)*t):a[k]+(b[k]-a[k])*t;return o};
+let seaK=store.get('nw-sea','brand');let target=palOf(seaK),cur=palOf(seaK);
+const markSea=()=>{$$('.thr [data-sea]').forEach(b=>b.classList.toggle('on',seaK[0]==='#'?b.dataset.sea==='custom':b.dataset.sea===seaK));if(seaK[0]==='#'){$('#seaCi').style.background=`linear-gradient(180deg,${seaK},#000 140%)`;$('#seaCust').value=seaK}};
+const setSea=k=>{seaK=k;target=palOf(k);store.set('nw-sea',k);markSea();if(!running&&prog)frame(performance.now())};
+thp.onclick=e=>{e.stopPropagation();const b=e.target.closest('button[data-sea]');if(b)setSea(b.dataset.sea)};
+$('#seaCust').oninput=e=>setSea(e.target.value);
+markSea();
+const cv=$('#sea'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,mobile=matchMedia('(pointer:coarse)').matches||innerWidth<760;
+let gl=null;try{gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'high-performance'})}catch(e){}
+const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS=`
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 uR;uniform float uT;uniform vec2 uM;uniform float uS;
+uniform vec3 uSun,uTop,uHor,uSunC,uWat;uniform float uNight;
+#define DEPTH 1.5
+#define DRAG 0.28
+#define ITER_M 12
+#define ITER_N 12
+
+vec2 wdx(vec2 p,vec2 d,float f,float t){
+ float x=dot(d,p)*f+t;
+ float w=exp(sin(x)-1.);       // өткір ұшты толқын
+ return vec2(w,-w*cos(x));
+}
+float waves(vec2 p,int it){
+ float ph=length(p)*.1,a=0.,f=1.,tm=2.,w=1.,s=0.,sw=0.;
+ for(int i=0;i<14;i++){
+  if(i>=it)break;
+  vec2 d=vec2(sin(a),cos(a));
+  vec2 r=wdx(p,d,f,uT*tm+ph);
+  p+=d*r.y*w*DRAG;            // домен ығысады (choppy)
+  s+=r.x*w;sw+=w;
+  w*=.78;f*=1.22;tm*=1.07;a+=2.4; // алтын бұрыш
+ }
+ return s/sw;
+}
+float H(vec2 p){return waves(p,ITER_M)*DEPTH-DEPTH;}
+vec3 march(vec3 a,vec3 b){
+ vec3 p0=a,p1=a;
+ for(int i=1;i<=44;i++){
+  p1=mix(a,b,float(i)/44.);
+  if(H(p1.xz)>p1.y)break;
+  p0=p1;
+ }
+ for(int j=0;j<6;j++){
+  vec3 m=(p0+p1)*.5;
+  if(H(m.xz)>m.y)p1=m;else p0=m;
+ }
+ return (p0+p1)*.5;
+}
+vec3 nrm(vec2 p,float e){
+ float h=waves(p,ITER_N)*DEPTH;
+ vec3 a=vec3(p.x,h,p.y);
+ return normalize(cross(a-vec3(p.x-e,waves(p-vec2(e,0.),ITER_N)*DEPTH,p.y),a-vec3(p.x,waves(p+vec2(0.,e),ITER_N)*DEPTH,p.y+e)));
+}
+float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+vec3 sky(vec3 rd){
+ float y=max(rd.y,0.);
+ vec3 c=mix(uHor,uTop,pow(y,.42));
+ float sd=max(dot(rd,uSun),0.);
+ float day=1.-uNight*.7;
+ c+=uSunC*(pow(sd,1400.)*30.+pow(sd,90.)*.55*day+pow(sd,8.)*.22*day+pow(sd,2.)*.06);
+ c+=uSunC*.18*exp(-y*9.)*day;   // көкжиек жарқылы
+ if(uNight>.01){                // жұлдыздар
+  vec3 q=rd*260.;vec3 id=floor(q);float h=hash(id);
+  if(h>.985){float d=length(fract(q)-.5);float tw=.55+.45*sin(uT*(2.+h*5.)+h*60.);
+   c+=vec3(.9,.95,1.)*smoothstep(.22,0.,d)*tw*uNight*smoothstep(.02,.3,rd.y)*1.6;}
+ }
+ return c;
+}
+vec3 ocean(vec3 ro,vec3 rd){
+ if(rd.y>=-.002)return sky(rd);
+ vec3 a=ro.y>0.?ro+rd*(-ro.y/rd.y):ro;
+ vec3 b=ro+rd*((-DEPTH-ro.y)/rd.y);
+ vec3 hp=march(a,b);
+ float dist=distance(ro,hp);
+ vec3 N=nrm(hp.xz,.01);
+ N=normalize(mix(N,vec3(0.,1.,0.),.8*min(1.,sqrt(dist*.01)*1.1))); // алыста жұмсарт
+ vec3 Rf=reflect(rd,N);Rf.y=abs(Rf.y);
+ float fr=.04+.96*pow(1.-max(dot(N,-rd),0.),5.);
+ vec3 refl=sky(Rf);
+ float sp=max(dot(Rf,uSun),0.);
+ float day=1.-uNight*.75;
+ refl+=uSunC*(pow(sp,700.)*9.+pow(sp,40.)*.18)*day;
+ float hh=clamp((hp.y+DEPTH)/DEPTH,0.,1.);
+ vec3 deep=uWat*.55;
+ vec3 sss=uWat*1.25+vec3(.02,.24,.22)*(1.-uNight*.8)*pow(hh,3.)*(.45+.55*max(dot(rd,uSun),0.));
+ vec3 col=mix(deep+sss*.6,refl,fr);
+ float foam=smoothstep(.83,.98,hh)*exp(-dist*.06)*(.45+.55*smoothstep(.0,.6,1.-N.y+.3));
+ col+=foam*mix(vec3(.85,.93,1.),uSunC,.3)*(.55-uNight*.35);
+ float fog=exp(-dist*.011);
+ return mix(sky(normalize(vec3(rd.x,.0,rd.z))),col,fog);
+}
+vec3 under(vec3 ro,vec3 rd){     // су астынан
+ float up=rd.y;
+ vec3 c=mix(uWat*.18,mix(uWat*1.6,uHor*.5,.25),smoothstep(-.6,.9,up));
+ float win=smoothstep(.55,.8,up);
+ vec2 sp=rd.xz/max(up,.15)*2.+ro.xz*.25;
+ float ca=waves(sp,6);
+ c+=win*(mix(uHor,uTop,.35)*.55+pow(ca,3.)*.6*(1.-uNight*.7));
+ float x=rd.x/max(.2,1.-abs(rd.y))+uM.x*.2;
+ float ray=pow(max(0.,sin(x*7.+sin(x*3.1+uT*.35)*1.6+uT*.25)),10.)+pow(max(0.,sin(x*11.-uT*.2+1.7)),14.)*.6;
+ c+=ray*smoothstep(-.3,.8,up)*mix(uSunC,uHor,.4)*.14*(1.-uNight*.6);
+ return c;
+}
+void main(){
+ vec2 uv=(2.*gl_FragCoord.xy-uR)/uR.y;
+ float camY=mix(2.7,-2.6,uS);
+ vec3 ro=vec3(0.,camY,uT*2.4);
+ float yaw=uM.x*.27,pit=.07+uM.y*.08+uS*.35;
+ vec3 fw=normalize(vec3(sin(yaw)*cos(pit),sin(pit),cos(yaw)*cos(pit)));
+ vec3 rt=normalize(cross(vec3(0.,1.,0.),fw)),up=cross(fw,rt);
+ vec3 rd=normalize(fw*1.6+rt*uv.x+up*uv.y);
+ float hc=H(ro.xz);
+ float uw=smoothstep(hc+.12,hc-.12,ro.y);   // су астына өту
+ vec3 col=vec3(0.);
+ if(uw<1.)col=ocean(ro,rd);
+ if(uw>0.)col=mix(col,under(ro,rd),uw);
+ col=1.-exp(-col*1.35);                     // тонмаппинг
+ vec2 q=gl_FragCoord.xy/uR;
+ col*=.82+.18*pow(16.*q.x*q.y*(1.-q.x)*(1.-q.y),.18); // виньетка
+ gl_FragColor=vec4(col,1.);
+}`;
+let prog=null,U={},scale=mobile?Math.min(.7,.4*Math.max(1,Math.min(devicePixelRatio||1,2))):.6,baseScale=scale;
+const shd=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null};
+if(gl){const FSx=mobile?FS.replace('#define ITER_M 12','#define ITER_M 9').replace('#define ITER_N 12','#define ITER_N 7').replace('i<=44;','i<=30;').replace('float(i)/44.','float(i)/30.'):FS;
+ const v=shd(gl.VERTEX_SHADER,VS),f=shd(gl.FRAGMENT_SHADER,FSx);
+ if(v&&f){prog=gl.createProgram();gl.attachShader(prog,v);gl.attachShader(prog,f);gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))prog=null}}
+if(!prog)document.documentElement.classList.add('nogl');
+else{gl.useProgram(prog);const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ ['uR','uT','uM','uS','uSun','uTop','uHor','uSunC','uWat','uNight'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();running=false;document.documentElement.classList.add('nogl')});}
+const size=()=>{const w=Math.max(2,Math.round((cv.clientWidth||innerWidth)*scale)),h=Math.max(2,Math.round((cv.clientHeight||innerHeight)*scale));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}};
+let mx=0,my=0,tmx=0,tmy=0,dive=0;
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tmx=e.clientX/innerWidth*2-1;tmy=-(e.clientY/innerHeight*2-1)}},{passive:true});
+addEventListener('deviceorientation',e=>{if(e.gamma!=null){tmx=Math.max(-1,Math.min(1,e.gamma/35));tmy=Math.max(-1,Math.min(1,(e.beta-45)/45))*.6}},{passive:true});
+const diveNow=()=>Math.min(1,Math.max(0,scrollY/(innerHeight*2.4)));
+const T0=performance.now();let last=T0,acc=0,cnt=0,running=false,raf=0;
+function frame(now){if(!prog)return;
+ const cap=mobile?32:0;
+ if(!still&&running&&cap&&now-last<cap){raf=requestAnimationFrame(frame);return}
+ const dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now;
+ cur=mixP(cur,target,still?1:1-Math.exp(-dt*2.6));
+ mx+=(tmx-mx)*(still?1:1-Math.exp(-dt*2.5));my+=(tmy-my)*(still?1:1-Math.exp(-dt*2.5));
+ dive+=(diveNow()-dive)*(still?1:1-Math.exp(-dt*5));
+ size();const sn=cur.sun,l=Math.hypot(sn[0],sn[1],sn[2]);
+ gl.uniform2f(U.uR,cv.width,cv.height);gl.uniform1f(U.uT,still?12.:((now-T0)/1000)%900);
+ gl.uniform2f(U.uM,mx,my);gl.uniform1f(U.uS,dive);gl.uniform3f(U.uSun,sn[0]/l,sn[1]/l,sn[2]/l);
+ gl.uniform3fv(U.uTop,cur.top);gl.uniform3fv(U.uHor,cur.hor);gl.uniform3fv(U.uSunC,cur.sunc);gl.uniform3fv(U.uWat,cur.wat);gl.uniform1f(U.uNight,cur.night);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+ if(still)return;
+ acc+=dt*1000;cnt++;if(cnt>=24){const avg=acc/cnt;acc=0;cnt=0;if(avg>Math.max(34,cap+14)&&scale>.24)scale=Math.max(.24,scale*.85);else if(avg<(cap?cap+4:17)&&scale<Math.min(1,baseScale*1.3))scale=Math.min(1,baseScale*1.3,scale*1.06)}
+ if(running)raf=requestAnimationFrame(frame)}
+const start=()=>{if(!prog||still||running)return;running=true;last=performance.now();acc=cnt=0;raf=requestAnimationFrame(frame)};
+const stop=()=>{running=false;cancelAnimationFrame(raf)};
+document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+addEventListener('resize',()=>{if(still&&prog)frame(performance.now())},{passive:true});
+if(prog){still?frame(performance.now()):start()}
 applyLang();moveLens(false);try{document.fonts.ready.then(()=>moveLens(false))}catch(e){}
 const h=location.hash.slice(1);if(['home','works','price','order','proj','more'].includes(h))goto(h);
 })();
