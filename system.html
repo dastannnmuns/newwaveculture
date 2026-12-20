@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>newwave — бүкіл жүйе</title>
+<meta name="description" content="newwave бизнеске не құрады: сайт, қосымша, сервер, Telegram бот, төлем — бір тірі схемада.">
+<meta name="theme-color" content="#050b1c">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050b1c;--pn:#0a1430;--pn2:#0d1a3c;--ln:rgba(140,170,255,.14);--ink:#eef3ff;--mut:#8f9fc4;
+ --c1:#36f1dc;--c2:#2fb6ff;--c3:#2f5bff;--pk:#e4407b;--gr:#0fae8a;--am:#ffb347;--vi:#a77bff;
+ --h:"Montserrat","Segoe UI",Arial,sans-serif;--b:"Onest","Segoe UI",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--b);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(70% 50% at 70% -10%,rgba(47,91,255,.22),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(54,241,220,.08),transparent 70%),var(--bg);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+/* ── sidebar ── */
+aside{border-right:1px solid var(--ln);background:linear-gradient(180deg,rgba(10,20,48,.9),rgba(5,11,28,.9));padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 6px}
+.brand img{width:34px;height:34px;border-radius:10px}
+.brand b{font:800 17px var(--h)}.brand small{display:block;color:var(--mut);font-size:12px;margin-top:-2px}
+.srch{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;color:var(--mut);font-size:13px;background:rgba(255,255,255,.02)}
+.srch kbd{margin-left:auto;font:600 11px var(--b);border:1px solid var(--ln);border-radius:6px;padding:1px 6px}
+.side small.h{color:var(--mut);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:0 8px}
+.nv{display:flex;flex-direction:column;gap:2px}
+.nv button{display:flex;align-items:center;gap:10px;border:0;background:none;padding:9px 10px;border-radius:10px;color:#c6d2ee;text-align:left;font-size:14px}
+.nv button:hover{background:rgba(255,255,255,.04)}
+.nv button.on{background:linear-gradient(90deg,rgba(47,91,255,.32),rgba(47,91,255,.08));color:#fff;box-shadow:inset 2px 0 0 var(--c2)}
+.nv button i{width:8px;height:8px;border-radius:50%;margin-left:auto;flex:none}
+.side .ft{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+/* ── main ── */
+main{padding:22px 26px 40px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top .crumb{color:var(--mut);font-size:13px}
+.lng{margin-left:auto;display:flex;border:1px solid var(--ln);border-radius:999px;padding:3px;background:rgba(255,255,255,.03)}
+.lng button{border:0;background:none;border-radius:999px;padding:4px 11px;font-weight:600;font-size:12px;color:var(--mut)}
+.lng button.on{background:#fff;color:#06122c}
+h1{font:800 clamp(24px,3vw,34px)/1.1 var(--h);margin:0;letter-spacing:-.01em}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--c1),var(--c2) 50%,var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);margin:6px 0 0;max-width:720px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.st{border:1px solid var(--ln);border-radius:14px;padding:12px 14px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));position:relative;overflow:hidden}
+.st:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--a,var(--c2))}
+.st small{color:var(--mut);font-size:12px;display:block}
+.st b{font:800 20px var(--h);display:block;margin-top:2px}
+.st span{color:var(--mut);font-size:12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ln);background:rgba(255,255,255,.03);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+.chip:hover{border-color:rgba(47,182,255,.5)}
+.chip.pri{background:linear-gradient(100deg,var(--c1),var(--c2) 55%,var(--c3));color:#04112a;border:0}
+.chip.pri:disabled{opacity:.6;cursor:default}
+/* ── map ── */
+.board{display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:start}
+.mapw{border:1px solid var(--ln);border-radius:18px;background:
+ radial-gradient(circle at 1px 1px,rgba(140,170,255,.13) 1px,transparent 1.5px) 0 0/22px 22px,
+ linear-gradient(180deg,rgba(13,26,60,.75),rgba(6,13,32,.85));position:relative;overflow:hidden}
+.mapw .lbl{position:absolute;left:14px;top:12px;font-size:12px;color:var(--mut);display:flex;align-items:center;gap:8px;z-index:3}
+.mapw .lbl i{width:7px;height:7px;border-radius:50%;background:var(--gr);box-shadow:0 0 0 0 rgba(15,174,138,.6);animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 8px rgba(15,174,138,0)}100%{box-shadow:0 0 0 0 rgba(15,174,138,0)}}
+.map{position:relative;aspect-ratio:16/10;margin:34px 10px 10px}
+.map svg.w{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.map path.e{fill:none;stroke:rgba(140,170,255,.22);stroke-width:1.6;stroke-dasharray:4 6;transition:stroke .3s,opacity .3s}
+.map path.e.hot{stroke:var(--c2);stroke-dasharray:none;stroke-width:2;filter:drop-shadow(0 0 6px rgba(47,182,255,.7))}
+.map.dim path.e:not(.sel){opacity:.18}
+.nd{position:absolute;transform:translate(-50%,-50%);width:clamp(118px,15.5%,172px);border:1px solid color-mix(in srgb,var(--a) 45%,transparent);border-radius:14px;padding:9px 11px;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--a) 20%,#0b1736),#081128 70%);box-shadow:0 10px 30px -12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07);z-index:2;transition:transform .35s cubic-bezier(.2,.8,.2,1.2),box-shadow .35s,opacity .3s,border-color .3s;cursor:pointer;text-align:left;color:var(--ink)}
+.nd .t{display:flex;align-items:center;gap:8px}
+.nd .t span.ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 22%,transparent);color:var(--a);flex:none}
+.nd b{font:700 13px/1.2 var(--h);display:block}
+.nd small{display:block;color:var(--mut);font-size:11px;line-height:1.3;margin-top:5px}
+.nd .tg{position:absolute;top:-8px;right:8px;font:700 9px var(--b);letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:6px;background:var(--a);color:#04112a}
+.nd.hot{transform:translate(-50%,-50%) scale(1.07);box-shadow:0 0 0 1px var(--a),0 0 28px -2px var(--a);border-color:var(--a)}
+.map.dim .nd:not(.sel){opacity:.3}
+.pkt{filter:drop-shadow(0 0 4px currentColor)}
+/* ── right panel ── */
+.rp{display:flex;flex-direction:column;gap:14px}
+.card{border:1px solid var(--ln);border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));padding:14px}
+.card h3{font:700 14px var(--h);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.card p{margin:0;color:#c6d2ee;font-size:13.5px}
+.card .k{display:inline-block;font-size:11px;font-weight:700;color:var(--a,var(--c2));text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto;font-size:12.5px}
+.log li{display:flex;gap:8px;align-items:flex-start;animation:li .35s ease both}
+.log time{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}
+.log i{width:7px;height:7px;border-radius:50%;margin-top:6px;flex:none;background:var(--a)}
+.log .em{color:var(--mut)}
+@keyframes li{from{opacity:0;transform:translateY(4px)}}
+.cta{display:block;text-align:center;padding:12px;border-radius:12px;font-weight:700;background:linear-gradient(100deg,var(--c1),var(--c2) 55%,var(--c3));color:#04112a}
+.cta2{display:block;text-align:center;padding:11px;border-radius:12px;font-weight:600;border:1px solid var(--ln)}
+.mtop{display:none}
+@media (max-width:1180px){.board{grid-template-columns:1fr}.rp{display:grid;grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+ .app{grid-template-columns:1fr}
+ aside{display:none}
+ .mtop{display:flex;align-items:center;gap:10px}
+ .mtop img{width:30px;height:30px;border-radius:9px}.mtop b{font:800 16px var(--h)}
+ main{padding:14px 16px 32px;gap:14px}
+ .top .crumb{display:none}
+ .stats{grid-template-columns:1fr 1fr;gap:10px}
+ .st b{font-size:17px}
+ .rp{grid-template-columns:1fr}
+ .map{aspect-ratio:10/15.5;margin:34px 6px 8px}
+ .nd{width:44%;padding:8px 9px}
+ .nd b{font-size:12px}.nd small{font-size:10.5px}
+ .nd .t span.ic{width:24px;height:24px}
+}
+@media (prefers-reduced-motion:reduce){.mapw .lbl i{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <a class="brand" href="/"><img src="icon-512.png" alt=""><span><b>newwave</b><small data-kz="Жүйе картасы" data-ru="Карта системы">Жүйе картасы</small></span></a>
+ <div class="srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-kz="Құжаттардан іздеу" data-ru="Поиск по документации">Құжаттардан іздеу</span><kbd>Ctrl K</kbd></div>
+ <small class="h" data-kz="Шолу" data-ru="Обзор">Шолу</small>
+ <nav class="nv" id="nv"></nav>
+ <div class="ft">
+  <a class="cta" href="https://t.me/munsyzbayy19" target="_blank" rel="noopener" data-kz="Осындай жүйе керек" data-ru="Хочу такую систему">Осындай жүйе керек</a>
+  <a class="cta2" href="/" data-kz="← newwave сайты" data-ru="← Сайт newwave">← newwave сайты</a>
+ </div>
+</aside>
+<main>
+ <div class="top">
+  <a class="mtop" href="/"><img src="icon-512.png" alt=""><b>newwave</b></a>
+  <span class="crumb" data-kz="newwave / Бүкіл жүйе" data-ru="newwave / Вся система">newwave / Бүкіл жүйе</span>
+  <div class="lng"><button data-l="kz">KZ</button><button data-l="ru">RU</button></div>
+ </div>
+ <div>
+  <h1 data-kz="Бүкіл жүйе — <em>бір экранда</em>" data-ru="Вся система — <em>на одном экране</em>">Бүкіл жүйе — <em>бір экранда</em></h1>
+  <p class="lead" data-kz="newwave бизнесіңізге не құрады: сайт, қосымша, сервер, Telegram бот және төлем. Бәрі бір-бірімен байланысты — өтінімнің жолын тікелей көріңіз." data-ru="Что newwave строит для вашего бизнеса: сайт, приложение, сервер, Telegram-бот и оплата. Всё связано между собой — смотрите путь заявки вживую.">newwave бизнесіңізге не құрады: сайт, қосымша, сервер, Telegram бот және төлем. Бәрі бір-бірімен байланысты — өтінімнің жолын тікелей көріңіз.</p>
+ </div>
+ <div class="stats">
+  <div class="st" style="--a:var(--c2)"><small data-kz="Сервер" data-ru="Сервер">Сервер</small><b>Cloudflare</b><span data-kz="әлем бойынша CDN" data-ru="CDN по всему миру">әлем бойынша CDN</span></div>
+  <div class="st" style="--a:var(--gr)"><small data-kz="Өтінім → Telegram" data-ru="Заявка → Telegram">Өтінім → Telegram</small><b data-kz="Бірден" data-ru="Мгновенно">Бірден</b><span data-kz="телефоныңызға хабар" data-ru="уведомление на телефон">телефоныңызға хабар</span></div>
+  <div class="st" style="--a:var(--pk)"><small data-kz="Төлем" data-ru="Оплата">Төлем</small><b>Kaspi · Visa</b><span>Mastercard</span></div>
+  <div class="st" style="--a:var(--am)"><small data-kz="Тілдер" data-ru="Языки">Тілдер</small><b>KZ + RU</b><span data-kz="бір батырмамен" data-ru="одной кнопкой">бір батырмамен</span></div>
+ </div>
+ <div class="acts">
+  <button class="chip pri" id="go"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-kz="Өтінім жіберу (демо)" data-ru="Отправить заявку (демо)">Өтінім жіберу (демо)</span></button>
+  <button class="chip" id="tour"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg><span data-kz="Схеманы қадаммен түсіндір" data-ru="Объяснить схему по шагам">Схеманы қадаммен түсіндір</span></button>
+  <button class="chip" id="pay"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><span data-kz="Төлем ағыны" data-ru="Поток оплаты">Төлем ағыны</span></button>
+ </div>
+ <div class="board">
+  <div class="mapw">
+   <div class="lbl"><i></i><span data-kz="Production · барлығы жұмыс істеп тұр" data-ru="Production · всё работает">Production · барлығы жұмыс істеп тұр</span></div>
+   <div class="map" id="map"><svg class="w" id="wires"></svg></div>
+  </div>
+  <div class="rp">
+   <div class="card" id="info" style="--a:var(--c2)"><span class="k" data-kz="Түйін" data-ru="Узел">Түйін</span><h3 id="iT"></h3><p id="iP"></p></div>
+   <div class="card"><h3><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-kz="Оқиғалар журналы" data-ru="Журнал событий">Оқиғалар журналы</span></h3><ul class="log" id="log"><li class="em" data-kz="«Өтінім жіберу» басыңыз — жүйе қалай жұмыс істейтінін көресіз." data-ru="Нажмите «Отправить заявку» — увидите, как работает система.">«Өтінім жіберу» басыңыз — жүйе қалай жұмыс істейтінін көресіз.</li></ul></div>
+  </div>
+ </div>
+</main>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+let L='kz';try{if(localStorage.getItem('nw-lang')==='ru')L='ru'}catch(e){}
+const IC={
+ phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+ app:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><path d="M16.5 13.5v6M13.5 16.5h6"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9s1.2-6.2 3.8-9z"/>',
+ server:'<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/>',
+ db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+ send:'<path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="m10 13 4.5-4.5"/>',
+ card:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/>',
+ panel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/>'
+};
+const ico=k=>`<svg class="i" viewBox="0 0 24 24">${IC[k]}</svg>`;
+/* түйіндер: d = компьютер [x%,y%], m = телефон [x%,y%] */
+const N=[
+ {id:'client',ic:'phone',a:'--c2',d:[10,30],m:[25,7],g:'site',
+  kz:['Клиент','Телефон · браузер','Сіздің клиентіңіз сайтқа кіреді немесе қосымшаны ашады. Бәрі телефонда жылдам ашылады.'],
+  ru:['Клиент','Телефон · браузер','Ваш клиент заходит на сайт или открывает приложение. Всё быстро открывается на телефоне.']},
+ {id:'app',ic:'app',a:'--vi',d:[10,74],m:[75,7],g:'app',tg:'PWA',
+  kz:['Қосымша','Басты экранда','App Store-сыз орнатылатын қосымша: баға есептеу, өтінім, жоба статусы.'],
+  ru:['Приложение','На главном экране','Приложение без App Store: расчёт цены, заявка, статус проекта.']},
+ {id:'site',ic:'globe',a:'--c1',d:[31,52],m:[50,25],g:'site',tg:'CDN',
+  kz:['Сайт','newwave.website','Cloudflare арқылы бүкіл әлемде жылдам ашылады. Екі тіл, мобильді дизайн.'],
+  ru:['Сайт','newwave.website','Через Cloudflare открывается быстро по всему миру. Два языка, мобильный дизайн.']},
+ {id:'api',ic:'server',a:'--c3',d:[53,30],m:[28,45],g:'srv',
+  kz:['Сервер API','/api/order · /api/pay','Өтінімдерді қабылдайды, тексереді, сақтайды және ботқа жібереді. Fullstack-тің жүрегі.'],
+  ru:['Сервер API','/api/order · /api/pay','Принимает заявки, проверяет, сохраняет и отправляет боту. Сердце fullstack.']},
+ {id:'pay',ic:'card',a:'--pk',d:[53,78],m:[74,45],g:'pay',
+  kz:['Төлем','Kaspi · Visa · Mastercard','Клиент сайттың ішінде картамен төлейді, ақша сіздің шотыңызға түседі.'],
+  ru:['Оплата','Kaspi · Visa · Mastercard','Клиент платит картой прямо на сайте, деньги идут на ваш счёт.']},
+ {id:'db',ic:'db',a:'--am',d:[75,16],m:[25,65],g:'srv',
+  kz:['Дерекқор','Өтінімдер · клиенттер','Барлық өтінім, клиент және тапсырыс сақталады — ештеңе жоғалмайды.'],
+  ru:['База данных','Заявки · клиенты','Все заявки, клиенты и заказы сохраняются — ничего не теряется.']},
+ {id:'bot',ic:'send',a:'--c2',d:[75,56],m:[75,65],g:'bot',
+  kz:['Telegram бот','Хабарлама · жауап','Жаңа өтінім бірден Telegram-ға келеді. Бот клиентке де автоматты жауап береді.'],
+  ru:['Telegram-бот','Уведомление · ответ','Новая заявка сразу приходит в Telegram. Бот и клиенту отвечает автоматически.']},
+ {id:'admin',ic:'panel',a:'--gr',d:[92,16],m:[25,88],g:'srv',
+  kz:['Админ-панель','Тапсырыстарды басқару','Өтінімдерді, бағаларды, бос орындарды өзіңіз басқарасыз — бағдарламашысыз.'],
+  ru:['Админ-панель','Управление заказами','Сами управляете заявками, ценами, свободными местами — без программиста.']},
+ {id:'owner',ic:'user',a:'--gr',d:[92,56],m:[75,88],g:'bot',
+  kz:['Сіз','Бизнес иесі','Телефоныңызға хабар келеді — клиентке 15 минутта жауап бересіз.'],
+  ru:['Вы','Владелец бизнеса','На телефон приходит уведомление — отвечаете клиенту за 15 минут.']}
+];
+const E=[['client','site'],['app','site'],['site','api'],['api','db'],['api','bot'],['bot','owner'],['site','pay'],['pay','api'],['db','admin'],['admin','owner']];
+const GR=[
+ {g:'all',kz:'Барлық құрылым',ru:'Вся инфраструктура',a:'--c2'},
+ {g:'site',kz:'Сайт',ru:'Сайт',a:'--c1'},
+ {g:'app',kz:'Қосымша',ru:'Приложение',a:'--vi'},
+ {g:'srv',kz:'Сервер және база',ru:'Сервер и база',a:'--c3'},
+ {g:'bot',kz:'Telegram бот',ru:'Telegram-бот',a:'--c2'},
+ {g:'pay',kz:'Төлем',ru:'Оплата',a:'--pk'}];
+const map=$('#map'),wires=$('#wires'),NS='http://www.w3.org/2000/svg';
+const mob=()=>innerWidth<=900;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el={};
+N.forEach(n=>{const b=document.createElement('button');b.className='nd';b.style.setProperty('--a',`var(${n.a})`);b.dataset.id=n.id;
+ b.innerHTML=`${n.tg?`<span class="tg">${n.tg}</span>`:''}<span class="t"><span class="ic">${ico(n.ic)}</span><b></b></span><small></small>`;
+ b.onclick=()=>show(n.id,true);map.appendChild(b);el[n.id]=b});
+const ed=[];
+function place(){const m=mob();N.forEach(n=>{const p=m?n.m:n.d;el[n.id].style.left=p[0]+'%';el[n.id].style.top=p[1]+'%'});draw()}
+function cpos(id){const n=N.find(x=>x.id===id),p=mob()?n.m:n.d;return [p[0]/100*map.clientWidth,p[1]/100*map.clientHeight]}
+function draw(){
+ const W=map.clientWidth,H=map.clientHeight;wires.setAttribute('viewBox',`0 0 ${W} ${H}`);wires.innerHTML='';ed.length=0;
+ E.forEach(([a,b],i)=>{const [x1,y1]=cpos(a),[x2,y2]=cpos(b),dx=x2-x1,dy=y2-y1;
+  const hor=Math.abs(dx)>Math.abs(dy)*.9;
+  const d=hor?`M${x1},${y1} C${x1+dx*.5},${y1} ${x2-dx*.5},${y2} ${x2},${y2}`:`M${x1},${y1} C${x1},${y1+dy*.5} ${x2},${y2-dy*.5} ${x2},${y2}`;
+  const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class','e');p.id='e'+i;wires.appendChild(p);
+  const col=getComputedStyle(document.documentElement).getPropertyValue(N.find(x=>x.id===a).a).trim();
+  if(!RM){for(let k=0;k<2;k++){const c=document.createElementNS(NS,'circle');c.setAttribute('r','2.6');c.setAttribute('fill',col);c.setAttribute('class','pkt');c.style.color=col;
+   const am=document.createElementNS(NS,'animateMotion');am.setAttribute('dur',(3.2+i%3*.6)+'s');am.setAttribute('repeatCount','indefinite');am.setAttribute('begin',(-k*1.7-i*.37)+'s');
+   const mp=document.createElementNS(NS,'mpath');mp.setAttributeNS('http://www.w3.org/1999/xlink','href','#e'+i);mp.setAttribute('href','#e'+i);am.appendChild(mp);c.appendChild(am);wires.appendChild(c)}}
+  ed.push({a,b,p,d})});
+}
+/* тіл */
+function lang(l){L=l;try{localStorage.setItem('nw-lang',l)}catch(e){}document.documentElement.lang=l==='ru'?'ru':'kk';
+ document.querySelectorAll('[data-kz]').forEach(e=>e.innerHTML=e.dataset[l]);
+ document.querySelectorAll('.lng button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ N.forEach(n=>{el[n.id].querySelector('b').textContent=n[l][0];el[n.id].querySelector('small').textContent=n[l][1]});
+ document.title=l==='ru'?'newwave — вся система':'newwave — бүкіл жүйе';
+ $('#nv').innerHTML=GR.map(g=>`<button data-g="${g.g}" class="${g.g===curG?'on':''}">${g.g==='all'?ico('globe'):''}<span>${g[l]}</span><i style="background:var(${g.a})"></i></button>`).join('');
+ show(curN,false)}
+document.querySelectorAll('.lng button').forEach(b=>b.onclick=()=>lang(b.dataset.l));
+/* сүзгі */
+let curG='all',curN='api';
+$('#nv').onclick=e=>{const b=e.target.closest('button');if(!b)return;curG=b.dataset.g;$('#nv').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));filt()};
+function filt(){const on=curG!=='all';map.classList.toggle('dim',on);const ids=new Set(N.filter(n=>n.g===curG).map(n=>n.id));
+ N.forEach(n=>el[n.id].classList.toggle('sel',ids.has(n.id)));ed.forEach(x=>x.p.classList.toggle('sel',ids.has(x.a)||ids.has(x.b)));
+ const f=N.find(n=>n.g===curG);if(f)show(f.id,false)}
+function show(id,hl){curN=id;const n=N.find(x=>x.id===id);$('#info').style.setProperty('--a',`var(${n.a})`);$('#iT').innerHTML=ico(n.ic)+' '+n[L][0];$('#iP').textContent=n[L][2];
+ if(hl){hot(id);setTimeout(()=>unhot(id),1400)}}
+const hot=id=>el[id].classList.add('hot'),unhot=id=>el[id].classList.remove('hot');
+/* журнал */
+const log=$('#log');
+function add(id,t){const em=log.querySelector('.em');if(em)em.remove();const n=N.find(x=>x.id===id);const d=new Date();
+ const li=document.createElement('li');li.style.setProperty('--a',`var(${n.a})`);li.innerHTML=`<time>${d.toTimeString().slice(0,8)}</time><i></i><span>${t}</span>`;log.prepend(li);while(log.children.length>14)log.lastChild.remove()}
+/* үлкен пакет бір сызық бойымен */
+function shoot(a,b,col){return new Promise(res=>{const x=ed.find(e=>e.a===a&&e.b===b);if(!x)return res();x.p.classList.add('hot');
+ const c=document.createElementNS(NS,'circle');c.setAttribute('r','6');c.setAttribute('fill',col);c.setAttribute('class','pkt');c.style.color=col;wires.appendChild(c);
+ const len=x.p.getTotalLength(),T=RM?1:700,t0=performance.now();
+ (function f(t){const k=Math.min(1,(t-t0)/T),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,pt=x.p.getPointAtLength(len*e);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);
+  if(k<1)requestAnimationFrame(f);else{c.remove();setTimeout(()=>x.p.classList.remove('hot'),500);res()}})(t0)})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const T={
+ kz:{o1:'Клиент сайтта «Өтінім жіберу» басты',o2:'Сайт өтінімді серверге жіберді (POST /api/order)',o3:'Сервер өтінімді тексеріп, дерекқорға сақтады',o4:'Telegram бот хабарлама жіберді',o5:'Сізге хабар келді: «Жаңа өтінім — сайт, 50 000 ₸»',o6:'Өтінім админ-панельде пайда болды',p1:'Клиент Kaspi картасымен төлемді бастады',p2:'Төлем расталды, сервер тапсырысты «төленді» деп белгіледі',p3:'Бот: «Төлем түсті — 50 000 ₸»',busy:'Жіберілуде…'},
+ ru:{o1:'Клиент нажал «Отправить заявку» на сайте',o2:'Сайт отправил заявку на сервер (POST /api/order)',o3:'Сервер проверил заявку и сохранил в базу',o4:'Telegram-бот отправил уведомление',o5:'Вам пришло: «Новая заявка — сайт, 50 000 ₸»',o6:'Заявка появилась в админ-панели',p1:'Клиент начал оплату картой Kaspi',p2:'Оплата подтверждена, сервер отметил заказ «оплачен»',p3:'Бот: «Оплата поступила — 50 000 ₸»',busy:'Отправка…'}};
+let busy=false;
+const cv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+async function run(steps){if(busy)return;busy=true;document.querySelectorAll('.acts .chip').forEach(b=>b.disabled=true);
+ curG='all';$('#nv').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.g==='all'));filt();
+ for(const s of steps){if(s.n){hot(s.n);show(s.n,false);add(s.n,T[L][s.t]);await wait(RM?150:650);unhot(s.n)}else await Promise.all(s.e.map(([a,b])=>shoot(a,b,cv(N.find(x=>x.id===a).a))))}
+ busy=false;document.querySelectorAll('.acts .chip').forEach(b=>b.disabled=false)}
+$('#go').onclick=()=>run([{n:'client',t:'o1'},{e:[['client','site']]},{e:[['site','api']]},{n:'api',t:'o2'},{e:[['api','db'],['api','bot']]},{n:'db',t:'o3'},{n:'bot',t:'o4'},{e:[['bot','owner'],['db','admin']]},{n:'owner',t:'o5'},{n:'admin',t:'o6'}]);
+$('#pay').onclick=()=>run([{n:'client',t:'p1'},{e:[['client','site']]},{e:[['site','pay']]},{e:[['pay','api']]},{n:'pay',t:'p2'},{e:[['api','bot']]},{e:[['bot','owner']]},{n:'owner',t:'p3'}]);
+$('#tour').onclick=async()=>{if(busy)return;busy=true;document.querySelectorAll('.acts .chip').forEach(b=>b.disabled=true);
+ for(const n of ['client','app','site','api','db','bot','pay','admin','owner']){hot(n);show(n,false);await wait(RM?600:1700);unhot(n)}
+ busy=false;document.querySelectorAll('.acts .chip').forEach(b=>b.disabled=false)};
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(place,120)});
+place();lang(L);
+document.fonts&&document.fonts.ready.then(draw);
+</script>
+</body>
+</html>
