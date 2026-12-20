@@ -69,7 +69,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--c1),var(--c2) 50
 .map path.e{fill:none;stroke:rgba(140,170,255,.22);stroke-width:1.6;stroke-dasharray:4 6;transition:stroke .3s,opacity .3s}
 .map path.e.hot{stroke:var(--c2);stroke-dasharray:none;stroke-width:2;filter:drop-shadow(0 0 6px rgba(47,182,255,.7))}
 .map.dim path.e:not(.sel){opacity:.18}
-.nd{position:absolute;transform:translate(-50%,-50%);width:clamp(118px,15.5%,172px);border:1px solid color-mix(in srgb,var(--a) 45%,transparent);border-radius:14px;padding:9px 11px;
+.nd{position:absolute;transform:translate(-50%,-50%);width:clamp(124px,13.6%,164px);border:1px solid color-mix(in srgb,var(--a) 45%,transparent);border-radius:14px;padding:9px 11px;
  background:linear-gradient(160deg,color-mix(in srgb,var(--a) 20%,#0b1736),#081128 70%);box-shadow:0 10px 30px -12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07);z-index:2;transition:transform .35s cubic-bezier(.2,.8,.2,1.2),box-shadow .35s,opacity .3s,border-color .3s;cursor:pointer;text-align:left;color:var(--ink)}
 .nd .t{display:flex;align-items:center;gap:8px}
 .nd .t span.ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 22%,transparent);color:var(--a);flex:none}
@@ -79,6 +79,11 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--c1),var(--c2) 50
 .nd.hot{transform:translate(-50%,-50%) scale(1.07);box-shadow:0 0 0 1px var(--a),0 0 28px -2px var(--a);border-color:var(--a)}
 .map.dim .nd:not(.sel){opacity:.3}
 .pkt{filter:drop-shadow(0 0 4px currentColor)}
+.nd b{overflow-wrap:break-word}
+@media (max-width:900px){.emb .stats{display:none}}
+@media (max-width:1560px) and (min-width:901px){.nd{padding:8px 9px}.nd .t{gap:6px}.nd b{font-size:11.5px}.nd small{font-size:10.5px}.nd .t span.ic{width:22px;height:22px}.nd .t span.ic svg{width:15px;height:15px}}
+.zn{position:absolute;border:1px dashed rgba(140,170,255,.2);border-radius:16px;background:rgba(47,91,255,.035);z-index:0;pointer-events:none}
+.zn span{position:absolute;top:-9px;left:12px;font:600 10px var(--b);letter-spacing:.08em;text-transform:uppercase;padding:1px 7px;border-radius:6px;background:#0b1636;color:var(--mut);white-space:nowrap}
 /* ── right panel ── */
 .rp{display:flex;flex-direction:column;gap:14px}
 .card{border:1px solid var(--ln);border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));padding:14px}
@@ -105,7 +110,8 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--c1),var(--c2) 50
  .stats{grid-template-columns:1fr 1fr;gap:10px}
  .st b{font-size:17px}
  .rp{grid-template-columns:1fr}
- .map{aspect-ratio:10/15.5;margin:34px 6px 8px}
+ .map{aspect-ratio:10/25;margin:34px 6px 8px}
+ .zn{display:none}
  .nd{width:44%;padding:8px 9px}
  .nd b{font-size:12px}.nd small{font-size:10.5px}
  .nd .t span.ic{width:24px;height:24px}
@@ -114,9 +120,12 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--c1),var(--c2) 50
 .emb,.emb body{background:transparent;min-height:0}
 @media (min-width:901px){.emb .map{aspect-ratio:16/8.6}}
 .emb .app{display:block;min-height:0}
-.emb aside,.emb .top,.emb main>div:nth-child(2),.emb .stats,.emb .rp{display:none}
+.emb aside,.emb .top,.emb main>div:nth-child(2),.emb #info{display:none}
+.emb .st{padding:9px 12px}.emb .st b{font-size:16px}
 .emb main{padding:0;gap:10px}
 .emb .board{display:block}
+.emb .rp{margin-top:10px;display:block}
+@media (min-width:1000px){.emb .board{display:grid;grid-template-columns:1fr 260px;gap:10px}.emb .rp{margin:0}.emb .log{max-height:none}}
 .emb .mapw{background:radial-gradient(circle at 1px 1px,rgba(140,170,255,.13) 1px,transparent 1.5px) 0 0/22px 22px,rgba(4,10,26,.55)}
 .emb .acts{gap:6px}.emb .chip{padding:7px 12px;font-size:12.5px}
 .emb .full{display:inline-flex}
@@ -181,47 +190,68 @@ const IC={
  send:'<path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="m10 13 4.5-4.5"/>',
  card:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/>',
- panel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/>'
+ panel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/>',
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M8.5 11h5"/>',
+ cam:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>',
+ lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/>',
+ chart:'<path d="M4 20h16M7 16v-4M12 16V8M17 16v-7"/>',
+ box:'<rect x="3.5" y="4" width="17" height="5" rx="1.5"/><path d="M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9M10 13h4"/>'
 };
 const ico=k=>`<svg class="i" viewBox="0 0 24 24">${IC[k]}</svg>`;
 /* түйіндер: d = компьютер [x%,y%], m = телефон [x%,y%] */
 const N=[
- {id:'client',ic:'phone',a:'--c2',d:[10,30],m:[25,7],g:'site',
+ {id:'client',ic:'phone',a:'--c2',d:[25,30],m:[25,16],g:'site',
   kz:['Клиент','Телефон · браузер','Сіздің клиентіңіз сайтқа кіреді немесе қосымшаны ашады. Бәрі телефонда жылдам ашылады.'],
   ru:['Клиент','Телефон · браузер','Ваш клиент заходит на сайт или открывает приложение. Всё быстро открывается на телефоне.']},
- {id:'app',ic:'app',a:'--vi',d:[10,74],m:[75,7],g:'app',tg:'PWA',
+ {id:'app',ic:'app',a:'--vi',d:[25,74],m:[75,16],g:'app',tg:'PWA',
   kz:['Қосымша','Басты экранда','App Store-сыз орнатылатын қосымша: баға есептеу, өтінім, жоба статусы.'],
   ru:['Приложение','На главном экране','Приложение без App Store: расчёт цены, заявка, статус проекта.']},
- {id:'site',ic:'globe',a:'--c1',d:[31,52],m:[50,25],g:'site',tg:'CDN',
+ {id:'site',ic:'globe',a:'--c1',d:[43,46],m:[75,29],g:'site',tg:'CDN',
   kz:['Сайт','newwave.website','Cloudflare арқылы бүкіл әлемде жылдам ашылады. Екі тіл, мобильді дизайн.'],
   ru:['Сайт','newwave.website','Через Cloudflare открывается быстро по всему миру. Два языка, мобильный дизайн.']},
- {id:'api',ic:'server',a:'--c3',d:[53,30],m:[28,45],g:'srv',
+ {id:'api',ic:'server',a:'--c3',d:[61,30],m:[50,55],g:'srv',
   kz:['Сервер API','/api/order · /api/pay','Өтінімдерді қабылдайды, тексереді, сақтайды және ботқа жібереді. Fullstack-тің жүрегі.'],
   ru:['Сервер API','/api/order · /api/pay','Принимает заявки, проверяет, сохраняет и отправляет боту. Сердце fullstack.']},
- {id:'pay',ic:'card',a:'--pk',d:[53,78],m:[74,45],g:'pay',
+ {id:'pay',ic:'card',a:'--pk',d:[61,72],m:[75,42],g:'pay',
   kz:['Төлем','Kaspi · Visa · Mastercard','Клиент сайттың ішінде картамен төлейді, ақша сіздің шотыңызға түседі.'],
   ru:['Оплата','Kaspi · Visa · Mastercard','Клиент платит картой прямо на сайте, деньги идут на ваш счёт.']},
- {id:'db',ic:'db',a:'--am',d:[75,16],m:[25,65],g:'srv',
+ {id:'db',ic:'db',a:'--am',d:[77.5,12],m:[25,68],g:'srv',
   kz:['Дерекқор','Өтінімдер · клиенттер','Барлық өтінім, клиент және тапсырыс сақталады — ештеңе жоғалмайды.'],
   ru:['База данных','Заявки · клиенты','Все заявки, клиенты и заказы сохраняются — ничего не теряется.']},
- {id:'bot',ic:'send',a:'--c2',d:[75,56],m:[75,65],g:'bot',
+ {id:'bot',ic:'send',a:'--c2',d:[77.5,48],m:[75,68],g:'bot',
   kz:['Telegram бот','Хабарлама · жауап','Жаңа өтінім бірден Telegram-ға келеді. Бот клиентке де автоматты жауап береді.'],
   ru:['Telegram-бот','Уведомление · ответ','Новая заявка сразу приходит в Telegram. Бот и клиенту отвечает автоматически.']},
- {id:'admin',ic:'panel',a:'--gr',d:[92,16],m:[25,88],g:'srv',
+ {id:'admin',ic:'panel',a:'--gr',d:[92.5,12],m:[25,81],g:'srv',
   kz:['Админ-панель','Тапсырыстарды басқару','Өтінімдерді, бағаларды, бос орындарды өзіңіз басқарасыз — бағдарламашысыз.'],
   ru:['Админ-панель','Управление заказами','Сами управляете заявками, ценами, свободными местами — без программиста.']},
- {id:'owner',ic:'user',a:'--gr',d:[92,56],m:[75,88],g:'bot',
+ {id:'owner',ic:'user',a:'--gr',d:[92.5,48],m:[75,81],g:'bot',
   kz:['Сіз','Бизнес иесі','Телефоныңызға хабар келеді — клиентке 15 минутта жауап бересіз.'],
-  ru:['Вы','Владелец бизнеса','На телефон приходит уведомление — отвечаете клиенту за 15 минут.']}
+  ru:['Вы','Владелец бизнеса','На телефон приходит уведомление — отвечаете клиенту за 15 минут.']},
+ {id:'google',ic:'search',a:'--am',d:[8.5,16],m:[25,4],g:'mk',
+  kz:['Google · 2GIS','Іздеу · карта','Клиент сізді Google мен 2GIS-тен табады: сайт іздеуде және картада көрінеді.'],
+  ru:['Google · 2GIS','Поиск · карты','Клиент находит вас в Google и 2GIS: сайт виден в поиске и на карте.']},
+ {id:'insta',ic:'cam',a:'--pk',d:[8.5,44],m:[75,4],g:'mk',
+  kz:['Instagram','Reels · жарнама','Reels пен жарнамадан келген адам бір батырмамен сайтқа не қосымшаға өтеді.'],
+  ru:['Instagram','Reels · реклама','Люди из Reels и рекламы одной кнопкой переходят на сайт или в приложение.']},
+ {id:'ssl',ic:'lock',a:'--gr',d:[43,12],m:[25,29],g:'site',tg:'HTTPS',
+  kz:['SSL қорғаныс','HTTPS · DDoS','Сайт шифрланған, Cloudflare шабуылдардан қорғайды. Браузерде құлып белгісі.'],
+  ru:['SSL-защита','HTTPS · DDoS','Сайт зашифрован, Cloudflare защищает от атак. В браузере значок замка.']},
+ {id:'stats',ic:'chart',a:'--vi',d:[43,82],m:[25,42],g:'mk',
+  kz:['Аналитика','Визиттер · конверсия','Қанша адам кірді, қайдан келді, қаншасы өтінім қалдырды — бәрі көрінеді.'],
+  ru:['Аналитика','Визиты · конверсия','Сколько людей зашло, откуда пришли, сколько оставили заявку — всё видно.']},
+ {id:'backup',ic:'box',a:'--c1',d:[77.5,84],m:[25,94],g:'srv',
+  kz:['Бэкап','Күнде көшірме','Деректер күнде сақталады — бірдеңе болса, бәрін қалпына келтіреміз.'],
+  ru:['Бэкап','Ежедневная копия','Данные сохраняются каждый день — если что-то случится, всё восстановим.']},
 ];
-const E=[['client','site'],['app','site'],['site','api'],['api','db'],['api','bot'],['bot','owner'],['site','pay'],['pay','api'],['db','admin'],['admin','owner']];
+const E=[['google','client'],['insta','client'],['insta','app'],['ssl','site'],['site','stats'],['db','backup'],['client','site'],['app','site'],['site','api'],['api','db'],['api','bot'],['bot','owner'],['site','pay'],['pay','api'],['db','admin'],['admin','owner']];
 const GR=[
  {g:'all',kz:'Барлық құрылым',ru:'Вся инфраструктура',a:'--c2'},
  {g:'site',kz:'Сайт',ru:'Сайт',a:'--c1'},
  {g:'app',kz:'Қосымша',ru:'Приложение',a:'--vi'},
  {g:'srv',kz:'Сервер және база',ru:'Сервер и база',a:'--c3'},
  {g:'bot',kz:'Telegram бот',ru:'Telegram-бот',a:'--c2'},
- {g:'pay',kz:'Төлем',ru:'Оплата',a:'--pk'}];
+ {g:'pay',kz:'Төлем',ru:'Оплата',a:'--pk'},
+ {g:'mk',kz:'Маркетинг',ru:'Маркетинг',a:'--am'}];
 const map=$('#map'),wires=$('#wires'),NS='http://www.w3.org/2000/svg';
 const mob=()=>innerWidth<=900;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -229,6 +259,8 @@ const el={};
 N.forEach(n=>{const b=document.createElement('button');b.className='nd';b.style.setProperty('--a',`var(${n.a})`);b.dataset.id=n.id;
  b.innerHTML=`${n.tg?`<span class="tg">${n.tg}</span>`:''}<span class="t"><span class="ic">${ico(n.ic)}</span><b></b></span><small></small>`;
  b.onclick=()=>show(n.id,true);map.appendChild(b);el[n.id]=b});
+const Z=[[.5,3,15.5,56,'Трафик','Трафик'],[17,16,16,74,'Клиенттер','Клиенты'],[34.5,2,17,96,'Cloudflare','Cloudflare'],[52.5,2,33,96,'Сервер · Fullstack','Сервер · Fullstack'],[86,2,13.5,58,'Сіз','Вы']];
+const zel=Z.map(z=>{const d=document.createElement('div');d.className='zn';Object.assign(d.style,{left:z[0]+'%',top:z[1]+'%',width:z[2]+'%',height:z[3]+'%'});d.innerHTML='<span></span>';map.prepend(d);return d});
 const ed=[];
 function place(){const m=mob();N.forEach(n=>{const p=m?n.m:n.d;el[n.id].style.left=p[0]+'%';el[n.id].style.top=p[1]+'%'});draw()}
 function cpos(id){const n=N.find(x=>x.id===id),p=mob()?n.m:n.d;return [p[0]/100*map.clientWidth,p[1]/100*map.clientHeight]}
@@ -248,7 +280,7 @@ function draw(){
 function lang(l){L=l;try{localStorage.setItem('nw-lang',l)}catch(e){}document.documentElement.lang=l==='ru'?'ru':'kk';
  document.querySelectorAll('[data-kz]').forEach(e=>e.innerHTML=e.dataset[l]);
  document.querySelectorAll('.lng button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
- N.forEach(n=>{el[n.id].querySelector('b').textContent=n[l][0];el[n.id].querySelector('small').textContent=n[l][1]});
+ zel.forEach((d,i)=>d.firstChild.textContent=Z[i][l==='ru'?5:4]);N.forEach(n=>{el[n.id].querySelector('b').textContent=n[l][0];el[n.id].querySelector('small').textContent=n[l][1]});
  document.title=l==='ru'?'newwave — вся система':'newwave — бүкіл жүйе';
  $('#nv').innerHTML=GR.map(g=>`<button data-g="${g.g}" class="${g.g===curG?'on':''}">${g.g==='all'?ico('globe'):''}<span>${g[l]}</span><i style="background:var(${g.a})"></i></button>`).join('');
  show(curN,false)}
@@ -274,18 +306,18 @@ function shoot(a,b,col){return new Promise(res=>{const x=ed.find(e=>e.a===a&&e.b
   if(k<1)requestAnimationFrame(f);else{c.remove();setTimeout(()=>x.p.classList.remove('hot'),500);res()}})(t0)})}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const T={
- kz:{o1:'Клиент сайтта «Өтінім жіберу» басты',o2:'Сайт өтінімді серверге жіберді (POST /api/order)',o3:'Сервер өтінімді тексеріп, дерекқорға сақтады',o4:'Telegram бот хабарлама жіберді',o5:'Сізге хабар келді: «Жаңа өтінім — сайт, 50 000 ₸»',o6:'Өтінім админ-панельде пайда болды',p1:'Клиент Kaspi картасымен төлемді бастады',p2:'Төлем расталды, сервер тапсырысты «төленді» деп белгіледі',p3:'Бот: «Төлем түсті — 50 000 ₸»',busy:'Жіберілуде…'},
- ru:{o1:'Клиент нажал «Отправить заявку» на сайте',o2:'Сайт отправил заявку на сервер (POST /api/order)',o3:'Сервер проверил заявку и сохранил в базу',o4:'Telegram-бот отправил уведомление',o5:'Вам пришло: «Новая заявка — сайт, 50 000 ₸»',o6:'Заявка появилась в админ-панели',p1:'Клиент начал оплату картой Kaspi',p2:'Оплата подтверждена, сервер отметил заказ «оплачен»',p3:'Бот: «Оплата поступила — 50 000 ₸»',busy:'Отправка…'}};
+ kz:{o0:'Клиент сізді Google-дан тапты',o7:'Аналитика визитті жазды',o8:'Бэкап жаңартылды',o1:'Клиент сайтта «Өтінім жіберу» басты',o2:'Сайт өтінімді серверге жіберді (POST /api/order)',o3:'Сервер өтінімді тексеріп, дерекқорға сақтады',o4:'Telegram бот хабарлама жіберді',o5:'Сізге хабар келді: «Жаңа өтінім — сайт, 50 000 ₸»',o6:'Өтінім админ-панельде пайда болды',p1:'Клиент Kaspi картасымен төлемді бастады',p2:'Төлем расталды, сервер тапсырысты «төленді» деп белгіледі',p3:'Бот: «Төлем түсті — 50 000 ₸»',busy:'Жіберілуде…'},
+ ru:{o0:'Клиент нашёл вас в Google',o7:'Аналитика записала визит',o8:'Бэкап обновлён',o1:'Клиент нажал «Отправить заявку» на сайте',o2:'Сайт отправил заявку на сервер (POST /api/order)',o3:'Сервер проверил заявку и сохранил в базу',o4:'Telegram-бот отправил уведомление',o5:'Вам пришло: «Новая заявка — сайт, 50 000 ₸»',o6:'Заявка появилась в админ-панели',p1:'Клиент начал оплату картой Kaspi',p2:'Оплата подтверждена, сервер отметил заказ «оплачен»',p3:'Бот: «Оплата поступила — 50 000 ₸»',busy:'Отправка…'}};
 let busy=false;
 const cv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 async function run(steps){if(busy)return;busy=true;document.querySelectorAll('.acts .chip').forEach(b=>b.disabled=true);
  curG='all';$('#nv').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.g==='all'));filt();
  for(const s of steps){if(s.n){hot(s.n);show(s.n,false);add(s.n,T[L][s.t]);await wait(RM?150:650);unhot(s.n)}else await Promise.all(s.e.map(([a,b])=>shoot(a,b,cv(N.find(x=>x.id===a).a))))}
  busy=false;document.querySelectorAll('.acts .chip').forEach(b=>b.disabled=false)}
-$('#go').onclick=()=>run([{n:'client',t:'o1'},{e:[['client','site']]},{e:[['site','api']]},{n:'api',t:'o2'},{e:[['api','db'],['api','bot']]},{n:'db',t:'o3'},{n:'bot',t:'o4'},{e:[['bot','owner'],['db','admin']]},{n:'owner',t:'o5'},{n:'admin',t:'o6'}]);
+$('#go').onclick=()=>run([{n:'google',t:'o0'},{e:[['google','client']]},{n:'client',t:'o1'},{e:[['client','site']]},{e:[['site','api'],['site','stats']]},{n:'stats',t:'o7'},{n:'api',t:'o2'},{e:[['api','db'],['api','bot']]},{n:'db',t:'o3'},{n:'bot',t:'o4'},{e:[['bot','owner'],['db','admin'],['db','backup']]},{n:'owner',t:'o5'},{n:'admin',t:'o6'},{n:'backup',t:'o8'}]);
 $('#pay').onclick=()=>run([{n:'client',t:'p1'},{e:[['client','site']]},{e:[['site','pay']]},{e:[['pay','api']]},{n:'pay',t:'p2'},{e:[['api','bot']]},{e:[['bot','owner']]},{n:'owner',t:'p3'}]);
 $('#tour').onclick=async()=>{if(busy)return;busy=true;document.querySelectorAll('.acts .chip').forEach(b=>b.disabled=true);
- for(const n of ['client','app','site','api','db','bot','pay','admin','owner']){hot(n);show(n,false);await wait(RM?600:1700);unhot(n)}
+ for(const n of ['google','insta','client','app','ssl','site','stats','api','pay','db','bot','backup','admin','owner']){hot(n);show(n,false);await wait(RM?600:1700);unhot(n)}
  busy=false;document.querySelectorAll('.acts .chip').forEach(b=>b.disabled=false)};
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(place,120)});
 place();lang(L);
