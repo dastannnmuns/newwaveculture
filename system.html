@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="kk">
+<html lang="kk"><script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add('emb')</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -111,6 +111,16 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--c1),var(--c2) 50
  .nd .t span.ic{width:24px;height:24px}
 }
 @media (prefers-reduced-motion:reduce){.mapw .lbl i{animation:none}}
+.emb,.emb body{background:transparent;min-height:0}
+@media (min-width:901px){.emb .map{aspect-ratio:16/8.6}}
+.emb .app{display:block;min-height:0}
+.emb aside,.emb .top,.emb main>div:nth-child(2),.emb .stats,.emb .rp{display:none}
+.emb main{padding:0;gap:10px}
+.emb .board{display:block}
+.emb .mapw{background:radial-gradient(circle at 1px 1px,rgba(140,170,255,.13) 1px,transparent 1.5px) 0 0/22px 22px,rgba(4,10,26,.55)}
+.emb .acts{gap:6px}.emb .chip{padding:7px 12px;font-size:12.5px}
+.emb .full{display:inline-flex}
+.full{display:none;margin-left:auto}
 </style>
 </head>
 <body>
@@ -144,7 +154,8 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--c1),var(--c2) 50
  <div class="acts">
   <button class="chip pri" id="go"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-kz="Өтінім жіберу (демо)" data-ru="Отправить заявку (демо)">Өтінім жіберу (демо)</span></button>
   <button class="chip" id="tour"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg><span data-kz="Схеманы қадаммен түсіндір" data-ru="Объяснить схему по шагам">Схеманы қадаммен түсіндір</span></button>
-  <button class="chip" id="pay"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><span data-kz="Төлем ағыны" data-ru="Поток оплаты">Төлем ағыны</span></button>
+  <button class="chip" id="pay" style="order:2"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><span data-kz="Төлем ағыны" data-ru="Поток оплаты">Төлем ағыны</span></button>
+  <a class="chip full" href="/system" target="_top" style="order:3"><span data-kz="Толық ашу" data-ru="Открыть полностью">Толық ашу</span><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
  </div>
  <div class="board">
   <div class="mapw">
@@ -279,6 +290,16 @@ $('#tour').onclick=async()=>{if(busy)return;busy=true;document.querySelectorAll(
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(place,120)});
 place();lang(L);
 document.fonts&&document.fonts.ready.then(draw);
+/* embed: биіктікті ата-беткке жіберу, тілді синхрондау, көрінгенде демо өзі жүреді */
+if(document.documentElement.classList.contains('emb')){
+ const H=()=>{try{parent.postMessage({nwSys:1,h:document.documentElement.scrollHeight},'*')}catch(e){}};
+ addEventListener('load',H);addEventListener('resize',()=>setTimeout(H,160));setTimeout(H,400);
+ let vis=false,k=0,tm=0;
+ const loop=()=>{clearTimeout(tm);if(!vis)return;if(!busy){(k++%2?$('#pay'):$('#go')).click()}tm=setTimeout(loop,9000)};
+ addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.nwSys)return;
+  if(e.data.lang&&e.data.lang!==L)lang(e.data.lang);
+  if('vis' in e.data){const v=!!e.data.vis;if(v!==vis){vis=v;v?(wires.unpauseAnimations&&wires.unpauseAnimations(),tm=setTimeout(loop,900)):(wires.pauseAnimations&&wires.pauseAnimations(),clearTimeout(tm))}}});
+}
 </script>
 </body>
 </html>

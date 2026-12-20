@@ -238,6 +238,7 @@ footer{padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--m
 .dmo small{color:var(--mut);font-size:13.5px}
 .dmo .tr{font-size:12px;font-weight:700;color:var(--c1);margin-top:4px}
 .appc{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:14px 16px;border-radius:22px;text-decoration:none;color:var(--ink);border-color:rgba(54,241,220,.28)!important}
+.sysw{margin:0 0 14px;padding:16px;border-radius:22px;border-color:rgba(47,91,255,.35)!important}.sysw .sysh{margin:0 0 10px}.sysw .at{display:flex;flex-direction:column;gap:3px}.sysw small{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c1)}.sysw b{font-size:17px;line-height:1.25}.sysw .at span{font-size:13.5px;opacity:.75}#sysF{display:block;width:100%;height:620px;border:0;background:transparent;color-scheme:dark}@media (max-width:900px){#sysF{height:820px}.sysw{padding:12px}}
 .appc .sysi{width:56px;height:56px;border-radius:15px;flex:none;display:grid;place-items:center;background:linear-gradient(140deg,#0d1f4d,#2f5bff);box-shadow:0 8px 22px rgba(47,91,255,.35)}.appc .sysi svg{width:30px;height:30px;fill:none;stroke:#36f1dc;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .appc img{width:56px;height:56px;border-radius:15px;flex:none;box-shadow:0 8px 22px rgba(47,140,255,.35)}
 .appc .at{display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -586,7 +587,7 @@ footer a{color:inherit}
    <div class="rv"><p class="lbl">Жаңа · Fullstack</p><h2 data-ru="Не сайт, а полноценное <span class='gr'>приложение</span>">Сайт емес — толық <span class="gr">қосымша</span></h2><p class="lead" style="text-shadow:0 2px 14px rgba(1,6,20,.8)">Клиенттеріңіз тіркеледі, тапсырыс береді, бонус жинайды — ал сіз бәрін телефондағы админкадан басқарасыз.</p></div>
    <a class="glass live rv" href="/designs/app"><span class="dot"></span><span>Тірі демо: тамақ жеткізу қосымшасы — клиент, ас үй және курьер. Тапсырыс беріп, курьерді картадан бақылаңыз</span><b>→</b></a>
    <a class="glass appc rv" href="/app"><img src="icon-512.png" alt="" width="56" height="56" loading="lazy"><span class="at"><small>newwave · PWA</small><b>newwave қосымшасы — біз жасаған тірі мысал</b><span>Телефонға орнатып көріңіз: баға есептеу, өтінім, жоба статусы</span></span><span class="ab">Орнату →</span></a>
-   <a class="glass appc rv" href="/system"><i class="sysi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="3" width="7" height="5" rx="1.5"/><rect x="14.5" y="3" width="7" height="5" rx="1.5"/><rect x="8.5" y="16" width="7" height="5" rx="1.5"/><path d="M6 8v3.5h12V8M12 11.5V16"/></svg></i><span class="at"><small>newwave · Fullstack</small><b>Бүкіл жүйе — бір экранда</b><span>Сайт, сервер, бот, төлем қалай байланысады — тірі схема</span></span><span class="ab">Көру →</span></a>
+   <div class="glass sysw rv"><div class="sysh"><span class="at"><small>newwave · Fullstack</small><b>Бүкіл жүйе — бір экранда</b><span>Сайт, сервер, бот, төлем қалай байланысады — тірі схема</span></span></div><iframe id="sysF" src="/system?embed=1" title="newwave" loading="lazy" scrolling="no"></iframe></div>
    <div class="glass pad cmp rv">
     <h3 data-ru="Почему приложение <span class='gr'>дороже сайта?</span>">Неге қосымша <span class="gr">сайттан қымбат?</span></h3>
     <p class="lead">Сайт пен backend арзан, ал қосымша қымбат — себебі бұлар көлемі мүлдем басқа жұмыс. Салыстырып көріңіз:</p>
@@ -1202,6 +1203,13 @@ $('#lead').addEventListener('submit',async e=>{
 
 /* ═══════════ 7. Тілді қолдану ═══════════ */
 function setLang(l){L=l;try{localStorage.setItem('nw-lang',l)}catch(e){}trStatic();onLang.forEach(f=>f());$('#fBtn').textContent=t('Өтінімді жіберу');$('#fMsg').textContent='';updateTOD()}
+/* тірі жүйе схемасы (iframe): биіктік, тіл, көрінгенде ғана жүреді */
+(()=>{const f=document.getElementById('sysF');if(!f)return;let vis=false;const send=o=>{try{f.contentWindow.postMessage(Object.assign({nwSys:1},o),location.origin)}catch(e){}};
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.nwSys&&e.data.h)f.style.height=e.data.h+'px'});
+f.addEventListener('load',()=>send({lang:L,vis}));
+try{new IntersectionObserver(es=>{vis=es[0].isIntersecting;send({vis})},{threshold:.25}).observe(f)}catch(e){vis=true}
+onLang.push(()=>send({lang:L}))})();
+
 $$('.lng button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 if(L==='ru')setLang('ru');
 })();
