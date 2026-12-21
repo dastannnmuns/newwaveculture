@@ -114,18 +114,18 @@ const TX=KZ?{lab:{h:'тақырып',img:'фото',btn:'батырма',txt:'м
  FS:['Клиент қосымшаға кіреді','Тағам мен мекенжайды таңдайды','Қосымшаның ішінде картамен төлейді','Банк төлемді тексереді','Кухня / админка тапсырысты бірден көреді','Дайын — курьер тапсырысты алады','Клиент курьерді картадан көреді','Курьер жолда — бәрі нақты уақытта','Жеткізілді · клиентке бонус'],
  SK:['Сайт','Қосымша iOS / Android','Админка','Сервер және база','Карта / Kaspi төлем','Telegram хабарламалар','Онлайн-жазылу','KZ / RU'],skH:'newwave не істей алады',
  sub:'Бизнеске сайт, қосымша және бот',c1:'1 күннен',c2:'50 000 ₸-ден',cta:'Директке «САЙТ» деп жаз',
- P:{nw1:'newwave басты беті: тірі мұхит + неге біз',nw2:'Пакеттер мен бағалар + біздің жұмыстар',nw3:'Backend, админка және картамен төлем',nw4:'Fullstack: сайт + қосымша + сервер',nw5:'Өтінім бірден Telegram-ға түседі'}}
+ P:{nw1:'newwave басты беті: тірі мұхит + неге біз',nw2:'Пакеттер мен бағалар + біздің жұмыстар',nw3:'Backend, админка және картамен төлем',nw4:'Fullstack: сайт + қосымша + сервер',nw5:'Өтінім бірден Telegram-ға түседі',nw6:'Бүкіл жүйе — бір экранда'}}
 :{lab:{h:'заголовок',img:'фото',btn:'кнопка',txt:'текст',card:'карточка',nav:'меню'},ag:'агентов',build:'строим сайт',done:'готово ✓',plb:'Новый проект',ent:'Собрать ↵',pc:'1 день',rdy:'Блок готов',rdd:'дизайн и код — newwave',live:'сервер онлайн',fsLy:'3 приложения · 1 сервер',ftS:'сайт + приложение + сервер + админка',ftN:'Не макет — работает по-настоящему',
  FS:['Клиент входит в приложение','Выбирает еду и адрес','Оплата картой прямо в приложении','Банк проверяет платёж','Кухня / админка сразу видит заказ','Готово — курьер получает заказ','Клиент видит курьера на карте','Курьер везёт — всё в реальном времени','Доставлено · бонусы клиенту'],
  SK:['Сайт','Приложение iOS / Android','Админка','Сервер и база данных','Оплата картой / Kaspi','Telegram-уведомления','Онлайн-запись','KZ / RU'],skH:'Что умеет newwave',
  sub:'Сайты, приложения и боты для бизнеса',c1:'от 1 дня',c2:'от 50 000 ₸',cta:'Напиши «САЙТ» в директ',
- P:{nw1:'Главная newwave: живой океан + почему мы',nw2:'Пакеты, цены и наши работы',nw3:'Backend, админка и оплата картой',nw4:'Fullstack: сайт + приложение + сервер',nw5:'Заявка — сразу в Telegram'}};
+ P:{nw1:'Главная newwave: живой океан + почему мы',nw2:'Пакеты, цены и наши работы',nw3:'Backend, админка и оплата картой',nw4:'Fullstack: сайт + приложение + сервер',nw5:'Заявка — сразу в Telegram',nw6:'Вся система — на одном экране'}};
 $('plb').textContent=TX.plb;$('rdt').textContent=TX.rdy;$('rdd').textContent=TX.rdd;$('ftS').textContent=TX.ftS;$('ftN').textContent=TX.ftN;$('skH').textContent=TX.skH;$('skG').innerHTML=TX.SK.map(x=>`<span>${x}</span>`).join('');$('ent').textContent=TX.ent;$('pc').textContent=TX.pc;$('eSub').textContent=TX.sub;$('c1').textContent=TX.c1;$('c2').textContent=TX.c2;$('eCta').textContent=TX.cta;
 if(KZ){$('ovp').textContent='Ноутбукта ашып, «Старт» басыңыз — толық экранда сайттардың жиналу анимациясы жүреді. Экранды телефонмен түсіріңіз.';$('go').textContent='Толық экранда бастау';}
 const COLORS=['#b8f35a','#ff6bd5','#ffe14d','#a98bff','#ff7a3d','#36f1dc','#ff4d6d','#6bb6ff','#7dffb0'];
 $('av').innerHTML=COLORS.map(c=>`<span style="background:${c}"></span>`).join('');$('ag').textContent=COLORS.length+' '+TX.ag;
-const SITES=[['nw1','newwave.website',2034],['nw2','newwave.website/#prices',1362],['nw3','newwave.website/#pay',1779],['nw4','newwave.website/#fullstack',1562],['nw5','newwave.website/#form',1743]];
-const PD=1.2,BD=4.2,SH=4.8,SD=PD+BD+SH,FT=2.4,FSK=3.6,ED=4.6;
+const SITES=[['nw1','newwave.website',2034],['nw2','newwave.website/#prices',1362],['nw3','newwave.website/#pay',1779],['nw4','newwave.website/#fullstack',1562],['nw6','newwave.website/system',1157],['nw5','newwave.website/#form',1743]];
+const PD=0,BD=4.2,SH=4.8,SD=PD+BD+SH,FT=2.4,FSK=3.6,ED=4.6;
 const FS=[[1,0,1.6],[2,0,1.6],[3,0,1.8],[4,0,1.4],[5,1,1.9],[6,2,1.9],[7,0,1.8],[8,2,1.6],[9,0,1.8]];
 const FSD=FS.reduce((a,s)=>a+s[2],0);
 const T_SITES=SITES.length*SD,T_FT=T_SITES,T_FS=T_FT+FT,T_FK=T_FS+FSD,T_END=T_FK+FSK;
