@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Приложение для бизнеса · 28 экранов в 3D · newwave</title>
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<meta name="claude:search" content="Прототип раздела сайта веб-студии newwave: галерея из 28 экранов мобильного приложения для кофейни, разложенных по разделам, и схемы сценариев, где экраны соединены стрелками. Можно переключать светлую и тёмную тему экранов и открывать любой экран крупно в карусели. Похоже на витрину UI-кита или Dribbble-шоукейс приложения.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050a16;--bg2:#0a1222;--line:rgba(255,255,255,.09);--ink:#eaf1ff;--mut:#8fa0bf;--c1:#36f1dc;--c2:#2fb6ff;--c3:#5b6bff}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f6fb;--bg2:#ffffff;--line:rgba(10,20,40,.1);--ink:#0b1326;--mut:#5a6a86}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f3f6fb;--bg2:#ffffff;--line:rgba(10,20,40,.1);--ink:#0b1326;--mut:#5a6a86}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--c2);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.g{background:linear-gradient(95deg,var(--c1),var(--c2) 50%,var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px Montserrat;letter-spacing:-.02em}
+.logo i{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--c1),var(--c2),var(--c3));display:grid;place-items:center}
+.logo i svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round}
+.note{white-space:nowrap;font-size:13px;color:var(--mut);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.hero{padding:30px 0 10px}
+.hero h1{font:800 clamp(34px,5.4vw,56px)/1.05 Montserrat;letter-spacing:-.03em;margin:0 0 14px;max-width:820px}
+.hero p{color:var(--mut);max-width:620px;margin:0 0 26px;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:22px;background:var(--bg2);overflow:hidden}
+.stats div{padding:18px 18px;border-left:1px solid var(--line)}.stats div:first-child{border-left:0}
+.stats b{display:block;font:800 clamp(20px,2.6vw,30px)/1.1 Montserrat;white-space:nowrap;letter-spacing:-.02em}.stats span{font-size:13px;color:var(--mut)}
+@media(max-width:600px){.note{display:none}}
+@media(max-width:820px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats div:nth-child(4){border-left:0}.stats div:nth-child(n+4){border-top:1px solid var(--line)}}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin-top:26px}
+.bar .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mut);min-height:44px}
+.seg button[aria-pressed=true]{background:linear-gradient(95deg,var(--c1),var(--c2));color:#04121f}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:9px 14px;font-size:14px;color:var(--mut);min-height:44px}
+.chips button:hover{color:var(--ink)}
+section.grp{padding:34px 0 6px}
+.gh{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.gh h2{font:800 26px/1.1 Montserrat;letter-spacing:-.02em;margin:0}.gh span{color:var(--mut);font-size:14px}
+.row{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 22px;scroll-snap-type:x proximity}
+.row::-webkit-scrollbar{height:6px}.row::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
+.card{flex:none;scroll-snap-align:start;border:0;background:none;padding:0;text-align:left}
+.card .cap{display:block;font-size:13px;color:var(--mut);margin-top:10px;padding-left:4px}
+.card:hover .ph{transform:translateY(-4px);box-shadow:0 26px 50px -18px rgba(0,0,0,.55),0 0 0 1.5px var(--c2)}
+/* phone */
+.ph{width:250px;height:541px;border-radius:38px;padding:7px;background:#0d111b;box-shadow:0 22px 44px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);transition:transform .25s,box-shadow .25s;position:relative}
+.ph:after{content:"";position:absolute;left:50%;top:15px;width:74px;height:20px;margin-left:-37px;border-radius:12px;background:#05070c;z-index:3}
+.s{--a:#c06a2b;--a2:#f0a35e;--sb:#fff;--sf:#f5f2ee;--st:#1d1a17;--sm:#8a8178;--sl:#ebe5de;width:100%;height:100%;border-radius:31px;overflow:hidden;background:var(--sb);color:var(--st);font:12px/1.35 Onest,sans-serif;position:relative;display:flex;flex-direction:column}
+.dark .s{--sb:#121014;--sf:#1e1b1f;--st:#f4efe9;--sm:#9a9089;--sl:#2b272b}
+.s .sb{height:40px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 22px 5px;font:600 11px Onest}
+.s .bd{flex:1;padding:8px 16px 0;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.s h3{font:800 20px/1.15 Montserrat;letter-spacing:-.02em;margin:2px 0 0}
+.s h4{font:700 13px Onest;margin:0}
+.s .m{color:var(--sm);font-size:11px}
+.s .btn{background:var(--a);color:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:700;font-size:13px}
+.s .btn.o{background:var(--sf);color:var(--st)}
+.s .in{background:var(--sf);border-radius:12px;padding:11px 12px;color:var(--sm);font-size:12px}
+.s .bx{background:var(--sf);border-radius:16px;padding:12px}
+.s .li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--sl)}
+.s .li:last-child{border-bottom:0}
+.s .av{width:36px;height:36px;border-radius:11px;flex:none;display:grid;place-items:center}
+.s .av svg,.s .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.s .r{margin-left:auto;font-weight:700}
+.s .tb{flex:none;height:58px;border-top:1px solid var(--sl);display:flex;justify-content:space-around;align-items:center;padding-bottom:8px;color:var(--sm)}
+.s .tb .on{color:var(--a)}
+.s .pill{display:inline-block;padding:6px 11px;border-radius:999px;background:var(--sf);font-weight:600;font-size:11px;white-space:nowrap}
+.s .pill.on{background:var(--st);color:var(--sb)}
+.s .cup{border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,var(--a2),var(--a) 70%)}
+.s .cup svg{width:46%;height:46%;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.s .g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.s .key{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto;padding-bottom:12px}
+.s .key div{background:var(--sf);border-radius:10px;padding:9px 0;text-align:center;font:600 15px Onest}
+.s .otp{display:flex;gap:8px}.s .otp div{flex:1;height:46px;border-radius:12px;background:var(--sf);display:grid;place-items:center;font:700 18px Onest}
+.s .otp div.f{box-shadow:inset 0 0 0 1.5px var(--a)}
+.s .dots{display:flex;gap:5px;justify-content:center}.s .dots i{width:6px;height:6px;border-radius:9px;background:var(--sl)}.s .dots i.on{width:18px;background:var(--a)}
+.s .hero{border-radius:20px;padding:14px;color:#fff;background:linear-gradient(140deg,var(--a),#7a3a12)}
+.s .barc{display:flex;align-items:flex-end;gap:5px;height:70px}.s .barc i{flex:1;border-radius:5px 5px 2px 2px;background:var(--a);opacity:.85}
+.s .bub{max-width:80%;padding:8px 11px;border-radius:14px;background:var(--sf)}.s .bub.me{align-self:flex-end;background:var(--a);color:#fff}
+.s .tg{width:34px;height:20px;border-radius:20px;background:var(--a);position:relative;margin-left:auto}.s .tg:after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}
+.s .tg.off{background:var(--sl)}.s .tg.off:after{right:auto;left:3px}
+/* flows */
+.flows{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;padding:30px 0}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl button{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:14px 16px;text-align:left;min-height:44px}
+.fl button b{display:block;font-weight:700}.fl button span{font-size:13px;color:var(--mut)}
+.fl button[aria-pressed=true]{border-color:var(--c2);box-shadow:0 0 0 1px var(--c2)}
+.canvas{border:1px solid var(--line);border-radius:26px;background:var(--bg2) radial-gradient(var(--line) 1px,transparent 1px) 0 0/22px 22px;overflow-x:auto;padding:26px}
+.track{display:flex;align-items:center;gap:0;width:max-content}
+.step{display:flex;flex-direction:column;align-items:center;gap:10px}
+.step .n{font:700 13px Onest;color:var(--mut)}.step .n b{color:var(--ink)}
+.arr{width:64px;height:2px;background:linear-gradient(90deg,var(--c1),var(--c2));position:relative;margin:0 6px 30px}
+.arr:after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:8px solid var(--c2);border-right:0}
+.step .ph{width:210px;height:454px;border-radius:32px;padding:6px}.step .ph .s{border-radius:26px}
+.step .ph:after{top:12px;width:60px;height:17px;margin-left:-30px}
+@media(max-width:820px){.flows{grid-template-columns:1fr}.fl{flex-direction:row;overflow-x:auto}.fl button{flex:none}}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:20;background:rgba(3,7,16,.86);backdrop-filter:blur(10px);display:none;flex-direction:column}
+.lb.open{display:flex}
+.lb .lt{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;color:#eaf1ff}
+.lb .lt b{font-weight:700}.lb .lt span{color:#8fa0bf;font-size:14px;margin-left:10px}
+.lb .x,.lb .nv{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);border-radius:999px;width:46px;height:46px;display:grid;place-items:center;color:#fff}
+.lb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.lb .sc{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:center}
+.lb .sc::-webkit-scrollbar{display:none}
+.lb .it{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:10px}
+.lb .it .ph{zoom:1.22}
+@media(max-height:760px){.lb .it .ph{zoom:1}}
+.lb .ctl{display:flex;justify-content:center;gap:14px;padding:12px 0 22px;align-items:center;color:#8fa0bf;font-size:14px}
+.cta{margin:40px 0 60px;border-radius:30px;padding:38px 32px;background:linear-gradient(120deg,#0e2a4a,#0b1a3a 50%,#1a1a52);color:#eaf1ff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.cta h2{font:800 clamp(26px,3.6vw,40px)/1.08 Montserrat;margin:0 0 10px;letter-spacing:-.02em}.cta p{margin:0;color:#a9b8d6}
+.cta a{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(95deg,var(--c1),var(--c2));color:#04121f;font-weight:800;padding:16px 24px;border-radius:999px;text-decoration:none;white-space:nowrap}
+@media(max-width:700px){.cta{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.hide{display:none}
+/* 3D */
+.stage{position:relative;height:clamp(460px,62vw,640px);margin:26px 0 0;border-radius:30px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#12305a 0%,#070d1d 55%,#04070f 100%);perspective:1700px;cursor:grab;touch-action:pan-y;user-select:none}
+.stage:active{cursor:grabbing}
+.stage:before{content:"";position:absolute;left:50%;bottom:-120px;width:120%;height:300px;margin-left:-60%;background:radial-gradient(closest-side,rgba(54,241,220,.25),transparent);pointer-events:none}
+.ring{position:absolute;left:50%;top:53%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.ring .slot{position:absolute;left:-125px;top:-270px;transform-style:preserve-3d;backface-visibility:hidden}
+.ring .slot .ph{box-shadow:0 40px 60px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.14)}
+.ring .slot:after{content:"";position:absolute;left:8%;right:8%;bottom:-36px;height:28px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
+.stage .hint{position:absolute;left:20px;right:130px;top:24px;text-align:left;color:#a9b8d6;font-size:14px;pointer-events:none}
+.stage .ctl3{position:absolute;right:16px;top:16px;display:flex;gap:8px;z-index:2}
+.stage .ctl3 button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;display:grid;place-items:center}
+.stage .ctl3 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.wall{position:relative;height:420px;margin:30px 0 0;border-radius:30px;overflow:hidden;background:#060b18;perspective:1400px}
+.wall .pl{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(52deg) rotateZ(-32deg)}
+.wall .ln{display:flex;gap:26px;margin-bottom:26px;animation:wl 38s linear infinite}
+.wall .ln:nth-child(2){animation-direction:reverse;margin-left:-160px}
+.wall .ln .ph{flex:none;zoom:.8}
+@keyframes wl{to{transform:translateX(-552px)}}
+.wall:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#060b18,transparent 18%,transparent 82%,#060b18),linear-gradient(#060b18,transparent 20%,transparent 80%,#060b18);pointer-events:none}
+.card .ph{transition:transform .35s,box-shadow .25s}
+.row{perspective:1200px}
+.card:hover .ph{transform:rotateY(-14deg) rotateX(6deg) translateY(-6px)}
+@media(prefers-reduced-motion:reduce){.wall .ln{animation:none}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top"><a class="logo" href="/" style="text-decoration:none;color:inherit"><i><svg viewBox="0 0 24 24"><path d="M3 15c3-6 6-6 9 0s6 6 9 0"/></svg></i>newwave</a><a class="note" href="/#fullstack" style="text-decoration:none">← На сайт newwave</a></header>
+ <div class="hero">
+  <h1>Приложение для бизнеса — <span class="g">28 готовых экранов в 3D</span></h1>
+  <p>Так выглядит приложение, которое мы собираем для клиента: от входа по номеру до оплаты Kaspi и админки владельца. Нажмите на экран, чтобы открыть его крупно, или посмотрите готовые сценарии.</p>
+  <div class="stats" id="stats"></div>
+  <div class="stage" id="stage" aria-label="3D-карусель экранов: потяните, чтобы повернуть"><div class="ctl3"><button id="r3p" aria-label="Повернуть влево"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="r3n" aria-label="Повернуть вправо"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="ring" id="ring"></div><div class="hint">Потяните, чтобы повернуть · нажмите на экран, чтобы открыть</div></div>
+ </div>
+</div>
+<div class="bar"><div class="wrap">
+ <div class="seg" role="group" aria-label="Вид"><button id="vS" aria-pressed="true">Экраны</button><button id="vF" aria-pressed="false">Сценарии</button></div>
+ <div class="chips" id="jump"></div>
+ <div class="seg" role="group" aria-label="Тема экранов"><button id="tL" aria-pressed="true">Светлая</button><button id="tD" aria-pressed="false">Тёмная</button></div>
+</div></div>
+<main class="wrap">
+ <div class="wall" aria-hidden="true"><div class="pl" id="wall"></div></div>
+ <div id="screens"></div>
+ <div id="flows" class="flows hide"><div class="fl" id="fl"></div><div class="canvas"><div class="track" id="track"></div></div></div>
+ <div class="cta"><div><h2>Хотите такое приложение?</h2><p>Соберём под ваш бизнес: дизайн, бэкенд, оплата и админка. Start App — от 1 недели, Business App — 1–2 недели, Pro App — 2–3 недели.</p></div><a href="/#form">Оставить заявку</a></div>
+</main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Экран крупно">
+ <div class="lt"><div><b id="lbT"></b><span id="lbS"></span></div><button class="x" id="lbX" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="sc" id="lbC"></div>
+ <div class="ctl"><button class="nv" id="lbP" aria-label="Предыдущий"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="lbN"></span><button class="nv" id="lbNx" aria-label="Следующий"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const I={home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',menu:'<path d="M4 6h16M4 12h16M4 18h10"/>',bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',cup:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/>',gift:'<rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/>',
+star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',back:'<path d="M15 5l-7 7 7 7"/>',card:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 20h1M20 14v3"/>',
+check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+chat:'<path d="M4 5h16v11H9l-5 4z"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',send:'<path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="m10 13 4.5-4.5"/>',moto:'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h6l3-7h3M9 10h4"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9s1.2-6.2 3.8-9z"/>'};
+const ic=(n,c='')=>`<svg class="ic" viewBox="0 0 24 24" style="${c}">${I[n]}</svg>`;
+const sb=()=>`<div class="sb"><span>9:41</span><span>5G ▮</span></div>`.replace('▮','<b style="display:inline-block;width:18px;height:9px;border-radius:3px;border:1.4px solid currentColor;vertical-align:-1px"></b>');
+const tb=a=>`<div class="tb">${['home','menu','bag','gift','user'].map((n,i)=>`<span class="${i===a?'on':''}">${ic(n,'width:21px;height:21px')}</span>`).join('')}</div>`;
+const cup=(w,h)=>`<div class="cup" style="width:${w}px;height:${h}px">${ic('cup')}</div>`;
+const hd=(t,r='')=>`<div style="display:flex;align-items:center;gap:8px">${ic('back','width:20px;height:20px')}<h4 style="font-size:15px">${t}</h4><span style="margin-left:auto">${r}</span></div>`;
+const S=(body,tab=-1)=>`<div class="s">${sb()}<div class="bd">${body}</div>${tab>=0?tab===99?'':tb(tab):''}</div>`;
+const prod=[['Капучино','1 300 ₸'],['Латте','1 400 ₸'],['Раф ванильный','1 700 ₸'],['Флэт уайт','1 500 ₸'],['Круассан','900 ₸'],['Чизкейк','1 600 ₸']];
+const qr=()=>{let s='',x=7;for(let i=0;i<21;i++)for(let j=0;j<21;j++){x=(x*1103515245+12345)%2147483648;const f=(i<7&&j<7)||(i<7&&j>13)||(i>13&&j<7);const on=f?((i%6===0||j%6===0||(i>1&&i<5&&j>1&&j<5)||(i>15&&i<19&&j>1&&j<5)||(i>1&&i<5&&j>15&&j<19))&&!(i===6&&j>6)&&!(j===6&&i>6)):(x>>16)&1;if(on)s+=`<rect x="${j}" y="${i}" width="1" height="1"/>`}return `<svg viewBox="0 0 21 21" style="width:150px;height:150px;fill:var(--st)">${s}</svg>`};
+const SCR=[
+// Onboarding
+{g:0,t:'Заставка',h:()=>`<div class="s" style="background:linear-gradient(160deg,#c06a2b,#5a2a0e);color:#fff">${sb()}<div class="bd" style="align-items:center;justify-content:center;text-align:center">${cup(92,92)}<h3 style="font-size:26px;margin-top:10px">Dala Coffee</h3><div style="opacity:.75">кофе без очереди</div></div></div>`},
+{g:0,t:'Онбординг · очередь',h:()=>S(`<div style="height:250px;border-radius:24px;background:var(--sf);display:grid;place-items:center">${cup(110,110)}</div><div class="dots"><i class="on"></i><i></i><i></i></div><h3>Закажите заранее — заберите без очереди</h3><div class="m">Выберите кофе, оплатите в приложении и заберите к нужному времени.</div><div class="btn" style="margin-top:auto;margin-bottom:16px">Далее</div>`)},
+{g:0,t:'Онбординг · бонусы',h:()=>S(`<div style="height:250px;border-radius:24px;background:var(--sf);display:grid;place-items:center"><div style="width:120px;height:120px;border-radius:50%;background:var(--a);display:grid;place-items:center;color:#fff">${ic('gift','width:56px;height:56px')}</div></div><div class="dots"><i></i><i class="on"></i><i></i></div><h3>Каждая 6-я чашка — в подарок</h3><div class="m">Бонусы копятся сами, без пластиковых карт.</div><div class="btn" style="margin-top:auto;margin-bottom:16px">Начать</div>`)},
+{g:0,t:'Вход по номеру',h:()=>S(`<h3 style="margin-top:14px">Вход</h3><div class="m">Отправим код в SMS</div><div class="in" style="color:var(--st);font-size:15px;font-weight:600">+7 707 123 45 67</div><div class="btn">Получить код</div><div class="m" style="text-align:center">или войти через</div><div class="g2"><div class="btn o">Apple</div><div class="btn o">Google</div></div><div class="key">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>`<div>${k}</div>`).join('')}</div>`)},
+{g:0,t:'Код из SMS',h:()=>S(`${hd('')}<h3>Введите код</h3><div class="m">Отправили на +7 707 ••• 45 67</div><div class="otp"><div>4</div><div>8</div><div class="f">2</div><div></div></div><div class="m">Отправить снова через 0:42</div><div class="key">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>`<div>${k}</div>`).join('')}</div>`)},
+{g:0,t:'Профиль создан',h:()=>S(`<div style="margin:auto 0;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center"><div style="width:86px;height:86px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center">${ic('check','width:44px;height:44px;stroke-width:2.6')}</div><h3>Добро пожаловать!</h3><div class="m">На счёт уже начислено 300 бонусов</div></div><div class="btn" style="margin-bottom:16px">К меню</div>`)},
+// Home
+{g:1,t:'Главная',h:()=>S(`<div style="display:flex;justify-content:space-between;align-items:center"><div><div class="m">Доброе утро</div><h4 style="font-size:16px">Что будете пить?</h4></div><div class="av" style="background:var(--sf)">${ic('bell')}</div></div><div class="hero"><div style="font-size:11px;opacity:.8">Бонусы</div><div style="font:800 24px Montserrat">1 250</div><div class="dots" style="justify-content:flex-start;margin-top:8px">${'<i style="background:#fff"></i>'.repeat(4)}<i style="background:rgba(255,255,255,.35)"></i><i style="background:rgba(255,255,255,.35)"></i></div><div style="font-size:11px;margin-top:6px;opacity:.85">ещё 2 чашки до подарка</div></div><div style="display:flex;gap:6px"><span class="pill on">Кофе</span><span class="pill">Чай</span><span class="pill">Десерты</span></div><div class="g2">${prod.slice(0,4).map(p=>`<div class="bx" style="padding:8px">${cup(98,74)}<h4 style="margin-top:7px">${p[0]}</h4><div style="display:flex;justify-content:space-between;align-items:center"><b>${p[1]}</b><span style="width:22px;height:22px;border-radius:7px;background:var(--a);color:#fff;display:grid;place-items:center">${ic('plus','width:14px;height:14px')}</span></div></div>`).join('')}</div>`,0)},
+{g:1,t:'Меню',h:()=>S(`<h3>Меню</h3><div class="in">${ic('search','width:14px;height:14px;vertical-align:-2px')} Найти напиток</div><div style="display:flex;gap:6px"><span class="pill">Кофе</span><span class="pill on">Авторские</span><span class="pill">Чай</span></div>${prod.map(p=>`<div class="li">${cup(44,44)}<div><h4>${p[0]}</h4><div class="m">250 / 350 мл</div></div><span class="r">${p[1]}</span></div>`).join('')}`,1)},
+{g:1,t:'Поиск',h:()=>S(`<div class="in" style="color:var(--st)">${ic('search','width:14px;height:14px;vertical-align:-2px')} раф</div><div class="m">Найдено 3</div>${[['Раф ванильный','1 700 ₸'],['Раф лавандовый','1 800 ₸'],['Раф солёная карамель','1 800 ₸']].map(p=>`<div class="li">${cup(44,44)}<div><h4>${p[0]}</h4><div class="m">350 мл</div></div><span class="r">${p[1]}</span></div>`).join('')}<div class="m" style="margin-top:6px">Часто ищут</div><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">латте</span><span class="pill">без сахара</span><span class="pill">на кокосовом</span></div>`,1)},
+{g:1,t:'Карточка товара',h:()=>S(`${hd('','<span class="pill">♡</span>')}<div style="height:190px;border-radius:22px;background:var(--sf);display:grid;place-items:center">${cup(120,120)}</div><h3>Раф ванильный</h3><div class="m">Эспрессо, сливки, ваниль. Нежный и сладкий.</div><div style="display:flex;gap:6px"><span class="pill">250 мл</span><span class="pill on">350 мл</span><span class="pill">450 мл</span></div><div class="m">Молоко</div><div style="display:flex;gap:6px"><span class="pill on">Обычное</span><span class="pill">Овсяное</span><span class="pill">Кокос</span></div><div class="btn" style="margin-top:auto;margin-bottom:16px">В корзину · 1 700 ₸</div>`)},
+{g:1,t:'Акции',h:()=>S(`<h3>Акции</h3><div class="hero" style="height:120px"><div style="font:800 20px/1.1 Montserrat">−30% до 10:00</div><div style="font-size:11px;opacity:.85;margin-top:6px">на любой кофе по утрам</div></div><div class="bx"><h4>Второй раф — в подарок</h4><div class="m">по пятницам</div></div><div class="bx"><h4>Промокод DALA10</h4><div class="m">−10% на первый заказ</div></div><div class="bx"><h4>Колесо скидок</h4><div class="m">крутите раз в день</div></div>`,3)},
+// Cart & pay
+{g:2,t:'Корзина',h:()=>S(`<h3>Корзина</h3>${[['Раф ванильный','1 700 ₸','350 мл · овсяное'],['Капучино','1 300 ₸','250 мл'],['Круассан','900 ₸','с миндалём']].map(p=>`<div class="li">${cup(44,44)}<div><h4>${p[0]}</h4><div class="m">${p[2]}</div></div><span class="r">${p[1]}</span></div>`).join('')}<div class="in">Промокод</div><div class="bx" style="display:flex;flex-direction:column;gap:5px"><div style="display:flex;justify-content:space-between"><span class="m">Товары</span><span>3 900 ₸</span></div><div style="display:flex;justify-content:space-between"><span class="m">Бонусы</span><span>−300 ₸</span></div><div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px"><span>Итого</span><span>3 600 ₸</span></div></div><div class="btn" style="margin-top:auto;margin-bottom:16px">Оформить</div>`)},
+{g:2,t:'Оформление',h:()=>S(`${hd('Оформление')}<div class="g2"><div class="btn o" style="box-shadow:inset 0 0 0 1.5px var(--a)">Самовывоз</div><div class="btn o">Доставка</div></div><div class="bx"><div class="m">Точка</div><h4>Dala Coffee · Абая 52</h4></div><div class="bx"><div class="m">Время</div><div style="display:flex;gap:6px;margin-top:6px"><span class="pill">Сейчас</span><span class="pill on">08:30</span><span class="pill">08:45</span><span class="pill">09:00</span></div></div><div class="m">Оплата</div>${[['qr','Kaspi QR',1],['card','Карта •• 4821',0]].map(p=>`<div class="li"><div class="av" style="background:var(--sf)">${ic(p[0])}</div><h4>${p[1]}</h4><span class="r">${p[2]?ic('check','color:var(--a)'):''}</span></div>`).join('')}<div class="btn" style="margin-top:auto;margin-bottom:16px">Оплатить 3 600 ₸</div>`)},
+{g:2,t:'Kaspi QR',h:()=>S(`${hd('Оплата')}<div style="text-align:center;margin-top:10px"><div class="m">Отсканируйте в приложении Kaspi</div><h3 style="font-size:26px">3 600 ₸</h3></div><div style="align-self:center;padding:14px;border-radius:20px;background:var(--sf)">${qr()}</div><div class="m" style="text-align:center">QR действует 4:59</div><div class="btn" style="background:#f14635;margin-top:auto">Открыть Kaspi</div><div class="btn o" style="margin-bottom:16px">Другой способ</div>`)},
+{g:2,t:'Оплата картой',h:()=>S(`${hd('Карта')}<div style="height:140px;border-radius:18px;padding:14px;color:#fff;background:linear-gradient(130deg,#2f6bff,#1a2a7a);display:flex;flex-direction:column;justify-content:space-between"><b>VISA</b><div style="font:600 16px Onest;letter-spacing:.08em">4400 •••• •••• 4821</div><div style="display:flex;justify-content:space-between;font-size:11px;opacity:.85"><span>CARDHOLDER</span><span>09/29</span></div></div><div class="in" style="color:var(--st)">4400 4302 1234 4821</div><div class="g2"><div class="in" style="color:var(--st)">09 / 29</div><div class="in">CVV</div></div><div class="li"><h4>Запомнить карту</h4><span class="tg"></span></div><div class="btn" style="margin-top:auto;margin-bottom:16px">Оплатить 3 600 ₸</div>`)},
+{g:2,t:'Оплачено',h:()=>S(`<div style="margin:auto 0;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center"><div style="width:96px;height:96px;border-radius:50%;background:#1fbf75;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(31,191,117,.15)">${ic('check','width:48px;height:48px;stroke-width:2.6')}</div><h3>Оплачено</h3><div class="m">Заказ №1024 · 3 600 ₸</div><div class="bx" style="width:100%">+180 бонусов начислено</div></div><div class="btn" style="margin-bottom:16px">Следить за заказом</div>`)},
+// Order
+{g:3,t:'Статус заказа',h:()=>S(`${hd('Заказ №1024')}<div class="bx" style="text-align:center"><div class="m">Будет готов в</div><h3 style="font-size:30px">08:30</h3></div>${[['Принят',1],['Готовим',1],['Готов к выдаче',0],['Выдан',0]].map((s,i)=>`<div class="li"><div class="av" style="background:${s[1]?'var(--a)':'var(--sf)'};color:${s[1]?'#fff':'var(--sm)'};width:28px;height:28px;border-radius:50%">${s[1]?ic('check','width:15px;height:15px'):''}</div><h4 style="${s[1]?'':'color:var(--sm)'}">${s[0]}</h4><span class="r m">${['08:12','08:14','',''][i]}</span></div>`).join('')}<div class="btn o" style="margin-top:auto;margin-bottom:16px">${ic('chat','width:14px;height:14px;vertical-align:-2px')} Написать бариста</div>`)},
+{g:3,t:'Курьер на карте',h:()=>`<div class="s">${sb()}<div style="flex:1;position:relative;background:var(--sf)"><svg viewBox="0 0 236 300" style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="none"><g stroke="var(--sl)" stroke-width="10" fill="none"><path d="M0 60H236M0 170H236M60 0V300M170 0V300M0 250L236 120"/></g><path d="M60 250V170H170V70" stroke="var(--a)" stroke-width="4" fill="none" stroke-dasharray="7 6"/><circle cx="60" cy="250" r="9" fill="var(--st)"/><circle cx="170" cy="70" r="9" fill="var(--a)"/></svg><div style="position:absolute;left:150px;top:150px;width:34px;height:34px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 8px rgba(192,106,43,.2)">${ic('moto')}</div></div><div style="padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px"><div class="m">Курьер в пути</div><h3 style="font-size:22px">Через 12 мин</h3><div class="li"><div class="av" style="background:var(--sf)">${ic('user')}</div><div><h4>Курьер</h4><div class="m">Мопед · 2,1 км</div></div><span class="r" style="color:var(--a)">${ic('chat')}</span></div></div></div>`},
+{g:3,t:'Чат',h:()=>S(`${hd('Бариста')}<div style="display:flex;flex-direction:column;gap:7px;margin-top:6px"><div class="bub">Здравствуйте! Раф делаем на овсяном?</div><div class="bub me">Да, и без сахара, пожалуйста</div><div class="bub">Принято. Будет готов в 08:30</div><div class="bub me">Спасибо!</div></div><div class="in" style="margin-top:auto;margin-bottom:16px;display:flex;justify-content:space-between">Сообщение<span style="color:var(--a)">${ic('send')}</span></div>`)},
+{g:3,t:'Отзыв',h:()=>S(`<div style="margin-top:20px;text-align:center"><h3>Как вам заказ?</h3><div class="m">Это займёт 10 секунд</div></div><div style="display:flex;justify-content:center;gap:6px;color:var(--a)">${ic('star','width:32px;height:32px;fill:var(--a)').repeat(4)}${ic('star','width:32px;height:32px')}</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><span class="pill on">Вкусно</span><span class="pill on">Быстро</span><span class="pill">Вежливо</span><span class="pill">Упаковка</span></div><div class="in" style="height:90px">Комментарий</div><div class="btn" style="margin-top:auto;margin-bottom:16px">Отправить</div>`)},
+// Profile
+{g:4,t:'Профиль',h:()=>S(`<div style="text-align:center;margin-top:8px"><div class="av" style="width:70px;height:70px;border-radius:50%;margin:0 auto;background:var(--sf)">${ic('user','width:34px;height:34px')}</div><h4 style="margin-top:8px;font-size:15px">Мой профиль</h4><div class="m">+7 707 ••• 45 67</div></div>${[['gift','Бонусы','1 250'],['clock','История заказов',''],['pin','Мои адреса',''],['card','Способы оплаты',''],['globe','Язык','RU'],['gear','Настройки','']].map(p=>`<div class="li"><div class="av" style="background:var(--sf)">${ic(p[0])}</div><h4>${p[1]}</h4><span class="r m">${p[2]}</span></div>`).join('')}`,4)},
+{g:4,t:'Бонусная карта',h:()=>S(`<h3>Бонусы</h3><div class="hero" style="height:150px;display:flex;flex-direction:column;justify-content:space-between"><div style="display:flex;justify-content:space-between"><b>Dala Club</b><span style="font-size:11px">Gold</span></div><div style="font:800 30px Montserrat">1 250</div><div style="font-size:11px;opacity:.85">5% кэшбэк с каждого заказа</div></div><div style="align-self:center;padding:10px;border-radius:16px;background:var(--sf)">${qr().replace('150px;height:150px','100px;height:100px')}</div><div class="m" style="text-align:center">Покажите на кассе</div>`,3)},
+{g:4,t:'История заказов',h:()=>S(`<h3>История</h3>${[['№1024','Сегодня, 08:12','3 600 ₸'],['№1011','Вчера, 08:40','1 700 ₸'],['№0987','12 дек','2 900 ₸'],['№0954','10 дек','1 300 ₸'],['№0931','8 дек','4 100 ₸']].map(o=>`<div class="li"><div class="av" style="background:var(--sf)">${ic('bag')}</div><div><h4>Заказ ${o[0]}</h4><div class="m">${o[1]}</div></div><span class="r">${o[2]}</span></div>`).join('')}<div class="btn o">Повторить последний</div>`,4)},
+{g:4,t:'Настройки',h:()=>S(`${hd('Настройки')}${[['Push-уведомления',1],['Тёмная тема',0],['Напоминать о бонусах',1],['Face ID',1]].map(p=>`<div class="li"><h4>${p[0]}</h4><span class="tg ${p[1]?'':'off'}"></span></div>`).join('')}<div class="li"><h4>Язык</h4><span class="r m">Русский</span></div><div class="li"><h4>Политика конфиденциальности</h4></div><div class="btn o" style="margin-top:auto;margin-bottom:16px;color:#e0453a">Выйти</div>`)},
+// Admin
+{g:5,t:'Дашборд владельца',h:()=>S(`<div class="m">Сегодня</div><h3>Выручка 186 400 ₸</h3><div class="g2"><div class="bx"><div class="m">Заказы</div><b style="font-size:18px">74</b></div><div class="bx"><div class="m">Средний чек</div><b style="font-size:18px">2 519 ₸</b></div></div><div class="bx"><div class="m">По часам</div><div class="barc">${[30,55,90,70,45,38,52,66,80,48].map(v=>`<i style="height:${v}%"></i>`).join('')}</div></div><div class="bx"><div class="m">Топ</div><div class="li"><h4>Раф ванильный</h4><span class="r">28</span></div><div class="li"><h4>Капучино</h4><span class="r">21</span></div></div>`,99)},
+{g:5,t:'Заказы (админ)',h:()=>S(`<h3>Заказы</h3><div style="display:flex;gap:6px"><span class="pill on">Новые 3</span><span class="pill">Готовятся</span><span class="pill">Готовы</span></div>${[['№1026','Раф, круассан','08:31','Новый'],['№1025','Латте ×2','08:29','Новый'],['№1024','3 позиции','08:12','Готовим']].map(o=>`<div class="bx"><div style="display:flex;justify-content:space-between"><h4>${o[0]}</h4><span class="m">${o[2]}</span></div><div class="m">${o[1]}</div><div class="g2" style="margin-top:8px"><div class="btn" style="padding:8px">Принять</div><div class="btn o" style="padding:8px">${o[3]}</div></div></div>`).join('')}`,99)},
+{g:5,t:'Товары (админ)',h:()=>S(`<div style="display:flex;justify-content:space-between;align-items:center"><h3>Товары</h3><span class="av" style="background:var(--a);color:#fff;width:30px;height:30px">${ic('plus')}</span></div>${prod.map((p,i)=>`<div class="li">${cup(40,40)}<div><h4>${p[0]}</h4><div class="m">${p[1]}</div></div><span class="tg ${i===4?'off':''}"></span></div>`).join('')}`,99)},
+{g:5,t:'Push-рассылка',h:()=>S(`${hd('Рассылка')}<div class="m">Заголовок</div><div class="in" style="color:var(--st)">Утро начинается с кофе</div><div class="m">Текст</div><div class="in" style="color:var(--st);height:70px">−30% на любой кофе до 10:00</div><div class="m">Кому</div><div style="display:flex;gap:6px"><span class="pill on">Все 1 240</span><span class="pill">Спящие</span></div><div class="bx" style="display:flex;gap:10px;align-items:center"><div class="av" style="background:var(--a);color:#fff">${ic('bell')}</div><div><h4>Dala Coffee</h4><div class="m">−30% на любой кофе до 10:00</div></div></div><div class="btn" style="margin-top:auto;margin-bottom:16px">Отправить</div>`)}
+];
+const G=[['Вход и онбординг','первое знакомство'],['Главная и меню','выбор напитка'],['Корзина и оплата','Kaspi QR и карта'],['Заказ','статус, курьер, чат'],['Профиль','бонусы и история'],['Админка владельца','заказы, товары, рассылки']];
+const FL=[['Первый заказ','от заставки до оплаты',[0,1,3,4,6,9,11,13,15]],['Доставка','от меню до курьера',[6,7,9,11,12,14,16,17]],['Бонусы','копим и тратим',[6,20,21,22]],['Владелец','управление кофейней',[24,25,26,27]]];
+const ph=(i,tag='div')=>`<div class="ph">${SCR[i].h()}</div>`;
+$('stats').innerHTML=[[SCR.length,'экранов'],[G.length,'разделов'],[FL.length,'сценария'],['2','темы'],['KZ/RU','языки'],['3','платформы: iOS, Android, PWA']].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+$('screens').innerHTML=G.map((g,gi)=>`<section class="grp" id="g${gi}"><div class="gh"><h2>${g[0]}</h2><span>${SCR.filter(s=>s.g===gi).length} экр. · ${g[1]}</span></div><div class="row">${SCR.map((s,i)=>s.g===gi?`<button class="card" data-i="${i}" aria-label="${s.t}">${ph(i)}<span class="cap">${s.t}</span></button>`:'').join('')}</div></section>`).join('');
+$('jump').innerHTML=G.map((g,i)=>`<button data-g="${i}">${g[0]}</button>`).join('');
+$('jump').onclick=e=>{const b=e.target.closest('button');if(!b)return;setView('s');$('g'+b.dataset.g).scrollIntoView({behavior:'smooth',block:'start'})};
+let cf=0;
+const rFl=()=>{$('fl').innerHTML=FL.map((f,i)=>`<button data-f="${i}" aria-pressed="${i===cf}"><b>${f[0]}</b><span>${f[2].length} шагов · ${f[1]}</span></button>`).join('');
+ $('track').innerHTML=FL[cf][2].map((s,k)=>(k?'<div class="arr"></div>':'')+`<div class="step"><button class="card" data-i="${s}" aria-label="${SCR[s].t}">${ph(s)}</button><div class="n"><b>${k+1}.</b> ${SCR[s].t}</div></div>`).join('')};
+rFl();$('fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;cf=+b.dataset.f;rFl()};
+const setView=v=>{$('screens').classList.toggle('hide',v!=='s');$('flows').classList.toggle('hide',v==='s');$('vS').setAttribute('aria-pressed',v==='s');$('vF').setAttribute('aria-pressed',v!=='s');$('jump').style.visibility=v==='s'?'visible':'hidden'};
+$('vS').onclick=()=>setView('s');$('vF').onclick=()=>{setView('f');scrollTo({top:$('flows').offsetTop-140,behavior:'smooth'})};
+const setT=d=>{document.body.classList.toggle('dark',d);$('tL').setAttribute('aria-pressed',!d);$('tD').setAttribute('aria-pressed',d)};
+$('tL').onclick=()=>setT(false);$('tD').onclick=()=>setT(true);
+// 3D ring
+const R3=[6,7,9,11,12,13,15,16,17,21,25,0];
+const ring=$('ring'),stage=$('stage');
+ring.innerHTML=R3.map((k,i)=>`<button class="card slot" data-i="${k}" aria-label="${SCR[k].t}" style="transform:rotateY(${i*360/R3.length}deg) translateZ(var(--rz))">${ph(k)}</button>`).join('');
+const slots=[...ring.children];let ang=0,vel=0.12,drag=null,moved=0,last=performance.now(),idle=0;
+const rz=()=>{const w=stage.clientWidth;ring.style.setProperty('--rz',Math.max(380,Math.min(720,w*.55))+'px');ring.style.zoom=w<600?.62:w<900?.8:1};rz();addEventListener('resize',rz);
+const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const loop=t=>{const dt=Math.min(50,t-last);last=t;if(!drag){if(idle>0)idle-=dt;else if(!red)ang+=vel*dt/16;}ring.style.transform=`translateZ(calc(var(--rz)*-1)) rotateX(-6deg) rotateY(${ang}deg)`;slots.forEach((el,i)=>{const c=Math.cos((ang+i*360/R3.length)*Math.PI/180);el.style.visibility=c<0.12?'hidden':'visible';el.style.filter=`brightness(${(0.45+0.55*c).toFixed(2)})`});requestAnimationFrame(loop)};requestAnimationFrame(loop);
+stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:ang};moved=0});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));ang=drag.a+dx*.25});
+addEventListener('pointerup',()=>{if(drag){drag=null;idle=2500}});
+stage.addEventListener('click',e=>{if(moved>6){e.stopPropagation();e.preventDefault()}},true);
+const step=d=>{const tgt=ang+d*360/R3.length;idle=4000;const a0=ang,t0=performance.now();const an=t=>{const p=Math.min(1,(t-t0)/500);ang=a0+(tgt-a0)*(1-Math.pow(1-p,3));if(p<1)requestAnimationFrame(an)};requestAnimationFrame(an)};
+$('r3p').onclick=e=>{e.stopPropagation();step(1)};$('r3n').onclick=e=>{e.stopPropagation();step(-1)};
+// isometric wall
+const W1=[1,7,10,12,13,16,22,25],W2=[17,19,21,23,24,26,27,8];
+$('wall').innerHTML=[W1,W2].map(l=>`<div class="ln">${[...l,...l].map(k=>ph(k)).join('')}</div>`).join('');
+// lightbox
+const lb=$('lb'),lc=$('lbC');let list=[],cur=0;
+const showN=()=>{const s=SCR[list[cur]];$('lbT').textContent=s.t;$('lbS').textContent=G[s.g][0];$('lbN').textContent=`${cur+1} / ${list.length}`};
+const open=(i,ctx)=>{list=ctx;cur=Math.max(0,list.indexOf(i));lc.innerHTML=list.map(k=>`<div class="it">${ph(k)}</div>`).join('');lb.classList.add('open');showN();requestAnimationFrame(()=>lc.children[cur].scrollIntoView({inline:'center',block:'nearest'}));$('lbX').focus()};
+const go=d=>{cur=Math.max(0,Math.min(list.length-1,cur+d));lc.children[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});showN()};
+lc.addEventListener('scroll',()=>{const n=Math.round(lc.scrollLeft/lc.clientWidth);if(n!==cur&&n>=0&&n<list.length){cur=n;showN()}},{passive:true});
+const close=()=>lb.classList.remove('open');
+$('lbX').onclick=close;$('lbP').onclick=()=>go(-1);$('lbNx').onclick=()=>go(1);
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c||lb.contains(c))return;const i=+c.dataset.i;const inFlow=!!c.closest('#flows');open(i,c.classList.contains('slot')?R3:inFlow?FL[cf][2]:SCR.map((s,k)=>k).filter(k=>SCR[k].g===SCR[i].g))});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('it'))close()});
+}
+</script>
+</body>
+</html>
