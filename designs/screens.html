@@ -121,7 +121,7 @@ section.grp{padding:34px 0 6px}
 .stage{position:relative;height:clamp(500px,64vw,700px);margin:26px 0 0;border-radius:30px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#12305a 0%,#070d1d 55%,#04070f 100%);perspective:1700px;cursor:grab;touch-action:pan-y;user-select:none}
 .stage:active{cursor:grabbing}
 .stage:before{content:"";position:absolute;left:50%;bottom:-120px;width:120%;height:300px;margin-left:-60%;background:radial-gradient(closest-side,rgba(54,241,220,.25),transparent);pointer-events:none}
-.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.ring{position:absolute;left:50%;top:47%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
 .ring .slot{position:absolute;left:-125px;top:-270px;cursor:pointer;border-radius:38px}
 .ring .slot .dim{position:absolute;inset:0;border-radius:38px;background:#04070f;pointer-events:none;opacity:0}
 .ring .slot:focus-visible{outline:2px solid var(--c2);outline-offset:4px}
@@ -131,6 +131,9 @@ section.grp{padding:34px 0 6px}
 .stage .ctl3{position:absolute;right:16px;top:16px;display:flex;gap:8px;z-index:2}
 .stage .ctl3 button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;display:grid;place-items:center}
 .stage .ctl3 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.stage .spd{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);z-index:2;backdrop-filter:blur(8px)}
+.stage .spd button{border:0;background:none;color:#cfe0ff;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px;min-height:40px}
+.stage .spd button[aria-pressed=true]{background:linear-gradient(95deg,var(--c1),var(--c2));color:#04121f}
 .wall{position:relative;height:460px;margin:30px 0 0;border-radius:30px;overflow:hidden;background:#060b18;perspective:1400px}
 .wall .pl{position:absolute;left:12%;top:50%;transform:translate(-50%,-50%) rotateX(52deg) rotateZ(-32deg) scale(.8)}
 .wall .ln{display:flex;gap:26px;margin-bottom:26px;animation:wl 38s linear infinite}
@@ -152,7 +155,7 @@ section.grp{padding:34px 0 6px}
   <h1>Приложение для бизнеса — <span class="g">28 готовых экранов в 3D</span></h1>
   <p>Так выглядит приложение, которое мы собираем для клиента: от входа по номеру до оплаты Kaspi и админки владельца. Нажмите на экран, чтобы открыть его крупно, или посмотрите готовые сценарии.</p>
   <div class="stats" id="stats"></div>
-  <div class="stage" id="stage" aria-label="3D-карусель экранов: потяните, чтобы повернуть"><div class="ctl3"><button id="r3p" aria-label="Повернуть влево"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="r3n" aria-label="Повернуть вправо"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="ring" id="ring"></div><div class="hint">Потяните, чтобы повернуть · нажмите на экран, чтобы открыть</div></div>
+  <div class="stage" id="stage" aria-label="3D-карусель экранов: потяните, чтобы повернуть"><div class="ctl3"><button id="r3p" aria-label="Повернуть влево"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="r3n" aria-label="Повернуть вправо"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="ring" id="ring"></div><div class="hint">Наведите мышь влево или вправо — крутится быстрее · можно тянуть, листать тачпадом или нажать на экран</div><div class="spd" id="spd" role="group" aria-label="Скорость"><button data-v="0" aria-pressed="false">Стоп</button><button data-v="0.12" aria-pressed="true">Медленно</button><button data-v="0.6" aria-pressed="false">Быстро</button></div></div>
  </div>
 </div>
 <div class="bar"><div class="wrap">
@@ -244,14 +247,26 @@ const R3=[6,7,9,11,12,13,15,16,17,21,25,0];
 const ring=$('ring'),stage=$('stage');
 let RZ=600,SC=1;const slots=[];
 ring.innerHTML=R3.map((k,i)=>`<div class="card slot" role="button" tabindex="0" data-i="${k}" aria-label="${SCR[k].t}">${ph(k)}<i class="dim"></i></div>`).join('');
-let ang=0,vel=0.12,drag=null,moved=0,last=performance.now(),idle=0;
 slots.push(...ring.children);
 const rz=()=>{const w=stage.clientWidth;RZ=Math.max(380,Math.min(720,w*.55));SC=w<600?.62:w<900?.78:.88;slots.forEach((el,i)=>el.style.transform=`rotateY(${i*360/R3.length}deg) translateZ(${RZ}px)`)};rz();addEventListener('resize',rz);
+let ang=0,base=0.12,vel=0,drag=null,moved=0,last=performance.now(),idle=0,hov=null,lastX=0,lastT=0;
 const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const loop=t=>{const dt=Math.min(50,t-last);last=t;if(!drag){if(idle>0)idle-=dt;else if(!red)ang+=vel*dt/16;}ring.style.transform=`scale(${SC}) translateZ(${-RZ}px) rotateX(-6deg) rotateY(${ang}deg)`;slots.forEach((el,i)=>{const c=Math.cos((ang+i*360/R3.length)*Math.PI/180);el.style.visibility=c<0.3?'hidden':'visible';el.lastElementChild.style.opacity=(0.55*(1-c)).toFixed(2)});requestAnimationFrame(loop)};requestAnimationFrame(loop);
-stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:ang};moved=0});
-addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));ang=drag.a+dx*.25});
-addEventListener('pointerup',()=>{if(drag){drag=null;idle=2500}});
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(red)base=0;
+const loop=t=>{const dt=Math.min(50,t-last);last=t;const k=dt/16;
+ if(!drag){
+  let want=idle>0?0:base;
+  if(hov!==null&&fine){const m=hov*2-1;want=Math.sign(m)*Math.pow(Math.abs(m),1.6)*3.2+(Math.abs(m)<.15?base:0)}
+  if(idle>0)idle-=dt;
+  vel+=(want-vel)*Math.min(1,.06*k);ang+=vel*k;}
+ ring.style.transform=`scale(${SC}) translateZ(${-RZ}px) rotateX(-6deg) rotateY(${ang}deg)`;slots.forEach((el,i)=>{const c=Math.cos((ang+i*360/R3.length)*Math.PI/180);el.style.visibility=c<0.42?'hidden':'visible';el.lastElementChild.style.opacity=(0.55*(1-c)).toFixed(2)});requestAnimationFrame(loop)};requestAnimationFrame(loop);
+stage.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!drag){const r=stage.getBoundingClientRect();hov=(e.clientX-r.left)/r.width}});
+stage.addEventListener('pointerleave',()=>{hov=null});
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.ctl3'))return;drag={x:e.clientX,a:ang};moved=0;vel=0;lastX=e.clientX;lastT=performance.now()});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));ang=drag.a+dx*.3;const now=performance.now();if(now>lastT){vel=(e.clientX-lastX)*.3/((now-lastT)/16);lastX=e.clientX;lastT=now}});
+addEventListener('pointerup',()=>{if(drag){drag=null;vel=Math.max(-12,Math.min(12,vel));idle=1500;hov=null}});
+stage.addEventListener('wheel',e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0);if(!d)return;e.preventDefault();vel=Math.max(-14,Math.min(14,vel-d*.04));idle=1200},{passive:false});
+$('spd').onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();base=red?0:+b.dataset.v;idle=0;[...$('spd').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
 stage.addEventListener('click',e=>{if(moved>6){e.stopPropagation();e.preventDefault()}},true);
 const step=d=>{const tgt=ang+d*360/R3.length;idle=4000;const a0=ang,t0=performance.now();const an=t=>{const p=Math.min(1,(t-t0)/500);ang=a0+(tgt-a0)*(1-Math.pow(1-p,3));if(p<1)requestAnimationFrame(an)};requestAnimationFrame(an)};
 $('r3p').onclick=e=>{e.stopPropagation();step(1)};$('r3n').onclick=e=>{e.stopPropagation();step(-1)};
