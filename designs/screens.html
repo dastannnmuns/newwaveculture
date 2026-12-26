@@ -122,19 +122,21 @@ section.grp{padding:34px 0 6px}
 .stage:active{cursor:grabbing}
 .stage:before{content:"";position:absolute;left:50%;bottom:-120px;width:120%;height:300px;margin-left:-60%;background:radial-gradient(closest-side,rgba(54,241,220,.25),transparent);pointer-events:none}
 .ring{position:absolute;left:50%;top:53%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-.ring .slot{position:absolute;left:-125px;top:-270px;transform-style:preserve-3d;backface-visibility:hidden}
+.ring .slot{position:absolute;left:-125px;top:-270px;cursor:pointer;border-radius:38px}
+.ring .slot .dim{position:absolute;inset:0;border-radius:38px;background:#04070f;pointer-events:none;opacity:0}
+.ring .slot:focus-visible{outline:2px solid var(--c2);outline-offset:4px}
 .ring .slot .ph{box-shadow:0 40px 60px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.14)}
 .ring .slot:after{content:"";position:absolute;left:8%;right:8%;bottom:-36px;height:28px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
 .stage .hint{position:absolute;left:20px;right:130px;top:24px;text-align:left;color:#a9b8d6;font-size:14px;pointer-events:none}
 .stage .ctl3{position:absolute;right:16px;top:16px;display:flex;gap:8px;z-index:2}
 .stage .ctl3 button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;display:grid;place-items:center}
 .stage .ctl3 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.wall{position:relative;height:420px;margin:30px 0 0;border-radius:30px;overflow:hidden;background:#060b18;perspective:1400px}
-.wall .pl{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(52deg) rotateZ(-32deg)}
+.wall{position:relative;height:460px;margin:30px 0 0;border-radius:30px;overflow:hidden;background:#060b18;perspective:1400px}
+.wall .pl{position:absolute;left:12%;top:50%;transform:translate(-50%,-50%) rotateX(52deg) rotateZ(-32deg) scale(.8)}
 .wall .ln{display:flex;gap:26px;margin-bottom:26px;animation:wl 38s linear infinite}
-.wall .ln:nth-child(2){animation-direction:reverse;margin-left:-160px}
-.wall .ln .ph{flex:none;zoom:.8}
-@keyframes wl{to{transform:translateX(-552px)}}
+.wall .ln:nth-child(2){animation-direction:reverse;margin-left:-160px}.wall .ln:nth-child(3){margin-left:-320px}
+.wall .ln .ph{flex:none}
+@keyframes wl{to{transform:translateX(-2208px)}}
 .wall:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#060b18,transparent 18%,transparent 82%,#060b18),linear-gradient(#060b18,transparent 20%,transparent 80%,#060b18);pointer-events:none}
 .card .ph{transition:transform .35s,box-shadow .25s}
 .row{perspective:1200px}
@@ -240,11 +242,13 @@ $('tL').onclick=()=>setT(false);$('tD').onclick=()=>setT(true);
 // 3D ring
 const R3=[6,7,9,11,12,13,15,16,17,21,25,0];
 const ring=$('ring'),stage=$('stage');
-ring.innerHTML=R3.map((k,i)=>`<button class="card slot" data-i="${k}" aria-label="${SCR[k].t}" style="transform:rotateY(${i*360/R3.length}deg) translateZ(var(--rz))">${ph(k)}</button>`).join('');
-const slots=[...ring.children];let ang=0,vel=0.12,drag=null,moved=0,last=performance.now(),idle=0;
-const rz=()=>{const w=stage.clientWidth;ring.style.setProperty('--rz',Math.max(380,Math.min(720,w*.55))+'px');ring.style.zoom=w<600?.62:w<900?.8:1};rz();addEventListener('resize',rz);
+let RZ=600,SC=1;const slots=[];
+ring.innerHTML=R3.map((k,i)=>`<div class="card slot" role="button" tabindex="0" data-i="${k}" aria-label="${SCR[k].t}">${ph(k)}<i class="dim"></i></div>`).join('');
+let ang=0,vel=0.12,drag=null,moved=0,last=performance.now(),idle=0;
+slots.push(...ring.children);
+const rz=()=>{const w=stage.clientWidth;RZ=Math.max(380,Math.min(720,w*.55));SC=w<600?.62:w<900?.8:1;slots.forEach((el,i)=>el.style.transform=`rotateY(${i*360/R3.length}deg) translateZ(${RZ}px)`)};rz();addEventListener('resize',rz);
 const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const loop=t=>{const dt=Math.min(50,t-last);last=t;if(!drag){if(idle>0)idle-=dt;else if(!red)ang+=vel*dt/16;}ring.style.transform=`translateZ(calc(var(--rz)*-1)) rotateX(-6deg) rotateY(${ang}deg)`;slots.forEach((el,i)=>{const c=Math.cos((ang+i*360/R3.length)*Math.PI/180);el.style.visibility=c<0.12?'hidden':'visible';el.style.filter=`brightness(${(0.45+0.55*c).toFixed(2)})`});requestAnimationFrame(loop)};requestAnimationFrame(loop);
+const loop=t=>{const dt=Math.min(50,t-last);last=t;if(!drag){if(idle>0)idle-=dt;else if(!red)ang+=vel*dt/16;}ring.style.transform=`scale(${SC}) translateZ(${-RZ}px) rotateX(-6deg) rotateY(${ang}deg)`;slots.forEach((el,i)=>{const c=Math.cos((ang+i*360/R3.length)*Math.PI/180);el.style.visibility=c<0.3?'hidden':'visible';el.lastElementChild.style.opacity=(0.55*(1-c)).toFixed(2)});requestAnimationFrame(loop)};requestAnimationFrame(loop);
 stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:ang};moved=0});
 addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));ang=drag.a+dx*.25});
 addEventListener('pointerup',()=>{if(drag){drag=null;idle=2500}});
@@ -253,7 +257,7 @@ const step=d=>{const tgt=ang+d*360/R3.length;idle=4000;const a0=ang,t0=performan
 $('r3p').onclick=e=>{e.stopPropagation();step(1)};$('r3n').onclick=e=>{e.stopPropagation();step(-1)};
 // isometric wall
 const W1=[1,7,10,12,13,16,22,25],W2=[17,19,21,23,24,26,27,8];
-$('wall').innerHTML=[W1,W2].map(l=>`<div class="ln">${[...l,...l].map(k=>ph(k)).join('')}</div>`).join('');
+$('wall').innerHTML=[W2,W1,W2].map(l=>`<div class="ln">${[...l,...l,...l].map(k=>ph(k)).join('')}</div>`).join('');
 // lightbox
 const lb=$('lb'),lc=$('lbC');let list=[],cur=0;
 const showN=()=>{const s=SCR[list[cur]];$('lbT').textContent=s.t;$('lbS').textContent=G[s.g][0];$('lbN').textContent=`${cur+1} / ${list.length}`};
@@ -264,6 +268,7 @@ const close=()=>lb.classList.remove('open');
 $('lbX').onclick=close;$('lbP').onclick=()=>go(-1);$('lbNx').onclick=()=>go(1);
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 document.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c||lb.contains(c))return;const i=+c.dataset.i;const inFlow=!!c.closest('#flows');open(i,c.classList.contains('slot')?R3:inFlow?FL[cf][2]:SCR.map((s,k)=>k).filter(k=>SCR[k].g===SCR[i].g))});
+addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.slot');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click()}});
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('it'))close()});
 }
 </script>
