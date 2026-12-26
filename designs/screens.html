@@ -118,10 +118,10 @@ section.grp{padding:34px 0 6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .hide{display:none}
 /* 3D */
-.stage{position:relative;height:clamp(460px,62vw,640px);margin:26px 0 0;border-radius:30px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#12305a 0%,#070d1d 55%,#04070f 100%);perspective:1700px;cursor:grab;touch-action:pan-y;user-select:none}
+.stage{position:relative;height:clamp(500px,64vw,700px);margin:26px 0 0;border-radius:30px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#12305a 0%,#070d1d 55%,#04070f 100%);perspective:1700px;cursor:grab;touch-action:pan-y;user-select:none}
 .stage:active{cursor:grabbing}
 .stage:before{content:"";position:absolute;left:50%;bottom:-120px;width:120%;height:300px;margin-left:-60%;background:radial-gradient(closest-side,rgba(54,241,220,.25),transparent);pointer-events:none}
-.ring{position:absolute;left:50%;top:53%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
 .ring .slot{position:absolute;left:-125px;top:-270px;cursor:pointer;border-radius:38px}
 .ring .slot .dim{position:absolute;inset:0;border-radius:38px;background:#04070f;pointer-events:none;opacity:0}
 .ring .slot:focus-visible{outline:2px solid var(--c2);outline-offset:4px}
@@ -246,7 +246,7 @@ let RZ=600,SC=1;const slots=[];
 ring.innerHTML=R3.map((k,i)=>`<div class="card slot" role="button" tabindex="0" data-i="${k}" aria-label="${SCR[k].t}">${ph(k)}<i class="dim"></i></div>`).join('');
 let ang=0,vel=0.12,drag=null,moved=0,last=performance.now(),idle=0;
 slots.push(...ring.children);
-const rz=()=>{const w=stage.clientWidth;RZ=Math.max(380,Math.min(720,w*.55));SC=w<600?.62:w<900?.8:1;slots.forEach((el,i)=>el.style.transform=`rotateY(${i*360/R3.length}deg) translateZ(${RZ}px)`)};rz();addEventListener('resize',rz);
+const rz=()=>{const w=stage.clientWidth;RZ=Math.max(380,Math.min(720,w*.55));SC=w<600?.62:w<900?.78:.88;slots.forEach((el,i)=>el.style.transform=`rotateY(${i*360/R3.length}deg) translateZ(${RZ}px)`)};rz();addEventListener('resize',rz);
 const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const loop=t=>{const dt=Math.min(50,t-last);last=t;if(!drag){if(idle>0)idle-=dt;else if(!red)ang+=vel*dt/16;}ring.style.transform=`scale(${SC}) translateZ(${-RZ}px) rotateX(-6deg) rotateY(${ang}deg)`;slots.forEach((el,i)=>{const c=Math.cos((ang+i*360/R3.length)*Math.PI/180);el.style.visibility=c<0.3?'hidden':'visible';el.lastElementChild.style.opacity=(0.55*(1-c)).toFixed(2)});requestAnimationFrame(loop)};requestAnimationFrame(loop);
 stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:ang};moved=0});

@@ -324,7 +324,7 @@ place();lang(L);
 document.fonts&&document.fonts.ready.then(draw);
 /* embed: биіктікті ата-беткке жіберу, тілді синхрондау, көрінгенде демо өзі жүреді */
 if(document.documentElement.classList.contains('emb')){
- const H=()=>{try{parent.postMessage({nwSys:1,h:document.documentElement.scrollHeight},'*')}catch(e){}};
+ const H=()=>{try{const a=document.querySelector('.app')||document.body;parent.postMessage({nwSys:1,h:Math.ceil(a.getBoundingClientRect().height)},'*')}catch(e){}};try{new ResizeObserver(()=>H()).observe(document.querySelector('.app')||document.body)}catch(e){}
  addEventListener('load',H);addEventListener('resize',()=>setTimeout(H,160));setTimeout(H,400);
  let vis=false,k=0,tm=0;
  const loop=()=>{clearTimeout(tm);if(!vis)return;if(!busy){(k++%2?$('#pay'):$('#go')).click()}tm=setTimeout(loop,9000)};
