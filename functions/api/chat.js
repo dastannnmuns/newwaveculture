@@ -3,7 +3,8 @@
      GEMINI_API_KEY — Google AI Studio берген кілт (Secret ретінде қосыңыз)
      GEMINI_MODEL   — міндетті емес, әдепкісі gemini-3.5-flash-lite
    Кілт жоқ болса, чат демо режимде жауап береді.
-   Клиент байланысын қалдырса, өтінім Telegram-ға (TG_BOT_TOKEN, TG_CHAT_ID) және /admin-ге түседі. */
+   Клиент дайын болса, чат «Дастанға Telegram-да жазу» батырмасын (дайын мәтінмен) көрсетеді,
+   өтінім /admin-ге сақталады. TG_BOT_TOKEN қойылса, қосымша ботпен де хабар келеді. */
 import { saveItem, clean, json } from "./_store.js";
 import { tg } from "./lead.js";
 
@@ -36,10 +37,9 @@ const SYSTEM = `Ты — онлайн-консультант студии newwav
 — Цены и сроки называй только из списка выше. Если задача нестандартная — дай ориентир по ближайшему пакету и скажи, что точную сумму Дастан назовёт после короткого разговора.
 — Помогай выбрать пакет: уточни вид бизнеса и что нужно (запись, оплата, каталог, языки).
 — Не обещай скидок, сроков быстрее указанных и того, чего нет в списке. Не выдумывай кейсы и клиентов.
-— Когда клиент готов или хочет обсудить — попроси имя и телефон или Telegram.
-— Когда клиент дал контакт (телефон или Telegram-ник), в самом конце ответа добавь на отдельной строке ровно такой тег (клиент его не увидит):
-<lead>{"name":"имя или пусто","contact":"телефон или @ник","pkg":"пакет, если выбран","need":"кратко, что нужно клиенту"}</lead>
-Добавляй тег только один раз за разговор, когда контакт получен впервые.
+— Когда клиент готов заказать, хочет обсудить детали, просит связаться или оставляет контакт — скажи, что ниже появится кнопка «Написать Дастану в Telegram», и в самом конце ответа добавь на отдельной строке ровно такой тег (клиент его не увидит):
+<lead>{"name":"имя или пусто","contact":"телефон или @ник, если дал, иначе пусто","pkg":"пакет, если выбран","need":"кратко, что нужно клиенту: вид бизнеса, функции, языки"}</lead>
+Не проси контакт обязательно — клиент сам напишет в Telegram. Тег можно добавлять повторно, если данные уточнились.
 — На вопросы не про сайты, приложения и студию вежливо отвечай, что помогаешь только по услугам newwave.`;
 
 const DEMO = {
@@ -102,53 +102,36 @@ export async function onRequestPost({ request, env }) {
   let text = (g.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
   if (!text) return json({ ok: false, error: "empty reply", finish: g.candidates?.[0]?.finishReason || g.promptFeedback?.blockReason || "" }, 200);
 
-  // өтінім тегін алып, Telegram-ға жіберу
+  // өтінім тегі: клиентке Telegram батырмасын береміз, өтінімді /admin-ге сақтаймыз
   const m = text.match(/<lead>([\s\S]*?)<\/lead>/i);
   text = text.replace(/<lead>[\s\S]*?<\/lead>/gi, "").trim();
-  let lead = false;
+  let lead = null;
   if (m) {
     let L = {};
     try {
       L = JSON.parse(m[1]);
     } catch {}
     const contact = clean(L.contact, 60);
-    if (contact) {
-      const cf = request.cf || {};
-      const where = [cf.city, cf.country].filter(Boolean).join(", ");
-      const talk = msgs
-        .filter((x) => x.role === "user")
-        .map((x) => "— " + x.parts[0].text)
-        .join("\n")
-        .slice(-900);
-      const saved = await saveItem(env, {
-        type: "lead",
-        name: clean(L.name, 80),
-        phone: /\d{6,}/.test(contact) ? contact : "",
-        tg: contact.startsWith("@") ? contact.slice(1) : "",
-        pkg: clean(L.pkg, 120),
-        about: clean(L.need, 400),
-        where,
-        source: "AI-чат на сайте",
-      }).catch(() => null);
-      const esc = (s) => String(s ?? "").replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c]);
-      lead = await tg(
-        env,
-        [
-          "<b>AI-чат: жаңа өтінім</b>",
-          L.name && `Аты: ${esc(L.name)}`,
-          `Байланыс: ${esc(contact)}`,
-          L.pkg && `Пакет: ${esc(L.pkg)}`,
-          L.need && `Не керек: ${esc(L.need)}`,
-          where && `Қала: ${esc(where)}`,
-          "",
-          "<b>Клиент жазғандары:</b>",
-          esc(talk),
-          saved ? `\n/admin · #${saved.id}` : "",
-        ]
-          .filter(Boolean)
-          .join("\n")
-      ).catch(() => false);
-    }
+    const name = clean(L.name, 80), pkg = clean(L.pkg, 120), need = clean(L.need, 400);
+    const hi = lang === "ru" ? "Здравствуйте! Пишу с сайта newwave." : "Сәлеметсіз бе! newwave сайтынан жазып отырмын.";
+    const lines = [hi];
+    if (name) lines.push((lang === "ru" ? "Меня зовут " : "Атым ") + name + ".");
+    if (need) lines.push((lang === "ru" ? "Нужно: " : "Керегі: ") + need);
+    if (pkg) lines.push((lang === "ru" ? "Пакет: " : "Пакет: ") + pkg);
+    if (contact && !contact.startsWith("@")) lines.push((lang === "ru" ? "Телефон: " : "Телефон: ") + contact);
+    lead = { text: lines.join("\n") };
+    const cf = request.cf || {};
+    if (!d.saved) await saveItem(env, {
+      type: "lead",
+      name,
+      phone: /\d{6,}/.test(contact) ? contact : "",
+      tg: contact.startsWith("@") ? contact.slice(1) : "",
+      pkg,
+      about: need,
+      where: [cf.city, cf.country].filter(Boolean).join(", "),
+      source: "AI-чат на сайте",
+    }).catch(() => null);
+    if (!d.saved && env.TG_BOT_TOKEN) await tg(env, "<b>AI-чат: өтінім</b>\n" + lines.slice(1).join("\n").replace(/[<>&]/g, "")).catch(() => false);
   }
   return json({ ok: true, reply: text, lead });
 }

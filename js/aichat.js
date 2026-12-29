@@ -11,14 +11,14 @@
       hi: "Сәлеметсіз бе! Сайт не қосымша туралы кез келген сұрақ қойыңыз: бағасы, мерзімі, қай пакет сізге сай келеді.",
       ph: "Хабар жазыңыз…", send: "Жіберу", err: "Байланыс үзілді. Қайта көріңіз немесе Telegram-ға жазыңыз: @munsyzbayy19",
       chips: ["Сайт қанша тұрады?", "Кофеханаға сайт керек", "Онлайн жазылу бар ма?", "Қалай төлеймін?"],
-      note: "AI қателесуі мүмкін. Нақты бағаны Дастан растайды.", close: "Жабу"
+      note: "AI қателесуі мүмкін. Нақты бағаны Дастан растайды.", close: "Жабу", tg: "Дастанға Telegram-да жазу"
     },
     ru: {
       btn: "Задать вопрос", title: "Консультант newwave", sub: "AI · обычно отвечает сразу",
       hi: "Здравствуйте! Спросите что угодно о сайте или приложении: цена, сроки, какой пакет подойдёт.",
       ph: "Напишите сообщение…", send: "Отправить", err: "Связь прервалась. Попробуйте ещё раз или напишите в Telegram: @munsyzbayy19",
       chips: ["Сколько стоит сайт?", "Нужен сайт для кофейни", "Есть онлайн-запись?", "Как оплатить?"],
-      note: "AI может ошибаться. Точную цену подтвердит Дастан.", close: "Закрыть"
+      note: "AI может ошибаться. Точную цену подтвердит Дастан.", close: "Закрыть", tg: "Написать Дастану в Telegram"
     }
   };
   var css =
@@ -57,6 +57,7 @@
     "#nwc textarea::placeholder{color:rgba(200,215,255,.5)}" +
     "#nwc form button{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:linear-gradient(120deg,#22e1d2,#2563ff);color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .2s,opacity .2s}" +
     "#nwc form button:hover{transform:scale(1.06)}#nwc form button:disabled{opacity:.45;transform:none}#nwc form svg{width:20px;height:20px}" +
+    "#nwc .cta{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:16px;background:linear-gradient(120deg,#22e1d2,#2563ff);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 12px 28px -12px rgba(37,99,255,.9);animation:nwci .3s cubic-bezier(.2,.8,.2,1);transition:transform .2s}#nwc .cta:hover{transform:translateY(-2px)}#nwc .cta svg{width:20px;height:20px}" +
     "#nwc .n{font-size:11.5px;color:rgba(200,215,255,.5);text-align:center;padding:8px 12px 12px}" +
     "@media (max-width:520px){#nwc{right:10px;left:10px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));height:calc(100dvh - 104px);border-radius:24px}#nwc-b{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:0 8px}#nwc-b>span{display:none}}" +
     "@media (prefers-reduced-motion:reduce){#nwc,#nwc-b,#nwc .m{transition:none;animation:none}#nwc .ty span,#nwc-b .o:after,.nwc-r,.nwc-c,.nwc-d{animation:none}}";
@@ -118,7 +119,7 @@
     texts();
     list.innerHTML = "";
     add("model", T[lang()].hi);
-    hist.forEach(function (m) { add(m.role, m.text); });
+    hist.forEach(function (m) { if (m.role === "cta") cta(m.text); else add(m.role, m.text); });
     chips.innerHTML = "";
     if (!hist.length)
       T[lang()].chips.forEach(function (c) {
@@ -128,6 +129,17 @@
         x.onclick = function () { send(c); };
         chips.appendChild(x);
       });
+  }
+  function cta(text) {
+    var a = document.createElement("a");
+    a.className = "cta";
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.href = "https://t.me/munsyzbayy19?text=" + encodeURIComponent(text);
+    a.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.4l-4.8-1.5c-1-.3-1-1 .2-1.5L20.5 3.4c.9-.3 1.6.2 1.4 1.2z"/></svg>';
+    a.appendChild(document.createTextNode(T[lang()].tg));
+    list.appendChild(a);
+    list.scrollTop = list.scrollHeight;
   }
   function save() { try { sessionStorage.setItem("nwc-h", JSON.stringify(hist.slice(-20))); } catch (e) {} }
   function send(text) {
@@ -149,15 +161,21 @@
     fetch("/api/chat", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ lang: lang() === "ru" ? "ru" : "kk", messages: hist.slice(-14), page: location.pathname }),
+      body: JSON.stringify({ lang: lang() === "ru" ? "ru" : "kk", messages: hist.filter(function (m) { return m.role !== "cta"; }).slice(-14), saved: hist.some(function (m) { return m.role === "cta"; }), page: location.pathname }),
     })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         ty.remove();
         if (!j || !j.ok || !j.reply) throw 0;
         hist.push({ role: "model", text: j.reply });
-        save();
         add("model", j.reply);
+        if (j.lead && j.lead.text) {
+          hist = hist.filter(function (m) { return m.role !== "cta"; });
+          hist.push({ role: "cta", text: j.lead.text });
+          list.querySelectorAll(".cta").forEach(function (x) { x.remove(); });
+          cta(j.lead.text);
+        }
+        save();
       })
       .catch(function () {
         ty.remove();
