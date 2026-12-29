@@ -88,16 +88,19 @@ export async function onRequestPost({ request, env }) {
       body: JSON.stringify({
         system_instruction: { parts: [{ text: SYSTEM + `\n\nЯзык интерфейса сайта сейчас: ${lang === "ru" ? "русский" : "казахский"}.` }] },
         contents: msgs,
-        generationConfig: { temperature: 0.5, maxOutputTokens: 700 },
+        generationConfig: { temperature: 0.5, maxOutputTokens: 1024, thinkingConfig: { thinkingBudget: 0 } },
       }),
     });
   } catch {
-    return json({ ok: false, error: "upstream" }, 502);
+    return json({ ok: false, error: "upstream" }, 200);
   }
-  if (!r.ok) return json({ ok: false, error: "upstream", status: r.status }, 502);
+  if (!r.ok) {
+    const e = await r.json().catch(() => ({}));
+    return json({ ok: false, error: "upstream", status: r.status, detail: String(e?.error?.message || "").slice(0, 200) }, 200);
+  }
   const g = await r.json().catch(() => ({}));
   let text = (g.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
-  if (!text) return json({ ok: false, error: "empty reply" }, 502);
+  if (!text) return json({ ok: false, error: "empty reply", finish: g.candidates?.[0]?.finishReason || g.promptFeedback?.blockReason || "" }, 200);
 
   // өтінім тегін алып, Telegram-ға жіберу
   const m = text.match(/<lead>([\s\S]*?)<\/lead>/i);
