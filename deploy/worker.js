@@ -5,8 +5,9 @@ import * as visit from "../functions/api/visit.js";
 import * as book from "../functions/api/book.js";
 import * as app from "../functions/api/app.js";
 import * as geo from "../functions/api/geo.js";
+import * as chat from "../functions/api/chat.js";
 
-const API = { "/api/admin": admin, "/api/lead": lead, "/api/order": order, "/api/visit": visit, "/api/book": book, "/api/app": app, "/api/geo": geo };
+const API = { "/api/admin": admin, "/api/lead": lead, "/api/order": order, "/api/visit": visit, "/api/book": book, "/api/app": app, "/api/geo": geo, "/api/chat": chat };
 const VERSION = "__VERSION__";
 // жол → мазмұн хэші (deploy.sh толтырады); файлдар KV-де "h:<хэш>" кілтімен
 const MANIFEST = __MANIFEST__;
