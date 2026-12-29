@@ -1,7 +1,7 @@
 /* POST /api/chat — newwave сайтындағы AI кеңесші (Google Gemini).
    Cloudflare Pages → Settings → Variables and Secrets:
      GEMINI_API_KEY — Google AI Studio берген кілт (Secret ретінде қосыңыз)
-     GEMINI_MODEL   — міндетті емес, әдепкісі gemini-2.5-flash
+     GEMINI_MODEL   — міндетті емес, әдепкісі gemini-3.5-flash-lite
    Кілт жоқ болса, чат демо режимде жауап береді.
    Клиент байланысын қалдырса, өтінім Telegram-ға (TG_BOT_TOKEN, TG_CHAT_ID) және /admin-ге түседі. */
 import { saveItem, clean, json } from "./_store.js";
@@ -79,7 +79,7 @@ export async function onRequestPost({ request, env }) {
     await env.LEADS.put(key, String(n + 1), { expirationTtl: 172800 });
   }
 
-  const model = env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   let r;
   try {
     r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
@@ -88,7 +88,7 @@ export async function onRequestPost({ request, env }) {
       body: JSON.stringify({
         system_instruction: { parts: [{ text: SYSTEM + `\n\nЯзык интерфейса сайта сейчас: ${lang === "ru" ? "русский" : "казахский"}.` }] },
         contents: msgs,
-        generationConfig: { temperature: 0.5, maxOutputTokens: 1024, thinkingConfig: { thinkingBudget: 0 } },
+        generationConfig: { temperature: 0.5, maxOutputTokens: 2048 },
       }),
     });
   } catch {
@@ -96,7 +96,7 @@ export async function onRequestPost({ request, env }) {
   }
   if (!r.ok) {
     const e = await r.json().catch(() => ({}));
-    return json({ ok: false, error: "upstream", status: r.status, detail: String(e?.error?.message || "").slice(0, 200) }, 200);
+    return json({ ok: false, error: "upstream", status: r.status, detail: String(e?.error?.message || "").slice(0, 500) }, 200);
   }
   const g = await r.json().catch(() => ({}));
   let text = (g.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
