@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GITEX AI Kazakhstan 2027 — redesign concept by newwave</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Redesign concept of the GITEX AI Kazakhstan website by newwave studio. Not the official website.">
+<meta name="theme-color" content="#070b1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--b:#2f5bff;--b2:#5b7fff;--c:#36e0ff;--bg:#070b1f;--bg2:#0c1230;--ink:#eef2ff;--mut:#9aa6cf;--line:rgba(255,255,255,.09);--card:rgba(255,255,255,.04);--r:24px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.g{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+/* concept bar */
+.cbar{background:#fff;color:#0b1230;font-size:13px;font-weight:600;text-align:center;padding:8px 14px}
+.cbar a{color:var(--b)}
+/* header */
+.hd{position:sticky;top:0;z-index:40;background:rgba(7,11,31,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px}
+.logo .m{display:flex;align-items:baseline;gap:6px}
+.logo .m b{font-family:"Space Grotesk";font-size:22px;letter-spacing:.06em}
+.logo .m span{font-size:11px;letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
+.ai{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--b),var(--c));font-family:"Space Grotesk";font-weight:700;font-size:14px;color:#fff}
+.nav{display:flex;gap:26px;font-size:14.5px;font-weight:500}
+.nav a{text-decoration:none;color:var(--mut);transition:color .2s}
+.nav a:hover{color:#fff}
+.hr{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:var(--mut);font:600 12.5px Inter;padding:6px 10px;border-radius:999px;cursor:pointer;min-height:30px}
+.lang button.on{background:#fff;color:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn.p{background:var(--b);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 14px 34px -12px rgba(47,91,255,.9)}
+.btn.p:hover{background:#3d68ff;box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 18px 40px -10px rgba(47,91,255,1)}
+.btn.o{border:1px solid rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.03)}
+.btn.o:hover{background:rgba(255,255,255,.08)}
+.btn.w{background:#fff;color:var(--bg)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+.arr{width:16px;height:16px}
+/* hero */
+.hero{position:relative;min-height:calc(100vh - 100px);display:flex;align-items:center;padding:70px 0 60px;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:-30%;transform:translateX(-30%);background:radial-gradient(closest-side,rgba(47,91,255,.38),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.pat{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:rgba(7,11,31,.5)}
+.pat i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+h1{font-size:clamp(42px,7.4vw,104px);line-height:.95;margin:26px 0 22px;font-weight:700;max-width:1050px}
+h1 .gr{background:linear-gradient(92deg,#fff 0%,#b9c8ff 35%,var(--b2) 60%,var(--c) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:620px;margin:0 0 34px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:44px}
+.chip{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:rgba(12,18,48,.6);border-radius:18px;padding:12px 16px}
+.chip svg{width:22px;height:22px;color:var(--c)}
+.chip small{display:block;font-size:12px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.chip b{font-family:"Space Grotesk";font-size:18px}
+.cd{display:flex;gap:6px}
+.cd div{min-width:56px;text-align:center;border-radius:12px;background:rgba(47,91,255,.14);border:1px solid rgba(47,91,255,.35);padding:6px 4px}
+.cd b{display:block;font-size:22px;line-height:1.1}
+.cd span{font-size:10.5px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+/* marquee */
+.mq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg2)}
+.mq .t{display:flex;gap:48px;width:max-content;animation:mq 40s linear infinite}
+.mq span{font-family:"Space Grotesk";font-size:22px;font-weight:600;color:var(--mut);white-space:nowrap;display:flex;align-items:center;gap:48px}
+.mq span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--b)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:110px 0}
+.eye{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--c);font-weight:600;margin:0 0 14px}
+h2{font-size:clamp(34px,4.6vw,60px);line-height:1.02;margin:0;font-weight:700}
+.sd{color:var(--mut);font-size:18px;max-width:620px;margin:18px 0 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:56px}
+.stats div{padding:30px 26px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font-family:"Space Grotesk";font-size:clamp(40px,4.6vw,58px);line-height:1;background:linear-gradient(180deg,#fff,#9fb2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{color:var(--mut);font-size:14.5px}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+.host{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:linear-gradient(160deg,rgba(47,91,255,.16),rgba(255,255,255,.02))}
+.host small{color:var(--mut);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.host p{font-size:19px;margin:12px 0 0;line-height:1.45}
+.host .ln{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.host .ln span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:#cfd8ff}
+/* tracks */
+.tracks{display:grid;gap:10px}
+.tr{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;transition:border-color .25s,background .25s}
+.tr.on{border-color:rgba(47,91,255,.6);background:linear-gradient(120deg,rgba(47,91,255,.16),rgba(255,255,255,.02))}
+.tr button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:22px;padding:22px 26px;cursor:pointer}
+.tr button:focus-visible{outline:2px solid var(--c);outline-offset:-2px;border-radius:20px}
+.tr .n{font-family:"Space Grotesk";color:var(--b2);font-size:15px;width:28px}
+.tr h3{flex:1;margin:0;font-family:"Space Grotesk";font-size:clamp(19px,2.2vw,26px);font-weight:600}
+.tr .pl{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s,background .3s;flex:none}
+.tr.on .pl{transform:rotate(45deg);background:var(--b);border-color:var(--b)}
+.tr .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.tr.on .bd{grid-template-rows:1fr}
+.tr .bd>div{overflow:hidden}
+.tr .bd p{margin:0;padding:0 26px 24px 76px;color:var(--mut);font-size:16.5px;max-width:860px}
+/* sectors */
+.sec{display:flex;flex-wrap:wrap;gap:10px}
+.sec span{border:1px solid var(--line);border-radius:999px;padding:12px 18px;font-weight:500;font-size:15.5px;background:var(--card);transition:background .2s,border-color .2s}
+.sec span:hover{background:rgba(47,91,255,.18);border-color:rgba(47,91,255,.6)}
+/* programmes bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.bx{position:relative;border:1px solid var(--line);border-radius:var(--r);padding:30px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-height:280px;text-decoration:none;transition:border-color .25s,transform .25s}
+.bx:hover{border-color:rgba(91,127,255,.6);transform:translateY(-3px)}
+.bx.a{grid-column:span 4;background:linear-gradient(140deg,#1b2f9e 0%,#2f5bff 55%,#36a8ff 100%);border:0}
+.bx.b{grid-column:span 2}
+.bx.c,.bx.d{grid-column:span 3}
+.bx h3{font-family:"Space Grotesk";font-size:clamp(24px,2.6vw,34px);margin:0 0 10px;line-height:1.05}
+.bx p{margin:0;color:var(--mut);max-width:520px}
+.bx.a p{color:rgba(255,255,255,.85)}
+.bx .k{font-family:"Space Grotesk";font-size:64px;line-height:1;font-weight:700}
+.bx .go{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;margin-top:22px}
+.bx.a::after{content:"";position:absolute;right:-80px;bottom:-80px;width:320px;height:320px;border-radius:50%;border:1px solid rgba(255,255,255,.25);box-shadow:0 0 0 40px rgba(255,255,255,.05),0 0 0 80px rgba(255,255,255,.03)}
+/* speakers */
+.spk{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sp{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--card)}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;font-size:21px;background:linear-gradient(135deg,rgba(47,91,255,.5),rgba(54,224,255,.3));border:1px solid rgba(255,255,255,.15);margin-bottom:18px}
+.sp small{font-size:11.5px;letter-spacing:.14em;color:var(--c);text-transform:uppercase}
+.sp h3{margin:6px 0 4px;font-size:18px;font-family:"Space Grotesk"}
+.sp p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.45}
+/* get involved */
+.inv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.iv{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:var(--r);padding:26px;text-decoration:none;background:var(--card);transition:background .25s,border-color .25s}
+.iv:hover{background:rgba(47,91,255,.14);border-color:rgba(47,91,255,.6)}
+.iv .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(47,91,255,.18);color:#c5d2ff}
+.iv .ic svg{width:22px;height:22px}
+.iv h3{margin:0;font-family:"Space Grotesk";font-size:21px}
+.iv p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.iv b{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;color:#fff}
+/* final */
+.fin{border-radius:32px;padding:clamp(36px,6vw,80px);background:radial-gradient(120% 140% at 100% 0%,#36a8ff 0%,#2f5bff 35%,#13207a 100%);position:relative;overflow:hidden;text-align:center}
+.fin h2{font-size:clamp(36px,5.6vw,76px)}
+.fin p{color:rgba(255,255,255,.85);font-size:18px;margin:16px auto 30px;max-width:560px}
+.fin .ctas{justify-content:center}
+footer{border-top:1px solid var(--line);padding:46px 0 60px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.soc{display:flex;gap:10px}
+.soc a{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;text-decoration:none;font-size:13px;font-weight:600;color:#fff}
+.soc a:hover{background:rgba(255,255,255,.08)}
+.nw{color:#fff;font-weight:700;text-decoration:none}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.mq .t{animation:none}html{scroll-behavior:auto}}
+@media (max-width:980px){
+ .nav{display:none}
+ .about{grid-template-columns:1fr;gap:30px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .stats div:nth-child(3){border-left:0}
+ .stats div:nth-child(n+3){border-top:1px solid var(--line)}
+ .bx.a,.bx.b,.bx.c,.bx.d{grid-column:span 6}
+ .spk{grid-template-columns:repeat(2,1fr)}
+ .inv{grid-template-columns:1fr}
+ section{padding:74px 0}
+}
+@media (max-width:560px){
+ .hr .btn{display:none}
+ .hero{padding:44px 0 40px;min-height:auto}
+ .tr button{gap:14px;padding:18px}
+ .tr .bd p{padding:0 18px 20px 18px}
+ .spk{grid-template-columns:1fr}
+ .cd div{min-width:50px}
+}
+</style>
+</head>
+<body>
+
+<div class="cbar"><span data-t="Redesign concept by newwave studio — not the official website.">Redesign concept by newwave studio — not the official website.</span> <a href="https://www.gitexcac.com/" target="_blank" rel="noopener">gitexcac.com</a></div>
+
+<header class="hd">
+ <div class="wrap">
+  <a class="logo" href="#top"><span class="ai">AI</span><span class="m"><b>GITEX</b><span>Kazakhstan</span></span></a>
+  <nav class="nav">
+   <a href="#about" data-t="About">About</a>
+   <a href="#tracks" data-t="Conference">Conference</a>
+   <a href="#sectors" data-t="Exhibition">Exhibition</a>
+   <a href="#programmes" data-t="Startups & Investors">Startups & Investors</a>
+   <a href="#speakers" data-t="Speakers">Speakers</a>
+  </nav>
+  <div class="hr">
+   <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="en" class="on">EN</button>
+    <button type="button" data-l="ru">RU</button>
+   </div>
+   <a class="btn p sm" href="https://event.gitexcac.com/pre-register-enquiry-2026" target="_blank" rel="noopener" data-t="Pre-register">Pre-register</a>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+ <section class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+   <span class="pat rv"><i></i><span data-t="Hosted by the Ministry of AI and Digital Development of Kazakhstan">Hosted by the Ministry of AI and Digital Development of Kazakhstan</span></span>
+   <h1 class="g rv"><span data-t="Powering the">Powering the</span> <span class="gr" data-t="intelligence economy">intelligence economy</span> <span data-t="of Central Asia & the Caucasus">of Central Asia & the Caucasus</span></h1>
+   <p class="hl rv" data-t="The region’s largest AI gathering: tech leaders, startups, investors and policymakers in one place for two days.">The region’s largest AI gathering: tech leaders, startups, investors and policymakers in one place for two days.</p>
+   <div class="ctas rv">
+    <a class="btn p" href="https://event.gitexcac.com/enterprise-enquiry-2026" target="_blank" rel="noopener"><span data-t="Book a stand">Book a stand</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn o" href="https://event.gitexcac.com/startup-enquiry-2026" target="_blank" rel="noopener" data-t="Book a startup pod">Book a startup pod</a>
+    <a class="btn o" href="https://event.gitexcac.com/pre-register-enquiry-2026" target="_blank" rel="noopener" data-t="Pre-register to visit">Pre-register to visit</a>
+   </div>
+   <div class="meta rv">
+    <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><small data-t="Dates">Dates</small><b data-t="7–8 June 2027">7–8 June 2027</b></div></div>
+    <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><small data-t="City">City</small><b data-t="Almaty, Kazakhstan">Almaty, Kazakhstan</b></div></div>
+    <div class="chip"><div class="cd" id="cd"><div><b>000</b><span data-t="days">days</span></div><div><b>00</b><span data-t="hrs">hrs</span></div><div><b>00</b><span data-t="min">min</span></div></div></div>
+   </div>
+  </div>
+ </section>
+
+ <div class="mq" aria-hidden="true"><div class="t" id="mq"></div></div>
+
+ <section id="about">
+  <div class="wrap">
+   <div class="about">
+    <div class="rv">
+     <p class="eye" data-t="About the event">About the event</p>
+     <h2 class="g" data-t="The world came to Almaty. The future followed.">The world came to Almaty. The future followed.</h2>
+     <p class="sd" data-t="The first edition brought together global policymakers, AI leaders, innovators, investors and startups. In 2027 GITEX AI Kazakhstan returns to Almaty to build on that momentum.">The first edition brought together global policymakers, AI leaders, innovators, investors and startups. In 2027 GITEX AI Kazakhstan returns to Almaty to build on that momentum.</p>
+    </div>
+    <div class="host rv">
+     <small data-t="Powered by government alignment">Powered by government alignment</small>
+     <p data-t="Hosted by the Ministry of Artificial Intelligence and Digital Development of the Republic of Kazakhstan, in strategic partnership with Astana Hub.">Hosted by the Ministry of Artificial Intelligence and Digital Development of the Republic of Kazakhstan, in strategic partnership with Astana Hub.</p>
+     <div class="ln"><span>AI</span><span>Startups</span><span>Investment</span><span>Policy</span></div>
+    </div>
+   </div>
+   <div class="stats rv">
+    <div><b data-n="2">0</b><span data-t="days of conference & expo">days of conference & expo</span></div>
+    <div><b data-n="7">0</b><span data-t="conference tracks">conference tracks</span></div>
+    <div><b data-n="10">0</b><span data-t="exhibiting sectors">exhibiting sectors</span></div>
+    <div><b data-n="150" data-s="+">0</b><span data-t="investors to meet">investors to meet</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="tracks" style="background:var(--bg2)">
+  <div class="wrap">
+   <div class="head rv">
+    <div><p class="eye" data-t="Conference">Conference</p><h2 class="g" data-t="7 tracks shaping the region">7 tracks shaping the region</h2></div>
+    <p class="sd" style="margin:0" data-t="Policy, capital, technology and enterprise adoption — on one stage.">Policy, capital, technology and enterprise adoption — on one stage.</p>
+   </div>
+   <div class="tracks" id="trk"></div>
+  </div>
+ </section>
+
+ <section id="sectors">
+  <div class="wrap">
+   <div class="head rv">
+    <div><p class="eye" data-t="Exhibition">Exhibition</p><h2 class="g" data-t="10 exhibiting sectors">10 exhibiting sectors</h2></div>
+    <a class="btn o rv" href="https://event.gitexcac.com/enterprise-enquiry-2026" target="_blank" rel="noopener" data-t="Exhibit with us">Exhibit with us</a>
+   </div>
+   <div class="sec rv" id="sec"></div>
+  </div>
+ </section>
+
+ <section id="programmes" style="padding-top:0">
+  <div class="wrap">
+   <div class="head rv"><div><p class="eye" data-t="Flagship programmes">Flagship programmes</p><h2 class="g" data-t="Where startups, investors and AI collide">Where startups, investors and AI collide</h2></div></div>
+   <div class="bento">
+    <a class="bx a rv" href="https://event.gitexcac.com/startup-enquiry-2026" target="_blank" rel="noopener">
+     <div><h3 data-t="Central Asia’s largest startup & investor event">Central Asia’s largest startup & investor event</h3><p data-t="The leading startup exhibition of the region, connecting founders with accelerators, corporates and capital.">The leading startup exhibition of the region, connecting founders with accelerators, corporates and capital.</p></div>
+     <span class="go"><span data-t="Book your pod">Book your pod</span> →</span>
+    </a>
+    <a class="bx b rv" href="https://www.gitexcac.com/supernova-pitch-competition" target="_blank" rel="noopener">
+     <div><span class="k g">Supernova</span></div>
+     <div><h3 style="font-size:22px" data-t="Pitch competition">Pitch competition</h3><p data-t="Take the spotlight and pitch your startup to the world.">Take the spotlight and pitch your startup to the world.</p><span class="go"><span data-t="Apply">Apply</span> →</span></div>
+    </a>
+    <a class="bx c rv" href="https://www.gitexcac.com/investors" target="_blank" rel="noopener">
+     <div><span class="k g">150+</span></div>
+     <div><h3 data-t="Investor Programme">Investor Programme</h3><p data-t="A curated platform for VCs, angels and corporate investors to meet deal-ready startups.">A curated platform for VCs, angels and corporate investors to meet deal-ready startups.</p><span class="go"><span data-t="Join as an investor">Join as an investor</span> →</span></div>
+    </a>
+    <a class="bx d rv" href="https://www.gitexcac.com/executive-meetings-programme" target="_blank" rel="noopener">
+     <div><span class="k g">VIP</span></div>
+     <div><h3 data-t="Executive Meetings">Executive Meetings</h3><p data-t="Pre-scheduled meetings between C-level leaders, government and global tech companies.">Pre-scheduled meetings between C-level leaders, government and global tech companies.</p><span class="go"><span data-t="Get involved">Get involved</span> →</span></div>
+    </a>
+   </div>
+  </div>
+ </section>
+
+ <section id="speakers" style="background:var(--bg2)">
+  <div class="wrap">
+   <div class="head rv">
+    <div><p class="eye" data-t="Speakers">Speakers</p><h2 class="g" data-t="Global minds from the 2026 edition">Global minds from the 2026 edition</h2></div>
+    <a class="btn o" href="https://event.gitexcac.com/speaker_enquiry_2026" target="_blank" rel="noopener" data-t="Become a speaker">Become a speaker</a>
+   </div>
+   <div class="spk" id="spk"></div>
+  </div>
+ </section>
+
+ <section id="involved">
+  <div class="wrap">
+   <div class="head rv"><div><p class="eye" data-t="Get involved">Get involved</p><h2 class="g" data-t="Choose how you take part">Choose how you take part</h2></div></div>
+   <div class="inv" id="inv"></div>
+  </div>
+ </section>
+
+ <section style="padding-top:0">
+  <div class="wrap">
+   <div class="fin rv">
+    <h2 class="g" data-t="See you in Almaty in 2027">See you in Almaty in 2027</h2>
+    <p data-t="7–8 June 2027. Pre-register now and get the first updates on the programme and speakers.">7–8 June 2027. Pre-register now and get the first updates on the programme and speakers.</p>
+    <div class="ctas">
+     <a class="btn w" href="https://event.gitexcac.com/pre-register-enquiry-2026" target="_blank" rel="noopener" data-t="Pre-register to visit">Pre-register to visit</a>
+     <a class="btn o" href="https://event.gitexcac.com/download-brochure-2026" target="_blank" rel="noopener" data-t="Download brochure">Download brochure</a>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><span data-t="Redesign concept by">Redesign concept by</span> <a class="nw" href="https://newwave.website/" target="_blank" rel="noopener">newwave</a>. <span data-t="Content from the public website gitexcac.com. Not affiliated with the organisers.">Content from the public website gitexcac.com. Not affiliated with the organisers.</span></div>
+  <div class="soc">
+   <a href="https://www.instagram.com/gitexcentralasiacaucasus/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+   <a href="https://www.linkedin.com/company/gitexcac/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+   <a href="https://www.facebook.com/gitexkazakhstan" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+   <a href="https://x.com/GitexKazakhstan" target="_blank" rel="noopener" aria-label="X">X</a>
+  </div>
+ </div>
+</footer>
+
+<script>
+(function(){
+var TR=[
+ ['AI & Intelligent Infrastructure','From smart farms to AI exports — how Kazakhstan’s national AI centre can drive the rise of AI across Central Asia, and whether momentum will match ambition across borders and sectors.','ИИ и интеллектуальная инфраструктура','От умных ферм до экспорта ИИ — как национальный ИИ-центр Казахстана может разогнать развитие ИИ во всей Центральной Азии.'],
+ ['Data Centers','With most public services now online, Kazakhstan is powering a region-wide shift to digital — backed by big-tech infrastructure and progressive policy.','Дата-центры','Большинство госуслуг уже онлайн: Казахстан ведёт регион к цифре — на базе инфраструктуры big tech и прогрессивной политики.'],
+ ['Industry 4.0','Automation, IoT and digital twins are transforming manufacturing. Next: sustainable, smart supply chains rooted in Central Asia.','Индустрия 4.0','Автоматизация, IoT и цифровые двойники меняют производство. Дальше — умные и устойчивые цепочки поставок в Центральной Азии.'],
+ ['Cybersecurity','As digital scales up, so do threats. Building a secure, adaptive cyber ecosystem to protect critical infrastructure and earn digital trust.','Кибербезопасность','Чем больше цифры, тем больше угроз. Как построить адаптивную киберзащиту критической инфраструктуры и заслужить цифровое доверие.'],
+ ['Smart Energy Transformation','The region is investing in solar and wind to phase out fossil fuels and lead the clean energy transition.','Умная энергетика','Регион инвестирует в солнце и ветер, чтобы уйти от ископаемого топлива и возглавить переход к чистой энергии.'],
+ ['Investment & Innovation','Astana Hub, Tashkent’s IT Park and Bishkek’s High Tech Park are thriving. The next step: unlock global VC flows into the region.','Инвестиции и инновации','Astana Hub, IT Park Ташкента и Парк высоких технологий Бишкека растут. Следующий шаг — привлечь в регион глобальный венчурный капитал.'],
+ ['Future Finance & Digital Assets','5G, fibre and the Digital Silk Road are turning Central Asia into a data and connectivity bridge across continents.','Финансы будущего и цифровые активы','5G, оптика и Цифровой шёлковый путь превращают Центральную Азию в мост данных между континентами.']
+];
+var SEC=[['Artificial Intelligence','Искусственный интеллект'],['Cybersecurity','Кибербезопасность'],['Fintech','Финтех'],['Blockchain & Crypto','Блокчейн и крипто'],['Cloud & Connectivity','Облака и связь'],['5G & Telecom','5G и телеком'],['Edtech','Edtech'],['Healthtech','Healthtech'],['Smart Cities','Умные города'],['Greentech','Greentech']];
+var SPK=[
+ ['Kazakhstan','Magzhan Madiyev','Founding CEO, Astana Hub','Казахстан','Основатель и CEO, Astana Hub'],
+ ['China','Dr. Kai-Fu Lee','Chairman & CEO, 01.AI & Sinovation Ventures','Китай','Председатель и CEO, 01.AI и Sinovation Ventures'],
+ ['United States','Lambert Hogenhout','Chief Data and AI, United Nations','США','Руководитель по данным и ИИ, ООН'],
+ ['United Arab Emirates','Thomas Pramotedham','Chief Executive Officer, Presight','ОАЭ','CEO, Presight'],
+ ['France','Charles-Edouard Bouée','Co-Founder & Managing Partner, Adagia and Alpha Intelligence Capital','Франция','Сооснователь и управляющий партнёр, Adagia и Alpha Intelligence Capital'],
+ ['Tajikistan','Abdullo Kurbanov','CEO & Co-Founder, Ayan Capital; Founder, Alif Bank','Таджикистан','CEO и сооснователь Ayan Capital, основатель Alif Bank'],
+ ['United Arab Emirates','Dr. Ebtesam Almazrouei','Executive Director, Department of Finance – Abu Dhabi','ОАЭ','Исполнительный директор, Департамент финансов Абу-Даби'],
+ ['Georgia','H.E. Irakli Nadareishvili','Deputy Minister of Economy and Sustainable Development of Georgia','Грузия','Заместитель министра экономики и устойчивого развития Грузии']
+];
+var IC={stand:'<path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/>',pod:'<path d="M12 2l2.4 5.6L20 8.5l-4.3 4 1.2 6L12 15.6 7.1 18.5l1.2-6L4 8.5l5.6-.9z"/>',inv:'<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',spk:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v5"/>',visit:'<path d="M2 9a3 3 0 013-3h14a3 3 0 013 3v1a2 2 0 000 4v1a3 3 0 01-3 3H5a3 3 0 01-3-3v-1a2 2 0 000-4z"/>',bro:'<path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/>'};
+var INV=[
+ ['stand','Exhibit with us','Showcase your solutions to government, enterprise and investors from across the region.','Стать экспонентом','Покажите решения госсектору, бизнесу и инвесторам региона.','https://event.gitexcac.com/enterprise-enquiry-2026'],
+ ['pod','Startups: book a pod','A ready-made exhibition pod and a shot at the Supernova pitch stage.','Стартапам: забронировать pod','Готовый стенд и шанс выйти на сцену питчей Supernova.','https://event.gitexcac.com/startup-enquiry-2026'],
+ ['inv','Participate as an investor','Curated meetings with deal-ready startups and co-investors.','Участвовать как инвестор','Подобранные встречи со стартапами, готовыми к сделке, и соинвесторами.','https://event.gitexcac.com/investorprogramme-enquiry-2026'],
+ ['spk','Become a speaker','Share your expertise on one of the seven conference tracks.','Стать спикером','Выступите на одном из семи треков конференции.','https://event.gitexcac.com/speaker_enquiry_2026'],
+ ['visit','Pre-register to visit','Get your visitor pass and first updates on the 2027 programme.','Предрегистрация посетителя','Получите пропуск и первые новости о программе 2027.','https://event.gitexcac.com/pre-register-enquiry-2026'],
+ ['bro','Download the brochure','Key facts, audience and participation options in one file.','Скачать брошюру','Ключевые цифры, аудитория и форматы участия в одном файле.','https://event.gitexcac.com/download-brochure-2026']
+];
+var RU={
+ 'Redesign concept by newwave studio — not the official website.':'Концепт редизайна от студии newwave — не официальный сайт.',
+ 'About':'О событии','Conference':'Конференция','Exhibition':'Выставка','Startups & Investors':'Стартапы и инвесторы','Speakers':'Спикеры','Pre-register':'Регистрация',
+ 'Hosted by the Ministry of AI and Digital Development of Kazakhstan':'При поддержке Министерства ИИ и цифрового развития РК',
+ 'Powering the':'Двигатель','intelligence economy':'экономики интеллекта','of Central Asia & the Caucasus':'Центральной Азии и Кавказа',
+ 'The region’s largest AI gathering: tech leaders, startups, investors and policymakers in one place for two days.':'Крупнейшее ИИ-событие региона: технологические лидеры, стартапы, инвесторы и государство — два дня в одном месте.',
+ 'Book a stand':'Забронировать стенд','Book a startup pod':'Стенд для стартапа','Pre-register to visit':'Регистрация посетителя',
+ 'Dates':'Даты','7–8 June 2027':'7–8 июня 2027','City':'Город','Almaty, Kazakhstan':'Алматы, Казахстан','days':'дней','hrs':'часов','min':'минут',
+ 'About the event':'О событии','The world came to Almaty. The future followed.':'Мир приехал в Алматы. Будущее — следом.',
+ 'The first edition brought together global policymakers, AI leaders, innovators, investors and startups. In 2027 GITEX AI Kazakhstan returns to Almaty to build on that momentum.':'Первый GITEX AI Kazakhstan собрал мировых политиков, лидеров ИИ, инноваторов, инвесторов и стартапы. В 2027 году выставка возвращается в Алматы.',
+ 'Powered by government alignment':'При поддержке государства',
+ 'Hosted by the Ministry of Artificial Intelligence and Digital Development of the Republic of Kazakhstan, in strategic partnership with Astana Hub.':'Организуется при поддержке Министерства искусственного интеллекта и цифрового развития Республики Казахстан в стратегическом партнёрстве с Astana Hub.',
+ 'days of conference & expo':'дня конференции и выставки','conference tracks':'треков конференции','exhibiting sectors':'отраслей на выставке','investors to meet':'инвесторов для встреч',
+ '7 tracks shaping the region':'7 треков, которые меняют регион','Policy, capital, technology and enterprise adoption — on one stage.':'Политика, капитал, технологии и внедрение в бизнес — на одной сцене.',
+ '10 exhibiting sectors':'10 отраслей выставки','Exhibit with us':'Стать экспонентом',
+ 'Flagship programmes':'Флагманские программы','Where startups, investors and AI collide':'Где встречаются стартапы, инвесторы и ИИ',
+ 'Central Asia’s largest startup & investor event':'Крупнейшее событие для стартапов и инвесторов Центральной Азии',
+ 'The leading startup exhibition of the region, connecting founders with accelerators, corporates and capital.':'Главная стартап-выставка региона: основатели, акселераторы, корпорации и капитал.',
+ 'Book your pod':'Забронировать pod','Pitch competition':'Конкурс питчей','Take the spotlight and pitch your startup to the world.':'Выйдите на сцену и представьте стартап всему миру.','Apply':'Подать заявку',
+ 'Investor Programme':'Программа для инвесторов','A curated platform for VCs, angels and corporate investors to meet deal-ready startups.':'Площадка для венчурных, ангельских и корпоративных инвесторов и стартапов, готовых к сделке.','Join as an investor':'Стать инвестором',
+ 'Executive Meetings':'VIP-встречи','Pre-scheduled meetings between C-level leaders, government and global tech companies.':'Заранее назначенные встречи топ-менеджеров, государства и мировых IT-компаний.','Get involved':'Участвовать',
+ 'Global minds from the 2026 edition':'Спикеры GITEX AI Kazakhstan 2026','Become a speaker':'Стать спикером',
+ 'Choose how you take part':'Выберите формат участия',
+ 'See you in Almaty in 2027':'До встречи в Алматы в 2027','7–8 June 2027. Pre-register now and get the first updates on the programme and speakers.':'7–8 июня 2027. Зарегистрируйтесь заранее и первыми узнайте о программе и спикерах.',
+ 'Download brochure':'Скачать брошюру','Redesign concept by':'Концепт редизайна —','Content from the public website gitexcac.com. Not affiliated with the organisers.':'Контент взят с публичного сайта gitexcac.com. Не связано с организаторами.'
+};
+var L='en';
+function $(s){return document.querySelector(s)}
+function render(){
+ var ru=L==='ru';
+ $('#trk').innerHTML=TR.map(function(t,i){return '<div class="tr'+(i===0?' on':'')+'"><button type="button" aria-expanded="'+(i===0)+'"><span class="n">0'+(i+1)+'</span><h3>'+(ru?t[2]:t[0])+'</h3><span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="bd"><div><p>'+(ru?t[3]:t[1])+'</p></div></div></div>'}).join('');
+ $('#trk').querySelectorAll('.tr button').forEach(function(b){b.onclick=function(){var tr=b.parentNode,on=!tr.classList.contains('on');$('#trk').querySelectorAll('.tr').forEach(function(x){x.classList.remove('on');x.querySelector('button').setAttribute('aria-expanded','false')});if(on){tr.classList.add('on');b.setAttribute('aria-expanded','true')}}});
+ $('#sec').innerHTML=SEC.map(function(s){return '<span>'+(ru?s[1]:s[0])+'</span>'}).join('');
+ $('#spk').innerHTML=SPK.map(function(s){var ini=s[1].replace(/^(H\.E\.|Dr\.)\s*/,'').split(' ').map(function(w){return w[0]}).slice(0,2).join('');return '<div class="sp rv in"><div class="av">'+ini+'</div><small>'+(ru?s[3]:s[0])+'</small><h3>'+s[1]+'</h3><p>'+(ru?s[4]:s[2])+'</p></div>'}).join('');
+ $('#inv').innerHTML=INV.map(function(v){return '<a class="iv rv in" href="'+v[5]+'" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[v[0]]+'</svg></span><h3>'+(ru?v[3]:v[1])+'</h3><p>'+(ru?v[4]:v[2])+'</p><b>'+(ru?'Перейти':'Open')+' →</b></a>'}).join('');
+ var mq=TR.map(function(t){return '<span>'+(ru?t[2]:t[0])+'</span>'}).join('');$('#mq').innerHTML=mq+mq;
+ document.querySelectorAll('[data-t]').forEach(function(el){var k=el.getAttribute('data-t');el.textContent=ru&&RU[k]?RU[k]:k});
+ document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===L)});
+ document.documentElement.lang=L;
+}
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){L=b.dataset.l;try{localStorage.setItem('gx27-lang',L)}catch(e){}render()}});
+try{if(localStorage.getItem('gx27-lang')==='ru')L='ru'}catch(e){}
+render();
+
+/* countdown to 7 June 2027 09:00 Almaty (UTC+5) */
+var T=Date.UTC(2027,5,7,4,0,0);
+function tick(){var d=Math.max(0,T-Date.now()),b=document.querySelectorAll('#cd b');b[0].textContent=Math.floor(d/864e5);b[1].textContent=String(Math.floor(d/36e5)%24).padStart(2,'0');b[2].textContent=String(Math.floor(d/6e4)%60).padStart(2,'0')}
+tick();setInterval(tick,30000);
+
+/* reveal + counters */
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function count(el){var n=+el.dataset.n,s=el.dataset.s||'';if(reduce){el.textContent=n+s;return}var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(f)})(t0)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+/* neural network canvas */
+var cv=$('#net'),cx=cv.getContext('2d'),P=[],W,H,dpr=Math.min(2,devicePixelRatio||1),mx=-9e3,my=-9e3,run=true;
+function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);var n=Math.round(Math.min(120,W*H/14000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,r:Math.random()*1.6+.6})}
+function draw(){cx.clearRect(0,0,W,H);for(var i=0;i<P.length;i++){var p=P[i];if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+ for(var j=i+1;j<P.length;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;if(d<15000){cx.strokeStyle='rgba(91,127,255,'+(1-d/15000)*.35+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}
+ var md=(p.x-mx)*(p.x-mx)+(p.y-my)*(p.y-my);if(md<26000){cx.strokeStyle='rgba(54,224,255,'+(1-md/26000)*.6+')';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mx,my);cx.stroke()}
+ cx.fillStyle=md<26000?'#36e0ff':'rgba(200,214,255,.8)';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
+ if(run&&!reduce)requestAnimationFrame(draw)}
+size();draw();addEventListener('resize',function(){size();if(reduce)draw()});
+cv.parentNode.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+cv.parentNode.addEventListener('pointerleave',function(){mx=my=-9e3});
+new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!run){run=true;draw()}run=v}).observe(cv);
+})();
+</script>
+</body>
+</html>
