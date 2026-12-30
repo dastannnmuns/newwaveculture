@@ -17,19 +17,16 @@ const DPR=Math.min(devicePixelRatio,portrait?1.5:1.75);
 /* ───────── data ───────── */
 const W='#f3f2ee',N='#1d2a48',INK='#111111';
 const P=[
- {id:1,n:'худи qazaq republic',cat:'худи',k:'hoodie',t:'qazaq\nrepublic',p:19990,o:24990,nw:1,c:[['#1d2a48',W,'морской синий'],['#6b1f2b',W,'бордовый'],['#a9abad',N,'серый меланж']]},
- {id:2,n:'куртка puffer',cat:'верх',k:'puffer',t:'qazaq republic',p:39990,o:49990,nw:1,c:[['#1e2b4a',W,'морской синий'],['#161616',W,'чёрная']]},
- {id:3,n:'футболка kunder',cat:'футболка',k:'tee',t:'kunder',p:11690,o:12990,nw:1,c:[['#e7b52f',INK,'жёлтая'],['#a9abad',INK,'серый меланж']]},
- {id:4,n:'шапка basic',cat:'головной убор',k:'beanie',t:'qazaq',p:6390,o:7990,nw:1,c:[['#23402f',W,'т. зелёная'],['#a9cbe8',N,'небесно-голубая'],['#161616',W,'чёрная']]},
- {id:5,n:'свитшот est 1465',cat:'свитшот',k:'sweat',t:'est 1465',p:10500,o:20990,c:[['#1d2a48',W,'тёмно-синий'],['#f2f1ec',N,'белый']]},
- {id:6,n:'рубашка qrc basic',cat:'рубашка',k:'shirt',t:'qazaq',p:13290,o:18990,nw:1,c:[['#a8c4e0',N,'голубая'],['#4a4d52',W,'тёмно-серая'],['#1e2b4a',W,'морской синий']]},
- {id:7,n:'брюки jogger basic',cat:'низ',k:'pants',t:'qazaq',p:19190,o:23990,nw:1,c:[['#23402f',W,'тёмно-зелёные'],['#161616',W,'чёрные']]},
- {id:8,n:'кепка denim',cat:'головной убор',k:'cap',t:'qazaq',p:10790,o:11990,nw:1,c:[['#3b5b8a',W,'синяя'],['#f2f1ec',N,'белая']]},
- {id:9,n:'футболка sandwich',cat:'футболка',k:'tee',t:'sandwich',p:8390,o:13990,c:[['#f2f1ec','#e1251b','белая'],['#161616',W,'чёрная']]},
- {id:10,n:'худи kunder',cat:'худи',k:'hoodie',t:'kunder',p:24290,o:26990,nw:1,c:[['#a9abad',N,'серый меланж'],['#e7b52f',INK,'жёлтый']]},
- {id:11,n:'свитшот kunder',cat:'свитшот',k:'sweat',t:'kunder',p:18390,o:22990,nw:1,c:[['#e7b52f',INK,'жёлтый'],['#a9abad',INK,'серый меланж']]},
- {id:12,n:'лонгслив striped',cat:'верх',k:'sweat',t:'',st:'#ece6d6',p:14390,o:15990,nw:1,c:[['#6b6a4a',W,'хаки'],['#1d2a48',W,'тёмно-синий']]}];
-const sel={};const szOf=p=>/beanie|cap/.test(p.k)?['one size']:['XS','S','M','L','XL'];
+ {id:1,n:'футболка jaqsy künder',cat:'футболка',img:'tee-kunder',p:11690,o:12990,nw:1,c:[['#e6b545','','жёлтая']]},
+ {id:2,n:'рубашка qrc basic',cat:'рубашка',img:'shirt-qrc',p:13290,o:18990,nw:1,c:[['#9fb3e0','','голубая']]},
+ {id:3,n:'свитшот qrc',cat:'свитшот',img:'sweat-qrc',p:16090,o:22990,nw:1,c:[['#1f4fc4','','синий']]},
+ {id:4,n:'худи bornqazaq',cat:'худи',img:'hoodie-bornqazaq',p:21590,o:26990,nw:1,c:[['#b4b6b8','','серый меланж']]},
+ {id:5,n:'бомбер qr',cat:'верх',img:'bomber',p:44990,o:49990,nw:1,c:[['#3c3e41','','графит']]},
+ {id:6,n:'джинсы baggy',cat:'низ',img:'jeans',p:23990,o:29990,c:[['#8fb0d6','','голубые']],sz:['28','30','32','34']},
+ {id:7,n:'футболка düisenbi',cat:'футболка',img:'tee-duisenbi',p:10790,o:11990,nw:1,c:[['#efe9d9','','молочная']]},
+ {id:8,n:'кепка qr',cat:'головной убор',img:'cap-qr',p:10790,o:11990,nw:1,c:[['#7d1f2a','','бордовая']],sz:['one size']},
+ {id:9,n:'шоппер sömke',cat:'сумка',img:'tote-somke',p:8990,o:9990,c:[['#1b2238','','тёмно-синий']],sz:['one size']}];
+const sel={};const szOf=p=>p.sz||['XS','S','M','L','XL'];
 
 /* ───────── fabric + embroidery ───────── */
 function fillP(x,d,col){x.fillStyle=col;x.fill(new Path2D(d))}
@@ -109,6 +106,25 @@ function garment(k,c,a,t='',st=''){const g=G3[k];const [W,H]=g.vb;const [cv,x,bv
  const front=new THREE.MeshStandardMaterial({map:tex(cv,W,H),bumpMap:tex(bv,W,H,false),bumpScale:g.bs||2.6,roughness:g.rough||.9,metalness:0,envMapIntensity:g.rough?.8:.4});
  const back=new THREE.MeshStandardMaterial({map:tex(bc,W,H),roughness:g.rough||.92,metalness:0,envMapIntensity:.35});
  const m=new THREE.Mesh(garGeo(k),[front,back]);const fs=Math.min(4.2/H,3.5/W);m.scale.set(fs,-fs,fs*(g.bev?1:.9));const grp=new THREE.Group();grp.add(m);grp.userData.mats=[front,back];return grp}
+// real product photo -> inflated 3D: alpha mask, distance field, pillow profile; blurred photo on the back
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+async function photoObj(p){const im=await loadImg('img/qazaqrepublic/'+p.img+'.webp');const w=im.width,h=im.height;
+ const GW=120,GH=Math.round(GW*h/w);const [sc,sx]=cvsP(GW,GH);sx.drawImage(im,0,0,GW,GH);const al=sx.getImageData(0,0,GW,GH).data;
+ const n=GW*GH,d=new Float32Array(n);for(let i=0;i<n;i++)d[i]=al[i*4+3]>110?1e9:0;
+ const S2=1.4142;for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const i=y*GW+x;if(!d[i])continue;let v=d[i];if(x>0)v=Math.min(v,d[i-1]+1);if(y>0){v=Math.min(v,d[i-GW]+1);if(x>0)v=Math.min(v,d[i-GW-1]+S2);if(x<GW-1)v=Math.min(v,d[i-GW+1]+S2)}if(x===0||y===0||x===GW-1||y===GH-1)v=Math.min(v,1);d[i]=v}
+ for(let y=GH-1;y>=0;y--)for(let x=GW-1;x>=0;x--){const i=y*GW+x;if(!d[i])continue;let v=d[i];if(x<GW-1)v=Math.min(v,d[i+1]+1);if(y<GH-1){v=Math.min(v,d[i+GW]+1);if(x<GW-1)v=Math.min(v,d[i+GW+1]+S2);if(x>0)v=Math.min(v,d[i+GW-1]+S2)}d[i]=v}
+ const fs=Math.min(4.2/h,3.6/w),W3=w*fs,H3=h*fs,RC=14,DEP=.24;
+ const geo=new THREE.PlaneGeometry(W3,H3,GW-1,GH-1);const pa=geo.attributes.position;const z=new Float32Array(n);
+ for(let i=0;i<n;i++){const t=Math.min(d[i]/RC,1);z[i]=DEP*Math.sqrt(1-(1-t)*(1-t))}
+ for(let k=0;k<2;k++)for(let y=1;y<GH-1;y++)for(let x=1;x<GW-1;x++){const i=y*GW+x;if(d[i])z[i]=(z[i]*4+z[i-1]+z[i+1]+z[i-GW]+z[i+GW])/8}
+ for(let i=0;i<n;i++)pa.setZ(i,z[i]);geo.computeVertexNormals();
+ const [fc,fx]=cvsP(w,h);fx.drawImage(im,0,0);const ft=new THREE.CanvasTexture(fc);ft.colorSpace=THREE.SRGBColorSpace;ft.anisotropy=8;
+ const [mc2,mx2]=cvsP(GW,GH);const md=mx2.createImageData(GW,GH);for(let i=0;i<n;i++){const v=clamp((d[i]-9)/8)*255;md.data[i*4+3]=v}mx2.putImageData(md,0,0);
+ const [bl,blx]=cvsP(w,h);blx.filter='blur(16px)';blx.drawImage(im,0,0);blx.drawImage(im,0,0);blx.filter='none';blx.globalCompositeOperation='destination-in';blx.imageSmoothingEnabled=true;blx.drawImage(mc2,0,0,w,h);
+ const [bc,bx]=cvsP(w,h);bx.translate(w,0);bx.scale(-1,1);bx.drawImage(im,0,0);bx.drawImage(bl,0,0);const bt=new THREE.CanvasTexture(bc);bt.colorSpace=THREE.SRGBColorSpace;
+ const front=new THREE.MeshStandardMaterial({map:ft,alphaTest:.5,roughness:.88,metalness:0,envMapIntensity:.3});const back=new THREE.MeshStandardMaterial({map:bt,alphaTest:.5,roughness:.92,envMapIntensity:.25,color:'#d8d8d8'});
+ const grp=new THREE.Group();const mf=new THREE.Mesh(geo,front);const mb=new THREE.Mesh(geo,back);mb.scale.z=-1;mb.rotation.y=0;grp.add(mf,mb);grp.userData.mats=[front,back];return grp}
+function cvsP(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d',{willReadFrequently:true})]}
 function disposeG(o){o.userData.mats?.forEach(m=>{m.map?.dispose();m.bumpMap?.dispose();m.dispose()})}
 
 /* ───────── shared offscreen renderer (cards, snaps) ───────── */
@@ -121,7 +137,7 @@ function mkR(canvas,alpha=true){const r=new THREE.WebGLRenderer({canvas:canvas||
 const gR=mkR(null);let gw=0,gh=0;const gS=new THREE.Scene();gS.environment=envMap(gR);gS.environmentIntensity=.55;lights(gS);
 const gC=new THREE.PerspectiveCamera(30,4/5,.1,50);gC.position.set(0,0,10.4);
 const cache=new Map();
-function mk(p,v=0){const key=p.id+'-'+v;if(!cache.has(key)){const [c,a]=p.c[v];cache.set(key,garment(p.k,c,a,p.t,p.st))}return cache.get(key)}
+function mk(p,v=0){return cache.get(p.id)}
 function snap(o,w,h,ry=-.4){gR.setSize(w,h,false);gw=gh=0;gC.aspect=w/h;gC.updateProjectionMatrix();o.rotation.set(.05,ry,0);o.position.set(0,0,0);gS.add(o);gR.render(gS,gC);gS.remove(o);return gR.domElement.toDataURL('image/png')}
 const thumbs=new Map();function thumb(p,v){const k=p.id+'-'+v;if(!thumbs.has(k))thumbs.set(k,snap(mk(p,v),144,176));return thumbs.get(k)}
 
@@ -156,6 +172,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 await document.fonts.load(F(64),'qazaq republic әөүұқғңіһ');await document.fonts.load('500 12px "JetBrains Mono"');
 const frameYield=()=>new Promise(r=>requestAnimationFrame(()=>r()));
 
+await Promise.all(P.map(async p=>cache.set(p.id,await photoObj(p))));
 /* ───────── catalog ───────── */
 const cats=['все',...new Set(P.map(p=>p.cat))];let cat='все';
 function rShop(){$('#grid').innerHTML=P.filter(p=>cat==='все'||p.cat===cat).map(p=>{const v=sel[p.id]||0;const off=Math.round((1-p.p/p.o)*100);
@@ -163,7 +180,7 @@ function rShop(){$('#grid').innerHTML=P.filter(p=>cat==='все'||p.cat===cat).m
   <canvas class="g3" data-id="${p.id}" aria-label="3D-модель: ${p.n}, ${p.c[v][2]}. Тяните, чтобы повернуть"></canvas>
   <div class="q">${szOf(p).map(s=>`<button type="button" data-add="${p.id}" data-s="${s}" aria-label="Добавить ${p.n}, размер ${s}">${s}</button>`).join('')}</div></div>
   <div class="nm">${p.n} ${p.c[v][2]}</div><div class="pr"><b>${money(p.p)}</b><s>${money(p.o)}</s></div>
-  <div class="sw">${p.c.map((c,i)=>`<button type="button" style="--c:${c[0]}" data-sw="${p.id}" data-v="${i}" aria-pressed="${i===v}" aria-label="Цвет: ${c[2]}"></button>`).join('')}</div></article>`}).join('');shop3d()}
+  <div class="sw">${p.c.length<2?'':p.c.map((c,i)=>`<button type="button" style="--c:${c[0]}" data-sw="${p.id}" data-v="${i}" aria-pressed="${i===v}" aria-label="Цвет: ${c[2]}"></button>`).join('')}</div></article>`}).join('');shop3d()}
 $('#grid').addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){const p=P.find(q=>q.id===+a.dataset.add);const v=sel[p.id]||0;addItem({n:`${p.n} ${p.c[v][2]}`,s:'размер '+a.dataset.s,p:p.p,img:thumb(p,v)});return}
  const s=e.target.closest('[data-sw]');if(s){sel[+s.dataset.sw]=+s.dataset.v;rShop()}});
 // category circles — rendered 3D thumbnails
@@ -234,8 +251,8 @@ const podR=new THREE.Mesh(new THREE.TorusGeometry(2.78,.03,8,128),new THREE.Mesh
 yS.add(new THREE.AmbientLight('#ffe9cf',.38));yS.add(new THREE.HemisphereLight('#d6e9fb','#5a3a20',.55));
 const spot=new THREE.SpotLight('#fff4e0',90,16,.62,.7,1.4);spot.position.set(0,TOP+1.5,0);spot.target.position.set(0,0,0);yS.add(spot,spot.target);
 const hearth=new THREE.PointLight('#ff9a4a',7,11,1.6);hearth.position.set(0,.9,3.6);yS.add(hearth);
-const ring=new THREE.Group();yS.add(ring);const RIDS=[1,2,3,5,6,10];const pickables=[];const shadowM=new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false});
-for(let i=0;i<RIDS.length;i++){const p=P.find(q=>q.id===RIDS[i]);const a=i/RIDS.length*Math.PI*2;const h=new THREE.Group();const o=mk(p).clone();o.scale.setScalar(.4);h.add(o);
+const ring=new THREE.Group();yS.add(ring);const RIDS=[4,1,3,5,7,2];const pickables=[];const shadowM=new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false});
+for(let i=0;i<RIDS.length;i++){const p=P.find(q=>q.id===RIDS[i]);const a=i/RIDS.length*Math.PI*2;const h=new THREE.Group();const o=mk(p).clone();o.scale.setScalar(.42);h.add(o);
  h.position.set(Math.sin(a)*1.95,1.32,Math.cos(a)*1.95);h.rotation.y=a;h.userData={p,ph:i*1.3};ring.add(h);pickables.push(h);
  const s=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.7),shadowM);s.rotation.x=-Math.PI/2;s.position.set(h.position.x,.3,h.position.z);s.rotation.z=-a;ring.add(s);await frameYield()}
 // pointer: drag to spin, hover for price, click opens card
@@ -308,7 +325,7 @@ const red=new THREE.MeshStandardMaterial({color:'#e1251b',roughness:.45,metalnes
 {const r1=new THREE.Mesh(new THREE.BoxGeometry(.26,.34,BD+.14),red);r1.position.set(BW*.28,.12,0);ribbon.add(r1);const r2=new THREE.Mesh(new THREE.BoxGeometry(BW+.14,.34,.26),red);r2.position.set(0,.12,-.3);ribbon.add(r2);
  [-1,1].forEach(s=>{const l=new THREE.Mesh(new THREE.TorusGeometry(.26,.07,12,32),red);l.scale.set(1.3,.7,1);l.rotation.set(Math.PI/2,0,s*.5);l.position.set(BW*.28+s*.3,.33,-.3);ribbon.add(l)})}
 const baseRib=new THREE.Group();base.add(baseRib);{const a=new THREE.Mesh(new THREE.BoxGeometry(.26,BH,.02),red);a.position.set(BW*.28,BH/2,BD/2+.005);baseRib.add(a);const b=new THREE.Mesh(new THREE.BoxGeometry(.02,BH,.26),red);b.position.set(BW/2+.005,BH/2,-.3);baseRib.add(b)}
-const GS=[{n:'гифтбокс s',d:'футболка + шапка',p:14480,ids:[9,4]},{n:'гифтбокс m',d:'худи + шапка + кепка',p:36990,ids:[1,4,8]},{n:'гифтбокс l',d:'куртка + худи + шапка + кепка',p:79990,ids:[2,10,4,8]}];
+const GS=[{n:'гифтбокс s',d:'футболка + кепка',p:14480,ids:[1,8]},{n:'гифтбокс m',d:'худи + кепка + шоппер',p:36990,ids:[4,8,9]},{n:'гифтбокс l',d:'бомбер + свитшот + кепка + шоппер',p:79990,ids:[5,3,8,9]}];
 let gsel=1,items=[];
 function setItems(){items.forEach(o=>box.remove(o));items=GS[gsel].ids.map((id,i,arr)=>{const p=P.find(q=>q.id===id);const o=mk(p).clone();const h=new THREE.Group();h.add(o);o.scale.setScalar(.34);
   const n=arr.length;h.userData.tx=(i-(n-1)/2)*(n>3?1.25:1.45);h.userData.tz=Math.abs(i-(n-1)/2)*-.25;h.userData.d=i*.06;box.add(h);return h})}
@@ -330,11 +347,11 @@ window.__gift=n=>bFrame(n);
 const bclock=new THREE.Clock();(function bloop(){requestAnimationFrame(bloop);const dt=Math.min(bclock.getDelta(),1/30);if(bvis)bFrame(dt)})();
 
 /* ───────── LOOKBOOK posters (canvas + 3D snaps) ───────── */
-const LK=[['street','#d9d5cc',1,'#111'],['graphic','#e1251b',3,'#fff'],['top','#1d2a48',2,'#fff'],['basic','#ecebe7',6,'#111'],['winter','#a9cbe8',4,'#1d2a48']];
+const LK=[['street','#d9d5cc',4,'#111'],['graphic','#e6b545',1,'#1d2a48'],['top','#1d2a48',5,'#fff'],['basic','#ecebe7',2,'#111'],['collective','#e1251b',3,'#fff']];
 const posters=LK.map(([name,bg,id,ink],i)=>{const [c,x]=cvs(720,960);const g=x.createLinearGradient(0,0,0,960);g.addColorStop(0,shade(bg,.08));g.addColorStop(1,shade(bg,-.12));x.fillStyle=g;x.fillRect(0,0,720,960);
  x.globalAlpha=.08;orn(x,360,430,4.2,ink,10);x.globalAlpha=1;
  x.fillStyle=ink;x.font=F(150);x.textBaseline='alphabetic';x.textAlign='left';x.fillText(name,36,190);x.font='500 22px "JetBrains Mono"';x.fillText('QAZAQ REPUBLIC · LOOKBOOK 0'+(i+1),40,236);
- const p=P.find(q=>q.id===id);const im=new Image();const src=snap(mk(p,Math.min(1,p.c.length-1)),620,720,-.35+i*.12);
+ const p=P.find(q=>q.id===id);const im=new Image();const src=snap(mk(p),620,720,-.3+i*.12);
  return new Promise(res=>{im.onload=()=>{const sh=x.createRadialGradient(360,880,10,360,880,260);sh.addColorStop(0,'rgba(0,0,0,.35)');sh.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=sh;x.fillRect(80,820,560,120);
   x.drawImage(im,50,230,620,720);x.fillStyle='#e1251b';x.beginPath();x.arc(610,840,62,0,7);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font=F(30);x.fillText('-'+Math.round((1-p.p/p.o)*100)+'%',610,852);
   noise(x,720,960,14);res(c.toDataURL('image/jpeg',.86))};im.src=src})});
