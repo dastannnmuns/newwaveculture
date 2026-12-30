@@ -153,3 +153,129 @@ body.light .toast{background:#111;color:#fff}
 .hero .floor{position:absolute;left:50%;bottom:16%;width:min(46vw,520px);height:60px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);filter:blur(6px);z-index:0}
 body.light .hero .floor{background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent)}
 .cbar .cs{display:none}@media (max-width:600px){.cbar .cl{display:none}.cbar .cs{display:inline}}
+
+/* ═════════ lookbook modes ═════════ */
+.lb-h .tr{margin-top:120px}
+.lb-h h2{z-index:3;mix-blend-mode:difference;color:#fff}
+/* editorial grid */
+.lb-grid{height:auto;padding:120px clamp(18px,3vw,40px)}
+.lb-grid .stick{position:static;height:auto;overflow:visible;display:block}
+.lb-grid h2{position:static;margin-bottom:40px}
+.lb-grid .tr{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(160px,18vw,300px);gap:14px;padding:0}
+.lb-grid .it{width:auto;aspect-ratio:auto;margin:0!important}
+.lb-grid .it:nth-child(1){grid-column:span 2;grid-row:span 2}.lb-grid .it:nth-child(6){grid-column:span 2;grid-row:span 2}
+.lb-grid .it:nth-child(4){grid-row:span 2}
+.lb-grid .it img{transform:none;transition:transform .8s cubic-bezier(.2,.9,.2,1)}.lb-grid .it:hover img{transform:scale(1.06)}
+/* sticky stack */
+.lb-stack{height:auto;padding:120px clamp(18px,3vw,40px) 60px}
+.lb-stack .stick{position:static;height:auto;overflow:visible;display:block}
+.lb-stack h2{position:sticky;top:100px;margin-bottom:30px;z-index:0}
+.lb-stack .tr{display:block;padding:0}
+.lb-stack .it{position:sticky;top:calc(130px + var(--i) * 12px);width:min(1100px,100%);aspect-ratio:16/9;margin:0 auto 40vh!important;box-shadow:0 -30px 60px rgba(0,0,0,.45);z-index:1}
+.lb-stack .it:last-child{margin-bottom:0!important}
+.lb-stack .it img{transform:none!important;object-position:center 30%}
+/* two tilted rows */
+.lb-rows{height:auto;padding:110px 0;overflow:hidden}
+.lb-rows .stick{position:static;height:auto;overflow:visible;display:block}
+.lb-rows h2{position:static;padding:0 clamp(18px,3vw,40px);margin-bottom:50px}
+.lb-rows .tr{display:block;padding:0;transform:rotate(-4deg) scale(1.08)}
+.lb-rows .row{display:flex;gap:18px;width:max-content;animation:rw 60s linear infinite;margin-bottom:18px}
+.lb-rows .row.r2{animation-direction:reverse;animation-duration:70s}
+.lb-rows .it{width:260px;margin:0!important}.lb-rows .it img{transform:none!important}
+@keyframes rw{to{transform:translateX(-50%)}}
+/* 3D ring */
+.lb-ring{height:320vh}
+.lb-ring .stick{perspective:1600px;align-items:center}
+.lb-ring h2{top:110px}
+.lb-ring .tr{--R:min(560px,62vw);position:relative;width:min(280px,46vw);aspect-ratio:3/4;padding:0;transform-style:preserve-3d;margin:60px auto 0;display:block}
+.lb-ring .it{position:absolute;inset:0;width:100%;margin:0!important;transform:rotateY(calc(var(--i) * 45deg)) translateZ(var(--R));backface-visibility:hidden}
+.lb-ring .it img{transform:none!important}
+/* fade slideshow */
+.lb-fade{height:420vh}
+.lb-fade .tr{position:relative;height:100%;padding:0;display:block}
+.lb-fade .it{position:absolute;left:50%;top:54%;width:min(420px,70vw);margin:0!important;transform:translate(-50%,-50%);opacity:0;border:0;box-shadow:0 40px 90px rgba(60,40,10,.25)}
+.lb-fade .it img{transform:none!important}
+.lb-fade h2{left:50%;transform:translateX(-50%);text-align:center;top:110px;font-style:italic;z-index:0;opacity:.18;font-size:clamp(70px,14vw,220px)}
+/* stickers */
+.lb-stickers{height:auto;padding:120px clamp(18px,3vw,40px)}
+.lb-stickers .stick{position:static;height:auto;overflow:visible;display:block}
+.lb-stickers h2{position:static;margin-bottom:40px;text-align:center}
+.lb-stickers .tr{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;padding:0}
+.lb-stickers .it{width:auto;margin:0!important;border:6px solid #fff;border-radius:28px;box-shadow:0 18px 40px rgba(120,20,60,.18);transform:rotate(calc((var(--i) - 3.5) * 2.4deg));transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.lb-stickers .it:nth-child(odd){transform:rotate(calc((var(--i) - 3.5) * -2deg)) translateY(18px)}
+.lb-stickers .it:hover{transform:rotate(0) scale(1.06);z-index:2}
+.lb-stickers .it img{transform:none!important}
+@media (max-width:900px){.lb-grid .tr,.lb-stickers .tr{grid-template-columns:repeat(2,1fr)}.lb-grid .it:nth-child(n){grid-column:auto;grid-row:auto}.lb-grid .tr{grid-auto-rows:62vw}.lb-stack .it{aspect-ratio:3/4}.lb-rows .it{width:180px}}
+
+/* ═════════ layouts ═════════ */
+/* SPORT (Nike): featured product, orange countdown panel, huge stats */
+.lay-sport .grid{grid-template-columns:repeat(3,1fr)}
+.lay-sport .pc:first-child{grid-column:span 2}
+.lay-sport .pc:first-child .ph{aspect-ratio:auto;height:100%;max-height:none;flex:1}
+.lay-sport .pc:first-child .mt b{font-size:40px}
+.lay-sport .pc .mt b{font:400 26px/1 var(--w);text-transform:uppercase;letter-spacing:.01em}
+.lay-sport .dinfo{background:var(--acc);color:#fff;border:0}.lay-sport .dinfo h3 small,.lay-sport .dinfo .cd span{color:rgba(255,255,255,.8)}
+.lay-sport .dinfo .cd div{border-color:rgba(255,255,255,.35)}.lay-sport .dinfo .btn{background:#111;color:#fff}.lay-sport .dinfo .btn.o{background:none;border-color:#fff}
+.lay-sport .ab{grid-template-columns:repeat(3,1fr);background:none;border:0;gap:0}
+.lay-sport .ab div{background:none;border-top:2px solid var(--fg);padding:24px 20px 0 0;min-height:0}
+.lay-sport .ab b{font-size:clamp(70px,9vw,150px);order:-1}
+.lay-sport .hd{border-bottom:2px solid var(--fg);padding-bottom:24px}
+.lay-sport .mq{background:var(--fg);color:var(--bg)}
+/* TERRACE (adidas): drop reversed, wide shop cards, striped marquee */
+.lay-terrace .drop{grid-template-columns:.9fr 1.1fr}.lay-terrace .dcard{order:2}
+.lay-terrace .grid{grid-template-columns:repeat(2,1fr)}
+.lay-terrace .pc{display:grid;grid-template-columns:1.1fr .9fr}
+.lay-terrace .pc .ph{aspect-ratio:1/1}
+.lay-terrace .pc .mt{align-content:end;padding:26px;grid-template-columns:1fr}
+.lay-terrace .pc .mt b{font:800 22px/1.1 var(--w)}.lay-terrace .pc .mt em{font-size:18px;color:var(--acc)}
+.lay-terrace .mq{background:repeating-linear-gradient(90deg,var(--acc) 0 25%,#f6f6f4 25% 50%,#111 50% 75%,#f6f6f4 75%);background-size:120px 6px;background-repeat:repeat-x;background-position:0 100%;background-color:var(--soft)}
+.lay-terrace .hd h2{font-weight:900;letter-spacing:-.05em}
+.lay-terrace .ab{grid-template-columns:1fr 1fr 1fr}.lay-terrace .ab div:nth-child(2){background:var(--acc)}.lay-terrace .ab div:nth-child(2) p{color:#fff}
+/* SPEED (PUMA): skewed type, diagonal cards */
+.lay-speed .hd h2,.lay-speed .dinfo h3,.lay-speed .lb h2,.lay-speed .ft .big{font-style:italic;transform:skewX(-8deg);transform-origin:left bottom}
+.lay-speed .grid{gap:14px;background:none;border:0}
+.lay-speed .pc{clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%);background:#a50b22}
+.lay-speed .pc .ph{background:linear-gradient(160deg,#e0233f,#8a0a1d)}
+.lay-speed .pc .nw{transform:skewX(-12deg)}
+.lay-speed .btn{transform:skewX(-10deg)}
+.lay-speed .dcard{transform:rotate(-2deg)}.lay-speed .dinfo{background:#111;border:0}
+.lay-speed .mq{background:#111;transform:rotate(-1.5deg);margin:20px -10px}
+/* STEPPE (Qazaq Republic): arched cards, ornament dividers */
+.lay-steppe .pc .ph{border-radius:999px 999px 0 0;margin:14px 14px 0;border:1px solid rgba(242,183,5,.35)}
+.lay-steppe .grid{gap:0}
+.lay-steppe .pc .mt{text-align:center;grid-template-columns:1fr}.lay-steppe .pc .sw{justify-content:center}
+.lay-steppe .pc .mt em{color:var(--acc)}
+.lay-steppe .sec{position:relative}
+.lay-steppe .sec:before{content:"";position:absolute;left:0;right:0;top:40px;height:22px;opacity:.5;background:radial-gradient(circle at 11px 11px,var(--acc) 3px,transparent 4px) 0 0/44px 22px,linear-gradient(var(--acc),var(--acc)) 0 10px/100% 2px no-repeat}
+.lay-steppe .hd{flex-direction:column;align-items:center;text-align:center}.lay-steppe .hd p{max-width:520px}
+.lay-steppe .dcard{border-radius:999px 999px 0 0;border-color:var(--acc)}
+.lay-steppe .ab div{text-align:center;align-items:center}
+/* LUX (perfume): airy, centered, no boxes */
+.lay-lux .hd{flex-direction:column;align-items:center;text-align:center}
+.lay-lux .hd h2{font-weight:500;letter-spacing:.02em;text-transform:none;font-style:italic}
+.lay-lux .grid{grid-template-columns:repeat(3,1fr);gap:50px 34px;background:none;border:0}
+.lay-lux .pc{background:none}.lay-lux .pc .ph{background:radial-gradient(60% 50% at 50% 55%,#fff,transparent);aspect-ratio:3/4}
+.lay-lux .pc .mt{text-align:center;grid-template-columns:1fr;gap:6px}.lay-lux .pc .sw{justify-content:center}
+.lay-lux .pc .mt b{font:600 26px/1.1 var(--w)}.lay-lux .pc .mt em{color:var(--acc)}
+.lay-lux .pc .sz{position:static;transform:none;background:none;gap:6px;justify-content:center;margin-top:8px}.lay-lux .pc .sz button{flex:none;height:34px;padding:0 14px;border:1px solid var(--line);background:none;color:var(--fg);border-radius:99px}
+.lay-lux .pc .sz button:hover{background:var(--fg);color:var(--bg)}
+.lay-lux .drop{grid-template-columns:1fr;max-width:760px;margin:0 auto}.lay-lux .dcard{min-height:560px;border:0}.lay-lux .dinfo{border:0;text-align:center;align-items:center}
+.lay-lux .flt{justify-content:center}.lay-lux .flt button{border:0;border-bottom:1px solid transparent}.lay-lux .flt button[aria-pressed=true]{background:none;color:var(--fg);border-bottom-color:var(--acc)}
+.lay-lux .ab{background:none;border:0;gap:40px}.lay-lux .ab div{background:none;border-top:1px solid var(--acc);text-align:center;align-items:center;min-height:0;gap:14px}
+.lay-lux .nav{justify-content:center;gap:60px}.lay-lux .mq{background:none;border-color:var(--acc)}
+/* CANDY (ice cream): rounded, bouncy, wavy */
+.lay-candy .grid{gap:18px;background:none;border:0}
+.lay-candy .pc{border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 14px 34px rgba(180,30,80,.12);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.lay-candy .pc:hover{transform:translateY(-8px) rotate(-1deg)}
+.lay-candy .pc .ph{background:radial-gradient(70% 60% at 50% 45%,#fff,#ffd0de)}
+.lay-candy .pc .nw,.lay-candy .dcard .tag{border-radius:99px}
+.lay-candy .dcard,.lay-candy .dinfo,.lay-candy .cd div,.lay-candy .ab div{border-radius:28px}
+.lay-candy .ab{background:none;border:0;gap:18px}.lay-candy .ab div{background:#fff}
+.lay-candy .ab div:nth-child(2){background:var(--acc);color:#fff}.lay-candy .ab div:nth-child(2) p{color:#fff}
+.lay-candy .sec{position:relative}
+.lay-candy #shop:before{content:"";position:absolute;left:0;right:0;top:-30px;height:60px;background:radial-gradient(30px 30px at 30px 0,var(--soft) 98%,transparent) 0 0/60px 30px repeat-x}
+.lay-candy .nav .cart,.lay-candy .nav .cart b{border-radius:99px}
+.lay-candy .hd h2{color:var(--acc)}
+@media (max-width:900px){.lay-sport .grid,.lay-lux .grid{grid-template-columns:repeat(2,1fr)}.lay-sport .pc:first-child{grid-column:span 2;grid-row:auto}.lay-sport .pc:first-child .ph{min-height:0;aspect-ratio:1/1}.lay-terrace .grid{grid-template-columns:1fr}.lay-terrace .pc{grid-template-columns:1fr 1fr}.lay-sport .ab,.lay-terrace .ab{grid-template-columns:1fr}.lay-lux .grid{gap:30px 14px}.lay-lux .pc .mt b{font-size:20px}}
+.lay-steppe .sec:before{top:-11px}
+.lay-lux .pc .sz{position:absolute;left:0;right:0;bottom:12px}.lay-lux .pc .ph .h3d{display:none}

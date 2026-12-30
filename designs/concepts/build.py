@@ -4,7 +4,7 @@ Run: python3 designs/concepts/build.py"""
 import json, os, html, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
-VER = '4'
+VER = '7'
 TPL = open(os.path.join(HERE, 'tpl.html'), encoding='utf-8').read()
 
 DARK = dict(bg='#000', fg='#f4f2ee', mut='#8b8b8b', line='rgba(255,255,255,.12)', card='#000', card2='#0a0a0a', soft='#050505',
@@ -21,7 +21,7 @@ BRANDS = []
 
 # ───────────────────────── BASQA ─────────────────────────
 BRANDS.append(dict(
-    slug='basqa', name='BASQA', theme='#000000', pal=DARK, acc='#ff5a1a',
+    slug='basqa', lay='street', lb='h', kind='street', name='BASQA', theme='#000000', pal=DARK, acc='#ff5a1a',
     fonts='family=Archivo:wdth,wght@62..125,500..900', fd='Archivo', fw=900, fst='expanded', fs='125%',
     title='BASQA — Another Vision · концепт сайта от newwave',
     desc='Концепт нового сайта для BASQA от студии newwave: 3D-ткань, 3D-каталог с вышивкой, корзина и оплата Kaspi.',
@@ -61,7 +61,7 @@ SHOE_SZ = ['40', '41', '42', '43', '44']
 
 # ───────────────────────── NIKE ─────────────────────────
 BRANDS.append(dict(
-    slug='nike', name='NIKE', theme='#f2f1ee', pal=LIGHT, acc='#ff4b12', light=True,
+    slug='nike', lay='sport', lb='grid', kind='sport', name='NIKE', theme='#f2f1ee', pal=LIGHT, acc='#ff4b12', light=True,
     fonts='family=Anton', fd='Anton', fw=400, fst='normal', fs='100%',
     css='.hd h2,.lb h2,.dinfo h3,.ft .big,.word{letter-spacing:-.01em}.nav .lg{letter-spacing:.02em}',
     title='NIKE · Almaty Run Club — концепт сайта от newwave',
@@ -98,7 +98,7 @@ BRANDS.append(dict(
 
 # ───────────────────────── ADIDAS ─────────────────────────
 BRANDS.append(dict(
-    slug='adidas', name='adidas', theme='#0a0a0a', pal=dict(DARK, bg='#0a0a0a', card='#0a0a0a', ph1='#1d1f24', ph2='#08090b'), acc='#3d6bff',
+    slug='adidas', lay='terrace', lb='stack', kind='terrace', name='adidas', theme='#0a0a0a', pal=dict(DARK, bg='#0a0a0a', card='#0a0a0a', ph1='#1d1f24', ph2='#08090b'), acc='#3d6bff',
     fonts='family=Archivo:wdth,wght@62..125,500..900', fd='Archivo', fw=900, fst='normal', fs='100%', tt='none',
     css='.nav .lg{text-transform:lowercase;font-size:26px}.cbar,.pitch .btn,.pc .nw,.dcard .tag{color:#fff}',
     title='adidas · Almaty Terrace — концепт сайта от newwave',
@@ -139,7 +139,7 @@ BRANDS.append(dict(
 RED = dict(bg='#c8102e', fg='#ffffff', mut='rgba(255,255,255,.72)', line='rgba(255,255,255,.22)', card='#c8102e', card2='#b20d27', soft='#a80b24',
            btn='#fff', btnf='#c8102e', ph1='#e0233f', ph2='#a50b22', nav='rgba(200,16,46,.9)', onacc='#fff')
 BRANDS.append(dict(
-    slug='puma', name='PUMA', theme='#c8102e', pal=RED, acc='#111111',
+    slug='puma', lay='speed', lb='rows', kind='speed', name='PUMA', theme='#c8102e', pal=RED, acc='#111111',
     fonts='family=Oswald:wght@500;700', fd='Oswald', fw=700, fst='normal', fs='100%',
     css='.word{letter-spacing:-.02em}.hero.obj .word{color:rgba(0,0,0,.88)}.pc .sw button[aria-pressed=true]{outline-color:#fff}.flt button[aria-pressed=true]{color:#c8102e}body:after{opacity:.05}',
     title='PUMA · Speed Almaty — концепт сайта от newwave',
@@ -178,7 +178,7 @@ BRANDS.append(dict(
 NAVY = dict(bg='#0b1d3a', fg='#f3efe6', mut='rgba(243,239,230,.62)', line='rgba(243,239,230,.14)', card='#0b1d3a', card2='#0e2347', soft='#08162d',
             btn='#f3efe6', btnf='#0b1d3a', ph1='#163262', ph2='#081630', nav='rgba(11,29,58,.9)', onacc='#0b1d3a')
 BRANDS.append(dict(
-    slug='qazaqrepublic', name='Qazaq Republic', theme='#0b1d3a', pal=NAVY, acc='#f2b705',
+    slug='qazaqrepublic', lay='steppe', lb='ring', kind='steppe', name='Qazaq Republic', theme='#0b1d3a', pal=NAVY, acc='#f2b705',
     fonts='family=Unbounded:wght@600;800', fd='Unbounded', fw=800, fst='normal', fs='100%',
     css='.hd h2,.lb h2{font-size:clamp(38px,6vw,96px)}.ft .big{font-size:clamp(56px,14vw,240px)}.nav .lg{font-size:18px}',
     title='Qazaq Republic — концепт сайта от newwave',
@@ -220,7 +220,7 @@ CHAMP = dict(bg='#f3ede4', fg='#1b1712', mut='#7a7062', line='rgba(27,23,18,.14)
              btn='#1b1712', btnf='#f3ede4', ph1='#ffffff', ph2='#e6dccd', nav='rgba(243,237,228,.9)', onacc='#fff')
 ML = ['30 мл', '50 мл', '100 мл']
 BRANDS.append(dict(
-    slug='atyr', name='ATYR', theme='#f3ede4', pal=CHAMP, acc='#9c7a4b', light=True,
+    slug='atyr', lay='lux', lb='fade', kind='lux', name='ATYR', theme='#f3ede4', pal=CHAMP, acc='#9c7a4b', light=True,
     fonts='family=Cormorant+Garamond:wght@500;600;700', fd='Cormorant Garamond', fw=600, fst='normal', fs='100%',
     css='.hd h2,.lb h2{letter-spacing:-.02em}.ft .big{letter-spacing:.02em}.nav .lg{letter-spacing:.3em;font-size:22px}.mq div{letter-spacing:.06em}',
     title='ATYR — парфюмерия · концепт сайта от newwave',
@@ -260,7 +260,7 @@ PINK = dict(bg='#ffe4ec', fg='#2a0f1c', mut='#8a5a6c', line='rgba(42,15,28,.14)'
             btn='#2a0f1c', btnf='#ffe4ec', ph1='#ffffff', ph2='#ffd0de', nav='rgba(255,228,236,.9)', onacc='#fff')
 PCS = ['1 шт', '4 шт', '12 шт']
 BRANDS.append(dict(
-    slug='balmuzdaq', name='BALMUZDAQ', theme='#ffe4ec', pal=PINK, acc='#ff3d7f', light=True,
+    slug='balmuzdaq', lay='candy', lb='stickers', kind='candy', name='BALMUZDAQ', theme='#ffe4ec', pal=PINK, acc='#ff3d7f', light=True,
     fonts='family=Rubik:wght@700;900', fd='Rubik', fw=900, fst='normal', fs='100%',
     css='.hd h2,.lb h2,.word,.ft .big{letter-spacing:-.03em}.ft .big{font-size:clamp(48px,14vw,240px)}.pc,.dcard,.dinfo,.cd div,.ab div{border-radius:0}.btn{border-radius:999px}.flt button{border-radius:999px}',
     title='BALMUZDAQ — мороженое · концепт сайта от newwave',
@@ -305,7 +305,7 @@ def build(b):
     if hero['mode'] == 'obj':
         fz = min(17, round(92 / (len(hero['word']) * .72), 1))
         word = f'<div class="word" aria-hidden="true" style="font-size:min({fz}vw,300px)">' + ''.join(f'<span>{ch}</span>' for ch in hero['word']) + '</div><div class="floor"></div>'
-    js = dict(slug=b['slug'], name=b['name'], acc=b['acc'], fd=b['fd'], fw=b['fw'], fst=b['fst'], e=b['e'], P=b['P'], mq=b['mq'], po=b['po'],
+    js = dict(lay=b['lay'], lb=b['lb'], slug=b['slug'], name=b['name'], acc=b['acc'], fd=b['fd'], fw=b['fw'], fst=b['fst'], e=b['e'], P=b['P'], mq=b['mq'], po=dict(b['po'], kind=b['kind']),
               hero=hero, ord=b['ord'], sizes=b['sizes'], szLabel=b['szLabel'], emptyHint=b['emptyHint'], newTag=b['newTag'])
     tg = urllib.parse.quote(f"Здравствуйте! Посмотрел концепт сайта {b['name']} от newwave.")
     rep = dict(title=b['title'], desc=b['desc'], theme=b['theme'], fonts=b['fonts'], ver=VER, vars=vars_, css=b.get('css', ''),
