@@ -3,7 +3,7 @@
   if (window.__nwChat) return;
   window.__nwChat = 1;
   var lang = function () {
-    try { return localStorage.getItem("nw-lang") === "ru" ? "ru" : "kk"; } catch (e) { return "kk"; }
+    try { var v = localStorage.getItem("nw-lang"); return v === "ru" || v === "en" ? v : "kk"; } catch (e) { return "kk"; }
   };
   var T = {
     kk: {
@@ -19,6 +19,13 @@
       ph: "Напишите сообщение…", send: "Отправить", err: "Связь прервалась. Попробуйте ещё раз или напишите в Telegram: @munsyzbayy19",
       chips: ["Сколько стоит сайт?", "Нужен сайт для кофейни", "Есть онлайн-запись?", "Как оплатить?"],
       note: "AI может ошибаться. Точную цену подтвердит Дастан.", close: "Закрыть", tg: "Написать Дастану в Telegram"
+    },
+    en: {
+      btn: "Ask a question", title: "newwave assistant", sub: "AI · usually replies instantly",
+      hi: "Hi! Ask anything about a website or app: price, timing, which package fits you.",
+      ph: "Type a message…", send: "Send", err: "Connection lost. Try again or message on Telegram: @munsyzbayy19",
+      chips: ["How much is a website?", "I need a site for a café", "Do you do online booking?", "How do I pay?"],
+      note: "AI can make mistakes. Dastan confirms the final price.", close: "Close", tg: "Message Dastan on Telegram"
     }
   };
   var css =
@@ -161,7 +168,7 @@
     fetch("/api/chat", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ lang: lang() === "ru" ? "ru" : "kk", messages: hist.filter(function (m) { return m.role !== "cta"; }).slice(-14), saved: hist.some(function (m) { return m.role === "cta"; }), page: location.pathname }),
+      body: JSON.stringify({ lang: lang(), messages: hist.filter(function (m) { return m.role !== "cta"; }).slice(-14), saved: hist.some(function (m) { return m.role === "cta"; }), page: location.pathname }),
     })
       .then(function (r) { return r.json(); })
       .then(function (j) {

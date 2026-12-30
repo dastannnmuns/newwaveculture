@@ -19,7 +19,7 @@
 <meta name="twitter:image" content="https://newwave.website/img/og.jpg">
 <meta name="theme-color" content="#030c1e">
 <script src="js/icons.js?v=1"></script>
-<script src="js/paycard.js?v=1"></script>
+<script src="js/paycard.js?v=2"></script>
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -347,6 +347,7 @@ a.ad:hover{border-color:rgba(54,241,220,.55)}
 @media (max-width:860px){.cmpg{grid-template-columns:1fr}}
 @media (max-width:560px){.top nav{gap:6px}}
 @media (max-width:540px){.top .cab{display:none}.lng button{min-width:34px;padding:0 7px}}
+@media (max-width:420px){.logo>span{display:none}.lng button{min-width:32px;padding:0 6px;font-size:12.5px}}
 footer a{color:inherit}
 @media (max-height:700px){.hero .down{display:none}}
 /* Өнімділік: шыны бұлдырату әр кадрда мұхитты қайта есептейді — тек қуатты компьютерде, үлкен бөлімдерде */
@@ -384,7 +385,7 @@ footer a{color:inherit}
    <span>new<span class="w">wave</span></span>
   </a>
   <nav aria-label="Негізгі">
-   <div class="lng" role="group" aria-label="Тіл / Язык"><button type="button" data-l="kz" aria-pressed="true">KZ</button><button type="button" data-l="ru" aria-pressed="false">RU</button></div>
+   <div class="lng" role="group" aria-label="Тіл / Язык"><button type="button" data-l="kz" aria-pressed="true">KZ</button><button type="button" data-l="ru" aria-pressed="false">RU</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
    <a class="gbtn cab" href="/admin">Кабинет</a>
    <a class="gbtn" href="https://t.me/munsyzbayy19" target="_blank" rel="noopener">Telegram<span class="t"> ↗</span></a>
   </nav>
@@ -418,7 +419,7 @@ footer a{color:inherit}
   <div class="wrap">
    <div class="glass pad rv">
     <p class="lbl">Біз туралы</p>
-    <h2 data-ru="Делаем сайты, которые превращают гостя из Instagram в <span class='gr'>клиента</span>">Instagram-нан келген адамды <span class="gr">клиентке</span> айналдыратын сайттар жасаймыз</h2>
+    <h2 data-ru="Делаем сайты, которые превращают гостя из Instagram в <span class='gr'>клиента</span>" data-en="We build websites that turn Instagram visitors into <span class='gr'>customers</span>">Instagram-нан келген адамды <span class="gr">клиентке</span> айналдыратын сайттар жасаймыз</h2>
     <p class="lead">Адам сторисіңізді көрді, профиліңізге кірді — енді оған бағаны, мекенжайды және «Жазылу» батырмасын бір бетте көрсету керек. Біз сондай сайттарды жылдам, әдемі және телефонға ыңғайлы етіп жасаймыз.</p>
     <div class="nums">
      <div class="num"><b>50 000 ₸</b><span>сайт бағасы осыдан басталады</span></div>
@@ -431,7 +432,7 @@ footer a{color:inherit}
 
  <section class="s" id="why">
   <div class="wrap">
-   <div class="rv"><p class="lbl">Неге newwave</p><h2 data-ru="Вы ведёте <span class='gr'>бизнес</span>. Сайт продаёт.">Сен <span class="gr">бизнес</span> жүргіз. Сайт сатсын.</h2></div>
+   <div class="rv"><p class="lbl">Неге newwave</p><h2 data-ru="Вы ведёте <span class='gr'>бизнес</span>. Сайт продаёт." data-en="You run the <span class='gr'>business</span>. The site sells.">Сен <span class="gr">бизнес</span> жүргіз. Сайт сатсын.</h2></div>
    <div class="cards3">
     <div class="glass card rv"><i class="icb"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></i><b>Сырты әдемі, іші таза</b><p>Әр сайт қолмен жазылады: шаблонсыз, жылдам ашылады, телефонда дұрыс көрінеді.</p><div class="tags"><span>Figma-да макет</span><span>HTML · CSS · JS</span></div></div>
     <div class="glass card rv"><i class="icb"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg></i><b>Өтінім Telegram-ға, төлем картамен</b><p>Клиент Kaspi, Visa не Mastercard-пен төлейді. Өтінім бірден телефоныңызға келеді — сайт түнде де сатады.</p><div class="tags"><span>Kaspi</span><span>Visa</span><span>Mastercard</span></div></div>
@@ -445,7 +446,7 @@ footer a{color:inherit}
    <div class="glass pad try rv">
     <div>
      <p class="lbl">Тегін сынап көріңіз</p>
-     <h2 data-ru="Увидьте свой сайт <span class='gr'>за 5 секунд</span>">Сайтыңызды <span class="gr">5 секундта</span> көріңіз</h2>
+     <h2 data-ru="Увидьте свой сайт <span class='gr'>за 5 секунд</span>" data-en="See your website <span class='gr'>in 5 seconds</span>">Сайтыңызды <span class="gr">5 секундта</span> көріңіз</h2>
      <p class="lead">Бизнесіңіздің атын жазып, саласын таңдаңыз — сайтыңыздың үлгісі дәл қазір құрастырылады.</p>
      <label class="f" style="margin-top:20px"><span>Бизнесіңіздің аты</span><input id="tName" maxlength="22" autocomplete="off" placeholder="Мысалы, Aru Beauty"></label>
      <div class="f" style="margin-top:14px"><span>Саласы</span><div class="chips" id="tNiche" data-dyn></div></div>
@@ -485,7 +486,7 @@ footer a{color:inherit}
   <div class="wrap">
    <div class="rv">
     <p class="lbl">Пакеттер</p>
-    <h2 data-ru="Выберите <span class='gr'>подходящий</span> пакет">Бизнесіңізге <span class="gr">лайық</span> пакетті таңдаңыз</h2>
+    <h2 data-ru="Выберите <span class='gr'>подходящий</span> пакет" data-en="Choose the <span class='gr'>right</span> package">Бизнесіңізге <span class="gr">лайық</span> пакетті таңдаңыз</h2>
     <p class="lead" style="text-shadow:0 2px 14px rgba(1,6,20,.8)">Бағаның ішінде дизайн, мобильдік нұсқа, хостинг және іске қосу бар. Жасырын төлем жоқ.</p>
    </div>
    <div class="packs">
@@ -523,7 +524,7 @@ footer a{color:inherit}
   <div class="wrap">
    <div class="rv">
     <p class="lbl">Нақты клиенттер</p>
-    <h2 data-ru="Их сайты <span class='gr'>уже работают</span>">Сайттары <span class="gr">жұмыс істеп</span> тұр</h2>
+    <h2 data-ru="Их сайты <span class='gr'>уже работают</span>" data-en="Their sites are <span class='gr'>already live</span>">Сайттары <span class="gr">жұмыс істеп</span> тұр</h2>
    </div>
    <div class="works">
     <a class="wk glass rv" href="https://neonomirkz.vercel.app/" target="_blank" rel="noopener">
@@ -545,14 +546,14 @@ footer a{color:inherit}
 
  <section class="s" id="demos">
   <div class="wrap">
-   <div class="rv"><p class="lbl">Дизайн үлгілері</p><h2 data-ru="<span class='gr'>Готовый</span> дизайн для любого бизнеса">Әр бизнеске <span class="gr">дайын</span> дизайн</h2><p class="lead" style="text-shadow:0 2px 14px rgba(1,6,20,.8)">Басып, тірі сайт сияқты ашып көріңіз.</p></div>
+   <div class="rv"><p class="lbl">Дизайн үлгілері</p><h2 data-ru="<span class='gr'>Готовый</span> дизайн для любого бизнеса" data-en="<span class='gr'>Ready</span> designs for any business">Әр бизнеске <span class="gr">дайын</span> дизайн</h2><p class="lead" style="text-shadow:0 2px 14px rgba(1,6,20,.8)">Басып, тірі сайт сияқты ашып көріңіз.</p></div>
    <div class="demos" id="demosG" data-dyn></div>
   </div>
  </section>
 
  <section class="s" id="addons">
   <div class="wrap">
-   <div class="rv"><p class="lbl">Қосымша қызметтер</p><h2 data-ru="Можно <span class='gr'>добавить</span> к любому пакету">Кез келген пакетке <span class="gr">қосуға</span> болады</h2></div>
+   <div class="rv"><p class="lbl">Қосымша қызметтер</p><h2 data-ru="Можно <span class='gr'>добавить</span> к любому пакету" data-en="<span class='gr'>Add</span> to any package">Кез келген пакетке <span class="gr">қосуға</span> болады</h2></div>
    <a class="glass live rv" href="/designs/features"><span class="dot"></span><span>Барлығын тірі сынап көру: себет, Kaspi QR, бронь, админка…</span><b>→</b></a>
    <div class="adds" id="addsG" data-dyn></div>
   </div>
@@ -563,7 +564,7 @@ footer a{color:inherit}
    <div class="glass pad bk rv">
     <div>
      <p class="lbl">Backend · сайттың миы</p>
-     <h2 data-ru="Подключим к сайту <span class='gr'>backend</span>">Сайтқа <span class="gr">backend</span> қосамыз</h2>
+     <h2 data-ru="Подключим к сайту <span class='gr'>backend</span>" data-en="We'll connect a <span class='gr'>backend</span> to your site">Сайтқа <span class="gr">backend</span> қосамыз</h2>
      <p class="lead">Тапсырыстар базада сақталады, төлем өзі тексеріледі, ал сіз бәрін телефоннан бір панельмен басқарасыз.</p>
     </div>
     <div>
@@ -579,7 +580,7 @@ footer a{color:inherit}
    <div class="glass pad bk payb rv">
     <div>
      <p class="lbl">Онлайн төлем · тірі демо</p>
-     <h2 data-ru="Оплата картой <span class='gr'>прямо на сайте</span>">Карта төлемі <span class="gr">сайттың өзінде</span></h2>
+     <h2 data-ru="Оплата картой <span class='gr'>прямо на сайте</span>" data-en="Card payments <span class='gr'>right on the site</span>">Карта төлемі <span class="gr">сайттың өзінде</span></h2>
      <p class="lead">Клиент сайттан шықпай-ақ төлейді: карта нөмірін терген сайын карта жанданады, ал төлем түскен сәтте сізге хабар келеді.</p>
      <ul class="payl">
       <li><svg class="nwi nwi-g" aria-hidden="true"><use href="#nwi-check"/></svg><span>Kaspi, Visa, Mastercard — кез келген карта</span></li>
@@ -596,12 +597,12 @@ footer a{color:inherit}
 
  <section class="s" id="fullstack">
   <div class="wrap">
-   <div class="rv"><p class="lbl">Жаңа · Fullstack</p><h2 data-ru="Не сайт, а полноценное <span class='gr'>приложение</span>">Сайт емес — толық <span class="gr">қосымша</span></h2><p class="lead" style="text-shadow:0 2px 14px rgba(1,6,20,.8)">Клиенттеріңіз тіркеледі, тапсырыс береді, бонус жинайды — ал сіз бәрін телефондағы админкадан басқарасыз.</p></div>
+   <div class="rv"><p class="lbl">Жаңа · Fullstack</p><h2 data-ru="Не сайт, а полноценное <span class='gr'>приложение</span>" data-en="Not just a site — a full <span class='gr'>app</span>">Сайт емес — толық <span class="gr">қосымша</span></h2><p class="lead" style="text-shadow:0 2px 14px rgba(1,6,20,.8)">Клиенттеріңіз тіркеледі, тапсырыс береді, бонус жинайды — ал сіз бәрін телефондағы админкадан басқарасыз.</p></div>
    <a class="glass live rv" href="/designs/app"><span class="dot"></span><span>Тірі демо: тамақ жеткізу қосымшасы — клиент, ас үй және курьер. Тапсырыс беріп, курьерді картадан бақылаңыз</span><b>→</b></a>
    <a class="glass appc rv" href="/app"><img src="icon-512.png" alt="" width="56" height="56" loading="lazy"><span class="at"><small>newwave · PWA</small><b>newwave қосымшасы — біз жасаған тірі мысал</b><span>Телефонға орнатып көріңіз: баға есептеу, өтінім, жоба статусы</span></span><span class="ab">Орнату →</span></a>
    <div class="glass sysw rv"><div class="sysh"><span class="at"><small>newwave · Fullstack</small><b>Бүкіл жүйе — бір экранда</b><span>Сайт, сервер, бот, төлем қалай байланысады — тірі схема</span></span></div><iframe id="sysF" src="/system?embed=1" title="newwave" loading="lazy" scrolling="no"></iframe></div>
    <div class="glass pad cmp rv">
-    <h3 data-ru="Почему приложение <span class='gr'>дороже сайта?</span>">Неге қосымша <span class="gr">сайттан қымбат?</span></h3>
+    <h3 data-ru="Почему приложение <span class='gr'>дороже сайта?</span>" data-en="Why does an app <span class='gr'>cost more than a site?</span>">Неге қосымша <span class="gr">сайттан қымбат?</span></h3>
     <p class="lead">Сайт пен backend арзан, ал қосымша қымбат — себебі бұлар көлемі мүлдем басқа жұмыс. Салыстырып көріңіз:</p>
     <div class="cmpg">
      <div class="cc"><small>Сайт</small><b>50–500 000 ₸</b><span class="tm">1–9 күн</span><ul><li>1 қосымша: клиент көретін бет</li><li>Ақпарат, баға, байланыс, өтінім</li><li>Деректерді сақтамайды</li></ul></div>
@@ -622,7 +623,7 @@ footer a{color:inherit}
 
  <section class="s" id="process">
   <div class="wrap">
-   <div class="rv"><p class="lbl">Қалай жұмыс істеймін</p><h2 data-ru="От заявки до <span class='gr'>сайта</span>">Өтінімнен <span class="gr">сайтқа</span> дейін</h2></div>
+   <div class="rv"><p class="lbl">Қалай жұмыс істеймін</p><h2 data-ru="От заявки до <span class='gr'>сайта</span>" data-en="From request to <span class='gr'>website</span>">Өтінімнен <span class="gr">сайтқа</span> дейін</h2></div>
    <ol class="proc">
     <li class="glass rv"><b>Танысу</b><span>Бизнесіңіз бен мақсатыңызды сұраймын, пакет таңдаймыз</span></li>
     <li class="glass rv"><b>Алдын ала төлем</b><span>50% төлем, қалғаны тапсырғанда</span></li>
@@ -636,7 +637,7 @@ footer a{color:inherit}
  <section class="s" id="faq">
   <div class="wrap">
    <div class="glass pad rv">
-    <p class="lbl">Сұрақтар</p><h2 data-ru="Частые <span class='gr'>вопросы</span>">Жиі <span class="gr">сұралатындар</span></h2>
+    <p class="lbl">Сұрақтар</p><h2 data-ru="Частые <span class='gr'>вопросы</span>" data-en="Frequently asked <span class='gr'>questions</span>">Жиі <span class="gr">сұралатындар</span></h2>
     <div class="faq">
      <details><summary>Мәтін мен суретті кім дайындайды?</summary><p>Негізгі мәтін мен фотоны сіз бересіз. Жоқ болса, мәтінді өзім жазып беремін, ал фото үшін тегін фотобанктерді қолданамыз немесе фотограф ұсынамын.</p></details>
      <details><summary>Сайтты кейін өзім өзгерте аламын ба?</summary><p>200К-дан бастап админка бар — мәтін мен тауарды өзіңіз өзгертесіз. Төменгі пакеттерде маған жазасыз немесе ай сайынғы қолдауды аласыз.</p></details>
@@ -656,7 +657,7 @@ footer a{color:inherit}
     <a class="iga" href="https://www.instagram.com/abzallovichh/" target="_blank" rel="noopener"><img src="img/ig-ava.jpg" alt="DASTAN" width="120" height="120" loading="lazy"></a>
     <div>
      <p class="lbl">Instagram</p>
-     <h2 data-ru="<span class='gr'>Автор</span> сайтов — DASTAN">Сайттың <span class="gr">иесі</span> — DASTAN</h2>
+     <h2 data-ru="<span class='gr'>Автор</span> сайтов — DASTAN" data-en="The <span class='gr'>maker</span> of the sites — DASTAN">Сайттың <span class="gr">иесі</span> — DASTAN</h2>
      <p class="lead">Сайттарды мен жасаймын. Instagram-да жаңалықтар мен сторис — жазылыңыз, сұрағыңыз болса директке жазыңыз.</p>
      <div class="igs"><span><b>3</b> жарияланым</span><span><b>103</b> жазылушы</span><span><b>109</b> жазылым</span></div>
      <div class="ctas" style="justify-content:flex-start;margin-top:20px"><a class="btn p" href="https://www.instagram.com/abzallovichh/" target="_blank" rel="noopener">Instagram-ға жазылу ↗</a><a class="btn g" href="https://ig.me/m/abzallovichh" target="_blank" rel="noopener">Директке жазу</a></div>
@@ -670,7 +671,7 @@ footer a{color:inherit}
    <div class="glass pad formg rv">
     <div>
      <p class="lbl">Өтінім</p>
-     <h2 data-ru="Оставьте <span class='gr'>заявку</span> на сайт">Сайтқа <span class="gr">өтінім</span> қалдырыңыз</h2>
+     <h2 data-ru="Оставьте <span class='gr'>заявку</span> на сайт" data-en="Leave a <span class='gr'>request</span> for a website">Сайтқа <span class="gr">өтінім</span> қалдырыңыз</h2>
      <p class="lead">Бірнеше сұраққа жауап беріңіз — 15 минут ішінде Telegram-да не телефонмен хабарласамын.</p>
      <p class="lead" style="margin-top:10px;font-size:15px">Төлем: Kaspi, Visa / Mastercard немесе реквизит бойынша кез келген банктен.</p>
      <ol class="steps"><li>Бизнесіңізді түсініп, пакет ұсынамын</li><li>Дизайнды көрсетіп, бекітесіз</li><li>Сайт іске қосылады — клиент келе бастайды</li></ol>
@@ -707,7 +708,7 @@ footer a{color:inherit}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ═══════════ 0. Тіл: KZ / RU ═══════════ */
-const RU={
+const RU={'newwave — басты бет':'newwave — главная',
 'Онлайн төлем · тірі демо':'Онлайн-оплата · живое демо',
 'Клиент сайттан шықпай-ақ төлейді: карта нөмірін терген сайын карта жанданады, ал төлем түскен сәтте сізге хабар келеді.':'Клиент платит, не уходя с сайта: карта оживает, пока он вводит номер, а в момент оплаты вам приходит уведомление.',
 'Kaspi, Visa, Mastercard — кез келген карта':'Kaspi, Visa, Mastercard — любые карты',
@@ -856,20 +857,373 @@ const RU={
 'Ештеңе таңдалмады':'Ничего не выбрано','Жіберіліп жатыр…':'Отправляем…','✓ Өтінім жіберілді! Жақын арада хабарласамын.':'✓ Заявка отправлена! Скоро свяжусь с вами.',
 'Telegram атыңызды (@username) не телефон нөмірін толық жазыңыз':'Укажите Telegram (@username) или номер телефона полностью'
 };
-let L='kz';try{if(localStorage.getItem('nw-lang')==='ru')L='ru'}catch(e){}
-const t=k=>L==='ru'&&RU[k]!=null?RU[k]:k;
+const EN={
+'newwave — басты бет':'newwave — home','Онлайн төлем · тірі демо':'Online payment · live demo',
+'Клиент сайттан шықпай-ақ төлейді: карта нөмірін терген сайын карта жанданады, ал төлем түскен сәтте сізге хабар келеді.':'The customer pays without leaving the site: the card comes alive as they type the number, and you get a notification the moment they pay.',
+'Kaspi, Visa, Mastercard — кез келген карта':'Kaspi, Visa, Mastercard — any card',
+'Ақша тікелей сіздің шотыңызға түседі':'Money goes straight to your account',
+'Төлем түскені бірден Telegram-ға келеді':'You get a Telegram message about every payment',
+'Нақты жобада — Kaspi Pay, Halyk ePay не CloudPayments арқылы қауіпсіз':'In a real project — securely via Kaspi Pay, Halyk ePay or CloudPayments',
+'Демоны көру':'Watch the demo',
+'Сайтыма төлем қосу':'Add payments to my site',
+'Негізгі':'Main',
+'Тіл / Язык':'Language',
+'Кабинет':'Account',
+'Тірі мұхит сияқты сайттар — бизнесіңізге жаңа толқын әкеледі':'Websites like a living ocean — bringing a new wave to your business',
+'Сайтқа өтінім':'Get a website',
+'Бағалар':'Prices',
+'Мұхиттағы тәулік уақыты':'Time of day on the ocean',
+'Қазір':'Now',
+'Күн бату':'Sunset',
+'Күндіз':'Day',
+'Түн':'Night',
+'Бренд':'Brand',
+'Ымырт':'Twilight',
+'Таң':'Dawn',
+'Біз туралы':'About us',
+'Адам сторисіңізді көрді, профиліңізге кірді — енді оған бағаны, мекенжайды және «Жазылу» батырмасын бір бетте көрсету керек. Біз сондай сайттарды жылдам, әдемі және телефонға ыңғайлы етіп жасаймыз.':'Someone saw your stories and opened your profile — now they need your prices, address and a "Book" button on one page. We build exactly these sites: fast, beautiful and made for phones.',
+'сайт бағасы осыдан басталады':'website price — starting from',
+'1 күннен':'from 1 day',
+'дайын болу мерзімі':'turnaround time',
+'қазақша және орысша':'in Kazakh and Russian',
+'Неге newwave':'Why newwave',
+'Сырты әдемі, іші таза':'Beautiful outside, clean inside',
+'Әр сайт қолмен жазылады: шаблонсыз, жылдам ашылады, телефонда дұрыс көрінеді.':'Every site is hand-coded: no templates, loads fast, looks right on a phone.',
+'Figma-да макет':'Figma mockup',
+'Өтінім Telegram-ға, төлем картамен':'Leads to Telegram, card payments',
+'Клиент Kaspi, Visa не Mastercard-пен төлейді. Өтінім бірден телефоныңызға келеді — сайт түнде де сатады.':'Customers pay with Kaspi, Visa or Mastercard. Leads land on your phone instantly — your site sells even at night.',
+'Бір қолда — дизайн, код, іске қосу':'Design, code and launch — in one pair of hands',
+'Визиткадан онлайн-дүкенге дейін. Өтінім қалдырыңыз — бір сағат ішінде жауап беремін.':'From a business card site to an online store. Leave a request — I reply within an hour.',
+'Тегін сынап көріңіз':'Try it free',
+'Бизнесіңіздің атын жазып, саласын таңдаңыз — сайтыңыздың үлгісі дәл қазір құрастырылады.':'Type your business name and pick an industry — a sample of your site is built right now.',
+'Бизнесіңіздің аты':'Business name',
+'Мысалы, Aru Beauty':'For example, Aru Beauty',
+'Саласы':'Industry',
+'Түсі':'Color',
+'Маған осындай сайт керек →':'I want a site like this →',
+'Пакет таңдағыш':'Package finder',
+'Сайттан не күтесіз?':'What do you need from your website?',
+'Тек байланыс, прайс және WhatsApp / Telegram батырмасы':'Just contacts, a price list and a WhatsApp / Telegram button',
+'Бірнеше бет, өтінім формасы, екі тіл':'Several pages, a request form, two languages',
+'Жеке дизайн, калькулятор немесе портфолио':'Custom design, a calculator or a portfolio',
+'Себет, онлайн төлем немесе онлайн жазылу':'Cart, online payment or online booking',
+'Ешкімде жоқ креатив, брендтік интерактив':'One-of-a-kind creative, branded interactive',
+'Сізге лайық пакет':'Your package is',
+'Осы пакетке өтінім':'Request this package',
+'Пакеттер':'Packages',
+'Бағаның ішінде дизайн, мобильдік нұсқа, хостинг және іске қосу бар. Жасырын төлем жоқ.':'Price includes design, mobile version, hosting and launch. No hidden fees.',
+'1 күн':'1 day',
+'3 күн':'3 days',
+'1 апта':'1 week',
+'7–8 күн':'7–8 days',
+'8–9 күн':'8–9 days',
+'Бір беттік визитка немесе лендинг':'One-page business card or landing page',
+'Прайс, мекенжай, жұмыс уақыты':'Price list, address, opening hours',
+'WhatsApp / Telegram батырмасы':'WhatsApp / Telegram button',
+'Мобильдік нұсқа':'Mobile version',
+'Тапсырыс беру':'Order',
+'Ең көп таңдалады':'Most popular',
+'Басты бет, қызметтер, прайс, байланыс':'Home, services, prices, contacts',
+'Өтінім формасы Telegram-ға келеді':'Request form sent to Telegram',
+'Қазақша + орысша':'Kazakh + Russian',
+'Галерея және жеңіл SEO':'Gallery and basic SEO',
+'Figma-да жеке макет':'Custom Figma mockup',
+'Калькулятор, фильтр немесе кесте':'Calculator, filter or schedule',
+'FAQ, пікірлер, портфолио':'FAQ, reviews, portfolio',
+'Аналитика + 1 ай қолдау':'Analytics + 1 month of support',
+'Каталог, фильтр, сұрыптау':'Catalog, filters, sorting',
+'Себет + Kaspi, Visa, Mastercard':'Cart + Kaspi, Visa, Mastercard',
+'Онлайн жазылу немесе бронь':'Online booking or reservations',
+'Админка: тауарды өзіңіз қосасыз':'Admin panel: add products yourself',
+'Бренд үшін бірегей интерактив':'Unique interactive for your brand',
+'3D және карусель эффектілері':'3D and carousel effects',
+'Дүкен + төлем + админка':'Store + payments + admin panel',
+'Жеке анимациялар':'Custom animations',
+'Нақты клиенттер':'Real clients',
+'Neon Õmir сайтының скриншоты':'Screenshot of the Neon Õmir website',
+'Billion Co. сайтының скриншоты':'Screenshot of the Billion Co. website',
+'Batyr Barber сайтының скриншоты':'Screenshot of the Batyr Barber website',
+'Неон вывескалар · Алматы. Түнгі неон режим, конструктор, каталог.':'Neon signs · Almaty. Night neon mode, configurator, catalog.',
+'Сайтты ашу ↗':'Open website ↗',
+'Киім бренді · онлайн-дүкен. Каталог, себет, Kaspi төлем.':'Clothing brand · online store. Catalog, cart, Kaspi payment.',
+'Барбершоп · Қарағанды. Прайс, шеберлер, WhatsApp арқылы жазылу.':'Barbershop · Karaganda. Prices, barbers, booking via WhatsApp.',
+'Бұрын және кейін':'Before and after',
+'Сайт жоқта клиент директке жазып, жауап күтеді. Сайт болғанда бағаны, мекенжайды көріп, бірден жазылады — түнде де.':'Without a website, a customer DMs you and waits for a reply. With one, they see prices and the address and book right away — even at night.',
+'Бағасы бірден көрінеді':'Prices are visible instantly',
+'«Қанша тұрады?» деген сұраққа күн бойы жауап бермейсіз':'No more answering "How much?" all day',
+'Түнде де жазылады':'Bookings even at night',
+'Сіз ұйықтап жатқанда да өтінім Telegram-ға келеді':'Leads arrive in Telegram while you sleep',
+'Сенім артады':'More trust',
+'Жеке сайты бар бизнес Instagram парақшасынан салмақты көрінеді':'A business with its own website looks more solid than just an Instagram page',
+'Batyr Barber сайты телефонда':'Batyr Barber website on a phone',
+'Директ':'Direct',
+'Сәлем, стрижка қанша тұрады?':'Hi, how much is a haircut?',
+'Ертең 18:00 бос па?':'Is tomorrow at 18:00 free?',
+'Мекенжайыңыз қайда?':'Where are you located?',
+'Жауап: 4 сағаттан кейін…':'Reply: 4 hours later…',
+'Бұрын':'Before',
+'Сайтпен':'With a website',
+'Бұрын / кейін':'Before / after',
+'Дизайн үлгілері':'Design samples',
+'Басып, тірі сайт сияқты ашып көріңіз.':'Tap — it opens like a live website.',
+'Қосымша қызметтер':'Add-on services',
+'Қосымшаның 28 дайын экранын 3D-да көру: тапсырыс, төлем, курьер, админка':'See 28 ready app screens in 3D: ordering, payment, courier, admin',
+'Барлығын тірі сынап көру: себет, Kaspi QR, бронь, админка…':'Try everything live: cart, Kaspi QR, booking, admin…',
+'Backend · сайттың миы':'Backend · the brain of your site',
+'Тапсырыстар базада сақталады, төлем өзі тексеріледі, ал сіз бәрін телефоннан бір панельмен басқарасыз.':'Orders are stored in a database, payments are verified automatically, and you manage everything from one panel on your phone.',
+'Осы backend-ті сұрау →':'Request this backend →',
+'Жаңа · Fullstack':'New · Fullstack',
+'newwave қосымшасы — біз жасаған тірі мысал':'The newwave app — a live example of our work',
+'Телефонға орнатып көріңіз: баға есептеу, өтінім, жоба статусы':'Install it on your phone: price estimate, request, project status',
+'Орнату →':'Install →',
+'Бүкіл жүйе — бір экранда':'The whole system on one screen',
+'Сайт, сервер, бот, төлем қалай байланысады — тірі схема':'How the site, server, bot and payments connect — a live diagram',
+'Көру →':'View →',
+'Жүйе':'System',
+'Қосымша':'App',
+'Клиенттеріңіз тіркеледі, тапсырыс береді, бонус жинайды — ал сіз бәрін телефондағы админкадан басқарасыз.':'Your customers sign up, order and collect bonuses — and you run everything from an admin panel on your phone.',
+'Тірі демо: тамақ жеткізу қосымшасы — клиент, ас үй және курьер. Тапсырыс беріп, курьерді картадан бақылаңыз':'Live demo: a food delivery app — customer, kitchen and courier. Place an order and follow the courier on the map',
+'Сайт пен backend арзан, ал қосымша қымбат — себебі бұлар көлемі мүлдем басқа жұмыс. Салыстырып көріңіз:':'A website and backend are affordable, an app costs more — because it is a completely different amount of work. Compare:',
+'Сайт':'Website',
+'1–9 күн':'1–9 days',
+'1 қосымша: клиент көретін бет':'1 app: the page your customer sees',
+'Ақпарат, баға, байланыс, өтінім':'Info, prices, contacts, request form',
+'Деректерді сақтамайды':'Stores no data',
+'Сайт + backend':'Website + backend',
+'+2–7 күн':'+2–7 days',
+'Өтінім мен тапсырыс базада сақталады':'Requests and orders stored in a database',
+'Админка: баға мен тауарды өзгертесіз':'Admin panel: change prices and products',
+'Бір сайт, бір рөл — сіз':'One site, one role — you',
+'Fullstack қосымша':'Fullstack app',
+'800 000 ₸-дан':'from 800 000 ₸',
+'1–3 апта':'1–3 weeks',
+'3 бөлек қосымша: клиент, ас үй / админ, курьер':'3 separate apps: customer, kitchen / admin, courier',
+'Тіркелу, бонус, төлем, push-хабарлама':'Sign-up, bonuses, payments, push notifications',
+'Статус бәріне нақты уақытта жетеді':'Status updates reach everyone in real time',
+'Баға, бонус, қауіпсіздік — серверде':'Prices, bonuses, security — on the server',
+'Әр экран телефонда тестіленеді':'Every screen is tested on a phone',
+'Қарапайым есеп: Business сайт — шамамен 3 күндік жұмыс, Business App — 1–2 апта толық командалық жұмыс. Баға жұмыс көлеміне сәйкес. Бюджет аз болса — сайт + backend-тен бастаңыз, кейін қосымшаға өсіреміз: бұрын жасалғаны жоғалмайды.':'Simple math: a Business website is about 3 days of work, a Business App is 1–2 weeks of work for the whole team. The price matches the work. On a small budget, start with a website + backend and grow into an app later — nothing done earlier is lost.',
+'Телефонда иконкасы бар қосымша (PWA)':'App with an icon on the phone (PWA)',
+'Клиенттің телефонмен тіркелуі':'Customer sign-up by phone number',
+'Мәзір / каталог + себет':'Menu / catalog + cart',
+'Тапсырыстар дерекқорда':'Orders in a database',
+'Админка: тапсырыс, баға, стоп-лист':'Admin: orders, prices, stop list',
+'Telegram-ға хабарлама':'Telegram notifications',
+'Ұсынамыз':'Recommended',
+'1–2 апта':'1–2 weeks',
+'Start App-тағының бәрі':'Everything in Start App',
+'Kaspi / карта төлемі қосымша ішінде':'Kaspi / card payment inside the app',
+'Бонус, кэшбэк, промокод':'Bonuses, cashback, promo codes',
+'Push-хабарлама: статус, акция':'Push notifications: status, promotions',
+'Есеп: түсім, орташа чек, хиттер':'Reports: revenue, average check, bestsellers',
+'Рөлдер: иесі, кассир, менеджер':'Roles: owner, cashier, manager',
+'2 000 000 ₸-дан':'from 2 000 000 ₸',
+'2–3 апта':'2–3 weeks',
+'Business App-тағының бәрі':'Everything in Business App',
+'Жеткізу + курьерді бақылау':'Delivery + courier tracking',
+'Бірнеше филиал бір админкада':'Multiple branches in one admin panel',
+'Жеткізу: Яндекс Доставка (автомат) + inDrive':'Delivery: Yandex Delivery (automatic) + inDrive',
+'Жеткізу: Яндекс + inDrive':'Delivery: Yandex + inDrive',
+'баға автомат, курьер өзі шақырылады':'price is calculated automatically, the courier is called by itself',
+'Жеткізу интеграциясы':'Delivery integration',
+'Яндекс Доставка API: баға, курьер, статус':'Yandex Delivery API: price, courier, status',
+'Яндекс не inDrive жеткізуін қосуға бола ма?':'Can you connect Yandex or inDrive delivery?',
+'Иә. Яндекс Доставка толық автомат қосылады: баға мекенжай бойынша есептеледі, төлемнен кейін курьер өзі шақырылады, статус сайтта көрінеді. inDrive-та дүкендерге ашық API жоқ, сондықтан ол жылдам шақыру батырмасы арқылы жұмыс істейді. Ол үшін ИП/ТОО-ңызға Яндекс Доставкамен келісімшарт керек.':'Yes. Yandex Delivery connects fully automatically: the price is calculated from the address, the courier is called after payment, and the status is shown on the site. inDrive has no open API for stores, so it works through a quick-call button. You need a contract with Yandex Delivery for your business.',
+'1С, iiko, Kaspi дүкен интеграциясы':'Integration with 1C, iiko, Kaspi store',
+'Google Play-ге шығару':'Publishing on Google Play',
+'CRM және клиенттерге хабарлама':'CRM and customer messaging',
+'Сервер, дерекқор және қолдау — 30–60 000 ₸/ай.':'Server, database and support — 30–60 000 ₸/month.',
+'Қалай жұмыс істеймін':'How I work',
+'Танысу':'Intro call',
+'Бизнесіңіз бен мақсатыңызды сұраймын, пакет таңдаймыз':'I learn about your business and goals, we pick a package',
+'Алдын ала төлем':'Prepayment',
+'50% төлем, қалғаны тапсырғанда':'50% upfront, the rest on delivery',
+'Дизайн':'Design',
+'150К-дан бастап Figma-да макет көрсетемін':'From 150K I show a Figma mockup',
+'Код':'Code',
+'Сайтты жасап, телефонда тексеремін':'I build the site and test it on a phone',
+'Іске қосу':'Launch',
+'Доменге қосып, қалай өзгертуді үйретемін':'I connect the domain and show you how to make changes',
+'Сұрақтар':'FAQ',
+'Мәтін мен суретті кім дайындайды?':'Who prepares the texts and photos?',
+'Негізгі мәтін мен фотоны сіз бересіз. Жоқ болса, мәтінді өзім жазып беремін, ал фото үшін тегін фотобанктерді қолданамыз немесе фотограф ұсынамын.':'You provide the main texts and photos. If you don\'t have them, I write the texts myself, and for photos we use free stock libraries or I recommend a photographer.',
+'Сайтты кейін өзім өзгерте аламын ба?':'Can I edit the site myself later?',
+'200К-дан бастап админка бар — мәтін мен тауарды өзіңіз өзгертесіз. Төменгі пакеттерде маған жазасыз немесе ай сайынғы қолдауды аласыз.':'From 200K there is an admin panel — you change texts and products yourself. With smaller packages you message me or take monthly support.',
+'Неше рет түзету енгізуге болады?':'How many revisions are included?',
+'Әр пакетте 2 тегін түзету раунды бар. Одан кейінгі үлкен өзгерістер бөлек бағаланады.':'Every package includes 2 free rounds of revisions. Bigger changes after that are quoted separately.',
+'Неге қосымша сайттан әлдеқайда қымбат?':'Why does an app cost so much more than a website?',
+'Сайт — клиент көретін бір бет. Қосымша — бір-бірімен сөйлесетін бірнеше бағдарлама: клиенттің қосымшасы, сіздің админкаңыз, курьердің қосымшасы және олардың ортасындағы сервер мен дерекқор. Жұмыс көлемі 10–15 сайттай. Бюджет аз болса — сайт + backend-тен бастап, кейін кеңейтеміз.':'A website is one page your customer sees. An app is several programs talking to each other: the customer app, your admin panel, the courier app and a server with a database between them. The work is like 10–15 websites. On a small budget, we start with a website + backend and expand later.',
+'Хостинг ақылы ма?':'Is hosting paid?',
+'50–150К сайттар тегін хостингте тұра алады. Тек .kz домені жылына шамамен 5–10 000 ₸.':'Sites at 50–150K can run on free hosting. Only a .kz domain costs about 5–10 000 ₸ a year.',
+'Төлемді қалай қабылдайсыз? Kaspi жоқ болса ше?':'How do you take payment? What if I don\'t have Kaspi?',
+'Төлем: Kaspi, Visa / Mastercard немесе реквизит бойынша кез келген банктен.':'Payment: Kaspi, Visa / Mastercard or bank transfer from any bank.',
+'Kaspi аударымы, Visa / Mastercard картасы немесе реквизит бойынша кез келген банктен аударым — Kaspi қолданбасаңыз да болады. Реквизиттерді өтінімнен кейін WhatsApp не Telegram-ға жіберемін. 50% алдын ала, 50% сайт дайын болғанда.':'Kaspi transfer, Visa / Mastercard or a bank transfer from any bank — no Kaspi is no problem. I send payment details via WhatsApp or Telegram after your request. 50% upfront, 50% when the site is ready.',
+'Сайттарды мен жасаймын. Instagram-да жаңалықтар мен сторис — жазылыңыз, сұрағыңыз болса директке жазыңыз.':'I build the websites myself. On Instagram — news and stories: follow along, and DM me with questions.',
+'жарияланым':'posts',
+'жазылушы':'followers',
+'жазылым':'following',
+'Instagram-ға жазылу ↗':'Follow on Instagram ↗',
+'Директке жазу':'Send a DM',
+'Өтінім':'Request',
+'Бірнеше сұраққа жауап беріңіз — 15 минут ішінде Telegram-да не телефонмен хабарласамын.':'Answer a couple of questions — I\'ll reach out on Telegram or by phone within 15 minutes.',
+'Бизнесіңізді түсініп, пакет ұсынамын':'I\'ll learn your business and suggest a package',
+'Дизайнды көрсетіп, бекітесіз':'I show you the design — you approve it',
+'Сайт іске қосылады — клиент келе бастайды':'The site goes live — customers arrive',
+'Атыңыз':'Your name',
+'Атыңызды жазыңыз':'Enter your name',
+'Telegram немесе телефон':'Telegram or phone',
+'@username не +7 7__ ___ __ __':'@username or +7 7__ ___ __ __',
+'Қалай ыңғайлы болса, солай хабарласамын':'I\'ll contact you however you prefer',
+'Пакет':'Package',
+'Әлі білмеймін — кеңес керек':'Not sure yet — I need advice',
+'Бизнесіңіз туралы':'About your business',
+'Немен айналысасыз, Instagram парақшаңыз, сайттан не күтесіз':'What you do, your Instagram, what you expect from the site',
+'Өтінімді жіберу':'Send request',
+'Жазыңыз':'Write to me',
+'Сұрағыңыз болса немесе бірден бастағыңыз келсе — Telegram-ға жазыңыз, тез жауап беремін.':'Questions, or want to start right away? Message me on Telegram — I reply fast.',
+'© newwave · newwave.website · Алматы, Қазақстан ·':'© newwave · newwave.website · Almaty, Kazakhstan ·',
+'Сұлулық салоны':'Beauty salon',
+'Маникюр':'Manicure',
+'Педикюр':'Pedicure',
+'Қас':'Brows',
+'Жазылу':'Book now',
+'Кафе':'Cafe',
+'Бургер':'Burger',
+'Лаваш':'Wrap',
+'Кофе':'Coffee',
+'Автосервис':'Car service',
+'Май ауыстыру':'Oil change',
+'Диагностика':'Diagnostics',
+'Жуу':'Car wash',
+'Уақыт брондау':'Book a time',
+'Дүкен':'Store',
+'Көйлек':'Dress',
+'Худи':'Hoodie',
+'Кепка':'Cap',
+'Себетке':'Add to cart',
+'Оқу орталығы':'Learning center',
+'Ағылшын':'English',
+'Математика':'Math',
+'Сынақ сабақ':'Trial lesson',
+'1 сағ · гель-лак':'1 h · gel polish',
+'1,5 сағ · SPA':'1.5 h · SPA',
+'40 мин · бояу':'40 min · tinting',
+'Шебер таңдау':'Choose a master',
+'Сиыр еті · картоп фри':'Beef · french fries',
+'Тауық · соус':'Chicken · sauce',
+'Латте · 350 мл':'Latte · 350 ml',
+'Жеткізу 30 мин':'Delivery 30 min',
+'30 мин · сүзгімен':'30 min · with filter',
+'Компьютерлік':'Computer scan',
+'Кузов + салон':'Exterior + interior',
+'Кепілдік 6 ай':'6-month warranty',
+'S–XL · 3 түс':'S–XL · 3 colors',
+'Мақта · oversize':'Cotton · oversize',
+'Бір өлшем':'One size',
+'Жеткізу 1 күн':'Delivery in 1 day',
+'Аптасына 3 сабақ':'3 lessons a week',
+'ҰБТ-ға дайындық':'Exam preparation',
+'Мақсат 7.0+':'Target 7.0+',
+'Тегін сынақ':'Free trial',
+'Сіздің бизнес':'Your business',
+'Алматы · күн сайын 10:00–21:00':'Almaty · daily 10:00–21:00',
+'Dala Coffee кофеханасы':'Dala Coffee café',
+'Мәзір · алдын ала тапсырыс':'Menu · pre-order',
+'Nazik Beauty салоны':'Nazik Beauty salon',
+'Шеберлер · нақты онлайн жазылу':'Masters · real online booking',
+'Tulpar Fit клубы':'Tulpar Fit club',
+'Онлайн жазылу · жеңілдік дөңгелегі':'Online booking · discount wheel',
+'QALA Wear киім дүкені':'QALA Wear clothing store',
+'Каталог · себет · жеткізу':'Catalog · cart · delivery',
+'Qaimaq кондитерлік':'Qaimaq pastry shop',
+'Дүкен · себет · төлем':'Store · cart · payment',
+'Шаңырақ мейрамханасы':'Shanyraq restaurant',
+'Мәзір · той · үстел брондау':'Menu · banquets · table booking',
+'Alatau Residence ТҮК':'Alatau Residence complex',
+'Пәтер таңдау · жоба · көру':'Apartment picker · plans · viewing',
+'Sapar Tours турлары':'Sapar Tours',
+'Параллакс · тур сүзгісі · бронь':'Parallax · tour filter · booking',
+'Мәзір · себет · акция таймері':'Menu · cart · promo timer',
+'Aq Tis стоматологиясы':'Aq Tis dental clinic',
+'Баға калькуляторы · дәрігерлер':'Price calculator · doctors',
+'Jol Auto автосервисі':'Jol Auto car service',
+'Машинаны таңдау · уақыт брондау':'Car picker · time booking',
+'Berik Qurylys жөндеу':'Berik Qurylys renovation',
+'Калькулятор · жұмыстар · кепілдік':'Calculator · projects · warranty',
+'Taza Üi клининг':'Taza Üi cleaning',
+'Қызметтер · бағалар · өтінім':'Services · prices · request',
+'Aru Nails студиясы':'Aru Nails studio',
+'Визитка · прайс · WhatsApp':'Business card · prices · WhatsApp',
+'Қосымша бет':'Extra page',
+'пакет ішіндегі стильде':'in the package style',
+'Екінші тіл':'Second language',
+'қазақша / орысша / ағылшынша':'Kazakh / Russian / English',
+'Telegram ботқа өтінім':'Leads to a Telegram bot',
+'форма → сіздің чатқа':'form → your chat',
+'Себет + WhatsApp-қа тапсырыс':'Cart + WhatsApp order',
+'тізім мен сома иесіне дайын келеді':'the list and total arrive ready',
+'Kaspi QR төлем':'Kaspi QR payment',
+'клиент бірден сайтта төлейді':'the customer pays right on the site',
+'Нақты онлайн бронь':'Real online booking',
+'алынған уақыт басқаларға «бос емес»':'taken slots show as "booked" for others',
+'Админка':'Admin panel',
+'баға, фото, мәзірді өзіңіз өзгертесіз':'change prices, photos and menu yourself',
+'Промокод және жеңілдік':'Promo codes and discounts',
+'қай жарнама сататыны көрінеді':'see which ads actually sell',
+'Бонус карта':'Loyalty card',
+'«6-шы кофе тегін», кэшбэк':'"6th coffee free", cashback',
+'Жазылуды еске салу':'Booking reminder',
+'бір күн бұрын WhatsApp-қа хабар':'WhatsApp message a day before',
+'Пікірлер (модерациямен)':'Reviews (moderated)',
+'клиенттер сайтта баға қояды':'customers rate you on the site',
+'Статистика':'Analytics',
+'клиент қайдан келеді: Instagram, 2GIS':'where customers come from: Instagram, 2GIS',
+'QR мәзір':'QR menu',
+'үстелдегі QR → мәзір телефонда':'QR on the table → menu on the phone',
+'Сайт → қосымша (PWA + push)':'Website → app (PWA + push)',
+'иконка, push-хабарлама, офлайн':'icon, push notifications, offline',
+'2GIS маршрут батырмасы':'2GIS route button',
+'бір басумен жол салады':'directions in one tap',
+'Жеңілдік дөңгелегі не таймер':'Discount wheel or timer',
+'сатылымды арттыруға':'to boost sales',
+'Домен .kz + хостинг':'.kz domain + hosting',
+'1 жылға, баптаумен':'for 1 year, set up for you',
+'Ай сайынғы қолдау':'Monthly support',
+'мәтін, фото, баға жаңарту':'updates to texts, photos, prices',
+'10–15 000 ₸/ай':'10–15 000 ₸/month',
+'Админ-панель':'Admin panel',
+'Тауар, баға, мәтінді өзіңіз өзгертесіз':'Change products, prices and texts yourself',
+'Дерекқор + API':'Database + API',
+'Тапсырыс, клиент, тауар — бәрі сақталады':'Orders, customers, products — all saved',
+'Онлайн төлем':'Online payment',
+'Kaspi, Visa, Mastercard — тексеру автомат':'Kaspi, Visa, Mastercard — verified automatically',
+'Telegram-бот':'Telegram bot',
+'Клиенттеріңізге бот: тапсырыс, мәзір, хабар':'A bot for customers: orders, menu, messages',
+'Жеке кабинет':'Customer account',
+'Тіркелу, тапсырыс тарихы, бонустар':'Sign-up, order history, bonuses',
+'CRM және есеп':'CRM and reports',
+'Өтінім күйлері, түсім, клиенттер базасы':'Request statuses, revenue, customer base',
+'Ештеңе таңдалмады':'Nothing selected',
+'Жіберіліп жатыр…':'Sending…',
+'✓ Өтінім жіберілді! Жақын арада хабарласамын.':'✓ Request sent! I\'ll be in touch soon.',
+'Telegram атыңызды (@username) не телефон нөмірін толық жазыңыз':'Enter your Telegram (@username) or full phone number'
+};
+let L='kz';try{const s=localStorage.getItem('nw-lang');if(s==='ru'||s==='en')L=s}catch(e){}
+const DICT=()=>L==='ru'?RU:L==='en'?EN:null;
+const tl=(ru,en,kz)=>L==='ru'?ru:L==='en'?en:kz;
+const t=k=>{const D=DICT();return D&&D[k]!=null?D[k]:k};
 const ATTR=['placeholder','aria-label','alt','title'];
 function trStatic(){
- $$('[data-ru]').forEach(el=>{if(el.dataset.kz==null)el.dataset.kz=el.innerHTML;el.innerHTML=L==='ru'?el.dataset.ru:el.dataset.kz});
+ $$('[data-ru]').forEach(el=>{if(el.dataset.kz==null)el.dataset.kz=el.innerHTML;el.innerHTML=L==='ru'?el.dataset.ru:L==='en'&&el.dataset.en?el.dataset.en:el.dataset.kz});
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,svg,[data-ru],[data-dyn]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
  for(let n;(n=w.nextNode());){
   if(n.__kz==null)n.__kz=n.data;
   const k=n.__kz.trim();if(!k)continue;
-  if(L==='ru'&&RU[k]!=null){const m=n.__kz.match(/^(\s*)[\s\S]*?(\s*)$/);n.data=m[1]+RU[k]+m[2]}else n.data=n.__kz;
+  const D=DICT();if(D&&D[k]!=null){const m=n.__kz.match(/^(\s*)[\s\S]*?(\s*)$/);n.data=m[1]+D[k]+m[2]}else n.data=n.__kz;
  }
- $$('body *').forEach(el=>{if(el.closest('[data-dyn]'))return;for(const a of ATTR){const v=el.getAttribute(a);if(v==null)continue;el.__a=el.__a||{};if(el.__a[a]==null)el.__a[a]=v;el.setAttribute(a,L==='ru'&&RU[el.__a[a]]!=null?RU[el.__a[a]]:el.__a[a])}});
- document.documentElement.lang=L==='ru'?'ru':'kk';
- document.title=L==='ru'?'newwave — сайты как живой океан':'newwave — тірі мұхит сияқты сайттар';
+ $$('body *').forEach(el=>{if(el.closest('[data-dyn]'))return;for(const a of ATTR){const v=el.getAttribute(a);if(v==null)continue;el.__a=el.__a||{};if(el.__a[a]==null)el.__a[a]=v;const D=DICT();el.setAttribute(a,D&&D[el.__a[a]]!=null?D[el.__a[a]]:el.__a[a])}});
+ document.documentElement.lang=tl('ru','en','kk');
+ document.title=tl('newwave — сайты как живой океан','newwave — websites like a living ocean','newwave — тірі мұхит сияқты сайттар');
  $$('.lng button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
 }
 const onLang=[];
@@ -1157,12 +1511,12 @@ function rTry(){
  const n=NICHE[tn],c=tc<0?cc:COL[tc],lt=lum(c)>.45,fg=lt?'#111':'#fff',hc=lum(c)>.45?'#111':c,name=($('#tName').value.trim()||t('Сіздің бизнес'));
  const ini=esc((name.match(/[\p{L}\p{N}]/u)||['N'])[0].toUpperCase());
  $('#tScr').style.setProperty('--mc',c);$('#tScr').style.setProperty('--mf',fg);$('#tScr').style.setProperty('--mt',hc);
- $('#tScr').innerHTML=`<div class="mn"><span class="lg">${ini}</span><span class="nm">${esc(name)}</span><i></i></div><div class="mh">${nIco(n[0])}<span class="bg">${nIco(n[0])}</span><span class="mtg">${t(n[2])}</span><b>${esc(name)}</b><small>★ ${n[5]} · ${L==='ru'?'Алматы':'Алматы'} · 10:00–21:00</small><div class="mq"><span>WhatsApp</span><span>Kaspi QR</span><span>${t(n[6])}</span></div></div><div class="ms"><b>${L==='ru'?'Услуги':'Қызметтер'}</b><span>${L==='ru'?'Все':'Барлығы'} →</span></div><div class="ml">${n[3].map(x=>`<div><i>${nIco(n[0])}</i><p><span>${t(x[0])}</span><small>${t(x[2])}</small></p><em>${x[1].replace('/ай',L==='ru'?'/мес':'/ай')}</em></div>`).join('')}</div>${['food','shop'].includes(n[0])?`<div class="mx pr"><b>−15%</b><span>${n[0]==='food'?(L==='ru'?'на первый заказ через сайт':'сайт арқылы алғашқы тапсырысқа'):(L==='ru'?'промокод NEW на первую покупку':'алғашқы сатып алуға NEW промокоды')}</span></div>`:`<div class="mx"><span>${L==='ru'?'Свободно сегодня':'Бүгін бос уақыт'}</span><div><i>12:00</i><i class="on">14:30</i><i>17:00</i><i>19:30</i></div></div>`}<div class="mb">${t(n[4])} →</div>`;
- $('#tGo').href='https://t.me/munsyzbayy19?text='+encodeURIComponent(L==='ru'?`Здравствуйте! Нужен сайт для «${name}» (${t(n[2])}), цвет ${c}.`:`Сәлеметсіз бе! «${name}» (${n[2]}) үшін сайт керек, түсі ${c}.`);
+ $('#tScr').innerHTML=`<div class="mn"><span class="lg">${ini}</span><span class="nm">${esc(name)}</span><i></i></div><div class="mh">${nIco(n[0])}<span class="bg">${nIco(n[0])}</span><span class="mtg">${t(n[2])}</span><b>${esc(name)}</b><small>★ ${n[5]} · ${tl('Алматы','Almaty','Алматы')} · 10:00–21:00</small><div class="mq"><span>WhatsApp</span><span>Kaspi QR</span><span>${t(n[6])}</span></div></div><div class="ms"><b>${tl('Услуги','Services','Қызметтер')}</b><span>${tl('Все','All','Барлығы')} →</span></div><div class="ml">${n[3].map(x=>`<div><i>${nIco(n[0])}</i><p><span>${t(x[0])}</span><small>${t(x[2])}</small></p><em>${x[1].replace('/ай',tl('/мес','/mo','/ай'))}</em></div>`).join('')}</div>${['food','shop'].includes(n[0])?`<div class="mx pr"><b>−15%</b><span>${n[0]==='food'?tl('на первый заказ через сайт','off your first order on the site','сайт арқылы алғашқы тапсырысқа'):tl('промокод NEW на первую покупку','code NEW on your first purchase','алғашқы сатып алуға NEW промокоды')}</span></div>`:`<div class="mx"><span>${tl('Свободно сегодня','Free today','Бүгін бос уақыт')}</span><div><i>12:00</i><i class="on">14:30</i><i>17:00</i><i>19:30</i></div></div>`}<div class="mb">${t(n[4])} →</div>`;
+ $('#tGo').href='https://t.me/munsyzbayy19?text='+encodeURIComponent(L==='ru'?`Здравствуйте! Нужен сайт для «${name}» (${t(n[2])}), цвет ${c}.`:L==='en'?`Hello! I need a website for "${name}" (${t(n[2])}), color ${c}.`:`Сәлеметсіз бе! «${name}» (${n[2]}) үшін сайт керек, түсі ${c}.`);
 }
 function rTryUI(){
 $('#tNiche').innerHTML=NICHE.map((n,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===tn}">${nIco(n[0])}${t(n[2])}</button>`).join('');
-$('#tColor').innerHTML=COL.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===tc}" style="background:${c}" aria-label="${L==='ru'?'Цвет':'Түс'} ${i+1}"></button>`).join('')+`<label class="cpk" aria-pressed="${tc<0}" style="--cc:${cc}" title="${L==='ru'?'Свой цвет':'Өз түсіңіз'}"><input type="color" id="tCust" value="${cc}" aria-label="${L==='ru'?'Выбрать свой цвет':'Өз түсіңізді таңдау'}"><span>${L==='ru'?'Свой':'Өзім'}</span></label>`;
+$('#tColor').innerHTML=COL.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===tc}" style="background:${c}" aria-label="${tl('Цвет','Color','Түс')} ${i+1}"></button>`).join('')+`<label class="cpk" aria-pressed="${tc<0}" style="--cc:${cc}" title="${tl('Свой цвет','Custom color','Өз түсіңіз')}"><input type="color" id="tCust" value="${cc}" aria-label="${tl('Выбрать свой цвет','Pick a custom color','Өз түсіңізді таңдау')}"><span>${tl('Свой','Own','Өзім')}</span></label>`;
 $('#tCust').oninput=e=>{cc=e.target.value;tc=-1;const l=$('#tColor .cpk');l.style.setProperty('--cc',cc);l.setAttribute('aria-pressed','true');$$('#tColor button').forEach(x=>x.setAttribute('aria-pressed','false'));rTry()};}
 rTryUI();onLang.push(()=>{rTryUI();rTry()});
 $('#tNiche').onclick=e=>{const b=e.target.closest('button');if(!b)return;tn=+b.dataset.i;$$('#tNiche button').forEach(x=>x.setAttribute('aria-pressed',x===b));rTry()};
@@ -1171,12 +1525,12 @@ $('#tName').oninput=rTry;rTry();
 // Пакет таңдағыш
 const PK=[['Start','50 000 ₸','1 күн'],['Business','100 000 ₸','3 күн'],['Pro','150 000 ₸','1 апта'],['Store','200 000 ₸','7–8 күн'],['Lux','500 000 ₸','8–9 күн']];
 function rPick(){const lv=$$('#checks input').filter(c=>c.checked).reduce((m,c)=>Math.max(m,+c.dataset.t),0),p=PK[lv];
- $('#recP').textContent=p[1];$('#recN').textContent=p[0]+' · '+t(p[2]);$('#recGo').dataset.pkg=p[0];$('#recGo').textContent=L==='ru'?'Заявка на '+p[0]:p[0]+' пакетіне өтінім'}
+ $('#recP').textContent=p[1];$('#recN').textContent=p[0]+' · '+t(p[2]);$('#recGo').dataset.pkg=p[0];$('#recGo').textContent=tl('Заявка на '+p[0],'Request '+p[0],p[0]+' пакетіне өтінім')}
 onLang.push(rPick);
 $('#checks').onchange=rPick;rPick();
 // Дизайн үлгілері
 const DM=[['dala-coffee','dala-coffee','Dala Coffee кофеханасы','Мәзір · алдын ала тапсырыс','Business'],['nazik-beauty','nazik-beauty','Nazik Beauty салоны','Шеберлер · нақты онлайн жазылу','Store'],['tulpar-fit','tulpar-fit','Tulpar Fit клубы','Онлайн жазылу · жеңілдік дөңгелегі','Store'],['kiim-dukeni','kiim-dukeni','QALA Wear киім дүкені','Каталог · себет · жеткізу','Store'],['qaimaq','qaimaq','Qaimaq кондитерлік','Дүкен · себет · төлем','Store'],['shanyraq','shanyraq','Шаңырақ мейрамханасы','Мәзір · той · үстел брондау','Lux'],['lux-zhk','lux-zhk','Alatau Residence ТҮК','Пәтер таңдау · жоба · көру','Lux'],['sapar-tours','sapar-charyn','Sapar Tours турлары','Параллакс · тур сүзгісі · бронь','Lux'],['kok-burger','kok-burger','KÓK Burger','Мәзір · себет · акция таймері','Store'],['aq-tis','aq-smile','Aq Tis стоматологиясы','Баға калькуляторы · дәрігерлер','Pro'],['jol-auto','jol-car','Jol Auto автосервисі','Машинаны таңдау · уақыт брондау','Business'],['qurylys','qurylys','Berik Qurylys жөндеу','Калькулятор · жұмыстар · кепілдік','Pro'],['taza-ui','taza-ui','Taza Üi клининг','Қызметтер · бағалар · өтінім','Business'],['aru-nails','aru-nails','Aru Nails студиясы','Визитка · прайс · WhatsApp','Start']];
-const rDemos=()=>$('#demosG').innerHTML=DM.map(d=>`<a class="dmo glass rv in" href="/designs/${d[0]}" target="_blank" rel="noopener"><span class="ph"><img src="designs/img/${d[1]}.jpg" alt="" loading="lazy" decoding="async"></span><span class="mt"><b>${t(d[2])}</b><small>${t(d[3])}</small><span class="tr">${L==='ru'?`Пакет ${d[4]} · открыть ↗`:`${d[4]} пакеті · ашу ↗`}</span></span></a>`).join('');
+const rDemos=()=>$('#demosG').innerHTML=DM.map(d=>`<a class="dmo glass rv in" href="/designs/${d[0]}" target="_blank" rel="noopener"><span class="ph"><img src="designs/img/${d[1]}.jpg" alt="" loading="lazy" decoding="async"></span><span class="mt"><b>${t(d[2])}</b><small>${t(d[3])}</small><span class="tr">${tl(`Пакет ${d[4]} · открыть ↗`,`${d[4]} package · open ↗`,`${d[4]} пакеті · ашу ↗`)}</span></span></a>`).join('');
 rDemos();onLang.push(rDemos);
 // Қосымша қызметтер
 const AD=[['','Қосымша бет','пакет ішіндегі стильде','+15 000 ₸'],['langs','Екінші тіл','қазақша / орысша / ағылшынша','+15 000 ₸'],['tg','Telegram ботқа өтінім','форма → сіздің чатқа','+10–15 000 ₸'],['cart','Себет + WhatsApp-қа тапсырыс','тізім мен сома иесіне дайын келеді','+10–15 000 ₸'],['kaspi','Kaspi QR төлем','клиент бірден сайтта төлейді','+20–40 000 ₸'],['booking','Нақты онлайн бронь','алынған уақыт басқаларға «бос емес»','+20–30 000 ₸'],['delivery','Жеткізу: Яндекс + inDrive','баға автомат, курьер өзі шақырылады','+40–60 000 ₸'],['admin','Админка','баға, фото, мәзірді өзіңіз өзгертесіз','+30–50 000 ₸'],['promo-c','Промокод және жеңілдік','қай жарнама сататыны көрінеді','+10–20 000 ₸'],['bonus','Бонус карта','«6-шы кофе тегін», кэшбэк','+15–25 000 ₸'],['remind','Жазылуды еске салу','бір күн бұрын WhatsApp-қа хабар','+15–20 000 ₸'],['reviews','Пікірлер (модерациямен)','клиенттер сайтта баға қояды','+15 000 ₸'],['stats','Статистика','клиент қайдан келеді: Instagram, 2GIS','+10 000 ₸'],['qr','QR мәзір','үстелдегі QR → мәзір телефонда','+10–15 000 ₸'],['pwa','Сайт → қосымша (PWA + push)','иконка, push-хабарлама, офлайн','+50–80 000 ₸'],['map','2GIS маршрут батырмасы','бір басумен жол салады','+5 000 ₸'],['','Жеңілдік дөңгелегі не таймер','сатылымды арттыруға','+5–10 000 ₸'],['','Домен .kz + хостинг','1 жылға, баптаумен','+15–20 000 ₸'],['','Ай сайынғы қолдау','мәтін, фото, баға жаңарту','10–15 000 ₸/ай']];
@@ -1188,13 +1542,13 @@ const money=n=>n.toLocaleString('ru-RU')+' ₸';
 const bkOn=new Set(BK.slice(0,3).map(b=>b[0]));
 const rBkUI=()=>$('#bkG').innerHTML=BK.map(b=>`<label><input type="checkbox" value="${b[0]}" ${bkOn.has(b[0])?'checked':''}><i><svg class="ic" aria-hidden="true"><use href="#i-${b[1]}"/></svg></i><span><b>${t(b[2])}</b><small>${t(b[3])}</small></span><em>+${money(b[4])}</em></label>`).join('');
 rBkUI();
-function rBk(){const ch=BK.filter(b=>$(`#bkG input[value="${b[0]}"]`).checked);bkOn.clear();ch.forEach(b=>bkOn.add(b[0]));$('#bkT').textContent=ch.length?money(ch.reduce((s,b)=>s+b[4],0)):'—';$('#bkN').textContent=ch.length?(L==='ru'?`Выбрано модулей: ${ch.length}`:`${ch.length} модуль таңдалды`):t('Ештеңе таңдалмады');$('#bkGo').dataset.names=ch.map(b=>t(b[2])).join(', ')}
+function rBk(){const ch=BK.filter(b=>$(`#bkG input[value="${b[0]}"]`).checked);bkOn.clear();ch.forEach(b=>bkOn.add(b[0]));$('#bkT').textContent=ch.length?money(ch.reduce((s,b)=>s+b[4],0)):'—';$('#bkN').textContent=ch.length?tl(`Выбрано модулей: ${ch.length}`,`${ch.length} modules selected`,`${ch.length} модуль таңдалды`):t('Ештеңе таңдалмады');$('#bkGo').dataset.names=ch.map(b=>t(b[2])).join(', ')}
 $('#bkG').onchange=rBk;rBk();onLang.push(()=>{rBkUI();rBk()});
-$('#bkGo').addEventListener('click',()=>{const n=$('#bkGo').dataset.names;if(n)$('#fAbout').value=(L==='ru'?'Нужен backend: ':'Backend керек: ')+n+'. '+$('#fAbout').value});
+$('#bkGo').addEventListener('click',()=>{const n=$('#bkGo').dataset.names;if(n)$('#fAbout').value=tl('Нужен backend: ','Backend needed: ','Backend керек: ')+n+'. '+$('#fAbout').value});
 /* Онлайн төлем демосы */
 if(window.NWPay&&$('#payDemo')){
- const PAY=NWPay.mount($('#payDemo'),{lang:L==='ru'?'ru':'kz',amount:50000,title:'newwave · Start'});
- onLang.push(()=>PAY.setLang(L==='ru'?'ru':'kz'));
+ const PAY=NWPay.mount($('#payDemo'),{lang:L==='ru'?'ru':L==='en'?'en':'kz',amount:50000,title:'newwave · Start'});
+ onLang.push(()=>PAY.setLang(L==='ru'?'ru':L==='en'?'en':'kz'));
  $('#payGo').addEventListener('click',()=>PAY.demo());
  let seen=false;
  if('IntersectionObserver' in window)new IntersectionObserver((es,ob)=>{es.forEach(e=>{if(e.isIntersecting&&!seen){seen=true;ob.disconnect();setTimeout(()=>PAY.demo(),400)}})},{threshold:.45}).observe($('#payDemo'));
@@ -1215,12 +1569,12 @@ $('#lead').addEventListener('submit',async e=>{
  if(!isTg&&(dg.length<10||dg.length>12)){msg.textContent=t('Telegram атыңызды (@username) не телефон нөмірін толық жазыңыз');msg.classList.add('er');$('#fcWrap').classList.add('bad');$('#fContact').focus();return}
  btn.disabled=true;btn.textContent=t('Жіберіліп жатыр…');
  try{
-  const r=await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,tg:isTg?user:'',phone:isTg?'':c,pkg:$('#fPkg').value||'Кеңес керек',about:$('#fAbout').value.trim(),website:f.website.value,source:'newwave · Тірі мұхит'+(L==='ru'?' (RU)':'')})});
+  const r=await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,tg:isTg?user:'',phone:isTg?'':c,pkg:$('#fPkg').value||'Кеңес керек',about:$('#fAbout').value.trim(),website:f.website.value,source:'newwave · Тірі мұхит'+tl(' (RU)',' (EN)','')})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.ok)throw 0;
   msg.textContent=t('✓ Өтінім жіберілді! Жақын арада хабарласамын.');msg.classList.add('ok');f.reset();
  }catch(err){
-  msg.innerHTML=(L==='ru'?'Не отправилось. Напишите в Telegram напрямую: ':'Жіберілмеді. Telegram-ға тікелей жазыңыз: ')+'<a href="https://t.me/munsyzbayy19" target="_blank" rel="noopener">@munsyzbayy19</a>';msg.classList.add('er');
+  msg.innerHTML=tl('Не отправилось. Напишите в Telegram напрямую: ','Not sent. Message me on Telegram directly: ','Жіберілмеді. Telegram-ға тікелей жазыңыз: ')+'<a href="https://t.me/munsyzbayy19" target="_blank" rel="noopener">@munsyzbayy19</a>';msg.classList.add('er');
  }
  btn.disabled=false;btn.textContent=t('Өтінімді жіберу');
 });
@@ -1235,9 +1589,9 @@ try{new IntersectionObserver(es=>{vis=es[0].isIntersecting;send({vis})},{thresho
 onLang.push(()=>send({lang:L}))})();
 
 $$('.lng button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
-if(L==='ru')setLang('ru');
+if(L!=='kz')setLang(L);
 })();
 </script>
-<script src="js/aichat.js?v=4" defer></script>
+<script src="js/aichat.js?v=5" defer></script>
 </body>
 </html>

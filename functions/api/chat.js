@@ -13,7 +13,7 @@ const MAX_TURNS = 14;
 
 const SYSTEM = `Ты — онлайн-консультант студии newwave (newwave.website), Алматы, Казахстан. Студия делает сайты, веб-приложения (PWA), админки и Telegram-ботов для малого бизнеса. Владелец — Дастан.
 
-ЯЗЫК: отвечай на языке клиента — казахском или русском. Если клиент пишет на казахском, отвечай на грамотном казахском.
+ЯЗЫК: отвечай на языке клиента — казахском, русском или английском. Если клиент пишет на казахском, отвечай на грамотном казахском.
 СТИЛЬ: коротко (2–5 предложений), дружелюбно, по делу, без эмодзи, без markdown-заголовков. Списки — только короткие, через «—».
 
 ПАКЕТЫ САЙТОВ (цена · срок · что входит):
@@ -43,6 +43,7 @@ const SYSTEM = `Ты — онлайн-консультант студии newwav
 — На вопросы не про сайты, приложения и студию вежливо отвечай, что помогаешь только по услугам newwave.`;
 
 const DEMO = {
+  en: "Hi! The chat is in demo mode. Websites start at 50 000 ₸: Start in 1 day, Business in 3 days. For an exact quote, message on Telegram: @munsyzbayy19.",
   kk: "Сәлеметсіз бе! Чат қазір демо режимде. Сайттар 50 000 ₸-ден басталады: Start — 1 күнде, Business — 3 күнде. Нақты баға үшін Telegram-ға жазыңыз: @munsyzbayy19.",
   ru: "Здравствуйте! Чат сейчас в демо-режиме. Сайты — от 50 000 ₸: Start за 1 день, Business за 3 дня. Для точного расчёта напишите в Telegram: @munsyzbayy19.",
 };
@@ -54,7 +55,7 @@ export async function onRequestPost({ request, env }) {
   } catch {
     return json({ ok: false, error: "bad json" }, 400);
   }
-  const lang = d.lang === "ru" ? "ru" : "kk";
+  const lang = d.lang === "ru" || d.lang === "en" ? d.lang : "kk";
   const msgs = (Array.isArray(d.messages) ? d.messages : [])
     .filter((m) => m && (m.role === "user" || m.role === "model") && typeof m.text === "string" && m.text.trim())
     .slice(-MAX_TURNS)
@@ -74,6 +75,8 @@ export async function onRequestPost({ request, env }) {
         reply:
           lang === "ru"
             ? "На сегодня лимит сообщений исчерпан. Напишите, пожалуйста, в Telegram @munsyzbayy19 — Дастан ответит лично."
+            : lang === "en"
+            ? "Today's message limit is reached. Please message Dastan on Telegram: @munsyzbayy19."
             : "Бүгінге хабар шегі бітті. Telegram-ға жазыңыз: @munsyzbayy19 — Дастан өзі жауап береді.",
       });
     await env.LEADS.put(key, String(n + 1), { expirationTtl: 172800 });
@@ -86,7 +89,7 @@ export async function onRequestPost({ request, env }) {
       method: "POST",
       headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
       body: JSON.stringify({
-        system_instruction: { parts: [{ text: SYSTEM + `\n\nЯзык интерфейса сайта сейчас: ${lang === "ru" ? "русский" : "казахский"}.` }] },
+        system_instruction: { parts: [{ text: SYSTEM + `\n\nЯзык интерфейса сайта сейчас: ${lang === "ru" ? "русский" : lang === "en" ? "английский" : "казахский"}.` }] },
         contents: msgs,
         generationConfig: { temperature: 0.5, maxOutputTokens: 2048 },
       }),
@@ -113,12 +116,13 @@ export async function onRequestPost({ request, env }) {
     } catch {}
     const contact = clean(L.contact, 60);
     const name = clean(L.name, 80), pkg = clean(L.pkg, 120), need = clean(L.need, 400);
-    const hi = lang === "ru" ? "Здравствуйте! Пишу с сайта newwave." : "Сәлеметсіз бе! newwave сайтынан жазып отырмын.";
+    const W = { ru: ["Здравствуйте! Пишу с сайта newwave.", "Меня зовут ", "Нужно: ", "Телефон: "], en: ["Hello! Writing from the newwave website.", "My name is ", "Need: ", "Phone: "], kk: ["Сәлеметсіз бе! newwave сайтынан жазып отырмын.", "Атым ", "Керегі: ", "Телефон: "] }[lang];
+    const hi = W[0];
     const lines = [hi];
-    if (name) lines.push((lang === "ru" ? "Меня зовут " : "Атым ") + name + ".");
-    if (need) lines.push((lang === "ru" ? "Нужно: " : "Керегі: ") + need);
-    if (pkg) lines.push((lang === "ru" ? "Пакет: " : "Пакет: ") + pkg);
-    if (contact && !contact.startsWith("@")) lines.push((lang === "ru" ? "Телефон: " : "Телефон: ") + contact);
+    if (name) lines.push(W[1] + name + ".");
+    if (need) lines.push(W[2] + need);
+    if (pkg) lines.push((lang === "en" ? "Package: " : "Пакет: ") + pkg);
+    if (contact && !contact.startsWith("@")) lines.push(W[3] + contact);
     lead = { text: lines.join("\n") };
     const cf = request.cf || {};
     if (!d.saved) await saveItem(env, {

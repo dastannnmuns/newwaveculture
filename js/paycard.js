@@ -10,7 +10,10 @@
       safe: 'Демо: карта деректері ешқайда жіберілмейді', total: 'Төлеуге', err: 'Карта деректерін толық енгізіңіз' },
     ru: { name: 'Имя на карте', num: 'Номер карты', exp: 'Срок', cvc: 'CVC', pay: 'Оплатить', holder: 'ДЕРЖАТЕЛЬ', valid: 'СРОК',
       auth: 'Проверяем с банком…', ok: 'Оплачено', okSub: 'Чек отправлен в Telegram', again: 'Ещё раз', demo: 'Заполнить демо',
-      safe: 'Демо: данные карты никуда не отправляются', total: 'К оплате', err: 'Заполните данные карты' }
+      safe: 'Демо: данные карты никуда не отправляются', total: 'К оплате', err: 'Заполните данные карты' },
+    en: { name: 'Name on card', num: 'Card number', exp: 'Expiry', cvc: 'CVC', pay: 'Pay', holder: 'CARDHOLDER', valid: 'VALID',
+      auth: 'Checking with the bank…', ok: 'Paid', okSub: 'Receipt sent to Telegram', again: 'Try again', demo: 'Fill demo',
+      safe: 'Demo: card details are not sent anywhere', total: 'Total', err: 'Fill in the card details' }
   };
   var CSS = '\
 .nwp{--a:#2f8cff;--b:#36f1dc;container-type:inline-size;position:relative;width:100%;max-width:440px;margin:0 auto;padding:18px;border-radius:24px;background:#f6f8fc;color:#0c1424;font-family:Inter,system-ui,-apple-system,sans-serif;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden;text-align:left}\
@@ -97,7 +100,7 @@
   function mount(root, o) {
     o = o || {};
     if (!document.getElementById('nwp-css')) { var st = h('style'); st.id = 'nwp-css'; st.textContent = CSS; document.head.appendChild(st); }
-    var L = o.lang === 'ru' ? 'ru' : 'kz', amount = o.amount || 8100, timers = [];
+    var L = TX[o.lang] ? o.lang : 'kz', amount = o.amount || 8100, timers = [];
     var w = h('div', 'nwp'); w.dataset.st = 'form';
     w.innerHTML =
       '<div class="nwp-top"><span><b class="nwp-ttl"></b></span><button type="button" class="nwp-demo"></button></div>' +
@@ -223,7 +226,7 @@
     reset();
     return {
       el: w, demo: demo, reset: reset, pay: pay,
-      setLang: function (l) { L = l === 'ru' ? 'ru' : 'kz'; text(); },
+      setLang: function (l) { L = TX[l] ? l : 'kz'; text(); },
       setAmount: function (n) { amount = n; text(); }
     };
   }
