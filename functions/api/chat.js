@@ -89,7 +89,7 @@ export async function onRequestPost({ request, env }) {
       method: "POST",
       headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
       body: JSON.stringify({
-        system_instruction: { parts: [{ text: SYSTEM + `\n\nЯзык интерфейса сайта сейчас: ${lang === "ru" ? "русский" : lang === "en" ? "английский" : "казахский"}.` }] },
+        system_instruction: { parts: [{ text: SYSTEM + `\n\nЯзык интерфейса сайта сейчас: ${lang === "ru" ? "русский" : lang === "en" ? "английский" : "казахский"}.` + (lang === "en" ? "\n\nIMPORTANT: this visitor uses the English version of the site. Reply ONLY in English unless they write in Russian or Kazakh. Prices stay in tenge (₸)." : "") }] },
         contents: msgs,
         generationConfig: { temperature: 0.5, maxOutputTokens: 2048 },
       }),
