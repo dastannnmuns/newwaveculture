@@ -89,7 +89,7 @@ export async function onRequestPost({ request, env }) {
       method: "POST",
       headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
       body: JSON.stringify({
-        system_instruction: { parts: [{ text: SYSTEM + `\n\nЯзык интерфейса сайта сейчас: ${lang === "ru" ? "русский" : lang === "en" ? "английский" : "казахский"}.` + (lang === "en" ? "\n\nIMPORTANT: this visitor uses the English version of the site. Reply ONLY in English unless they write in Russian or Kazakh. Prices stay in tenge (₸)." : "") }] },
+        system_instruction: { parts: [{ text: SYSTEM + `\n\nЯзык интерфейса сайта сейчас: ${lang === "ru" ? "русский" : lang === "en" ? "английский" : "казахский"}.` + (lang === "en" ? "\n\nIMPORTANT: this visitor uses the English version of the site. Reply ONLY in English unless they write in Russian or Kazakh. Quote ALL prices in US dollars, converted at 500 ₸ = $1 (Start $100, Business $200, Pro $300, Store $400, Lux $1000, Start App $1600, Business App $2400, Pro App from $4000, server $60–120/month). Foreign clients pay by Visa/Mastercard card or bank transfer." : "") }] },
         contents: msgs,
         generationConfig: { temperature: 0.5, maxOutputTokens: 2048 },
       }),

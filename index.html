@@ -214,6 +214,21 @@ footer{padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--m
 .mscr .ml em{font-style:normal;font-weight:800;white-space:nowrap}
 .mscr .mx{margin:2px 12px 6px;padding:8px 10px;border-radius:14px;background:#fff;box-shadow:0 6px 16px -12px rgba(13,18,38,.35)}.mscr .mx>span{display:block;font-size:11px;font-weight:700;color:#6b7288;margin-bottom:5px}.mscr .mx div{display:flex;gap:5px}.mscr .mx i{flex:1;text-align:center;font-style:normal;font-size:11px;font-weight:700;padding:5px 0;border-radius:9px;background:#f2f4f8}.mscr .mx i.on{background:var(--mc);color:var(--mf)}
 @container (max-height:560px){.mscr .mx{display:none}}
+/* phone mockup — newwave chat style (dark ocean) */
+.mscr{--ma:color-mix(in srgb,var(--mc) 55%,#fff);background:radial-gradient(120% 60% at 100% 0,color-mix(in srgb,var(--mc) 28%,transparent),transparent 60%),radial-gradient(90% 50% at 0 100%,rgba(31,183,224,.16),transparent 60%),#071229;color:#e8eeff}
+.mscr .mn .nm{color:#fff}.mscr .mn i{background:#cfe0ff;box-shadow:0 5px 0 #cfe0ff}
+.mscr .mn .lg{box-shadow:0 0 0 2px rgba(255,255,255,.12),0 6px 16px -6px var(--mc)}
+.mscr .mh{background:linear-gradient(135deg,color-mix(in srgb,var(--mc) 70%,#0b1a40),var(--mc) 55%,color-mix(in srgb,var(--mc) 60%,#1fb7e0))!important;padding-bottom:22px;box-shadow:0 18px 40px -18px var(--mc)}
+.mscr .mh:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;background:#071229;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C20 0 40 14 60 7 S100 0 120 8 V14 H0Z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 8 C20 0 40 14 60 7 S100 0 120 8 V14 H0Z'/%3E%3C/svg%3E") 0 0/100% 100%;z-index:2}
+.mscr .mq span{background:rgba(255,255,255,.18)!important;color:#fff!important;border:1px solid rgba(255,255,255,.25)}
+.mscr .ms b{color:#fff}.mscr .ms span{color:var(--ma)}
+.mscr .ml div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);box-shadow:none}
+.mscr .ml i{background:color-mix(in srgb,var(--mc) 26%,transparent);color:var(--ma)}
+.mscr .ml p span{color:#fff}.mscr .ml p small{color:#9fb0d4}.mscr .ml em{color:var(--ma)}
+.mscr .mx{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);box-shadow:none}.mscr .mx>span{color:#9fb0d4}
+.mscr .mx i{background:rgba(255,255,255,.08)!important;color:#dbe6ff!important;border-color:transparent!important}.mscr .mx i.on{background:var(--mc)!important;color:var(--mf)!important}
+.mscr .mx.pr{background:color-mix(in srgb,var(--mc) 22%,#071229)!important;border-color:color-mix(in srgb,var(--mc) 45%,transparent)!important}.mscr .mx.pr b{color:var(--ma)!important}.mscr .mx.pr span{color:#dbe6ff!important}
+.mscr .mb{background:linear-gradient(135deg,var(--mc),color-mix(in srgb,var(--mc) 60%,#1fb7e0));box-shadow:0 12px 30px -10px var(--mc)}
 .mscr .mx.pr{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--mc) 12%,#fff)}.mscr .mx.pr b{font:900 18px var(--h);color:var(--mt)}.mscr .mx.pr span{margin:0;color:#0d1226;font-size:11.5px}
 .mscr .mb{margin:auto 12px 12px;border-radius:16px;padding:13px;text-align:center;background:var(--mc);color:var(--mf);font-weight:800;box-shadow:0 12px 24px -12px var(--mc)}
 .checks{display:grid;gap:10px;margin-top:8px}
@@ -1039,7 +1054,7 @@ const EN={
 'Алдын ала төлем':'Prepayment',
 '50% төлем, қалғаны тапсырғанда':'50% upfront, the rest on delivery',
 'Дизайн':'Design',
-'150К-дан бастап Figma-да макет көрсетемін':'From 150K I show a Figma mockup',
+'150К-дан бастап Figma-да макет көрсетемін':'From $300 I show a Figma mockup',
 'Код':'Code',
 'Сайтты жасап, телефонда тексеремін':'I build the site and test it on a phone',
 'Іске қосу':'Launch',
@@ -1048,13 +1063,13 @@ const EN={
 'Мәтін мен суретті кім дайындайды?':'Who prepares the texts and photos?',
 'Негізгі мәтін мен фотоны сіз бересіз. Жоқ болса, мәтінді өзім жазып беремін, ал фото үшін тегін фотобанктерді қолданамыз немесе фотограф ұсынамын.':'You provide the main texts and photos. If you don\'t have them, I write the texts myself, and for photos we use free stock libraries or I recommend a photographer.',
 'Сайтты кейін өзім өзгерте аламын ба?':'Can I edit the site myself later?',
-'200К-дан бастап админка бар — мәтін мен тауарды өзіңіз өзгертесіз. Төменгі пакеттерде маған жазасыз немесе ай сайынғы қолдауды аласыз.':'From 200K there is an admin panel — you change texts and products yourself. With smaller packages you message me or take monthly support.',
+'200К-дан бастап админка бар — мәтін мен тауарды өзіңіз өзгертесіз. Төменгі пакеттерде маған жазасыз немесе ай сайынғы қолдауды аласыз.':'From $400 there is an admin panel — you change texts and products yourself. With smaller packages you message me or take monthly support.',
 'Неше рет түзету енгізуге болады?':'How many revisions are included?',
 'Әр пакетте 2 тегін түзету раунды бар. Одан кейінгі үлкен өзгерістер бөлек бағаланады.':'Every package includes 2 free rounds of revisions. Bigger changes after that are quoted separately.',
 'Неге қосымша сайттан әлдеқайда қымбат?':'Why does an app cost so much more than a website?',
 'Сайт — клиент көретін бір бет. Қосымша — бір-бірімен сөйлесетін бірнеше бағдарлама: клиенттің қосымшасы, сіздің админкаңыз, курьердің қосымшасы және олардың ортасындағы сервер мен дерекқор. Жұмыс көлемі 10–15 сайттай. Бюджет аз болса — сайт + backend-тен бастап, кейін кеңейтеміз.':'A website is one page your customer sees. An app is several programs talking to each other: the customer app, your admin panel, the courier app and a server with a database between them. The work is like 10–15 websites. On a small budget, we start with a website + backend and expand later.',
 'Хостинг ақылы ма?':'Is hosting paid?',
-'50–150К сайттар тегін хостингте тұра алады. Тек .kz домені жылына шамамен 5–10 000 ₸.':'Sites at 50–150K can run on free hosting. Only a .kz domain costs about 5–10 000 ₸ a year.',
+'50–150К сайттар тегін хостингте тұра алады. Тек .kz домені жылына шамамен 5–10 000 ₸.':'Sites at $100–300 can run on free hosting. Only a .kz domain costs about 5–10 000 ₸ a year.',
 'Төлемді қалай қабылдайсыз? Kaspi жоқ болса ше?':'How do you take payment? What if I don\'t have Kaspi?',
 'Төлем: Kaspi, Visa / Mastercard немесе реквизит бойынша кез келген банктен.':'Payment: Kaspi, Visa / Mastercard or bank transfer from any bank.',
 'Kaspi аударымы, Visa / Mastercard картасы немесе реквизит бойынша кез келген банктен аударым — Kaspi қолданбасаңыз да болады. Реквизиттерді өтінімнен кейін WhatsApp не Telegram-ға жіберемін. 50% алдын ала, 50% сайт дайын болғанда.':'Kaspi transfer, Visa / Mastercard or a bank transfer from any bank — no Kaspi is no problem. I send payment details via WhatsApp or Telegram after your request. 50% upfront, 50% when the site is ready.',
@@ -1211,6 +1226,18 @@ const EN={
 let L='kz';try{const s=localStorage.getItem('nw-lang');if(s==='ru'||s==='en')L=s}catch(e){}
 const DICT=()=>L==='ru'?RU:L==='en'?EN:null;
 const tl=(ru,en,kz)=>L==='ru'?ru:L==='en'?en:kz;
+/* EN: бағалар долларда (500 ₸ = $1) */
+const KZT_USD=500;
+const usdN=n=>{const v=n/KZT_USD;return v>=10?Math.round(v):Math.round(v*10)/10};
+const fmtUsd=v=>'$'+(v%1?v.toFixed(2):v.toLocaleString('en-US'));
+const toUsd=str=>str.indexOf('₸')<0?str:str
+ .replace(/(\d+)\s?[–-]\s?(\d{1,3}(?:[ \u00a0]\d{3})+)\s?₸/g,(m,a,b)=>{const B=+b.replace(/\D/g,'');const k=Math.pow(1000,(b.match(/[ \u00a0]/g)||[]).length);return fmtUsd(usdN(+a*k))+'–'+fmtUsd(usdN(B))})
+ .replace(/(\d{1,3}(?:[ \u00a0]\d{3})*|\d+)\s?₸/g,(m,a)=>fmtUsd(usdN(+a.replace(/\D/g,''))))
+ .replace(/\/(?:ай|мес)\b/g,'/mo');
+function usdWalk(root){if(L!=='en')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('script,style')?2:1});
+ for(let n;(n=w.nextNode());){if(n.data.indexOf('₸')>=0){const v=toUsd(n.data);if(v!==n.data)n.data=v}}}
+new MutationObserver(ms=>{if(L!=='en')return;for(const m of ms){if(m.type==='characterData'){if(m.target.data.indexOf('₸')>=0)m.target.data=toUsd(m.target.data)}else m.addedNodes.forEach(x=>{if(x.nodeType===3){if(x.data.indexOf('₸')>=0)x.data=toUsd(x.data)}else if(x.nodeType===1)usdWalk(x)})}})
+ .observe(document.documentElement,{subtree:true,childList:true,characterData:true});
 const t=k=>{const D=DICT();return D&&D[k]!=null?D[k]:k};
 const ATTR=['placeholder','aria-label','alt','title'];
 function trStatic(){
@@ -1222,7 +1249,7 @@ function trStatic(){
   const D=DICT();if(D&&D[k]!=null){const m=n.__kz.match(/^(\s*)[\s\S]*?(\s*)$/);n.data=m[1]+D[k]+m[2]}else n.data=n.__kz;
  }
  $$('body *').forEach(el=>{if(el.closest('[data-dyn]'))return;for(const a of ATTR){const v=el.getAttribute(a);if(v==null)continue;el.__a=el.__a||{};if(el.__a[a]==null)el.__a[a]=v;const D=DICT();el.setAttribute(a,D&&D[el.__a[a]]!=null?D[el.__a[a]]:el.__a[a])}});
- document.documentElement.lang=tl('ru','en','kk');
+ document.documentElement.lang=tl('ru','en','kk');usdWalk(document.body);
  document.title=tl('newwave — сайты как живой океан','newwave — websites like a living ocean','newwave — тірі мұхит сияқты сайттар');
  $$('.lng button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
 }
