@@ -4,7 +4,7 @@ Run: python3 designs/concepts/build.py"""
 import json, os, html, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
-VER = '7'
+VER = '8'
 TPL = open(os.path.join(HERE, 'tpl.html'), encoding='utf-8').read()
 
 DARK = dict(bg='#000', fg='#f4f2ee', mut='#8b8b8b', line='rgba(255,255,255,.12)', card='#000', card2='#0a0a0a', soft='#050505',
