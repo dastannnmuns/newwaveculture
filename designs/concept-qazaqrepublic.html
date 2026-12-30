@@ -3,93 +3,249 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Qazaq Republic — концепт сайта от newwave</title>
-<meta name="description" content="Концепт сайта для Qazaq Republic от студии newwave: 3D-флаг с орнаментом, 3D-каталог с вышивкой, корзина и Kaspi.">
+<title>qazaq republic — 3D-концепт сайта от newwave</title>
+<meta name="description" content="Концепт сайта для Qazaq Republic от студии newwave: 3D-юрта-шоурум, 3D-каталог с вышивкой, примерочная с именной вышивкой, 3D-гифтбокс, корзина и Kaspi QR.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b1d3a">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="lib/concept.css?v=10">
-<style>:root{--bg:#0b1d3a;--fg:#f3efe6;--mut:rgba(243,239,230,.62);--line:rgba(243,239,230,.14);--card:#0b1d3a;--card2:#0e2347;--soft:#08162d;--btn:#f3efe6;--btnf:#0b1d3a;--ph1:#163262;--ph2:#081630;--nav:rgba(11,29,58,.9);--onacc:#0b1d3a;--acc:#f2b705;--red:#f2b705;--w:'Unbounded',system-ui,sans-serif;--fs:100%;--fw:800;--tt:uppercase}.hd h2,.lb h2{font-size:clamp(38px,6vw,96px)}.ft .big{font-size:clamp(56px,14vw,240px)}.nav .lg{font-size:18px}</style>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#111;--mut:#8a8a8a;--line:#ececec;--soft:#f5f5f3;--red:#e1251b;--wood:#b07a45}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:500 15px/1.5 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.mono{font:500 11px/1.4 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.pad{padding-inline:clamp(16px,3vw,40px)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+.cbar{background:#111;color:#fff;text-align:center;font-size:12px;padding:7px 12px;position:relative;z-index:60}
+.cbar a{text-decoration:underline;font-weight:600;margin-left:8px}
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:28px;height:58px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .lg{font:900 20px/1 Onest;letter-spacing:-.04em}
+.nav nav{display:flex;gap:22px;font-size:14px}.nav nav a:hover{color:var(--red)}
+.nav .r{margin-left:auto;display:flex;gap:10px;align-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}.lang button{padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600}.lang button[aria-pressed=true]{background:#111;color:#fff}
+.cartb{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:99px;background:#111;color:#fff;font-size:13px;font-weight:600}.cartb b{background:#fff;color:#111;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11px}
+.mq{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;font:800 15px/1 Onest;padding:10px 0;position:relative;z-index:2}
+.mq div{display:inline-block;animation:mq 30s linear infinite}.mq span{padding-right:40px}.mq i{font-style:normal;opacity:.7;margin:0 18px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* yurt hero */
+.yurt{height:260vh;position:relative;background:#1b130d}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#yc{position:absolute;z-index:0;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.stage:after{content:"";position:absolute;inset:0;background:linear-gradient(20deg,rgba(15,9,5,.72),rgba(15,9,5,0) 55%);pointer-events:none}
+.yt{z-index:2;position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(30px,7vh,70px);color:#fff;max-width:620px;pointer-events:none;transition:opacity .4s,transform .4s}
+.yt .mono{color:#f3c98b}
+.yt h1{font:900 clamp(52px,8.4vw,132px)/.88 Onest;letter-spacing:-.055em;margin:12px 0 16px;text-shadow:0 10px 40px rgba(0,0,0,.35)}
+.yt p{max-width:420px;opacity:.85;margin-bottom:22px}
+.yt .brow{pointer-events:auto}
+.yt2{left:50%;bottom:auto;top:16vh;transform:translateX(-50%);text-align:center;opacity:0}
+.yt2 h2{font:900 clamp(38px,5.6vw,84px)/.92 Onest;letter-spacing:-.05em;color:#fff;margin:10px 0 14px}
+.yt2 p{margin:0 auto}
+.yhint{z-index:2;position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(30px,7vh,70px);color:#fff;opacity:.7;text-align:right}
+.tip{z-index:3;position:absolute;pointer-events:none;background:#fff;color:#111;border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.3;transform:translate(-50%,-120%);opacity:0;transition:opacity .15s;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.25)}.tip b{display:block}.tip s{color:var(--mut);margin-left:6px}.tip em{font-style:normal;color:var(--red);font-weight:700}
+.prog{z-index:2;position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:120px;height:2px;background:rgba(255,255,255,.2)}.prog i{display:block;height:100%;width:0;background:#fff}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:99px;background:#111;color:#fff;font-weight:700;font-size:14px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}.btn.w{background:#fff;color:#111}.btn.o{background:none;border:1.5px solid currentColor}.btn.r{background:var(--red);color:#fff}
+.brow{display:flex;gap:10px;flex-wrap:wrap}
+
+.sec{padding-block:clamp(60px,9vw,120px)}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:34px;flex-wrap:wrap}
+.hd h2{font:900 clamp(40px,5.4vw,80px)/.9 Onest;letter-spacing:-.05em}
+.hd p{max-width:380px;color:var(--mut)}
+.hd a.more{font-weight:600;border-bottom:1.5px solid}
+
+/* category circles */
+.cats{display:flex;gap:18px;overflow-x:auto;padding:26px clamp(16px,3vw,40px) 10px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px}
+.cat i{width:84px;height:84px;border-radius:50%;background:var(--soft);display:grid;place-items:center;overflow:hidden;border:2px solid transparent;transition:transform .25s,border-color .2s}
+.cat i img{width:110%;height:110%;object-fit:contain}.cat i.all{font:900 22px/1 Onest;letter-spacing:-.05em;background:#111;color:#fff}
+.cat:hover i{transform:translateY(-4px) rotate(-4deg)}.cat[aria-pressed=true] i{border-color:var(--red)}.cat[aria-pressed=true]{font-weight:700}
+
+/* catalog */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 16px}
+.pc{display:flex;flex-direction:column;gap:10px}
+.ph{position:relative;aspect-ratio:4/5;background:var(--soft);border-radius:18px;overflow:hidden;cursor:grab}
+.ph canvas{position:absolute;inset:0;width:100%;height:100%}
+.bd{position:absolute;left:12px;top:12px;display:flex;gap:6px;z-index:2}.bd span{background:#fff;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600}.bd span.s{background:var(--red);color:#fff}
+.h3{position:absolute;right:12px;top:12px;z-index:2;color:var(--mut)}
+.pc .q{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap;opacity:0;transform:translateY(8px);transition:.25s;z-index:2}
+.pc:hover .q,.pc:focus-within .q{opacity:1;transform:none}
+.q button{background:#fff;border-radius:99px;height:34px;min-width:40px;padding:0 10px;font-size:13px;font-weight:600}.q button:hover{background:#111;color:#fff}
+.pc .nm{font-weight:500;font-size:15px}
+.pc .pr{display:flex;gap:8px;align-items:baseline}.pc .pr b{color:var(--red);font-size:16px}.pc .pr s{color:var(--mut);font-size:13px}
+.sw{display:flex;gap:6px}.sw button{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}.sw button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #111}
+
+/* atelier (custom embroidery) */
+.atl{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,3vw,50px);align-items:center}
+.av{position:relative;aspect-ratio:1/1;border-radius:28px;background:radial-gradient(70% 60% at 50% 40%,#fff,#ecebe7);overflow:hidden;cursor:grab}
+.av canvas{position:absolute;inset:0;width:100%;height:100%}
+.av .mono{position:absolute;left:20px;top:18px;color:var(--mut)}
+.ao{display:flex;flex-direction:column;gap:18px}
+.ao h2{font:900 clamp(40px,5vw,72px)/.9 Onest;letter-spacing:-.05em}
+.ao p{color:var(--mut)}
+.ao label{font-weight:700;font-size:13px;display:block;margin-bottom:8px}
+.ao input{width:100%;height:56px;border:1.5px solid #111;border-radius:16px;padding:0 18px;font:800 22px Onest;letter-spacing:-.02em;text-transform:lowercase}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{height:38px;padding:0 14px 0 8px;border-radius:99px;border:1.5px solid var(--line);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.chips button i{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.chips button[aria-pressed=true]{border-color:#111}
+.atot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:16px;font-weight:800;font-size:22px}.atot small{font-size:13px;color:var(--mut);font-weight:500;display:block}
+
+/* gift box */
+.gift{height:280vh;position:relative;background:var(--soft)}
+.gst{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;overflow:hidden}
+#gc{width:100%;height:100%;display:block}
+.gi{padding-right:clamp(16px,3vw,40px)}
+.gi h2{font:900 clamp(40px,5vw,76px)/.9 Onest;letter-spacing:-.05em;margin:10px 0 14px}
+.gi p{color:var(--mut);margin-bottom:22px;max-width:380px}
+.gsz{display:grid;gap:8px;margin-bottom:20px}
+.gsz button{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-radius:16px;background:#fff;border:1.5px solid transparent;text-align:left}
+.gsz button b{font-size:18px}.gsz button span{color:var(--mut);font-size:13px}.gsz button em{font-style:normal;font-weight:800}
+.gsz button[aria-pressed=true]{border-color:#111}
+.gsteps{display:flex;gap:6px;margin-bottom:18px}.gsteps i{flex:1;height:3px;background:#ddd;border-radius:3px}.gsteps i.on{background:var(--red)}
+
+/* lookbook */
+.lbk{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.lbk figure{flex:0 0 clamp(240px,26vw,360px);scroll-snap-align:start;position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;transition:transform .4s}
+.lbk figure:hover{transform:translateY(-6px) rotate(-1deg)}
+.lbk img{width:100%;height:100%;object-fit:cover}
+.lbk figcaption{position:absolute;left:16px;bottom:14px;color:#fff;font:900 30px/1 Onest;letter-spacing:-.04em;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+
+/* info + pitch + footer */
+.info{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.info div{background:var(--soft);border-radius:20px;padding:24px}.info b{display:block;font:900 30px/1 Onest;letter-spacing:-.04em;margin-bottom:8px}.info span{color:var(--mut);font-size:14px}
+.pitch{background:#111;color:#fff;border-radius:28px;padding:clamp(26px,4vw,56px);display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:end}
+.pitch h3{font:900 clamp(30px,3.6vw,52px)/.95 Onest;letter-spacing:-.04em;margin:12px 0 20px}
+.pitch ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;color:#cfcfcf}.pitch li:before{content:"— ";color:var(--red)}
+.pitch .brow{justify-content:flex-end}
+.ft{padding:70px 0 30px;border-top:1px solid var(--line);margin-top:80px}
+.ft .big{font:900 clamp(60px,15vw,250px)/.8 Onest;letter-spacing:-.065em;margin:40px 0 30px}
+.ft .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mut);font-size:13px}
+.ft .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.ft .cols div{display:flex;flex-direction:column;gap:8px}.ft .cols b{font-size:13px;color:var(--mut);font-weight:500;margin-bottom:4px}
+
+/* cart */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.3s;z-index:80}.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:90;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.9,.2,1);display:flex;flex-direction:column}
+.dr.on{transform:none}
+.dr header{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line);font-weight:800;font-size:20px}
+.ls{flex:1;overflow:auto;padding:10px 22px}
+.li{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.li .th{width:72px;height:88px;border-radius:12px;background:var(--soft);overflow:hidden}.li small{color:var(--mut);display:block}.li button{color:var(--mut);font-size:12px;text-decoration:underline}
+.em{text-align:center;color:var(--mut);padding:60px 0}
+.dr footer{padding:20px 22px;border-top:1px solid var(--line);display:grid;gap:10px}.dr .tt{display:flex;justify-content:space-between;font-weight:800;font-size:18px}
+.md{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);background:#fff;border-radius:24px;padding:28px;width:min(360px,92vw);z-index:95;opacity:0;pointer-events:none;transition:.25s;text-align:center}
+.md.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.md h4{font-size:22px;font-weight:800;margin-bottom:14px}.md .qr{width:200px;height:200px;margin:0 auto 14px;padding:12px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line)}.md .qr svg{width:100%;height:100%}
+.md .ok{display:none}.md.paid .pay{display:none}.md.paid .ok{display:block}.md .ok i{font-style:normal;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;font-size:30px;margin:0 auto 14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#111;color:#fff;border-radius:99px;padding:12px 20px;font-size:14px;opacity:0;transition:.3s;z-index:99;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.atl,.pitch{grid-template-columns:1fr}.info{grid-template-columns:1fr 1fr}.pitch .brow{justify-content:flex-start}}
+@media (max-width:760px){.nav nav{display:none}.lang{display:none}
+ .gst{grid-template-columns:1fr;grid-template-rows:52% 48%}.gi{padding:0 16px 20px}.gi h2{font-size:40px;margin:4px 0 8px}.gi p{display:none}.gsz button{padding:10px 14px}.gsteps{display:none}
+ .pc .q{opacity:1;transform:none;flex-wrap:nowrap;gap:3px;left:6px;right:6px;bottom:6px}.q button{height:26px;min-width:0;flex:1;padding:0 2px;font-size:10px}.bd span{font-size:10px;padding:3px 7px}.ft .cols{grid-template-columns:1fr 1fr}.pitch ul{grid-template-columns:1fr}.yhint{display:none}.yt h1{font-size:54px}}
+@media (prefers-reduced-motion:reduce){.mq div{animation:none}.rv{opacity:1;transform:none}}
+</style>
 </head>
-<body class="">
-<div class="cbar"><span class="cl">Концепт сайта от newwave — не официальный сайт Qazaq Republic</span><span class="cs">Концепт newwave — не официальный сайт</span><a href="https://t.me/munsyzbayy19" target="_blank" rel="noopener">Обсудить</a></div>
-
-<header class="nav">
- <a class="lg" href="#top">QAZAQ REPUBLIC</a>
- <nav><a href="#drop">Коллекция</a><a href="#shop">Каталог</a><a href="#look">Лукбук</a><a href="#words">Сөздік</a></nav>
- <button class="cart" id="cartBtn" type="button" aria-label="Корзина">Корзина <b id="cartN">0</b></button>
+<body>
+<div class="cbar">Концепт сайта от newwave — не официальный сайт Qazaq Republic<a href="https://t.me/munsyzbayy19?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%2C%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%82%20Qazaq%20Republic" target="_blank" rel="noopener">Обсудить</a></div>
+<header class="nav pad">
+ <a class="lg" href="#top" aria-label="qazaq republic — наверх">qazaq republic</a>
+ <nav><a href="#shop" data-kz="дүкен">магазин</a><a href="#atelier" data-kz="кесте">вышивка</a><a href="#gift" data-kz="сыйлық қорап">гифтбоксы</a><a href="#look" data-kz="лукбук">лукбук</a></nav>
+ <div class="r"><div class="lang" role="group" aria-label="Язык"><button type="button" data-l="kz" aria-pressed="false">қаз</button><button type="button" data-l="ru" aria-pressed="true">рус</button></div>
+ <button class="cartb" id="cartBtn" type="button"><span data-kz="себет">корзина</span><b id="cartN">0</b></button></div>
 </header>
+<div class="mq" aria-hidden="true"><div><span>winter sale <i>●</i> -50% дейін жеңілдіктер <i>●</i> бесплатная доставка от 30 000 ₸ <i>●</i> вышивка имени за 1 день <i>●</i> </span><span>winter sale <i>●</i> -50% дейін жеңілдіктер <i>●</i> бесплатная доставка от 30 000 ₸ <i>●</i> вышивка имени за 1 день <i>●</i> </span></div></div>
 
-<section class="hero " id="top">
- 
- <canvas id="gl" aria-label="3D-флаг Qazaq Republic с орнаментом — потяните ткань"></canvas>
- <div class="hx hx-steppe"><span class="mono">Қош келдіңіз · Добро пожаловать</span></div>
- <div class="hmeta">
-  <p>Казахская идентичность в каждой вещи — орнамент, язык и цвета степи.</p>
-  <div class="hint mono"><i></i>Потяните ткань · скролл</div>
+<section class="yurt" id="top" aria-label="3D-юрта: шоурум коллекции">
+ <div class="stage">
+  <canvas id="yc" aria-label="3D-юрта с коллекцией на подиуме. Наведите на вещь — увидите цену, нажмите — откроется в каталоге."></canvas>
+  <div class="yt" id="yt1"><span class="mono" data-kz="қош келдіңіз · үйге кіріңіз">добро пожаловать · заходите в юрту</span>
+   <h1>qazaq<br>republic</h1>
+   <p data-kz="Шаңырақ астындағы шоурум: заттарды айналдырыңыз, бағасын көріңіз, басыңыз — каталогта ашылады.">Шоурум под шаңыраком: крутите вещи, наводите — видна цена, нажмите — откроется в каталоге.</p>
+   <div class="brow"><a class="btn w" href="#shop" data-kz="дүкенге">в магазин</a><a class="btn o" style="color:#fff" href="#atelier" data-kz="өз атыңды кесте">вышей своё имя</a></div></div>
+  <div class="yt yt2" id="yt2"><span class="mono">шаңырақ</span><h2 data-kz="шаңырақ — үйдің жүрегі">шаңырақ — сердце дома</h2><p style="color:#fff;opacity:.85" data-kz="Әр затта — біздің тарихтан бір белгі.">В каждой вещи — знак из нашей истории.</p></div>
+  <div class="yhint mono">тяните · скролл вверх ↑</div>
+  <div class="prog"><i id="yprog"></i></div>
+  <div class="tip" id="tip"></div>
  </div>
 </section>
 
-<section class="sec" id="about">
- <div class="hd rv"><h2>Біздің<br>бренд</h2><p>Сайт на трёх языках, где казахский — первый. Орнамент не картинка, а живая вышивка в 3D.</p></div>
- <div class="ab rv"><div><span class="mono">Языки</span><b>KZ · RU · EN</b><p>казахский по умолчанию, переключение одним нажатием.</p></div><div><span class="mono">Доставка</span><b>48 ч</b><p>по Алматы и Астане, по Казахстану — 2–5 дней.</p></div><div><span class="mono">Оплата</span><b>0·0·12</b><p>Kaspi Red и рассрочка прямо на сайте.</p></div></div>
-</section>
+<div class="cats" id="cats" role="group" aria-label="Категории"></div>
 
-<section class="sec" id="shop">
- <div class="hd rv"><h2>Каталог</h2><p>Вещи в 3D с вышитым орнаментом и надписями. Крутите, выбирайте цвет и размер. Цены в концепте условные.</p></div>
- <div class="flt" id="flt"></div>
+<section class="sec pad" id="shop">
+ <div class="hd rv"><h2 data-kz="жаңалықтар">новинки</h2><p>Каждая вещь — 3D-модель с вышивкой: крутите, меняйте цвет, выбирайте размер. Названия и цены взяты для примера.</p></div>
  <div class="grid" id="grid"></div>
 </section>
 
-<section class="sec" id="words">
- <div class="hd rv"><h2>Сөздік</h2><p>Каждая вещь коллекции — про одно казахское слово. Наведите на карточку.</p></div>
- <div class="wd rv"><div class="w" tabindex="0"><div class="f"><b>Дала</b><span class="mono">dala</span></div><div class="bk"><b>Степь</b><p>Простор, ветер и свобода — принт худи «Dala».</p></div></div><div class="w" tabindex="0"><div class="f"><b>Шаңырақ</b><span class="mono">shańyraq</span></div><div class="bk"><b>Купол юрты</b><p>Символ дома и рода — вышивка на спине бомбера.</p></div></div><div class="w" tabindex="0"><div class="f"><b>Өзіміздікі</b><span class="mono">ózimizdiki</span></div><div class="bk"><b>Своё, родное</b><p>Главная идея бренда — гордость за своё.</p></div></div><div class="w" tabindex="0"><div class="f"><b>Ою</b><span class="mono">oıý</span></div><div class="bk"><b>Орнамент</b><p>Узоры, которые мы вышиваем на каждой вещи.</p></div></div></div>
-</section>
-
-<section class="lb" id="look">
- <div class="stick"><h2>QAZAQ<br>STYLE</h2><div class="tr" id="lbt"></div></div>
-</section>
-
-<section class="sec" id="drop">
- <div class="hd rv"><h2>Oiý<br>Ornament<br>SS27</h2><p>Новая коллекция с вышитым орнаментом. Старт — в пятницу в 20:00, предзаказ открыт для подписчиков.</p></div>
- <div class="drop">
-  <div class="dcard rv"><canvas id="dropCv"></canvas><span class="tag mono">Ornament · SS27</span></div>
-  <div class="dinfo rv">
-   <h3>Старт продаж<small>Пятница · 20:00 · Алматы. Доставка по Казахстану и в СНГ, оплата Kaspi.</small></h3>
-   <div class="cd" id="cd"><div><b>00</b><span class="mono">дней</span></div><div><b>00</b><span class="mono">часов</span></div><div><b>00</b><span class="mono">минут</span></div><div><b>00</b><span class="mono">секунд</span></div></div>
-   <div class="brow"><a class="btn" href="https://instagram.com/qazaqrepublic" target="_blank" rel="noopener">Напомнить о старте</a><a class="btn o" href="#shop">Смотреть вещи</a></div>
+<section class="sec pad" id="atelier" style="padding-top:0">
+ <div class="atl rv">
+  <div class="av" id="av"><span class="mono">3D · тяните, чтобы повернуть</span><canvas id="ac" aria-label="3D-худи с вашей вышивкой"></canvas></div>
+  <div class="ao">
+   <span class="mono" style="color:var(--red)" data-kz="кесте ательесі">ателье вышивки</span>
+   <h2 data-kz="өз атыңды кесте">вышей своё</h2>
+   <p>Напишите имя, город или слово — вышивка появится на худи прямо в 3D. Шьём за 1 день.</p>
+   <div><label for="atx">Текст вышивки (до 14 символов)</label><input id="atx" maxlength="14" value="өзіміздікі" autocomplete="off" spellcheck="false"></div>
+   <div><label>Цвет худи</label><div class="chips" id="acol"></div></div>
+   <div><label>Цвет нити</label><div class="chips" id="athr"></div></div>
+   <div class="atot"><div><small>Худи + именная вышивка</small><span id="aprice">27 990 ₸</span></div><button class="btn r" id="aadd" type="button">в корзину</button></div>
   </div>
  </div>
 </section>
 
-<div class="mq" aria-hidden="true"><div id="mqi"></div></div>
+<section class="gift" id="gift" aria-label="3D-гифтбокс">
+ <div class="gst">
+  <canvas id="gc" aria-label="3D-гифтбокс: при прокрутке открывается крышка и поднимаются вещи"></canvas>
+  <div class="gi">
+   <span class="mono" style="color:var(--red)">гифтбокс · скролл открывает коробку</span>
+   <h2 data-kz="сыйлық қорап">собери подарок</h2>
+   <p>Коробка с орнаментом и лентой. Выберите размер — состав обновится прямо в коробке.</p>
+   <div class="gsteps" aria-hidden="true"><i></i><i></i><i></i></div>
+   <div class="gsz" id="gsz"></div>
+   <button class="btn" id="gadd" type="button">добавить гифтбокс</button>
+  </div>
+ </div>
+</section>
 
-<div class="pitch rv">
- <div><span class="mono" style="color:var(--acc)">Концепт newwave для Qazaq Republic</span>
-  <h3>Флаг с орнаментом развевается, вещи с вышивкой крутятся в 3D, корзина и Kaspi QR работают.</h3>
-  <ul><li>3D-флаг с орнаментом</li><li>3D-вышивка</li><li>Казахский первым</li><li>Каталог, размеры, корзина</li><li>Оплата Kaspi QR / карта</li><li>Админка: товары и остатки</li><li>KZ / RU / EN</li></ul></div>
- <a class="btn" href="https://t.me/munsyzbayy19?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%82%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20Qazaq%20Republic%20%D0%BE%D1%82%20newwave." target="_blank" rel="noopener">Обсудить проект</a>
-</div>
+<section class="sec pad" id="look">
+ <div class="hd rv"><h2>лукбук</h2><p>Пять историй коллекции. Листайте вбок.</p></div>
+ <div class="lbk" id="lbk"></div>
+</section>
 
-<footer class="ft ft-steppe">
- <div class="ornb" aria-hidden="true"></div>
- <p class="motto">Өзіміздікі — своё, родное.</p>
- <div class="big" aria-hidden="true">QAZAQ REPUBLIC</div>
- <div class="row"><p>Концепт сайта для Qazaq Republic, разработанный студией newwave. Не официальный сайт. Все товары и цены — демонстрационные.</p><div class="brow"><a class="btn o" href="https://instagram.com/qazaqrepublic" target="_blank" rel="noopener">@qazaqrepublic</a><a class="btn o" href="https://newwave.website" target="_blank" rel="noopener">newwave.website</a></div></div>
+<section class="pad">
+ <div class="info rv"><div><b>1–3 дня</b><span>доставка по Казахстану</span></div><div><b>0·0·12</b><span>Kaspi Red и рассрочка</span></div><div><b>1 день</b><span>именная вышивка</span></div><div><b>14 дней</b><span>обмен и возврат</span></div></div>
+</section>
+
+<section class="sec pad">
+ <div class="pitch rv">
+  <div><span class="mono" style="color:var(--red)">концепт newwave для qazaq republic</span>
+   <h3>Сайт, который продаёт как живой шоурум</h3>
+   <ul><li>3D-юрта с коллекцией</li><li>3D-каталог с вышивкой</li><li>именная вышивка онлайн</li><li>3D-гифтбокс</li><li>корзина и Kaspi QR</li><li>KZ / RU</li></ul></div>
+  <div class="brow"><a class="btn w" href="https://t.me/munsyzbayy19?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%2C%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%82%20Qazaq%20Republic" target="_blank" rel="noopener">обсудить проект</a><a class="btn o" href="https://newwave.website" target="_blank" rel="noopener">newwave.website</a></div>
+ </div>
+</section>
+
+<footer class="ft pad">
+ <div class="cols"><div><b>магазин</b><a href="#shop">новинки</a><a href="#shop">худи</a><a href="#shop">верх</a></div><div><b>сервис</b><a href="#atelier">вышивка</a><a href="#gift">гифтбоксы</a><a href="#look">лукбук</a></div><div><b>помощь</b><a href="#top">доставка</a><a href="#top">возврат</a><a href="#top">размеры</a></div><div><b>концепт</b><a href="https://newwave.website" target="_blank" rel="noopener">newwave.website</a><a href="https://t.me/munsyzbayy19" target="_blank" rel="noopener">telegram</a></div></div>
+ <div class="big" aria-hidden="true">qazaq republic</div>
+ <div class="row"><span>Концепт сайта для Qazaq Republic, разработанный студией newwave. Не официальный сайт. Товары, цены и оплата — демонстрационные.</span><span>© 2027</span></div>
 </footer>
+
 <div class="ov" id="ov"></div>
-<aside class="dr" id="dr" aria-label="Корзина"><header><b>Корзина</b><button type="button" id="drX" class="mono">Закрыть</button></header><div class="ls" id="ls"></div>
- <footer><div class="tt"><span>Итого</span><span id="tot">0 ₸</span></div><button class="btn" id="pay" type="button">Оплатить Kaspi QR</button><span class="mono" style="color:var(--mut);text-align:center">Демо — деньги не списываются</span></footer></aside>
-<div class="md" id="md" role="dialog" aria-label="Оплата Kaspi"><div class="pay"><h4>Kaspi QR</h4><div class="qr" id="qr"></div><p>Наведите камеру в приложении Kaspi.kz<br>Сумма: <b id="mdSum"></b></p><br><button class="btn" id="paid" type="button" style="width:100%">Я оплатил (демо)</button></div>
- <div class="ok"><i>✓</i><h4>Заказ принят</h4><br><p>Номер заказа #<span id="ordN"></span>. Мы пришлём трек-номер в Telegram.</p><br><button class="btn" id="mdX" type="button" style="width:100%">Готово</button></div></div>
-<div class="toast" id="toast"></div>
+<aside class="dr" id="dr" aria-label="Корзина"><header><span>корзина</span><button type="button" id="drX" class="mono">закрыть</button></header><div class="ls" id="ls"></div>
+ <footer><div class="tt"><span>итого</span><span id="tot">0 ₸</span></div><button class="btn" id="pay" type="button">оплатить Kaspi QR</button><span class="mono" style="color:var(--mut);text-align:center">демо — деньги не списываются</span></footer></aside>
+<div class="md" id="md" role="dialog" aria-label="Оплата Kaspi"><div class="pay"><h4>Kaspi QR</h4><div class="qr" id="qr"></div><p>Наведите камеру в приложении Kaspi.kz<br>Сумма: <b id="mdSum"></b></p><br><button class="btn" id="paid" type="button" style="width:100%">я оплатил (демо)</button></div>
+ <div class="ok"><i>✓</i><h4>заказ принят</h4><p>Номер заказа #<span id="ordN"></span>. Трек-номер пришлём в Telegram.</p><br><button class="btn" id="mdX" type="button" style="width:100%">готово</button></div></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script src="qr.min.js"></script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<script type="module">
-window.B={"lay": "steppe", "lb": "ring", "slug": "qazaqrepublic", "name": "Qazaq Republic", "acc": "#f2b705", "fd": "Unbounded", "fw": 800, "fst": "normal", "e": {"logo": "QAZAQ", "w1": "QAZAQ", "w2": "REPUBLIC", "mark": "QR", "city": "MADE IN KZ", "slogan": "QAZAQ REPUBLIC", "ls": 30, "ws": 22, "cs": 24}, "P": [{"id": 1, "n": "Hoodie «Qazaq»", "k": "hoodie", "cat": "Худи", "p": 29900, "c": [["#0b1d3a", "#f2b705"], ["#f3efe6", "#0b1d3a"], ["#7a1d1d", "#f3efe6"]], "nw": 1}, {"id": 2, "n": "Tee «Qazaq Republic»", "k": "tee", "cat": "Футболки", "p": 12900, "c": [["#f3efe6", "#0b1d3a"], ["#0b1d3a", "#f2b705"]], "nw": 1}, {"id": 3, "n": "Bomber «Dala»", "k": "bomber", "cat": "Верхняя одежда", "p": 49900, "c": [["#0b1d3a", "#f2b705"], ["#4a5236", "#f3efe6"]]}, {"id": 4, "n": "Cap «QR»", "k": "cap", "cat": "Аксессуары", "p": 9900, "c": [["#0b1d3a", "#f2b705"], ["#f3efe6", "#0b1d3a"]]}, {"id": 5, "n": "Longsleeve «Made in KZ»", "k": "long", "cat": "Футболки", "p": 16900, "c": [["#f3efe6", "#0b1d3a"], ["#111111", "#f2b705"]]}, {"id": 6, "n": "Pants «Steppe»", "k": "pants", "cat": "Брюки", "p": 26900, "c": [["#1d2a44", "#f2b705"], ["#6b6150", "#f3efe6"]]}, {"id": 7, "n": "Hoodie «Ornament»", "k": "hoodie", "cat": "Худи", "p": 32900, "c": [["#f2b705", "#0b1d3a"], ["#163262", "#f3efe6"]]}, {"id": 8, "n": "Tee «Biz Qazaqpyz»", "k": "tee", "cat": "Футболки", "p": 13900, "c": [["#7a1d1d", "#f3efe6"], ["#f3efe6", "#7a1d1d"]]}], "mq": ["QAZAQ REPUBLIC", "ÓZIMIZDIKI", "MADE IN KZ", "ORNAMENT SS27", "KASPI 0·0·12"], "po": {"bgs": [["#13306a", "#0a1d42"], ["#f3efe6", "#d9d1bf"], ["#0b1d3a", "#163262"], ["#f2b705", "#c99400"], ["#0a1630", "#13306a"], ["#e9e2d0", "#cbbf9f"], ["#081630", "#1d3d7a"], ["#f3efe6", "#e0d6bd"]], "dark": "#0b1d3a", "light": "#f3efe6", "t0": "NEW IN", "t1": "SS27", "v1": "QAZAQ", "v2": "ELI", "season": "SS27 · MADE IN KZ", "cap1": "ORNAMENT", "cap2": "OIÝ COLLECTION / SS27", "m": ["Q", "R"], "line": "ÓZIMIZDIKI — FRI 20:00", "big": ["BIZ", "QAZAQ", "PIZ"], "bigs": "QAZAQ REPUBLIC · 2027", "kind": "steppe"}, "hero": {"mode": "cloth", "bg": ["#13306a", "#0a1d42"], "fg": "#f2b705", "clear": "#0b1d3a", "orn": "#f2b705", "stitch": "rgba(242,183,5,.7)", "rod": 13214247, "l": [["QAZAQ", 0.17, 0.44], ["REPUBLIC", 0.075, 0.66], ["ALMATY · ASTANA · SHYMKENT", 0.016, 0.13, "m"], ["MADE IN KAZAKHSTAN", 0.016, 0.89, "m"]], "p": [["QAZAQ", 0.15, 0.42], ["REPUBLIC", 0.07, 0.55], ["MADE IN KZ", 0.03, 0.13, "m"], ["ALMATY · ASTANA", 0.03, 0.89, "m"]]}, "ord": "QR", "sizes": ["S", "M", "L", "XL"], "szLabel": "Размер", "emptyHint": "Выберите размер на карточке товара.", "newTag": "SS27"};
-</script>
-<script type="module" src="lib/concept.js?v=10"></script>
+<script type="module" src="lib/qr3d.js?v=1"></script>
 </body>
 </html>

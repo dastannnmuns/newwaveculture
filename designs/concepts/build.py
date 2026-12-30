@@ -333,5 +333,7 @@ if __name__ == '__main__':
     import sys
     only = sys.argv[1:]
     for b in BRANDS:
+        if b['slug'] == 'qazaqrepublic':
+            continue  # hand-built page: designs/concept-qazaqrepublic.html + lib/qr3d.js
         if not only or b['slug'] in only:
             print('built', build(b))
