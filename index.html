@@ -194,16 +194,28 @@ footer{padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--m
 .sw .cpk[aria-pressed="true"]{border-color:#fff;background:rgba(255,255,255,.14)}
 .sw .cpk input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
 .mph{justify-self:center;width:min(290px,100%);aspect-ratio:9/18.5;border-radius:38px;padding:10px;background:#050a16;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
-.mscr{height:100%;border-radius:30px;overflow:hidden;background:#fff;color:#111;display:flex;flex-direction:column;font-size:13px;transition:background .3s}
-.mscr .mn{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 10px;font:800 15px/1 var(--h)}
-.mscr .mn i{width:18px;height:2px;background:currentColor;box-shadow:0 5px 0 currentColor;display:block}
-.mscr .mh{margin:0 12px;border-radius:20px;padding:22px 16px;color:#fff;min-height:42%;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;position:relative;overflow:hidden}
-.mscr .mh .nic{position:absolute;right:14px;top:14px;width:58px;height:58px;padding:12px;border-radius:18px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
-.mscr .mh b{font:900 24px/1.05 var(--h);letter-spacing:-.03em;word-break:break-word;position:relative;z-index:1}
-.mscr .mh small{opacity:.9;position:relative;z-index:1}
-.mscr .ml{padding:12px;display:grid;gap:8px}
-.mscr .ml div{display:flex;justify-content:space-between;padding:10px 12px;border-radius:12px;background:#f2f4f8;font-weight:600}
-.mscr .mb{margin:auto 12px 14px;border-radius:14px;padding:13px;text-align:center;color:#fff;font-weight:800}
+.mscr{container-type:size;height:100%;border-radius:30px;overflow:hidden;background:#f6f7fb;color:#0d1226;display:flex;flex-direction:column;font-size:13px;transition:background .3s}
+.mscr .mn{display:flex;align-items:center;gap:9px;padding:14px 16px 10px;font:800 14px/1 var(--h);color:var(--mt)}
+.mscr .mn .lg{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--mc);color:var(--mf);font-size:14px;flex:none}
+.mscr .mn .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#0d1226}
+.mscr .mn i{width:18px;height:2px;background:#0d1226;box-shadow:0 5px 0 #0d1226;display:block;margin-top:-5px}
+.mscr .mh{margin:0 12px;border-radius:22px;padding:16px 14px 13px;color:var(--mf);min-height:0;flex:none;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;position:relative;overflow:hidden;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.35),transparent 55%),linear-gradient(150deg,var(--mc),color-mix(in srgb,var(--mc) 70%,#000));box-shadow:0 16px 30px -18px var(--mc)}
+.mscr .mh>.nic{position:absolute;right:12px;top:12px;width:42px;height:42px;padding:9px;margin:0;border-radius:15px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);stroke-width:1.7;opacity:1;fill:none!important;stroke:currentColor!important}
+.mscr .mh .bg{position:absolute;right:-34px;bottom:-30px;opacity:.13;pointer-events:none}.mscr .mh .bg .nic{width:190px;height:190px;margin:0;stroke-width:1.1;opacity:1;fill:none!important;stroke:currentColor!important;transform:rotate(-14deg)}
+.mscr .mh .mtg{align-self:flex-start;line-height:1.3;font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.2);position:relative}
+.mscr .mh b{margin-top:8px;font:900 23px/1.05 var(--h);letter-spacing:-.03em;word-break:break-word;position:relative;z-index:1}
+.mscr .mh small{opacity:.9;position:relative;z-index:1;font-size:11.5px;white-space:nowrap}
+.mscr .mq{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;position:relative}.mscr .mq{flex-wrap:nowrap;overflow:hidden}.mscr .mq span{white-space:nowrap;font-size:10px;font-weight:700;padding:5px 7px;border-radius:8px;background:rgba(255,255,255,.92);color:#0d1226}
+.mscr .ms{display:flex;justify-content:space-between;align-items:baseline;padding:10px 16px 2px}.mscr .ms b{font:800 14px var(--h)}.mscr .ms span{white-space:nowrap;font-size:11.5px;font-weight:700;color:var(--mt)}
+.mscr .ml{padding:6px 12px;display:grid;gap:6px}
+.mscr .ml div{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:14px;background:#fff;box-shadow:0 1px 0 rgba(13,18,38,.05),0 6px 16px -12px rgba(13,18,38,.35)}
+.mscr .ml i{width:32px;height:32px;flex:none;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--mc) 14%,#fff);color:var(--mt)}.mscr .ml i .nic{width:18px;height:18px;margin:0;opacity:1;fill:none!important;stroke:currentColor!important;stroke-width:1.9}
+.mscr .ml p{flex:1;min-width:0;margin:0;display:flex;flex-direction:column;gap:1px}.mscr .ml p span{font-weight:700}.mscr .ml p small{font-size:10.5px;color:#6b7288;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mscr .ml em{font-style:normal;font-weight:800;white-space:nowrap}
+.mscr .mx{margin:2px 12px 6px;padding:8px 10px;border-radius:14px;background:#fff;box-shadow:0 6px 16px -12px rgba(13,18,38,.35)}.mscr .mx>span{display:block;font-size:11px;font-weight:700;color:#6b7288;margin-bottom:5px}.mscr .mx div{display:flex;gap:5px}.mscr .mx i{flex:1;text-align:center;font-style:normal;font-size:11px;font-weight:700;padding:5px 0;border-radius:9px;background:#f2f4f8}.mscr .mx i.on{background:var(--mc);color:var(--mf)}
+@container (max-height:560px){.mscr .mx{display:none}}
+.mscr .mx.pr{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--mc) 12%,#fff)}.mscr .mx.pr b{font:900 18px var(--h);color:var(--mt)}.mscr .mx.pr span{margin:0;color:#0d1226;font-size:11.5px}
+.mscr .mb{margin:auto 12px 12px;border-radius:16px;padding:13px;text-align:center;background:var(--mc);color:var(--mf);font-weight:800;box-shadow:0 12px 24px -12px var(--mc)}
 .checks{display:grid;gap:10px;margin-top:8px}
 .checks label{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);cursor:pointer;font-size:15.5px;line-height:1.4;min-height:44px}
 .checks input{width:22px;height:22px;flex:none;accent-color:#36f1dc;margin:0}
@@ -819,6 +831,7 @@ const RU={
 'Сұлулық салоны':'Салон красоты','Маникюр':'Маникюр','Педикюр':'Педикюр','Қас':'Брови','Жазылу':'Записаться',
 'Кафе':'Кафе','Бургер':'Бургер','Лаваш':'Лаваш','Кофе':'Кофе','Автосервис':'Автосервис','Май ауыстыру':'Замена масла','Диагностика':'Диагностика','Жуу':'Мойка','Уақыт брондау':'Забронировать время',
 'Дүкен':'Магазин','Көйлек':'Платье','Худи':'Худи','Кепка':'Кепка','Себетке':'В корзину','Оқу орталығы':'Учебный центр','Ағылшын':'Английский','Математика':'Математика','Сынақ сабақ':'Пробный урок',
+'1 сағ · гель-лак':'1 ч · гель-лак','1,5 сағ · SPA':'1,5 ч · SPA','40 мин · бояу':'40 мин · окрашивание','Шебер таңдау':'Выбор мастера','Сиыр еті · картоп фри':'Говядина · картофель фри','Тауық · соус':'Курица · соус','Латте · 350 мл':'Латте · 350 мл','Жеткізу 30 мин':'Доставка 30 мин','30 мин · сүзгімен':'30 мин · с фильтром','Компьютерлік':'Компьютерная','Кузов + салон':'Кузов + салон','Кепілдік 6 ай':'Гарантия 6 мес','S–XL · 3 түс':'S–XL · 3 цвета','Мақта · oversize':'Хлопок · oversize','Бір өлшем':'Один размер','Жеткізу 1 күн':'Доставка 1 день','Аптасына 3 сабақ':'3 урока в неделю','ҰБТ-ға дайындық':'Подготовка к ЕНТ','Мақсат 7.0+':'Цель 7.0+','Тегін сынақ':'Бесплатный пробный',
 'Сіздің бизнес':'Ваш бизнес','Алматы · күн сайын 10:00–21:00':'Алматы · ежедневно 10:00–21:00',
 '1 күн':'1 день','3 күн':'3 дня','1 апта':'1 неделя','7–8 күн':'7–8 дней','8–9 күн':'8–9 дней',
 'Dala Coffee кофеханасы':'Кофейня Dala Coffee','Мәзір · алдын ала тапсырыс':'Меню · предзаказ','Nazik Beauty салоны':'Салон Nazik Beauty','Шеберлер · нақты онлайн жазылу':'Мастера · настоящая онлайн-запись',
@@ -1129,7 +1142,12 @@ if('IntersectionObserver' in window&&!still){
 /* ═══════════ 6. Қосылған бөлімдер ═══════════ */
 const esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 // Сайтыңызды 5 секундта
-const NICHE=[['beauty','','Сұлулық салоны',[['Маникюр','6 000 ₸'],['Педикюр','8 000 ₸'],['Қас','4 000 ₸']],'Жазылу'],['food','','Кафе',[['Бургер','2 500 ₸'],['Лаваш','1 900 ₸'],['Кофе','1 200 ₸']],'Тапсырыс беру'],['auto','','Автосервис',[['Май ауыстыру','8 000 ₸'],['Диагностика','5 000 ₸'],['Жуу','3 000 ₸']],'Уақыт брондау'],['shop','','Дүкен',[['Көйлек','18 000 ₸'],['Худи','15 000 ₸'],['Кепка','6 000 ₸']],'Себетке'],['edu','','Оқу орталығы',[['Ағылшын','25 000 ₸/ай'],['Математика','20 000 ₸/ай'],['IELTS','35 000 ₸/ай']],'Сынақ сабақ']];
+const NICHE=[
+ ['beauty','','Сұлулық салоны',[['Маникюр','6 000 ₸','1 сағ · гель-лак'],['Педикюр','8 000 ₸','1,5 сағ · SPA'],['Қас','4 000 ₸','40 мин · бояу']],'Жазылу','4.9','Шебер таңдау'],
+ ['food','','Кафе',[['Бургер','2 500 ₸','Сиыр еті · картоп фри'],['Лаваш','1 900 ₸','Тауық · соус'],['Кофе','1 200 ₸','Латте · 350 мл']],'Тапсырыс беру','4.8','Жеткізу 30 мин'],
+ ['auto','','Автосервис',[['Май ауыстыру','8 000 ₸','30 мин · сүзгімен'],['Диагностика','5 000 ₸','Компьютерлік'],['Жуу','3 000 ₸','Кузов + салон']],'Уақыт брондау','4.9','Кепілдік 6 ай'],
+ ['shop','','Дүкен',[['Көйлек','18 000 ₸','S–XL · 3 түс'],['Худи','15 000 ₸','Мақта · oversize'],['Кепка','6 000 ₸','Бір өлшем']],'Себетке','4.8','Жеткізу 1 күн'],
+ ['edu','','Оқу орталығы',[['Ағылшын','25 000 ₸/ай','Аптасына 3 сабақ'],['Математика','20 000 ₸/ай','ҰБТ-ға дайындық'],['IELTS','35 000 ₸/ай','Мақсат 7.0+']],'Сынақ сабақ','5.0','Тегін сынақ']];
 const NIC={beauty:'<path d="M12 3c-1.5 2.5-2 4.5-2 6a2 2 0 0 0 4 0c0-1.5-.5-3.5-2-6z"/><rect x="9" y="11" width="6" height="10" rx="2"/><path d="M9 15h6"/>',food:'<path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14h18"/><path d="M4 17h16v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>',auto:'<path d="M5 16V12l2-5h10l2 5v4"/><path d="M3 16h18v2H3z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/><path d="M5 12h14"/>',shop:'<path d="M6 7h12l1 13H5z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>',edu:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>'};
 const nIco=(k,c)=>`<svg class="nic" viewBox="0 0 24 24" aria-hidden="true">${NIC[k]}</svg>`;
 const COL=['#2f5bff','#e4407b','#0fae8a'];let cc='#00b4d8';
@@ -1137,7 +1155,9 @@ const lum=h=>{const n=parseInt(h.slice(1),16),f=v=>(v/=255)<=.03928?v/12.92:((v+
 let tn=0,tc=0;
 function rTry(){
  const n=NICHE[tn],c=tc<0?cc:COL[tc],lt=lum(c)>.45,fg=lt?'#111':'#fff',hc=lum(c)>.45?'#111':c,name=($('#tName').value.trim()||t('Сіздің бизнес'));
- $('#tScr').innerHTML=`<div class="mn" style="color:${hc}">${esc(name)}<i></i></div><div class="mh" style="background:linear-gradient(140deg,${c},${c}bb);color:${fg}">${nIco(n[0])}<small>${t(n[2])}</small><b>${esc(name)}</b><small>${t('Алматы · күн сайын 10:00–21:00')}</small></div><div class="ml">${n[3].map(x=>`<div><span>${t(x[0])}</span><span>${x[1].replace('/ай',L==='ru'?'/мес':'/ай')}</span></div>`).join('')}</div><div class="mb" style="background:${c};color:${fg}">${t(n[4])} →</div>`;
+ const ini=esc((name.match(/[\p{L}\p{N}]/u)||['N'])[0].toUpperCase());
+ $('#tScr').style.setProperty('--mc',c);$('#tScr').style.setProperty('--mf',fg);$('#tScr').style.setProperty('--mt',hc);
+ $('#tScr').innerHTML=`<div class="mn"><span class="lg">${ini}</span><span class="nm">${esc(name)}</span><i></i></div><div class="mh">${nIco(n[0])}<span class="bg">${nIco(n[0])}</span><span class="mtg">${t(n[2])}</span><b>${esc(name)}</b><small>★ ${n[5]} · ${L==='ru'?'Алматы':'Алматы'} · 10:00–21:00</small><div class="mq"><span>WhatsApp</span><span>Kaspi QR</span><span>${t(n[6])}</span></div></div><div class="ms"><b>${L==='ru'?'Услуги':'Қызметтер'}</b><span>${L==='ru'?'Все':'Барлығы'} →</span></div><div class="ml">${n[3].map(x=>`<div><i>${nIco(n[0])}</i><p><span>${t(x[0])}</span><small>${t(x[2])}</small></p><em>${x[1].replace('/ай',L==='ru'?'/мес':'/ай')}</em></div>`).join('')}</div>${['food','shop'].includes(n[0])?`<div class="mx pr"><b>−15%</b><span>${n[0]==='food'?(L==='ru'?'на первый заказ через сайт':'сайт арқылы алғашқы тапсырысқа'):(L==='ru'?'промокод NEW на первую покупку':'алғашқы сатып алуға NEW промокоды')}</span></div>`:`<div class="mx"><span>${L==='ru'?'Свободно сегодня':'Бүгін бос уақыт'}</span><div><i>12:00</i><i class="on">14:30</i><i>17:00</i><i>19:30</i></div></div>`}<div class="mb">${t(n[4])} →</div>`;
  $('#tGo').href='https://t.me/munsyzbayy19?text='+encodeURIComponent(L==='ru'?`Здравствуйте! Нужен сайт для «${name}» (${t(n[2])}), цвет ${c}.`:`Сәлеметсіз бе! «${name}» (${n[2]}) үшін сайт керек, түсі ${c}.`);
 }
 function rTryUI(){
