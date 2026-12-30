@@ -339,3 +339,10 @@ const posters=LK.map(([name,bg,id,ink],i)=>{const [c,x]=cvs(720,960);const g=x.c
   x.drawImage(im,50,230,620,720);x.fillStyle='#e1251b';x.beginPath();x.arc(610,840,62,0,7);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font=F(30);x.fillText('-'+Math.round((1-p.p/p.o)*100)+'%',610,852);
   noise(x,720,960,14);res(c.toDataURL('image/jpeg',.86))};im.src=src})});
 Promise.all(posters).then(srcs=>{$('#lbk').innerHTML=srcs.map((s,i)=>`<figure><img src="${s}" alt="Лукбук ${LK[i][0]}" loading="lazy"></figure>`).join('');window.__ready=true});
+
+/* ───────── save photos from the console: savePhotos() / saveScene() ───────── */
+const dl=(url,name)=>{const a=document.createElement('a');a.download=name;a.href=url;document.body.appendChild(a);a.click();a.remove()};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+window.savePhotos=async(w=1200,h=1500)=>{let n=0;for(const p of P)for(let v=0;v<p.c.length;v++){const url=snap(mk(p,v),w,h,-.35);dl(url,`qr-${p.id}-${p.n.replace(/\s+/g,'-')}-${p.c[v][2].replace(/[\s.]+/g,'-')}.png`);n++;await wait(450)}gw=gh=0;return n+' фото сохранено'};
+window.saveScene=()=>{yFrame(0);dl(yR.domElement.toDataURL('image/png'),'qr-yurt.png');bFrame(0);dl(bR.domElement.toDataURL('image/png'),'qr-giftbox.png');aR.render(aS,aCam);dl(aR.domElement.toDataURL('image/png'),'qr-atelier.png');return 'юрта, гифтбокс, вышивка сохранены'};
+window.saveLookbook=async()=>{const im=[...document.querySelectorAll('#lbk img')];for(let i=0;i<im.length;i++){dl(im[i].src,`qr-lookbook-${i+1}.jpg`);await wait(450)}return im.length+' постеров'};
