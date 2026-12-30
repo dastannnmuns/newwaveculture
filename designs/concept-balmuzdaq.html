@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BALMUZDAQ — мороженое · концепт сайта от newwave</title>
+<meta name="description" content="Концепт сайта для производителя мороженого от студии newwave: 3D-рожок, 3D-каталог вкусов, доставка, корзина и Kaspi.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffe4ec">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/concept.css?v=4">
+<style>:root{--bg:#ffe4ec;--fg:#2a0f1c;--mut:#8a5a6c;--line:rgba(42,15,28,.14);--card:#fff0f4;--card2:#fff7f9;--soft:#ffd6e2;--btn:#2a0f1c;--btnf:#ffe4ec;--ph1:#ffffff;--ph2:#ffd0de;--nav:rgba(255,228,236,.9);--onacc:#fff;--acc:#ff3d7f;--red:#ff3d7f;--w:'Rubik',system-ui,sans-serif;--fs:100%;--fw:900;--tt:uppercase}.hd h2,.lb h2,.word,.ft .big{letter-spacing:-.03em}.ft .big{font-size:clamp(48px,14vw,240px)}.pc,.dcard,.dinfo,.cd div,.ab div{border-radius:0}.btn{border-radius:999px}.flt button{border-radius:999px}</style>
+</head>
+<body class="light">
+<div class="cbar"><span class="cl">Концепт сайта мороженого от newwave — демо-бренд BALMUZDAQ, название заменим на ваше</span><span class="cs">Концепт newwave · демо-бренд</span><a href="https://t.me/munsyzbayy19" target="_blank" rel="noopener">Обсудить</a></div>
+
+<header class="nav">
+ <a class="lg" href="#top">BALMUZDAQ</a>
+ <nav><a href="#drop">Новинка</a><a href="#shop">Вкусы</a><a href="#look">Лукбук</a><a href="#about">О нас</a></nav>
+ <button class="cart" id="cartBtn" type="button" aria-label="Корзина">Корзина <b id="cartN">0</b></button>
+</header>
+
+<section class="hero obj" id="top">
+ <div class="word" aria-hidden="true" style="font-size:min(14.2vw,300px)"><span>B</span><span>A</span><span>L</span><span>M</span><span>U</span><span>Z</span><span>D</span><span>A</span><span>Q</span></div><div class="floor"></div>
+ <canvas id="gl" aria-label="3D-рожок мороженого — крутите мышью или пальцем"></canvas>
+ <div class="hmeta">
+  <p>Балмұздақ — мороженое на казахском. Настоящее молоко, ягоды с гор и доставка за 30 минут.</p>
+  <div class="hint mono"><i></i>Крутите рожок · скролл</div>
+ </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div id="mqi"></div></div>
+
+<section class="sec" id="drop">
+ <div class="hd rv"><h2>Taý<br>Berry<br>Summer</h2><p>Летний вкус с горной клубникой. Старт — в пятницу в 20:00, первым 200 заказам — второй рожок в подарок.</p></div>
+ <div class="drop">
+  <div class="dcard rv"><canvas id="dropCv"></canvas><span class="tag mono">Лето · 2027</span></div>
+  <div class="dinfo rv">
+   <h3>Старт продаж<small>Пятница · 20:00 · Алматы. Доставка в термосумке за 30 минут.</small></h3>
+   <div class="cd" id="cd"><div><b>00</b><span class="mono">дней</span></div><div><b>00</b><span class="mono">часов</span></div><div><b>00</b><span class="mono">минут</span></div><div><b>00</b><span class="mono">секунд</span></div></div>
+   <div class="brow"><a class="btn" href="https://newwave.website" target="_blank" rel="noopener">Напомнить о старте</a><a class="btn o" href="#shop">Все вкусы</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="shop" style="padding-top:0">
+ <div class="hd rv"><h2>Вкусы</h2><p>Рожки, эскимо и стаканчики в 3D — крутите, выбирайте вкус и количество. Цены в концепте условные.</p></div>
+ <div class="flt" id="flt"></div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section class="lb" id="look">
+ <div class="stick"><h2>SWEET<br>ALMATY</h2><div class="tr" id="lbt"></div></div>
+</section>
+
+<section class="sec" id="about">
+ <div class="hd rv"><h2>Сделано<br>с молоком</h2><p>Сайт, от которого хочется мороженого: яркие 3D-рожки, заказ в два нажатия и доставка по карте.</p></div>
+ <div class="ab rv"><div><span class="mono">Вкусы</span><b>18</b><p>постоянных вкусов и сезонные новинки каждый месяц.</p></div><div><span class="mono">Доставка</span><b>30 мин</b><p>по Алматы в термосумке — мороженое не тает.</p></div><div><span class="mono">Оптом</span><b>B2B</b><p>для кафе и магазинов — заявка прямо на сайте.</p></div></div>
+</section>
+
+<div class="pitch rv">
+ <div><span class="mono" style="color:var(--acc)">Концепт newwave для мороженого</span>
+  <h3>Рожок крутится в 3D, вкусы выбираются в два нажатия, корзина и Kaspi QR работают. Подставим ваш бренд.</h3>
+  <ul><li>3D-рожок в hero</li><li>Доставка за 30 минут</li><li>Оптовая заявка</li><li>Каталог, размеры, корзина</li><li>Оплата Kaspi QR / карта</li><li>Админка: товары и остатки</li><li>KZ / RU / EN</li></ul></div>
+ <a class="btn" href="https://t.me/munsyzbayy19?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%82%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20BALMUZDAQ%20%D0%BE%D1%82%20newwave." target="_blank" rel="noopener">Обсудить проект</a>
+</div>
+
+<footer class="ft">
+ <div class="row"><p>BALMUZDAQ — демонстрационный бренд для концепта сайта мороженого от студии newwave. Все товары и цены — демонстрационные.</p><div class="brow"><a class="btn o" href="https://newwave.website" target="_blank" rel="noopener">newwave.website</a><a class="btn o" href="https://newwave.website" target="_blank" rel="noopener">newwave.website</a></div></div>
+ <div class="big" aria-hidden="true">BALMUZDAQ</div>
+</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="Корзина"><header><b>Корзина</b><button type="button" id="drX" class="mono">Закрыть</button></header><div class="ls" id="ls"></div>
+ <footer><div class="tt"><span>Итого</span><span id="tot">0 ₸</span></div><button class="btn" id="pay" type="button">Оплатить Kaspi QR</button><span class="mono" style="color:var(--mut);text-align:center">Демо — деньги не списываются</span></footer></aside>
+<div class="md" id="md" role="dialog" aria-label="Оплата Kaspi"><div class="pay"><h4>Kaspi QR</h4><div class="qr" id="qr"></div><p>Наведите камеру в приложении Kaspi.kz<br>Сумма: <b id="mdSum"></b></p><br><button class="btn" id="paid" type="button" style="width:100%">Я оплатил (демо)</button></div>
+ <div class="ok"><i>✓</i><h4>Заказ принят</h4><br><p>Номер заказа #<span id="ordN"></span>. Мы пришлём трек-номер в Telegram.</p><br><button class="btn" id="mdX" type="button" style="width:100%">Готово</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="qr.min.js"></script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module">
+window.B={"slug": "balmuzdaq", "name": "BALMUZDAQ", "acc": "#ff3d7f", "fd": "Rubik", "fw": 900, "fst": "normal", "e": {"logo": "BALMUZDAQ", "w1": "SWEET", "w2": "ALMATY", "mark": "B", "city": "ALMATY · KZ", "slogan": "BALMUZDAQ"}, "P": [{"id": 1, "n": "Рожок «Құлпынай»", "k": "cone", "cat": "Рожки", "p": 890, "sz": ["1 шт", "4 шт", "12 шт"], "c": [["#ffb3c8", "#ff6f9a"], ["#fff1d6", "#ffb3c8"]], "nw": 1}, {"id": 2, "n": "Эскимо «Шоколад»", "k": "pop", "cat": "Эскимо", "p": 690, "sz": ["1 шт", "4 шт", "12 шт"], "c": [["#5a2e1e", "#f4e6d0"], ["#f4e6d0", "#5a2e1e"]]}, {"id": 3, "n": "Стаканчик «Ваниль»", "k": "cup", "cat": "Стаканчики", "p": 790, "sz": ["1 шт", "4 шт", "12 шт"], "c": [["#fff1d6", "#ff3d7f"], ["#ffe08a", "#2a0f1c"]]}, {"id": 4, "n": "Рожок «Шоколад»", "k": "cone", "cat": "Рожки", "p": 890, "sz": ["1 шт", "4 шт", "12 шт"], "c": [["#6b3a2a", "#f4e6d0"], ["#8b5a3c", "#6b3a2a"]]}, {"id": 5, "n": "Эскимо «Малина»", "k": "pop", "cat": "Эскимо", "p": 690, "sz": ["1 шт", "4 шт", "12 шт"], "c": [["#ff3d7f", "#fff1d6"], ["#c2185b", "#fff1d6"]], "nw": 1}, {"id": 6, "n": "Стаканчик «Фисташка»", "k": "cup", "cat": "Стаканчики", "p": 990, "sz": ["1 шт", "4 шт", "12 шт"], "c": [["#b9d98a", "#2a0f1c"], ["#d8efb0", "#ff3d7f"]]}, {"id": 7, "n": "Рожок «Манго»", "k": "cone", "cat": "Рожки", "p": 890, "sz": ["1 шт", "4 шт", "12 шт"], "c": [["#ffc24b", "#ff8a3d"], ["#ffe08a", "#ffc24b"]]}, {"id": 8, "n": "Эскимо «Пломбир»", "k": "pop", "cat": "Эскимо", "p": 590, "sz": ["1 шт", "4 шт", "12 шт"], "c": [["#fff7ea", "#5a2e1e"], ["#ffe4ec", "#ff3d7f"]]}], "mq": ["BALMUZDAQ", "ҚҰЛПЫНАЙ", "ШОКОЛАД", "ВАНИЛЬ", "ДОСТАВКА 30 МИН"], "po": {"bgs": [["#ffe4ec", "#ffc2d4"], ["#ff3d7f", "#d81b60"], ["#fff3d6", "#ffd98a"], ["#6b3a2a", "#3e2016"], ["#fff7f9", "#ffd0de"], ["#ff3d7f", "#c2185b"], ["#e4f6ff", "#b3e0ff"], ["#2a0f1c", "#4a1c32"]], "dark": "#2a0f1c", "light": "#fff7f9", "t0": "NEW", "t1": "SUMMER", "v1": "SWEET", "v2": "ALMATY", "season": "SUMMER · 2027", "cap1": "TAÝ BERRY", "cap2": "ГОРНАЯ КЛУБНИКА / СЛИВКИ", "m": ["B", "Z"], "line": "DELIVERY — 30 MIN", "big": ["ICE", "ICE", "BABY"], "bigs": "BALMUZDAQ · ALMATY"}, "hero": {"mode": "obj", "k": "cone", "c": "#ffb3c8", "a": "#6b3a2a", "word": "BALMUZDAQ"}, "ord": "BM", "sizes": ["1 шт", "4 шт", "12 шт"], "szLabel": "Количество", "emptyHint": "Выберите количество на карточке вкуса.", "newTag": "Новинка"};
+</script>
+<script type="module" src="lib/concept.js?v=4"></script>
+</body>
+</html>

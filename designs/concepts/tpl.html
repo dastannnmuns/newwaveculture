@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="{{theme}}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?{{fonts}}&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/concept.css?v={{ver}}">
+<style>:root{{{vars}}}{{css}}</style>
+</head>
+<body class="{{bodycls}}">
+<div class="cbar"><span class="cl">{{cbar}}</span><span class="cs">{{cbarS}}</span><a href="https://t.me/munsyzbayy19" target="_blank" rel="noopener">Обсудить</a></div>
+
+<header class="nav">
+ <a class="lg" href="#top">{{logo}}</a>
+ <nav><a href="#drop">{{nav1}}</a><a href="#shop">{{nav2}}</a><a href="#look">{{nav3}}</a><a href="#about">{{nav4}}</a></nav>
+ <button class="cart" id="cartBtn" type="button" aria-label="Корзина">Корзина <b id="cartN">0</b></button>
+</header>
+
+<section class="hero {{herocls}}" id="top">
+ {{heroword}}
+ <canvas id="gl" aria-label="{{heroAria}}"></canvas>
+ <div class="hmeta">
+  <p>{{hmeta}}</p>
+  <div class="hint mono"><i></i>{{hint}}</div>
+ </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div id="mqi"></div></div>
+
+<section class="sec" id="drop">
+ <div class="hd rv"><h2>{{h2drop}}</h2><p>{{pdrop}}</p></div>
+ <div class="drop">
+  <div class="dcard rv"><canvas id="dropCv"></canvas><span class="tag mono">{{tag}}</span></div>
+  <div class="dinfo rv">
+   <h3>{{h3drop}}<small>{{h3small}}</small></h3>
+   <div class="cd" id="cd"><div><b>00</b><span class="mono">дней</span></div><div><b>00</b><span class="mono">часов</span></div><div><b>00</b><span class="mono">минут</span></div><div><b>00</b><span class="mono">секунд</span></div></div>
+   <div class="brow"><a class="btn" href="{{ig}}" target="_blank" rel="noopener">{{btn1}}</a><a class="btn o" href="#shop">{{btn2}}</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="shop" style="padding-top:0">
+ <div class="hd rv"><h2>{{h2shop}}</h2><p>{{pshop}}</p></div>
+ <div class="flt" id="flt"></div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section class="lb" id="look">
+ <div class="stick"><h2>{{h2look}}</h2><div class="tr" id="lbt"></div></div>
+</section>
+
+<section class="sec" id="about">
+ <div class="hd rv"><h2>{{h2about}}</h2><p>{{pabout}}</p></div>
+ <div class="ab rv">{{stats}}</div>
+</section>
+
+<div class="pitch rv">
+ <div><span class="mono" style="color:var(--acc)">{{pitchLabel}}</span>
+  <h3>{{pitchH3}}</h3>
+  <ul>{{pitchList}}</ul></div>
+ <a class="btn" href="https://t.me/munsyzbayy19?text={{tg}}" target="_blank" rel="noopener">Обсудить проект</a>
+</div>
+
+<footer class="ft">
+ <div class="row"><p>{{ftp}}</p><div class="brow"><a class="btn o" href="{{ig}}" target="_blank" rel="noopener">{{handle}}</a><a class="btn o" href="https://newwave.website" target="_blank" rel="noopener">newwave.website</a></div></div>
+ <div class="big" aria-hidden="true">{{logo}}</div>
+</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="Корзина"><header><b>Корзина</b><button type="button" id="drX" class="mono">Закрыть</button></header><div class="ls" id="ls"></div>
+ <footer><div class="tt"><span>Итого</span><span id="tot">0 ₸</span></div><button class="btn" id="pay" type="button">Оплатить Kaspi QR</button><span class="mono" style="color:var(--mut);text-align:center">Демо — деньги не списываются</span></footer></aside>
+<div class="md" id="md" role="dialog" aria-label="Оплата Kaspi"><div class="pay"><h4>Kaspi QR</h4><div class="qr" id="qr"></div><p>Наведите камеру в приложении Kaspi.kz<br>Сумма: <b id="mdSum"></b></p><br><button class="btn" id="paid" type="button" style="width:100%">Я оплатил (демо)</button></div>
+ <div class="ok"><i>✓</i><h4>Заказ принят</h4><br><p>Номер заказа #<span id="ordN"></span>. Мы пришлём трек-номер в Telegram.</p><br><button class="btn" id="mdX" type="button" style="width:100%">Готово</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="qr.min.js"></script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module">
+window.B={{B}};
+</script>
+<script type="module" src="lib/concept.js?v={{ver}}"></script>
+</body>
+</html>

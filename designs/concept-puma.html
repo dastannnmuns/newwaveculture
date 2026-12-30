@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PUMA · Speed Almaty — концепт сайта от newwave</title>
+<meta name="description" content="Концепт сайта для PUMA в Казахстане от студии newwave: 3D-кроссовок, 3D-каталог с вышивкой, корзина и Kaspi.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c8102e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/concept.css?v=4">
+<style>:root{--bg:#c8102e;--fg:#ffffff;--mut:rgba(255,255,255,.72);--line:rgba(255,255,255,.22);--card:#c8102e;--card2:#b20d27;--soft:#a80b24;--btn:#fff;--btnf:#c8102e;--ph1:#e0233f;--ph2:#a50b22;--nav:rgba(200,16,46,.9);--onacc:#fff;--acc:#111111;--red:#111111;--w:'Oswald',system-ui,sans-serif;--fs:100%;--fw:700;--tt:uppercase}.word{letter-spacing:-.02em}.hero.obj .word{color:rgba(0,0,0,.88)}.pc .sw button[aria-pressed=true]{outline-color:#fff}.flt button[aria-pressed=true]{color:#c8102e}body:after{opacity:.05}</style>
+</head>
+<body class="">
+<div class="cbar"><span class="cl">Концепт сайта от newwave — не официальный сайт PUMA</span><span class="cs">Концепт newwave — не официальный сайт</span><a href="https://t.me/munsyzbayy19" target="_blank" rel="noopener">Обсудить</a></div>
+
+<header class="nav">
+ <a class="lg" href="#top">PUMA</a>
+ <nav><a href="#drop">Дроп</a><a href="#shop">Каталог</a><a href="#look">Лукбук</a><a href="#about">О концепте</a></nav>
+ <button class="cart" id="cartBtn" type="button" aria-label="Корзина">Корзина <b id="cartN">0</b></button>
+</header>
+
+<section class="hero obj" id="top">
+ <div class="word" aria-hidden="true" style="font-size:min(17vw,300px)"><span>P</span><span>U</span><span>M</span><span>A</span></div><div class="floor"></div>
+ <canvas id="gl" aria-label="3D-кроссовок — крутите мышью или пальцем"></canvas>
+ <div class="hmeta">
+  <p>Speed Almaty. Скорость, футбол и улица — красный цвет, который видно издалека.</p>
+  <div class="hint mono"><i></i>Крутите кроссовок · скролл</div>
+ </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div id="mqi"></div></div>
+
+<section class="sec" id="drop">
+ <div class="hd rv"><h2>Speed<br>Pack<br>KZ</h2><p>Коллекция для футбола и улицы. Старт в пятницу в 20:00 — первые 100 заказов с бесплатной персонализацией.</p></div>
+ <div class="drop">
+  <div class="dcard rv"><canvas id="dropCv"></canvas><span class="tag mono">Speed Pack · 600 pairs</span></div>
+  <div class="dinfo rv">
+   <h3>Старт продаж<small>Пятница · 20:00 · Алматы. Доставка по Казахстану, оплата Kaspi.</small></h3>
+   <div class="cd" id="cd"><div><b>00</b><span class="mono">дней</span></div><div><b>00</b><span class="mono">часов</span></div><div><b>00</b><span class="mono">минут</span></div><div><b>00</b><span class="mono">секунд</span></div></div>
+   <div class="brow"><a class="btn" href="https://instagram.com/puma" target="_blank" rel="noopener">Напомнить о старте</a><a class="btn o" href="#shop">Смотреть каталог</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="shop" style="padding-top:0">
+ <div class="hd rv"><h2>Каталог</h2><p>Кроссовки и одежда в 3D — крутите, меняйте цвет, выбирайте размер. Модели и цены в концепте условные.</p></div>
+ <div class="flt" id="flt"></div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section class="lb" id="look">
+ <div class="stick"><h2>SPEED<br>ALMATY</h2><div class="tr" id="lbt"></div></div>
+</section>
+
+<section class="sec" id="about">
+ <div class="hd rv"><h2>Скорость<br>во всём</h2><p>Сайт, который грузится быстро и выглядит смело: один цвет, большие шрифты, 3D вместо скучных фото.</p></div>
+ <div class="ab rv"><div><span class="mono">Загрузка</span><b>< 1 с</b><p>первый экран открывается быстрее, чем вы моргнёте.</p></div><div><span class="mono">Доставка</span><b>48 ч</b><p>по Алматы и Астане, по Казахстану — 2–5 дней.</p></div><div><span class="mono">Оплата</span><b>0·0·12</b><p>Kaspi Red и рассрочка прямо на сайте.</p></div></div>
+</section>
+
+<div class="pitch rv">
+ <div><span class="mono" style="color:var(--acc)">Концепт newwave для PUMA Kazakhstan</span>
+  <h3>Красный сайт, который запоминается: кроссовок в 3D на первом экране и рабочий магазин с Kaspi QR.</h3>
+  <ul><li>3D-кроссовок в hero</li><li>3D-каталог</li><li>Персонализация</li><li>Каталог, размеры, корзина</li><li>Оплата Kaspi QR / карта</li><li>Админка: товары и остатки</li><li>KZ / RU / EN</li></ul></div>
+ <a class="btn" href="https://t.me/munsyzbayy19?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%82%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20PUMA%20%D0%BE%D1%82%20newwave." target="_blank" rel="noopener">Обсудить проект</a>
+</div>
+
+<footer class="ft">
+ <div class="row"><p>Концепт сайта для PUMA в Казахстане, разработанный студией newwave. Не официальный сайт. Все товары и цены — демонстрационные.</p><div class="brow"><a class="btn o" href="https://instagram.com/puma" target="_blank" rel="noopener">@puma</a><a class="btn o" href="https://newwave.website" target="_blank" rel="noopener">newwave.website</a></div></div>
+ <div class="big" aria-hidden="true">PUMA</div>
+</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="Корзина"><header><b>Корзина</b><button type="button" id="drX" class="mono">Закрыть</button></header><div class="ls" id="ls"></div>
+ <footer><div class="tt"><span>Итого</span><span id="tot">0 ₸</span></div><button class="btn" id="pay" type="button">Оплатить Kaspi QR</button><span class="mono" style="color:var(--mut);text-align:center">Демо — деньги не списываются</span></footer></aside>
+<div class="md" id="md" role="dialog" aria-label="Оплата Kaspi"><div class="pay"><h4>Kaspi QR</h4><div class="qr" id="qr"></div><p>Наведите камеру в приложении Kaspi.kz<br>Сумма: <b id="mdSum"></b></p><br><button class="btn" id="paid" type="button" style="width:100%">Я оплатил (демо)</button></div>
+ <div class="ok"><i>✓</i><h4>Заказ принят</h4><br><p>Номер заказа #<span id="ordN"></span>. Мы пришлём трек-номер в Telegram.</p><br><button class="btn" id="mdX" type="button" style="width:100%">Готово</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="qr.min.js"></script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module">
+window.B={"slug": "puma", "name": "PUMA", "acc": "#111111", "fd": "Oswald", "fw": 700, "fst": "normal", "e": {"sw": 0.03, "logo": "PUMA", "w1": "SPEED", "w2": "ALMATY", "mark": "PM", "city": "ALMATY · KZ", "slogan": "SPEED ALMATY"}, "P": [{"id": 1, "n": "Sneaker «Speed KZ»", "k": "shoe", "cat": "Кроссовки", "p": 59900, "sz": ["40", "41", "42", "43", "44"], "c": [["#ffffff", "#c8102e"], ["#111111", "#ffffff"]], "nw": 1}, {"id": 2, "n": "Football «Almaty FC»", "k": "shoe", "cat": "Кроссовки", "p": 67900, "sz": ["40", "41", "42", "43", "44"], "c": [["#c8102e", "#ffffff"], ["#f4f2ee", "#111111"]], "nw": 1}, {"id": 3, "n": "Hoodie «Speed»", "k": "hoodie", "cat": "Одежда", "p": 33900, "c": [["#111111", "#c8102e"], ["#f4f2ee", "#c8102e"]]}, {"id": 4, "n": "Tee «Speed Almaty»", "k": "tee", "cat": "Одежда", "p": 14900, "c": [["#ffffff", "#c8102e"], ["#111111", "#ffffff"]]}, {"id": 5, "n": "Track Jacket «Red Line»", "k": "bomber", "cat": "Одежда", "p": 46900, "c": [["#111111", "#c8102e"], ["#c8102e", "#ffffff"]]}, {"id": 6, "n": "Runner «Steppe»", "k": "shoe", "cat": "Кроссовки", "p": 52900, "sz": ["40", "41", "42", "43", "44"], "c": [["#3a3a3a", "#ff6a1a"], ["#e8dcc4", "#2c3e5c"]]}, {"id": 7, "n": "Cap «Speed»", "k": "cap", "cat": "Аксессуары", "p": 10900, "c": [["#111111", "#ffffff"], ["#ffffff", "#c8102e"]]}, {"id": 8, "n": "Joggers «Faster»", "k": "pants", "cat": "Одежда", "p": 27900, "c": [["#111111", "#c8102e"], ["#5b5f66", "#ffffff"]]}], "mq": ["PUMA", "SPEED ALMATY", "FOREVER FASTER", "FOOTBALL KZ", "KASPI 0·0·12"], "po": {"bgs": [["#d81a36", "#a80b24"], ["#111111", "#2a2a2a"], ["#f4f2ee", "#d6d3cc"], ["#c8102e", "#7d0a1d"], ["#1a1a1a", "#000000"], ["#ffffff", "#e4e1da"], ["#8d0a20", "#c8102e"], ["#121212", "#333333"]], "dark": "#111111", "light": "#ffffff", "t0": "NEW IN", "t1": "SPEED", "v1": "FASTER", "v2": "KZ", "season": "SPEED PACK · 2027", "cap1": "ALMATY", "cap2": "SPEED PACK / 600 PAIRS", "m": ["P", "M"], "line": "RED LINE — FRI 20:00", "big": ["FAST", "IS", "A STYLE"], "bigs": "SPEED ALMATY · 2027"}, "hero": {"mode": "obj", "k": "shoe", "c": "#ffffff", "a": "#111111", "word": "PUMA"}, "ord": "PM", "sizes": ["S", "M", "L", "XL"], "szLabel": "Размер", "emptyHint": "Выберите размер на карточке товара.", "newTag": "Speed Pack"};
+</script>
+<script type="module" src="lib/concept.js?v=4"></script>
+</body>
+</html>
