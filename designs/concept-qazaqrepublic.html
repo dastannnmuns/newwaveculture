@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0b1d3a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="lib/concept.css?v=8">
+<link rel="stylesheet" href="lib/concept.css?v=10">
 <style>:root{--bg:#0b1d3a;--fg:#f3efe6;--mut:rgba(243,239,230,.62);--line:rgba(243,239,230,.14);--card:#0b1d3a;--card2:#0e2347;--soft:#08162d;--btn:#f3efe6;--btnf:#0b1d3a;--ph1:#163262;--ph2:#081630;--nav:rgba(11,29,58,.9);--onacc:#0b1d3a;--acc:#f2b705;--red:#f2b705;--w:'Unbounded',system-ui,sans-serif;--fs:100%;--fw:800;--tt:uppercase}.hd h2,.lb h2{font-size:clamp(38px,6vw,96px)}.ft .big{font-size:clamp(56px,14vw,240px)}.nav .lg{font-size:18px}</style>
 </head>
 <body class="">
@@ -17,20 +17,39 @@
 
 <header class="nav">
  <a class="lg" href="#top">QAZAQ REPUBLIC</a>
- <nav><a href="#drop">Коллекция</a><a href="#shop">Каталог</a><a href="#look">Лукбук</a><a href="#about">О концепте</a></nav>
+ <nav><a href="#drop">Коллекция</a><a href="#shop">Каталог</a><a href="#look">Лукбук</a><a href="#words">Сөздік</a></nav>
  <button class="cart" id="cartBtn" type="button" aria-label="Корзина">Корзина <b id="cartN">0</b></button>
 </header>
 
 <section class="hero " id="top">
  
  <canvas id="gl" aria-label="3D-флаг Qazaq Republic с орнаментом — потяните ткань"></canvas>
+ <div class="hx hx-steppe"><span class="mono">Қош келдіңіз · Добро пожаловать</span></div>
  <div class="hmeta">
   <p>Казахская идентичность в каждой вещи — орнамент, язык и цвета степи.</p>
   <div class="hint mono"><i></i>Потяните ткань · скролл</div>
  </div>
 </section>
 
-<div class="mq" aria-hidden="true"><div id="mqi"></div></div>
+<section class="sec" id="about">
+ <div class="hd rv"><h2>Біздің<br>бренд</h2><p>Сайт на трёх языках, где казахский — первый. Орнамент не картинка, а живая вышивка в 3D.</p></div>
+ <div class="ab rv"><div><span class="mono">Языки</span><b>KZ · RU · EN</b><p>казахский по умолчанию, переключение одним нажатием.</p></div><div><span class="mono">Доставка</span><b>48 ч</b><p>по Алматы и Астане, по Казахстану — 2–5 дней.</p></div><div><span class="mono">Оплата</span><b>0·0·12</b><p>Kaspi Red и рассрочка прямо на сайте.</p></div></div>
+</section>
+
+<section class="sec" id="shop">
+ <div class="hd rv"><h2>Каталог</h2><p>Вещи в 3D с вышитым орнаментом и надписями. Крутите, выбирайте цвет и размер. Цены в концепте условные.</p></div>
+ <div class="flt" id="flt"></div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section class="sec" id="words">
+ <div class="hd rv"><h2>Сөздік</h2><p>Каждая вещь коллекции — про одно казахское слово. Наведите на карточку.</p></div>
+ <div class="wd rv"><div class="w" tabindex="0"><div class="f"><b>Дала</b><span class="mono">dala</span></div><div class="bk"><b>Степь</b><p>Простор, ветер и свобода — принт худи «Dala».</p></div></div><div class="w" tabindex="0"><div class="f"><b>Шаңырақ</b><span class="mono">shańyraq</span></div><div class="bk"><b>Купол юрты</b><p>Символ дома и рода — вышивка на спине бомбера.</p></div></div><div class="w" tabindex="0"><div class="f"><b>Өзіміздікі</b><span class="mono">ózimizdiki</span></div><div class="bk"><b>Своё, родное</b><p>Главная идея бренда — гордость за своё.</p></div></div><div class="w" tabindex="0"><div class="f"><b>Ою</b><span class="mono">oıý</span></div><div class="bk"><b>Орнамент</b><p>Узоры, которые мы вышиваем на каждой вещи.</p></div></div></div>
+</section>
+
+<section class="lb" id="look">
+ <div class="stick"><h2>QAZAQ<br>STYLE</h2><div class="tr" id="lbt"></div></div>
+</section>
 
 <section class="sec" id="drop">
  <div class="hd rv"><h2>Oiý<br>Ornament<br>SS27</h2><p>Новая коллекция с вышитым орнаментом. Старт — в пятницу в 20:00, предзаказ открыт для подписчиков.</p></div>
@@ -44,20 +63,7 @@
  </div>
 </section>
 
-<section class="sec" id="shop" style="padding-top:0">
- <div class="hd rv"><h2>Каталог</h2><p>Вещи в 3D с вышитым орнаментом и надписями. Крутите, выбирайте цвет и размер. Цены в концепте условные.</p></div>
- <div class="flt" id="flt"></div>
- <div class="grid" id="grid"></div>
-</section>
-
-<section class="lb" id="look">
- <div class="stick"><h2>QAZAQ<br>STYLE</h2><div class="tr" id="lbt"></div></div>
-</section>
-
-<section class="sec" id="about">
- <div class="hd rv"><h2>Біздің<br>бренд</h2><p>Сайт на трёх языках, где казахский — первый. Орнамент не картинка, а живая вышивка в 3D.</p></div>
- <div class="ab rv"><div><span class="mono">Языки</span><b>KZ · RU · EN</b><p>казахский по умолчанию, переключение одним нажатием.</p></div><div><span class="mono">Доставка</span><b>48 ч</b><p>по Алматы и Астане, по Казахстану — 2–5 дней.</p></div><div><span class="mono">Оплата</span><b>0·0·12</b><p>Kaspi Red и рассрочка прямо на сайте.</p></div></div>
-</section>
+<div class="mq" aria-hidden="true"><div id="mqi"></div></div>
 
 <div class="pitch rv">
  <div><span class="mono" style="color:var(--acc)">Концепт newwave для Qazaq Republic</span>
@@ -66,11 +72,12 @@
  <a class="btn" href="https://t.me/munsyzbayy19?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%82%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20Qazaq%20Republic%20%D0%BE%D1%82%20newwave." target="_blank" rel="noopener">Обсудить проект</a>
 </div>
 
-<footer class="ft">
- <div class="row"><p>Концепт сайта для Qazaq Republic, разработанный студией newwave. Не официальный сайт. Все товары и цены — демонстрационные.</p><div class="brow"><a class="btn o" href="https://instagram.com/qazaqrepublic" target="_blank" rel="noopener">@qazaqrepublic</a><a class="btn o" href="https://newwave.website" target="_blank" rel="noopener">newwave.website</a></div></div>
+<footer class="ft ft-steppe">
+ <div class="ornb" aria-hidden="true"></div>
+ <p class="motto">Өзіміздікі — своё, родное.</p>
  <div class="big" aria-hidden="true">QAZAQ REPUBLIC</div>
+ <div class="row"><p>Концепт сайта для Qazaq Republic, разработанный студией newwave. Не официальный сайт. Все товары и цены — демонстрационные.</p><div class="brow"><a class="btn o" href="https://instagram.com/qazaqrepublic" target="_blank" rel="noopener">@qazaqrepublic</a><a class="btn o" href="https://newwave.website" target="_blank" rel="noopener">newwave.website</a></div></div>
 </footer>
-
 <div class="ov" id="ov"></div>
 <aside class="dr" id="dr" aria-label="Корзина"><header><b>Корзина</b><button type="button" id="drX" class="mono">Закрыть</button></header><div class="ls" id="ls"></div>
  <footer><div class="tt"><span>Итого</span><span id="tot">0 ₸</span></div><button class="btn" id="pay" type="button">Оплатить Kaspi QR</button><span class="mono" style="color:var(--mut);text-align:center">Демо — деньги не списываются</span></footer></aside>
@@ -83,6 +90,6 @@
 <script type="module">
 window.B={"lay": "steppe", "lb": "ring", "slug": "qazaqrepublic", "name": "Qazaq Republic", "acc": "#f2b705", "fd": "Unbounded", "fw": 800, "fst": "normal", "e": {"logo": "QAZAQ", "w1": "QAZAQ", "w2": "REPUBLIC", "mark": "QR", "city": "MADE IN KZ", "slogan": "QAZAQ REPUBLIC", "ls": 30, "ws": 22, "cs": 24}, "P": [{"id": 1, "n": "Hoodie «Qazaq»", "k": "hoodie", "cat": "Худи", "p": 29900, "c": [["#0b1d3a", "#f2b705"], ["#f3efe6", "#0b1d3a"], ["#7a1d1d", "#f3efe6"]], "nw": 1}, {"id": 2, "n": "Tee «Qazaq Republic»", "k": "tee", "cat": "Футболки", "p": 12900, "c": [["#f3efe6", "#0b1d3a"], ["#0b1d3a", "#f2b705"]], "nw": 1}, {"id": 3, "n": "Bomber «Dala»", "k": "bomber", "cat": "Верхняя одежда", "p": 49900, "c": [["#0b1d3a", "#f2b705"], ["#4a5236", "#f3efe6"]]}, {"id": 4, "n": "Cap «QR»", "k": "cap", "cat": "Аксессуары", "p": 9900, "c": [["#0b1d3a", "#f2b705"], ["#f3efe6", "#0b1d3a"]]}, {"id": 5, "n": "Longsleeve «Made in KZ»", "k": "long", "cat": "Футболки", "p": 16900, "c": [["#f3efe6", "#0b1d3a"], ["#111111", "#f2b705"]]}, {"id": 6, "n": "Pants «Steppe»", "k": "pants", "cat": "Брюки", "p": 26900, "c": [["#1d2a44", "#f2b705"], ["#6b6150", "#f3efe6"]]}, {"id": 7, "n": "Hoodie «Ornament»", "k": "hoodie", "cat": "Худи", "p": 32900, "c": [["#f2b705", "#0b1d3a"], ["#163262", "#f3efe6"]]}, {"id": 8, "n": "Tee «Biz Qazaqpyz»", "k": "tee", "cat": "Футболки", "p": 13900, "c": [["#7a1d1d", "#f3efe6"], ["#f3efe6", "#7a1d1d"]]}], "mq": ["QAZAQ REPUBLIC", "ÓZIMIZDIKI", "MADE IN KZ", "ORNAMENT SS27", "KASPI 0·0·12"], "po": {"bgs": [["#13306a", "#0a1d42"], ["#f3efe6", "#d9d1bf"], ["#0b1d3a", "#163262"], ["#f2b705", "#c99400"], ["#0a1630", "#13306a"], ["#e9e2d0", "#cbbf9f"], ["#081630", "#1d3d7a"], ["#f3efe6", "#e0d6bd"]], "dark": "#0b1d3a", "light": "#f3efe6", "t0": "NEW IN", "t1": "SS27", "v1": "QAZAQ", "v2": "ELI", "season": "SS27 · MADE IN KZ", "cap1": "ORNAMENT", "cap2": "OIÝ COLLECTION / SS27", "m": ["Q", "R"], "line": "ÓZIMIZDIKI — FRI 20:00", "big": ["BIZ", "QAZAQ", "PIZ"], "bigs": "QAZAQ REPUBLIC · 2027", "kind": "steppe"}, "hero": {"mode": "cloth", "bg": ["#13306a", "#0a1d42"], "fg": "#f2b705", "clear": "#0b1d3a", "orn": "#f2b705", "stitch": "rgba(242,183,5,.7)", "rod": 13214247, "l": [["QAZAQ", 0.17, 0.44], ["REPUBLIC", 0.075, 0.66], ["ALMATY · ASTANA · SHYMKENT", 0.016, 0.13, "m"], ["MADE IN KAZAKHSTAN", 0.016, 0.89, "m"]], "p": [["QAZAQ", 0.15, 0.42], ["REPUBLIC", 0.07, 0.55], ["MADE IN KZ", 0.03, 0.13, "m"], ["ALMATY · ASTANA", 0.03, 0.89, "m"]]}, "ord": "QR", "sizes": ["S", "M", "L", "XL"], "szLabel": "Размер", "emptyHint": "Выберите размер на карточке товара.", "newTag": "SS27"};
 </script>
-<script type="module" src="lib/concept.js?v=8"></script>
+<script type="module" src="lib/concept.js?v=10"></script>
 </body>
 </html>

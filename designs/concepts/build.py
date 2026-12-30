@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Builds designs/concept-<slug>.html from concepts/tpl.html + the brand configs below.
 Run: python3 designs/concepts/build.py"""
-import json, os, html, urllib.parse
+import json, os, html, urllib.parse, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import blocks
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
-VER = '8'
+VER = '10'
 TPL = open(os.path.join(HERE, 'tpl.html'), encoding='utf-8').read()
 
 DARK = dict(bg='#000', fg='#f4f2ee', mut='#8b8b8b', line='rgba(255,255,255,.12)', card='#000', card2='#0a0a0a', soft='#050505',
@@ -67,8 +69,8 @@ BRANDS.append(dict(
     title='NIKE · Almaty Run Club — концепт сайта от newwave',
     desc='Концепт сайта для Nike в Казахстане от студии newwave: 3D-кроссовок в первом экране, 3D-каталог, беговой клуб, оплата Kaspi.',
     cbar='Концепт сайта от newwave — не официальный сайт Nike', logo='NIKE',
-    navs=['Забег', 'Каталог', 'Лукбук', 'Клуб'],
-    hero=dict(mode='obj', k='shoe', c='#151515', a='#ff4b12', word='NIKE'),
+    navs=['Забеги', 'Каталог', 'Лукбук', 'Клуб'],
+    hero=dict(mode='obj', k='shoe', c='#151515', a='#ff4b12', word='NIKE', x=2.2, s=1.55),
     heroAria='3D-кроссовок — крутите мышью или пальцем', hmeta='Almaty Run Club. Беговая форма и кроссовки для гор, города и марафона — с примеркой в 3D.',
     hint='Крутите кроссовок · скролл', mq=['NIKE', 'ALMATY RUN CLUB', 'МЕДЕУ — ШЫМБУЛАК', 'MARATHON 2027', 'KASPI 0·0·12'],
     h2drop='Run<br>Pack<br>2027', pdrop='Лимитированная коллекция к Алматинскому марафону. Старт продаж — в пятницу в 20:00, участникам клуба — на час раньше.',
@@ -104,7 +106,7 @@ BRANDS.append(dict(
     title='adidas · Almaty Terrace — концепт сайта от newwave',
     desc='Концепт сайта для adidas в Казахстане от студии newwave: 3D-флаг с физикой ткани, 3D-каталог с вышивкой, корзина и Kaspi.',
     cbar='Концепт сайта от newwave — не официальный сайт adidas', logo='adidas',
-    navs=['Дроп', 'Каталог', 'Лукбук', 'О концепте'],
+    navs=['Дроп', 'Каталог', 'Лукбук', 'История'],
     hero=dict(mode='cloth', bg=['#f6f6f4', '#dcdcd8'], fg='#0a0a0a', clear='#0a0a0a',
               l=[['adidas', .23, .5], ['ALMATY TERRACE · SS27', .018, .14, 'm'], ['STREET · FOOTBALL · KZ', .018, .88, 'm']],
               p=[['adi', .36, .40], ['das', .36, .64], ['ALMATY TERRACE', .03, .14, 'm'], ['SS27 · KZ', .03, .88, 'm']]),
@@ -145,7 +147,7 @@ BRANDS.append(dict(
     title='PUMA · Speed Almaty — концепт сайта от newwave',
     desc='Концепт сайта для PUMA в Казахстане от студии newwave: 3D-кроссовок, 3D-каталог с вышивкой, корзина и Kaspi.',
     cbar='Концепт сайта от newwave — не официальный сайт PUMA', logo='PUMA',
-    navs=['Дроп', 'Каталог', 'Лукбук', 'О концепте'],
+    navs=['Дроп', 'Каталог', 'Лукбук', 'Тест скорости'],
     hero=dict(mode='obj', k='shoe', c='#ffffff', a='#111111', word='PUMA'),
     heroAria='3D-кроссовок — крутите мышью или пальцем', hmeta='Speed Almaty. Скорость, футбол и улица — красный цвет, который видно издалека.',
     hint='Крутите кроссовок · скролл', mq=['PUMA', 'SPEED ALMATY', 'FOREVER FASTER', 'FOOTBALL KZ', 'KASPI 0·0·12'],
@@ -184,7 +186,7 @@ BRANDS.append(dict(
     title='Qazaq Republic — концепт сайта от newwave',
     desc='Концепт сайта для Qazaq Republic от студии newwave: 3D-флаг с орнаментом, 3D-каталог с вышивкой, корзина и Kaspi.',
     cbar='Концепт сайта от newwave — не официальный сайт Qazaq Republic', logo='QAZAQ REPUBLIC',
-    navs=['Коллекция', 'Каталог', 'Лукбук', 'О концепте'],
+    navs=['Коллекция', 'Каталог', 'Лукбук', 'Сөздік'],
     hero=dict(mode='cloth', bg=['#13306a', '#0a1d42'], fg='#f2b705', clear='#0b1d3a', orn='#f2b705', stitch='rgba(242,183,5,.7)', rod=0xc9a227,
               l=[['QAZAQ', .17, .44], ['REPUBLIC', .075, .66], ['ALMATY · ASTANA · SHYMKENT', .016, .13, 'm'], ['MADE IN KAZAKHSTAN', .016, .89, 'm']],
               p=[['QAZAQ', .15, .42], ['REPUBLIC', .07, .55], ['MADE IN KZ', .03, .13, 'm'], ['ALMATY · ASTANA', .03, .89, 'm']]),
@@ -226,13 +228,13 @@ BRANDS.append(dict(
     title='ATYR — парфюмерия · концепт сайта от newwave',
     desc='Концепт сайта парфюмерного магазина от студии newwave: 3D-флакон, 3D-каталог ароматов, подбор, корзина и Kaspi.',
     cbar='Концепт сайта парфюмерии от newwave — демо-бренд ATYR, название заменим на ваше', logo='ATYR',
-    navs=['Новинка', 'Ароматы', 'Лукбук', 'О доме'],
-    hero=dict(mode='obj', k='bottle', c='#c98b3a', a='#1b1712', word='ATYR'),
+    navs=['Новинка', 'Ароматы', 'Лукбук', 'Подбор'],
+    hero=dict(mode='obj', k='bottle', c='#c98b3a', a='#1b1712', word='ATYR', y=.9, s=1.0),
     heroAria='3D-флакон — крутите мышью или пальцем', hmeta='Атыр — так по-казахски называется парфюм. Ароматы степи, гор и ночного Алматы.',
     hint='Крутите флакон · скролл', mq=['ATYR', 'ДАЛА', 'ТАУ', 'ТҮН', 'ЖАҢБЫР', 'KASPI 0·0·12'],
     h2drop='Dala<br>Eau de<br>Parfum', pdrop='Новый аромат: полынь, кожа и тёплый ветер степи. Старт продаж — в пятницу в 20:00, пробник в подарок к каждому заказу.',
     tag='Limited · 300 флаконов', h3drop='Старт продаж', h3small='Пятница · 20:00 · Алматы. Доставка в красивой упаковке за 24 часа.',
-    ig='https://newwave.website', handle='newwave.website', btn1='Напомнить о старте', btn2='Все ароматы',
+    ig='https://t.me/munsyzbayy19', handle='Telegram', btn1='Напомнить о старте', btn2='Все ароматы',
     h2shop='Ароматы', pshop='Каждый флакон — 3D-модель: крутите, выбирайте цвет и объём. Ароматы и цены в концепте условные.',
     h2look='NOTES<br>OF DALA', h2about='Дом<br>ароматов', pabout='Сайт, на котором аромат хочется «потрогать»: стекло, свет и подбор по настроению вместо длинных списков.',
     stats=[['Ароматы', '24', 'композиции — от свежих до тёплых восточных.'], ['Доставка', '24 ч', 'по Алматы и Астане, по Казахстану — 2–4 дня.'], ['Пробник', '2 мл', 'в подарок к каждому заказу, чтобы попробовать новый аромат.']],
@@ -266,13 +268,13 @@ BRANDS.append(dict(
     title='BALMUZDAQ — мороженое · концепт сайта от newwave',
     desc='Концепт сайта для производителя мороженого от студии newwave: 3D-рожок, 3D-каталог вкусов, доставка, корзина и Kaspi.',
     cbar='Концепт сайта мороженого от newwave — демо-бренд BALMUZDAQ, название заменим на ваше', logo='BALMUZDAQ',
-    navs=['Новинка', 'Вкусы', 'Лукбук', 'О нас'],
-    hero=dict(mode='obj', k='cone', c='#ffb3c8', a='#6b3a2a', word='BALMUZDAQ'),
+    navs=['Новинка', 'Вкусы', 'Лукбук', 'Собрать'],
+    hero=dict(mode='obj', k='cone', c='#ffb3c8', a='#6b3a2a', word='BALMUZDAQ', x=2.6),
     heroAria='3D-рожок мороженого — крутите мышью или пальцем', hmeta='Балмұздақ — мороженое на казахском. Настоящее молоко, ягоды с гор и доставка за 30 минут.',
     hint='Крутите рожок · скролл', mq=['BALMUZDAQ', 'ҚҰЛПЫНАЙ', 'ШОКОЛАД', 'ВАНИЛЬ', 'ДОСТАВКА 30 МИН'],
     h2drop='Taý<br>Berry<br>Summer', pdrop='Летний вкус с горной клубникой. Старт — в пятницу в 20:00, первым 200 заказам — второй рожок в подарок.',
     tag='Лето · 2027', h3drop='Старт продаж', h3small='Пятница · 20:00 · Алматы. Доставка в термосумке за 30 минут.',
-    ig='https://newwave.website', handle='newwave.website', btn1='Напомнить о старте', btn2='Все вкусы',
+    ig='https://t.me/munsyzbayy19', handle='Telegram', btn1='Напомнить о старте', btn2='Все вкусы',
     h2shop='Вкусы', pshop='Рожки, эскимо и стаканчики в 3D — крутите, выбирайте вкус и количество. Цены в концепте условные.',
     h2look='SWEET<br>ALMATY', h2about='Сделано<br>с молоком', pabout='Сайт, от которого хочется мороженого: яркие 3D-рожки, заказ в два нажатия и доставка по карте.',
     stats=[['Вкусы', '18', 'постоянных вкусов и сезонные новинки каждый месяц.'], ['Доставка', '30 мин', 'по Алматы в термосумке — мороженое не тает.'], ['Оптом', 'B2B', 'для кафе и магазинов — заявка прямо на сайте.']],
@@ -315,7 +317,10 @@ def build(b):
                h2shop=b['h2shop'], pshop=b['pshop'], h2look=b['h2look'], h2about=b['h2about'], pabout=b['pabout'], stats=stats(b['stats']),
                pitchLabel=b['pitchLabel'], pitchH3=b['pitchH3'], pitchList=''.join(f'<li>{x}</li>' for x in b['pitch']), tg=tg, ftp=b['ftp'], handle=b['handle'],
                B=json.dumps(js, ensure_ascii=False).replace('</', '<\\/'))
-    out = TPL
+    NAVH = {'street': ['#drop', '#shop', '#look', '#about'], 'sport': ['#runs', '#shop', '#look', '#about'], 'terrace': ['#drop', '#shop', '#look', '#history'],
+            'speed': ['#drop', '#shop', '#look', '#react'], 'steppe': ['#drop', '#shop', '#look', '#words'], 'lux': ['#drop', '#shop', '#look', '#quiz'], 'candy': ['#drop', '#shop', '#look', '#build']}
+    rep['navhtml'] = ''.join(f'<a href="{h}">{l}</a>' for h, l in zip(NAVH[b['lay']], b['navs']))
+    out = TPL.replace('{{body}}', blocks.body(b['lay']))
     for k, val in rep.items():
         out = out.replace('{{' + k + '}}', str(val))
     assert '{{' not in out.replace('{{{', '').replace('}}}', ''), [l for l in out.splitlines() if '{{' in l][:3]

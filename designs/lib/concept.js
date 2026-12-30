@@ -13,7 +13,7 @@ const E=B.e;const P=B.P;
 
 /* ───────── marquee ───────── */
 const mqTxt=B.mq.map(w=>w+' <em>✦</em> ').join('');
-$('#mqi').innerHTML=(mqTxt.repeat(4)).replace(/(.*)/,'<span>$1</span><span>$1</span>');
+$('#mqi')&&($('#mqi').innerHTML=(mqTxt.repeat(4)).replace(/(.*)/,'<span>$1</span><span>$1</span>'));
 
 /* ───────── 3D product builders ───────── */
 const env=(()=>{const R0=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});return R0})();
@@ -164,11 +164,12 @@ function snap(k,c,a,w,h,ry=-.45){gR.setSize(w,h,false);gC.aspect=w/h;gC.updatePr
 const thumbs=new Map();function thumb(p,v){const key=p.id+'-'+v;if(!thumbs.has(key)){const [c,a]=p.c[v];thumbs.set(key,snap(p.k,c,a,144,176).toDataURL())}return thumbs.get(key)}
 
 /* ───────── shop ───────── */
-const cats=['Все',...new Set(P.map(p=>p.cat))];let cat='Все';const sel={};
+if($('#build'))P.push({id:99,n:'Свой рожок',k:'cone',cat:'_',p:990,sz:['1 шт'],c:[['#ff8fae','#6b3a2a']]});
+const cats=['Все',...new Set(P.filter(p=>p.cat!=='_').map(p=>p.cat))];let cat='Все';const sel={};
 const szOf=p=>p.sz||B.sizes;
 function rShop(){
  $('#flt').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}">${c}</button>`).join('');
- $('#grid').innerHTML=P.filter(p=>cat==='Все'||p.cat===cat).map(p=>{const v=sel[p.id]||0;return `<article class="pc" data-id="${p.id}"><div class="ph"><canvas class="g3" data-id="${p.id}" aria-label="3D-модель: ${p.n}"></canvas>${p.nw?`<span class="nw mono">${B.newTag}</span>`:''}<span class="h3d mono">3D · крутите</span><div class="sz">${szOf(p).map(s=>`<button type="button" data-s="${s}" aria-label="Добавить: ${s}">${s}</button>`).join('')}</div></div>
+ $('#grid').innerHTML=P.filter(p=>p.cat!=='_'&&(cat==='Все'||p.cat===cat)).map(p=>{const v=sel[p.id]||0;return `<article class="pc" data-id="${p.id}"><div class="ph"><canvas class="g3" data-id="${p.id}" aria-label="3D-модель: ${p.n}"></canvas>${p.nw?`<span class="nw mono">${B.newTag}</span>`:''}<span class="h3d mono">3D · крутите</span><div class="sz">${szOf(p).map(s=>`<button type="button" data-s="${s}" aria-label="Добавить: ${s}">${s}</button>`).join('')}</div></div>
  <div class="mt"><b>${p.n}</b><em>${money(p.p)}</em><span class="mono" style="color:var(--mut)">${p.cat}</span><div class="sw">${p.c.map((x,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===v}" style="background:${x[0]}" aria-label="Цвет ${i+1}"></button>`).join('')}</div></div></article>`}).join('')}
 let ready3d=false;const re3d=()=>ready3d&&shop3d();
 $('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;rShop();re3d()});
@@ -176,6 +177,25 @@ $('#grid').addEventListener('click',e=>{const pc=e.target.closest('.pc');if(!pc)
  if(sw){sel[id]=+sw.dataset.v;rShop();re3d()}else if(sz){add(id,sz.dataset.s)}});
 rShop();
 {const nv=$('.nav');const f=()=>nv.classList.toggle('sc',scrollY>40);addEventListener('scroll',f,{passive:true});f()}
+
+
+/* ───────── unique blocks ───────── */
+document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.textContent=b.classList.contains('on')?'Вы записаны ✓':'Записаться';if(b.classList.contains('on'))toast('Запись подтверждена — напомним в Telegram (демо)')});
+{const rx=$('#rx');if(rx){let st=0,t0=0,to=0,best=1e9;const T=$('#rxT'),S=$('#rxS');
+ rx.onclick=()=>{if(st===0||st===3){st=1;rx.className='rx wait in';T.textContent='Ждите…';S.textContent='Нажмите, когда станет красным';to=setTimeout(()=>{st=2;t0=performance.now();rx.className='rx go in';T.textContent='ЖМИ!';S.textContent=''},1200+Math.random()*2200)}
+  else if(st===1){clearTimeout(to);st=3;rx.className='rx in';T.textContent='Рано!';S.textContent='Нажмите, чтобы попробовать снова'}
+  else if(st===2){const ms=Math.round(performance.now()-t0);best=Math.min(best,ms);st=3;rx.className='rx in done';T.textContent=ms+' мс';S.textContent=(ms<250?'Быстрее среднего! ':'Средний результат — 250 мс. ')+'Лучший: '+best+' мс · ещё раз?'}}}}
+{const qz=$('#qz');if(qz){const Q=[['Когда вы носите аромат?',['Днём, в городе','Вечером','Всегда, это часть меня']],['Что ближе?',['Свежесть после дождя','Цветы и ягоды','Дерево, кожа, дым']],['Какой шлейф?',['Лёгкий, для себя','Заметный','Чтобы запомнили']]];
+ const ans=[];const map=[[5,3,1],[6,3,2],[7,4,4]];
+ const draw=()=>{const i=ans.length;if(i<Q.length){qz.innerHTML=`<div class="qs"><span class="mono">Вопрос ${i+1} / ${Q.length}</span><h3>${Q[i][0]}</h3><div class="qo">${Q[i][1].map((o,k)=>`<button type="button" class="btn o" data-k="${k}">${o}</button>`).join('')}</div><div class="qp"><i style="width:${i/Q.length*100}%"></i></div></div>`}
+  else{const sc=ans.reduce((a,k,j)=>a+k,0);const id=sc<=1?5:sc<=3?3:sc<=4?1:sc<=5?2:4;const p=P.find(q=>q.id===id);
+   qz.innerHTML=`<div class="qr2"><div class="qv"><canvas class="g3" data-id="${id}" aria-label="3D: ${p.n}"></canvas></div><div><span class="mono">Ваш аромат</span><h3>${p.n}</h3><p>${p.cat} · ${money(p.p)} · пробник 2 мл в подарок</p><div class="brow"><button class="btn" type="button" id="qzA">В корзину · 50 мл</button><button class="btn o" type="button" id="qzR">Пройти ещё раз</button></div></div></div>`;
+   $('#qzA').onclick=()=>add(id,'50 мл');$('#qzR').onclick=()=>{ans.length=0;draw()};re3d()}};
+ qz.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){ans.push(+b.dataset.k);draw()}});draw()}}
+{const bl=$('#build');if(bl){const FL=[['Клубника','#ff8fae'],['Ваниль','#fff1d6'],['Шоколад','#6b3a2a'],['Фисташка','#b9d98a'],['Манго','#ffc24b'],['Черника','#7b6bd6']];const pick=[0,2];const p=P.find(q=>q.id===99);
+ const upd=()=>{p.c[0]=[FL[pick[0]][1],FL[pick[1]][1]];$('#bldN').textContent=FL[pick[0]][0]+' + '+FL[pick[1]][0];bl.querySelectorAll('.bs').forEach(r=>r.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===pick[+r.dataset.s])));re3d()};
+ bl.querySelectorAll('.bs').forEach(r=>{r.innerHTML=FL.map(([n,c],i)=>`<button type="button" style="--c:${c}" aria-label="${n}"><i></i>${n}</button>`).join('');r.onclick=e=>{const b=e.target.closest('button');if(!b)return;pick[+r.dataset.s]=[...r.children].indexOf(b);upd()}});
+ $('#bldA').onclick=()=>{p.n='Рожок «'+$('#bldN').textContent+'»';add(99,'1 шт')};upd()}}
 
 /* ───────── cart ───────── */
 const KEY=B.slug+'-cart';let cart=[];try{cart=JSON.parse(sessionStorage.getItem(KEY)||'[]')}catch(e){}
@@ -348,12 +368,12 @@ if(B.hero.mode==='cloth'){
 }else{
  R.setClearColor(0,0);sc.environment=ENV;sc.environmentIntensity=.6;lights(sc,new THREE.Color(B.acc).getHex());
  const H=B.hero;const obj=mk(H.k,H.c,H.a).clone();const holder=new THREE.Group();holder.add(obj);sc.add(holder);const HS=H.s||({shoe:1.8,bottle:1.15,cone:1.05,pop:1.2,cup:1.2}[H.k]||1.6);holder.scale.setScalar(HS*(portrait?.56:1));
- let ry=-.5,v=0,drag=false,lx=0;
+ let ry=-.5,v=0,drag=false,lx=0;const spd=$('#spd');
  cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(drag){v=(e.clientX-lx)*.01;ry+=v;lx=e.clientX}});addEventListener('pointerup',()=>drag=false);
  function rs(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=portrait?14:13;cam.updateProjectionMatrix()}
  rs();addEventListener('resize',rs);let TT=0;
  const frame=dt=>{TT+=dt;if(!drag){v*=.95;ry+=v+(reduce?0:dt*.35)}const k=Math.min(scrollY/innerHeight,1);
-  holder.rotation.set(.12+my*.25+Math.sin(TT*.8)*.04,ry+mx*.6,Math.sin(TT*.6)*.05);holder.position.y=(portrait?.2:(H.k==='shoe'?-.55:-.1))+Math.sin(TT*1.2)*.12+k*2.2;R.render(sc,cam)};
+  holder.rotation.set(.12+my*.25+Math.sin(TT*.8)*.04,ry+mx*.6,Math.sin(TT*.6)*.05);holder.position.y=(H.y||0)+(portrait?.2:(H.k==='shoe'?-.55:-.1))+Math.sin(TT*1.2)*.12+k*2.2;holder.position.x=portrait?0:(H.x||0);if(spd){const sp=Math.round(Math.min(Math.abs(v)*2400+(reduce?0:21),299));spd.textContent=String(sp).padStart(3,'0')}R.render(sc,cam)};
  window.__step=n=>{for(let i=0;i<n;i++)frame(1/60)};
  (function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),1/30);if(!vis)return;frame(dt)})();
 }
