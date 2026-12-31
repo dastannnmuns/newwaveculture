@@ -3,94 +3,258 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BALMUZDAQ — мороженое · концепт сайта от newwave</title>
-<meta name="description" content="Концепт сайта для производителя мороженого от студии newwave: 3D-рожок, 3D-каталог вкусов, доставка, корзина и Kaspi.">
+<title>BALMUZDAQ · мороженое Алматы — концепт сайта от newwave</title>
+<meta name="description" content="Концепт сайта мороженого от студии newwave: шарики падают на рожок при скролле, конструктор своего мороженого, вкусы, доставка по Алматы за 30 минут и оптовая заявка.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ffe4ec">
+<meta name="theme-color" content="#ff7aa2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="lib/concept.css?v=10">
-<style>:root{--bg:#ffe4ec;--fg:#2a0f1c;--mut:#8a5a6c;--line:rgba(42,15,28,.14);--card:#fff0f4;--card2:#fff7f9;--soft:#ffd6e2;--btn:#2a0f1c;--btnf:#ffe4ec;--ph1:#ffffff;--ph2:#ffd0de;--nav:rgba(255,228,236,.9);--onacc:#fff;--acc:#ff3d7f;--red:#ff3d7f;--w:'Rubik',system-ui,sans-serif;--fs:100%;--fw:900;--tt:uppercase}.hd h2,.lb h2,.word,.ft .big{letter-spacing:-.03em}.ft .big{font-size:clamp(48px,14vw,240px)}.pc,.dcard,.dinfo,.cd div,.ab div{border-radius:0}.btn{border-radius:999px}.flt button{border-radius:999px}</style>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@property --bg{syntax:'<color>';inherits:true;initial-value:#ffd6e2}
+:root{--ink:#2b1a33;--cream:#fff7ec;--pink:#ff7aa2;--mut:#7b6a80;--line:rgba(43,26,51,.12);--ease:cubic-bezier(.2,.8,.2,1);--pop:cubic-bezier(.34,1.56,.64,1);--nh:64px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 16px/1.55 Onest,system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}input,select{font:inherit}
+.u{font-family:Unbounded,system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:.95}
+.wrap{width:min(1300px,100% - 40px);margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;transition:transform .3s var(--pop),background .2s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn.w{background:#fff;color:var(--ink)}.btn.p{background:var(--pink)}
+.btn.o{background:transparent;box-shadow:inset 0 0 0 2px currentColor}
+.cbar{background:var(--ink);color:#fff;text-align:center;font-size:12px;padding:7px 12px}
+.cbar a{text-decoration:underline;margin-left:8px;color:#ffd36b}
+.nav{position:sticky;top:0;z-index:60;height:var(--nh);background:rgba(255,247,236,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:26px}
+.nav .lg{font:800 22px/1 Unbounded;letter-spacing:-.04em}
+.nav .lg i{font-style:normal;display:inline-block;color:var(--pink)}
+.nav nav{display:flex;gap:22px;font-weight:600;font-size:15px}
+.nav .sp{flex:1}
+.cartb{height:44px;padding:0 18px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;display:flex;gap:10px;align-items:center}
+.cartb i{font-style:normal;min-width:24px;height:24px;border-radius:99px;background:#ffd36b;color:var(--ink);display:grid;place-items:center;font-size:12px}
+.cartb.bump{animation:bump .35s var(--pop)}@keyframes bump{50%{transform:scale(1.15) rotate(-4deg)}}
+
+/* stacks */
+.stk{position:relative;width:var(--sw,300px);height:calc(var(--sw,300px) * 1.9)}
+.stk .cn{position:absolute;left:16%;right:16%;bottom:0}
+.stk .cn svg,.stk .sc svg{display:block;width:100%;height:auto;overflow:visible}
+.stk .sc{position:absolute;left:4%;right:4%;will-change:transform}
+.stk.cup .cn{left:8%;right:8%}
+
+/* hero */
+.hwrap{height:330vh;position:relative}
+.hero{position:sticky;top:var(--nh);height:calc(100vh - var(--nh));height:calc(100svh - var(--nh));overflow:hidden;background:var(--bg);transition:--bg .7s}
+.hero .bw{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:clamp(90px,17vw,280px);color:#fff;opacity:.55;pointer-events:none;white-space:nowrap}
+.hero .st{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);--sw:min(34vh,330px)}
+.hero .lt{position:absolute;left:clamp(20px,4vw,60px);top:clamp(30px,9vh,90px);max-width:440px;z-index:3}
+.hero h1{font-size:clamp(50px,6.4vw,104px)}
+.hero h1 em{font-style:normal;color:#fff;-webkit-text-stroke:2px var(--ink)}
+.hero .lt p{margin:18px 0 24px;font-size:17px;max-width:360px}
+.hero .rt{position:absolute;right:clamp(20px,4vw,60px);bottom:clamp(24px,6vh,60px);z-index:3;display:grid;gap:10px;justify-items:end;text-align:right}
+.hero .fl{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;max-width:300px}
+.hero .fl span{background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;transform:scale(0);transition:transform .5s var(--pop)}
+.hero .fl span.on{transform:scale(1)}
+.hero .rt b{font:800 44px/1 Unbounded}
+.hero .cnt{position:absolute;right:clamp(20px,4vw,60px);top:28px;z-index:3;font:800 14px Unbounded}
+.spk{position:absolute;inset:0;pointer-events:none}
+.spk i{position:absolute;width:10px;height:4px;border-radius:4px;opacity:0}
+.spk.go i{animation:spk 1s var(--ease) forwards}
+@keyframes spk{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+
+.tkw{overflow:hidden;padding:14px 0;margin-top:-14px;position:relative;z-index:4}.tick{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;transform:rotate(-1.5deg) scale(1.04)}
+.tick div{display:inline-flex;gap:40px;padding-right:40px;font:800 22px/1 Unbounded;animation:tk 24s linear infinite}
+.tick div span:after{content:"●";margin-left:40px;color:var(--pink);font-size:14px;vertical-align:middle}
+@keyframes tk{to{transform:translateX(-100%)}}
+
+section{position:relative}
+.sec{padding:clamp(80px,10vw,140px) 0}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,56px)}
+.hd h2{font-size:clamp(44px,6.4vw,100px)}
+.hd p{max-width:380px;color:var(--mut)}
+.rv{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .9s var(--ease),transform .9s var(--pop)}.rv.in{opacity:1;transform:none}
+
+/* builder */
+.bd{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.bst{position:relative;border-radius:40px;background:var(--bg2,#ffe3ec);min-height:640px;display:grid;place-items:end center;overflow:hidden;transition:background .5s}
+.bst .stk{--sw:min(250px,58vw);margin-bottom:-4px}
+.bst .px{position:absolute;left:26px;top:24px;font:800 40px/1 Unbounded}
+.bst .px small{display:block;font:600 13px Onest;color:var(--mut);margin-top:6px}
+.bst .clr{position:absolute;right:20px;top:20px;height:40px;padding:0 16px;border-radius:99px;background:#fff;font-weight:700;font-size:13px}
+.bcol{display:grid;gap:26px;align-content:start}
+.bcol h3{font:800 16px Unbounded;margin-bottom:12px;display:flex;justify-content:space-between}
+.bcol h3 small{font:500 13px Onest;color:var(--mut)}
+.fmt{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.fmt button{height:64px;border-radius:20px;background:#fff;font-weight:700;box-shadow:inset 0 0 0 2px transparent;transition:.2s}
+.fmt button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.fls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fls button{border-radius:20px;background:#fff;padding:10px 6px 12px;font-size:12px;font-weight:700;transition:transform .3s var(--pop)}
+.fls button:hover{transform:translateY(-4px) rotate(-2deg)}
+.fls button:active{transform:scale(.94)}
+.fls button svg{width:64%;margin:0 auto 4px;display:block;overflow:visible}
+.tps{display:flex;gap:10px;flex-wrap:wrap}
+.tps button{height:46px;padding:0 18px;border-radius:99px;background:#fff;font-weight:700;font-size:14px}
+.tps button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+/* flavours */
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fc{border-radius:32px;padding:22px;min-height:360px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .5s var(--pop)}
+.fc:hover{transform:translateY(-8px) rotate(-1deg)}
+.fc .ic{width:66%;margin:10px auto;transition:transform .6s var(--pop)}
+.fc:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.fc .ic svg{width:100%;height:auto;display:block;overflow:visible}
+.fc h4{font:800 22px/1.05 Unbounded}
+.fc .n{font-size:13px;opacity:.75}
+.fc .ft{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fc .ft b{font:800 18px Unbounded}
+.fc .ft button{height:40px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.85);font-weight:700;font-size:13px}
+.fc .tg{position:absolute;right:18px;top:18px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:99px}
+
+/* delivery */
+.dl{background:var(--ink);color:#fff;border-radius:48px;margin:0 clamp(10px,2vw,24px)}
+.dl .hd p{color:rgba(255,255,255,.65)}
+.dg{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
+.dmap{position:relative;border-radius:32px;background:#3a2744;overflow:hidden;min-height:440px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%}
+.dmap .dt{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#ffd36b;box-shadow:0 0 0 6px rgba(255,211,107,.25);transition:left .3s,top .3s}
+.dmap .cr{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font:800 11px Unbounded;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.3);offset-rotate:0deg}
+.dp{display:grid;gap:16px;align-content:start}
+.dp .ds{display:flex;gap:8px;flex-wrap:wrap}
+.dp .ds button{height:42px;padding:0 16px;border-radius:99px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);font-weight:600;font-size:14px}
+.dp .ds button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:none}
+.dp .eta{background:#3a2744;border-radius:28px;padding:24px}
+.dp .eta b{display:block;font:800 clamp(60px,7vw,100px)/1 Unbounded;color:#ffd36b}
+.dp .eta span{color:rgba(255,255,255,.65)}
+.dp .row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dp .row div{background:#3a2744;border-radius:20px;padding:14px;font-size:13px;color:rgba(255,255,255,.7)}
+.dp .row div b{display:block;color:#fff;font:800 18px Unbounded;margin-bottom:4px}
+
+/* b2b */
+.b2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.b2 form{background:#fff;border-radius:36px;padding:clamp(22px,3vw,40px);display:grid;gap:14px}
+.b2 label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mut)}
+.b2 input,.b2 select{height:54px;border-radius:16px;border:1.5px solid var(--line);padding:0 16px;color:var(--ink);background:var(--cream)}
+.b2 .rg{display:flex;justify-content:space-between;font:800 15px Unbounded}
+.b2 input[type=range]{height:auto;padding:0;border:0;background:none;accent-color:var(--pink)}
+.b2 ul{list-style:none;display:grid;gap:12px;margin-top:20px}
+.b2 li{display:flex;gap:12px;align-items:center;font-weight:600}
+.b2 li i{width:34px;height:34px;border-radius:50%;background:#ffd36b;display:grid;place-items:center;font-style:normal;font:800 13px Unbounded}
+
+.pitch{background:#ffd36b;border-radius:48px;padding:clamp(30px,5vw,70px);display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.pitch h3{font-size:clamp(40px,5vw,76px)}
+.pitch ul{list-style:none;display:grid;gap:10px}
+.pitch li{background:rgba(255,255,255,.6);border-radius:18px;padding:14px 18px;font-weight:600}
+footer.ft{padding:70px 0 30px;overflow:hidden}
+.ft .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:30px}
+.ft .cols b{display:block;margin-bottom:8px;color:var(--mut);font-size:13px}
+.ft .cols a{display:block;padding:3px 0;font-weight:600}
+.ft .big{font:800 clamp(60px,12.6vw,200px)/.85 Unbounded;letter-spacing:-.05em;color:var(--pink);margin:20px 0 30px;white-space:nowrap}
+.ft .row{display:flex;justify-content:space-between;gap:20px;color:var(--mut);font-size:12px;flex-wrap:wrap}
+
+.ov{position:fixed;inset:0;background:rgba(43,26,51,.45);opacity:0;pointer-events:none;transition:.3s;z-index:80}.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:var(--cream);z-index:90;transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column;border-radius:32px 0 0 32px}
+.dr.on{transform:none}
+.dr header{display:flex;justify-content:space-between;align-items:center;padding:22px;border-bottom:1px solid var(--line);font:800 24px Unbounded}
+.dr header button{font:600 13px Onest;text-decoration:underline}
+.dr .ls{flex:1;overflow:auto;padding:10px 22px}
+.dr .li{display:grid;grid-template-columns:60px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.dr .li .th{width:60px;height:60px;border-radius:18px;display:grid;place-items:center}.dr .li .th svg{width:70%;height:auto;overflow:visible}
+.dr .li b{display:block;font-size:15px;line-height:1.2}.dr .li small{display:block;color:var(--mut);font-size:12px}
+.dr .li button{color:var(--mut);font-size:12px;text-decoration:underline}
+.dr .em{color:var(--mut);padding:30px 0;text-align:center}
+.dr footer{padding:22px;border-top:1px solid var(--line);display:grid;gap:10px}.dr .tt{display:flex;justify-content:space-between;font:800 18px Unbounded}
+.md{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);background:#fff;border-radius:32px;padding:28px;width:min(360px,92vw);z-index:95;opacity:0;pointer-events:none;transition:.25s;text-align:center}
+.md.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.md h4{font:800 24px Unbounded;margin-bottom:14px}.md .qr{width:200px;height:200px;margin:0 auto 14px;padding:12px;border-radius:20px;box-shadow:0 0 0 1px var(--line)}.md .qr svg{width:100%;height:100%}
+.md .ok{display:none}.md.paid .pay{display:none}.md.paid .ok{display:block}.md .ok i{font-style:normal;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--pink);color:#fff;font-size:28px;margin:0 auto 14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:99px;padding:12px 20px;font-size:14px;opacity:0;transition:.3s;z-index:99;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:1000px){.bd,.dg,.b2,.pitch{grid-template-columns:1fr}.fg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+ :root{--nh:56px}.nav nav{display:none}.nav .lg{font-size:18px}
+ .hwrap{height:300vh}
+ .hero .st{--sw:min(22vh,180px)}
+ .hero .lt{top:24px;right:20px}.hero h1{font-size:44px}.hero .lt p{font-size:15px;margin:12px 0 16px}
+ .hero .rt{display:none}.hero .cnt{top:auto;bottom:20px}
+ .bst{min-height:500px}.fls{grid-template-columns:repeat(4,1fr);gap:6px}.fls button{padding:8px 2px;font-size:10px;border-radius:14px}
+ .fg{grid-template-columns:1fr 1fr;gap:10px}.fc{min-height:280px;padding:16px;border-radius:24px}.fc h4{font-size:16px}.fc .ft{flex-direction:column;align-items:flex-start}
+ .dl{border-radius:32px}.dmap{min-height:320px}.dp .row{grid-template-columns:1fr 1fr 1fr}.dp .row div{padding:10px;font-size:11px}.dp .row div b{font-size:14px}
+ .ft .cols{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
-<body class="light">
-<div class="cbar"><span class="cl">Концепт сайта мороженого от newwave — демо-бренд BALMUZDAQ, название заменим на ваше</span><span class="cs">Концепт newwave · демо-бренд</span><a href="https://t.me/munsyzbayy19" target="_blank" rel="noopener">Обсудить</a></div>
+<body>
+<div class="cbar">Концепт сайта мороженого от newwave — демо-бренд BALMUZDAQ, название заменим на ваше<a href="https://t.me/munsyzbayy19?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%2C%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%82%20BALMUZDAQ" target="_blank" rel="noopener">Обсудить</a></div>
+<header class="nav"><div class="wrap">
+ <a class="lg" href="#top">BALMUZ<i>D</i>AQ</a>
+ <nav><a href="#build">собрать своё</a><a href="#flav">вкусы</a><a href="#deliv">доставка</a><a href="#b2b">оптом</a></nav>
+ <span class="sp"></span>
+ <button class="cartb" id="cartBtn" type="button">корзина <i id="cartN">0</i></button>
+</div></header>
 
-<header class="nav">
- <a class="lg" href="#top">BALMUZDAQ</a>
- <nav><a href="#drop">Новинка</a><a href="#shop">Вкусы</a><a href="#look">Лукбук</a><a href="#build">Собрать</a></nav>
- <button class="cart" id="cartBtn" type="button" aria-label="Корзина">Корзина <b id="cartN">0</b></button>
-</header>
+<div class="hwrap" id="top"><section class="hero" id="hero">
+ <div class="bw u" id="bw">ЖАЗ</div>
+ <div class="lt"><h1 class="u">Холодно?<br><em>Вкусно!</em></h1><p>Мороженое на настоящем молоке. Соберите своё — привезём по Алматы за 30 минут.</p><a class="btn" href="#build">собрать своё</a></div>
+ <div class="st"><div class="stk" id="hStk"></div><div class="spk" id="spk"></div></div>
+ <div class="rt"><div class="fl" id="hFl"></div><b id="hPr">990 ₸</b><button class="btn p" id="hAdd" type="button">в корзину</button></div>
+ <span class="cnt" id="hCnt">скролл — шарик 1 / 3</span>
+</section></div>
+<div class="tkw"><div class="tick" aria-hidden="true"><div><span>доставка 30 минут</span><span>настоящее молоко</span><span>18 вкусов</span><span>термосумка — не тает</span><span>Kaspi QR</span></div><div><span>доставка 30 минут</span><span>настоящее молоко</span><span>18 вкусов</span><span>термосумка — не тает</span><span>Kaspi QR</span></div></div></div>
 
-<section class="hero obj" id="top">
- <div class="word" aria-hidden="true" style="font-size:min(14.2vw,300px)"><span>B</span><span>A</span><span>L</span><span>M</span><span>U</span><span>Z</span><span>D</span><span>A</span><span>Q</span></div><div class="floor"></div>
- <canvas id="gl" aria-label="3D-рожок мороженого — крутите мышью или пальцем"></canvas>
- <div class="hx hx-candy"><h1>Холодно?<br><em>Вкусно!</em></h1><p>Доставка по Алматы за 30 минут</p><div class="brow"><a class="btn" href="#build">Собрать своё</a><a class="btn o" href="#shop">Все вкусы</a></div></div>
- <div class="hmeta">
-  <p>Балмұздақ — мороженое на казахском. Настоящее молоко, ягоды с гор и доставка за 30 минут.</p>
-  <div class="hint mono"><i></i>Крутите рожок · скролл</div>
- </div>
-</section>
-
-<section class="sec" id="build">
- <div class="hd rv"><h2>Собери<br>своё</h2><p>Выберите два шарика — рожок обновится в 3D. Добавьте в корзину, и мы привезём за 30 минут.</p></div>
- <div class="bld rv"><div class="bv"><canvas class="g3" data-id="99" aria-label="3D-рожок, который вы собираете"></canvas></div>
-  <div class="bo"><b class="mono">Нижний шарик</b><div class="bs" data-s="0"></div><b class="mono">Верхний шарик</b><div class="bs" data-s="1"></div>
-  <div class="bt"><b id="bldN">Клубника + Шоколад</b><em>990 ₸</em></div><button class="btn" id="bldA" type="button">В корзину</button></div></div>
-</section>
-
-<section class="sec" id="shop">
- <div class="hd rv"><h2>Вкусы</h2><p>Рожки, эскимо и стаканчики в 3D — крутите, выбирайте вкус и количество. Цены в концепте условные.</p></div>
- <div class="flt" id="flt"></div>
- <div class="grid" id="grid"></div>
-</section>
-
-<section class="lb" id="look">
- <div class="stick"><h2>SWEET<br>ALMATY</h2><div class="tr" id="lbt"></div></div>
-</section>
-
-<div class="mq" aria-hidden="true"><div id="mqi"></div></div>
-
-<section class="sec" id="about">
- <div class="hd rv"><h2>Сделано<br>с молоком</h2><p>Сайт, от которого хочется мороженого: яркие 3D-рожки, заказ в два нажатия и доставка по карте.</p></div>
- <div class="ab rv"><div><span class="mono">Вкусы</span><b>18</b><p>постоянных вкусов и сезонные новинки каждый месяц.</p></div><div><span class="mono">Доставка</span><b>30 мин</b><p>по Алматы в термосумке — мороженое не тает.</p></div><div><span class="mono">Оптом</span><b>B2B</b><p>для кафе и магазинов — заявка прямо на сайте.</p></div></div>
-</section>
-
-<section class="sec" id="drop">
- <div class="hd rv"><h2>Taý<br>Berry<br>Summer</h2><p>Летний вкус с горной клубникой. Старт — в пятницу в 20:00, первым 200 заказам — второй рожок в подарок.</p></div>
- <div class="drop">
-  <div class="dcard rv"><canvas id="dropCv"></canvas><span class="tag mono">Лето · 2027</span></div>
-  <div class="dinfo rv">
-   <h3>Старт продаж<small>Пятница · 20:00 · Алматы. Доставка в термосумке за 30 минут.</small></h3>
-   <div class="cd" id="cd"><div><b>00</b><span class="mono">дней</span></div><div><b>00</b><span class="mono">часов</span></div><div><b>00</b><span class="mono">минут</span></div><div><b>00</b><span class="mono">секунд</span></div></div>
-   <div class="brow"><a class="btn" href="https://t.me/munsyzbayy19" target="_blank" rel="noopener">Напомнить о старте</a><a class="btn o" href="#shop">Все вкусы</a></div>
+<section class="sec" id="build"><div class="wrap">
+ <div class="hd rv"><h2 class="u">Собери<br>своё</h2><p>Нажимайте на вкусы — шарики падают прямо на рожок. До трёх шариков, сверху — посыпка или сироп.</p></div>
+ <div class="bd">
+  <div class="bst" id="bst"><div class="px"><span id="bPx">0 ₸</span><small id="bNm">выберите вкус</small></div><button type="button" class="clr" id="bClr">заново</button><div class="stk" id="bStk"></div><div class="spk" id="bSpk"></div></div>
+  <div class="bcol">
+   <div><h3>1. основа</h3><div class="fmt" id="bFm"></div></div>
+   <div><h3>2. шарики <small id="bCt">0 / 3</small></h3><div class="fls" id="bFl"></div></div>
+   <div><h3>3. сверху</h3><div class="tps" id="bTp"></div></div>
+   <button class="btn" id="bAdd" type="button" style="height:64px">добавить в корзину</button>
   </div>
  </div>
-</section>
+</div></section>
 
-<div class="pitch rv">
- <div><span class="mono" style="color:var(--acc)">Концепт newwave для мороженого</span>
-  <h3>Рожок крутится в 3D, вкусы выбираются в два нажатия, корзина и Kaspi QR работают. Подставим ваш бренд.</h3>
-  <ul><li>3D-рожок в hero</li><li>Доставка за 30 минут</li><li>Оптовая заявка</li><li>Каталог, размеры, корзина</li><li>Оплата Kaspi QR / карта</li><li>Админка: товары и остатки</li><li>KZ / RU / EN</li></ul></div>
- <a class="btn" href="https://t.me/munsyzbayy19?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%82%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20BALMUZDAQ%20%D0%BE%D1%82%20newwave." target="_blank" rel="noopener">Обсудить проект</a>
-</div>
+<section class="sec" id="flav" style="padding-top:0"><div class="wrap">
+ <div class="hd rv"><h2 class="u">Вкусы</h2><p>Шарик или целая банка 500 мл домой. Вкусы и цены в концепте условные.</p></div>
+ <div class="fg" id="fg"></div>
+</div></section>
 
-<footer class="ft ft-candy">
+<section class="sec dl" id="deliv"><div class="wrap">
+ <div class="hd rv"><h2 class="u">30 минут<br>по Алматы</h2><p>Выберите район — сайт покажет время доставки. Курьер везёт в термосумке, мороженое приезжает твёрдым.</p></div>
+ <div class="dg">
+  <div class="dmap" id="dmap"></div>
+  <div class="dp"><div class="ds" id="dds"></div><div class="eta"><span>примерно</span><b id="dEta">22 мин</b><span id="dTx"></span></div>
+   <div class="row"><div><b>0 ₸</b>доставка от 3 000 ₸</div><div><b>−18°</b>в термосумке</div><div><b>09–23</b>каждый день</div></div>
+   <button class="btn w" id="dGo" type="button">показать курьера</button></div>
+ </div>
+</div></section>
+
+<section class="sec" id="b2b"><div class="wrap"><div class="b2">
+ <div class="rv"><h2 class="u" style="font-size:clamp(44px,6vw,92px)">Оптом<br>для кафе</h2><p style="color:var(--mut);margin-top:16px;max-width:420px">Кофейни, рестораны и магазины. Оставьте заявку — менеджер пришлёт прайс в Telegram.</p>
+  <ul><li><i>1</i>прайс за 15 минут</li><li><i>2</i>холодильник-витрина в аренду</li><li><i>3</i>доставка 2 раза в неделю</li></ul></div>
+ <form id="b2f" class="rv"><label>Заведение<input name="n" required placeholder="например: кофейня у парка"></label><label>Телефон<input name="p" type="tel" required placeholder="+7 7__ ___ __ __"></label>
+  <label>Формат<select name="f"><option>кофейня</option><option>ресторан</option><option>магазин</option><option>мероприятие</option></select></label>
+  <label><span class="rg"><span>объём в месяц</span><span id="b2v">40 кг</span></span><input type="range" id="b2r" min="10" max="300" step="10" value="40"></label>
+  <button class="btn" type="submit">отправить заявку</button><small style="color:var(--mut);text-align:center">демо — заявка никуда не отправляется</small></form>
+</div></div></section>
+
+<section class="sec" id="pitch" style="padding-top:0"><div class="wrap"><div class="pitch">
+ <div><h3 class="u">Сайт, от которого хочется мороженого</h3><a class="btn" style="margin-top:26px" href="https://t.me/munsyzbayy19?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%2C%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%82%20BALMUZDAQ" target="_blank" rel="noopener">обсудить в Telegram</a></div>
+ <ul><li>Первый экран: шарики падают на рожок при скролле</li><li>Конструктор своего мороженого с ценой</li><li>Каталог вкусов: шарик или банка домой</li><li>Время доставки по районам Алматы</li><li>Оптовая заявка для кафе</li><li>Kaspi QR, заказ сразу в Telegram</li></ul>
+</div></div></section>
+
+<footer class="ft"><div class="wrap">
+ <div class="cols"><div><b>меню</b><a href="#build">собрать своё</a><a href="#flav">вкусы</a></div><div><b>сервис</b><a href="#deliv">доставка</a><a href="#b2b">оптом</a></div><div><b>помощь</b><a href="#top">оплата</a><a href="#top">контакты</a></div><div><b>концепт</b><a href="https://newwave.website" target="_blank" rel="noopener">newwave.website</a><a href="https://t.me/munsyzbayy19" target="_blank" rel="noopener">telegram</a></div></div>
  <div class="big" aria-hidden="true">BALMUZDAQ</div>
- <div class="hrs"><div><b>10:00–23:00</b><span>каждый день</span></div><div><b>30 мин</b><span>доставка по Алматы</span></div><div><b>от 3 000 ₸</b><span>бесплатная доставка</span></div></div>
- <div class="row"><p>BALMUZDAQ — демонстрационный бренд для концепта сайта мороженого от студии newwave. Все товары и цены — демонстрационные.</p><div class="brow"><a class="btn o" href="https://t.me/munsyzbayy19" target="_blank" rel="noopener">Telegram</a><a class="btn o" href="https://newwave.website" target="_blank" rel="noopener">newwave.website</a></div></div>
-</footer>
-<div class="ov" id="ov"></div>
-<aside class="dr" id="dr" aria-label="Корзина"><header><b>Корзина</b><button type="button" id="drX" class="mono">Закрыть</button></header><div class="ls" id="ls"></div>
- <footer><div class="tt"><span>Итого</span><span id="tot">0 ₸</span></div><button class="btn" id="pay" type="button">Оплатить Kaspi QR</button><span class="mono" style="color:var(--mut);text-align:center">Демо — деньги не списываются</span></footer></aside>
-<div class="md" id="md" role="dialog" aria-label="Оплата Kaspi"><div class="pay"><h4>Kaspi QR</h4><div class="qr" id="qr"></div><p>Наведите камеру в приложении Kaspi.kz<br>Сумма: <b id="mdSum"></b></p><br><button class="btn" id="paid" type="button" style="width:100%">Я оплатил (демо)</button></div>
- <div class="ok"><i>✓</i><h4>Заказ принят</h4><br><p>Номер заказа #<span id="ordN"></span>. Мы пришлём трек-номер в Telegram.</p><br><button class="btn" id="mdX" type="button" style="width:100%">Готово</button></div></div>
-<div class="toast" id="toast"></div>
+ <div class="row"><span>BALMUZDAQ — демонстрационный бренд для концепта сайта мороженого от студии newwave. Вкусы, цены и сроки доставки — демонстрационные.</span><span>© 2027</span></div>
+</div></footer>
 
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="Корзина"><header><span>корзина</span><button type="button" id="drX">закрыть</button></header><div class="ls" id="ls"></div>
+ <footer><div class="tt"><span>итого</span><span id="tot">0 ₸</span></div><button class="btn" id="pay" type="button">оплатить Kaspi QR</button><span style="color:var(--mut);text-align:center;font-size:12px">демо — деньги не списываются</span></footer></aside>
+<div class="md" id="md" role="dialog" aria-label="Оплата Kaspi"><div class="pay"><h4>Kaspi QR</h4><div class="qr" id="qr"></div><p>Наведите камеру в приложении Kaspi.kz<br>Сумма: <b id="mdSum"></b></p><br><button class="btn" id="paid" type="button" style="width:100%">я оплатил (демо)</button></div>
+ <div class="ok"><i>✓</i><h4>заказ принят</h4><p>Номер заказа #<span id="ordN"></span>. Курьер выедет через 5 минут.</p><br><button class="btn" id="mdX" type="button" style="width:100%">готово</button></div></div>
+<div class="toast" id="toast" role="status"></div>
 <script src="qr.min.js"></script>
-<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<script type="module">
-window.B={"lay": "candy", "lb": "stickers", "slug": "balmuzdaq", "name": "BALMUZDAQ", "acc": "#ff3d7f", "fd": "Rubik", "fw": 900, "fst": "normal", "e": {"logo": "BALMUZDAQ", "w1": "SWEET", "w2": "ALMATY", "mark": "B", "city": "ALMATY · KZ", "slogan": "BALMUZDAQ"}, "P": [{"id": 1, "n": "Рожок «Құлпынай»", "k": "cone", "cat": "Рожки", "p": 890, "sz": ["1 шт", "4 шт", "12 шт"], "c": [["#ffb3c8", "#ff6f9a"], ["#fff1d6", "#ffb3c8"]], "nw": 1}, {"id": 2, "n": "Эскимо «Шоколад»", "k": "pop", "cat": "Эскимо", "p": 690, "sz": ["1 шт", "4 шт", "12 шт"], "c": [["#5a2e1e", "#f4e6d0"], ["#f4e6d0", "#5a2e1e"]]}, {"id": 3, "n": "Стаканчик «Ваниль»", "k": "cup", "cat": "Стаканчики", "p": 790, "sz": ["1 шт", "4 шт", "12 шт"], "c": [["#fff1d6", "#ff3d7f"], ["#ffe08a", "#2a0f1c"]]}, {"id": 4, "n": "Рожок «Шоколад»", "k": "cone", "cat": "Рожки", "p": 890, "sz": ["1 шт", "4 шт", "12 шт"], "c": [["#6b3a2a", "#f4e6d0"], ["#8b5a3c", "#6b3a2a"]]}, {"id": 5, "n": "Эскимо «Малина»", "k": "pop", "cat": "Эскимо", "p": 690, "sz": ["1 шт", "4 шт", "12 шт"], "c": [["#ff3d7f", "#fff1d6"], ["#c2185b", "#fff1d6"]], "nw": 1}, {"id": 6, "n": "Стаканчик «Фисташка»", "k": "cup", "cat": "Стаканчики", "p": 990, "sz": ["1 шт", "4 шт", "12 шт"], "c": [["#b9d98a", "#2a0f1c"], ["#d8efb0", "#ff3d7f"]]}, {"id": 7, "n": "Рожок «Манго»", "k": "cone", "cat": "Рожки", "p": 890, "sz": ["1 шт", "4 шт", "12 шт"], "c": [["#ffc24b", "#ff8a3d"], ["#ffe08a", "#ffc24b"]]}, {"id": 8, "n": "Эскимо «Пломбир»", "k": "pop", "cat": "Эскимо", "p": 590, "sz": ["1 шт", "4 шт", "12 шт"], "c": [["#fff7ea", "#5a2e1e"], ["#ffe4ec", "#ff3d7f"]]}], "mq": ["BALMUZDAQ", "ҚҰЛПЫНАЙ", "ШОКОЛАД", "ВАНИЛЬ", "ДОСТАВКА 30 МИН"], "po": {"bgs": [["#ffe4ec", "#ffc2d4"], ["#ff3d7f", "#d81b60"], ["#fff3d6", "#ffd98a"], ["#6b3a2a", "#3e2016"], ["#fff7f9", "#ffd0de"], ["#ff3d7f", "#c2185b"], ["#e4f6ff", "#b3e0ff"], ["#2a0f1c", "#4a1c32"]], "dark": "#2a0f1c", "light": "#fff7f9", "t0": "NEW", "t1": "SUMMER", "v1": "SWEET", "v2": "ALMATY", "season": "SUMMER · 2027", "cap1": "TAÝ BERRY", "cap2": "ГОРНАЯ КЛУБНИКА / СЛИВКИ", "m": ["B", "Z"], "line": "DELIVERY — 30 MIN", "big": ["ICE", "ICE", "BABY"], "bigs": "BALMUZDAQ · ALMATY", "kind": "candy"}, "hero": {"mode": "obj", "k": "cone", "c": "#ffb3c8", "a": "#6b3a2a", "word": "BALMUZDAQ", "x": 2.6}, "ord": "BM", "sizes": ["1 шт", "4 шт", "12 шт"], "szLabel": "Количество", "emptyHint": "Выберите количество на карточке вкуса.", "newTag": "Новинка"};
-</script>
-<script type="module" src="lib/concept.js?v=10"></script>
+<script src="lib/balmuzdaq.js?v=1"></script>
 </body>
 </html>
