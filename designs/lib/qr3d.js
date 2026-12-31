@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import {SVGLoader} from './SVGLoader.js';
 
 const $=s=>document.querySelector(s);
+const PF=window.__prof={};const pf=(k,t0)=>{PF[k]=(PF[k]||0)+performance.now()-t0};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₸';
 const F=s=>`800 ${s}px Onest`;
@@ -12,7 +13,7 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 function shade(hex,p){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=p<0?0:255,q=Math.abs(p);r=Math.round((t-r)*q+r);g=Math.round((t-g)*q+g);b=Math.round((t-b)*q+b);return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
 const lum=hex=>{const n=parseInt(hex.slice(1),16);return ((n>>16)*.299+(n>>8&255)*.587+(n&255)*.114)/255};
 const portrait=innerWidth<innerHeight*.9;
-const DPR=Math.min(devicePixelRatio,portrait?1.5:1.75);
+const DPR=Math.min(devicePixelRatio,portrait?1:1.25);
 
 /* ───────── data ───────── */
 const W='#f3f2ee',N='#1d2a48',INK='#111111';
@@ -110,7 +111,8 @@ function garment(k,c,a,t='',st=''){const g=G3[k];const [W,H]=g.vb;const [cv,x,bv
  const m=new THREE.Mesh(garGeo(k),[front,back]);const fs=Math.min(4.2/H,3.5/W);m.scale.set(fs,-fs,fs*(g.bev?1:.9));const grp=new THREE.Group();grp.add(m);grp.userData.mats=[front,back];return grp}
 // real product photo -> inflated 3D: alpha mask, distance field, pillow profile; blurred photo on the back
 const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
-async function photoObj(p){const im=await loadImg('img/qazaqrepublic/'+p.img+'.webp');const w=im.width,h=im.height;
+async function photoObj(p){const _t=performance.now();try{return await photoObj0(p)}finally{pf('photo',_t)}}
+async function photoObj0(p){const im=await loadImg('img/qazaqrepublic/'+p.img+'.webp');const w=im.width,h=im.height;
  const GW=120,GH=Math.round(GW*h/w);const [sc,sx]=cvsP(GW,GH);sx.drawImage(im,0,0,GW,GH);const al=sx.getImageData(0,0,GW,GH).data;
  const n=GW*GH,d=new Float32Array(n);for(let i=0;i<n;i++)d[i]=al[i*4+3]>110?1e9:0;
  const S2=1.4142;for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const i=y*GW+x;if(!d[i])continue;let v=d[i];if(x>0)v=Math.min(v,d[i-1]+1);if(y>0){v=Math.min(v,d[i-GW]+1);if(x>0)v=Math.min(v,d[i-GW-1]+S2);if(x<GW-1)v=Math.min(v,d[i-GW+1]+S2)}if(x===0||y===0||x===GW-1||y===GH-1)v=Math.min(v,1);d[i]=v}
@@ -120,12 +122,13 @@ async function photoObj(p){const im=await loadImg('img/qazaqrepublic/'+p.img+'.w
  for(let i=0;i<n;i++){const t=Math.min(d[i]/RC,1);z[i]=DEP*Math.sqrt(1-(1-t)*(1-t))}
  for(let k=0;k<2;k++)for(let y=1;y<GH-1;y++)for(let x=1;x<GW-1;x++){const i=y*GW+x;if(d[i])z[i]=(z[i]*4+z[i-1]+z[i+1]+z[i-GW]+z[i+GW])/8}
  for(let i=0;i<n;i++)pa.setZ(i,z[i]);geo.computeVertexNormals();
- const [fc,fx]=cvsP(w,h);fx.drawImage(im,0,0);const ft=new THREE.CanvasTexture(fc);ft.colorSpace=THREE.SRGBColorSpace;ft.anisotropy=8;
+ const ft=new THREE.Texture(im);ft.needsUpdate=true;ft.colorSpace=THREE.SRGBColorSpace;ft.anisotropy=8;
  const [mc2,mx2]=cvsP(GW,GH);const md=mx2.createImageData(GW,GH);for(let i=0;i<n;i++){const v=clamp((d[i]-9)/8)*255;md.data[i*4+3]=v}mx2.putImageData(md,0,0);
- const [bl,blx]=cvsP(w,h);blx.filter='blur(16px)';blx.drawImage(im,0,0);blx.drawImage(im,0,0);blx.filter='none';blx.globalCompositeOperation='destination-in';blx.imageSmoothingEnabled=true;blx.drawImage(mc2,0,0,w,h);
- const [bc,bx]=cvsP(w,h);bx.translate(w,0);bx.scale(-1,1);bx.drawImage(im,0,0);bx.drawImage(bl,0,0);const bt=new THREE.CanvasTexture(bc);bt.colorSpace=THREE.SRGBColorSpace;
+ const [sm,smx]=cv2(Math.ceil(w/14),Math.ceil(h/14));smx.drawImage(im,0,0,sm.width,sm.height);const [bl,blx]=cv2(w,h);blx.imageSmoothingQuality='high';blx.drawImage(sm,0,0,w,h);blx.globalCompositeOperation='destination-in';blx.imageSmoothingEnabled=true;blx.drawImage(mc2,0,0,w,h);
+ const [bc,bx]=cv2(w,h);bx.translate(w,0);bx.scale(-1,1);bx.drawImage(im,0,0);bx.drawImage(bl,0,0);const bt=new THREE.CanvasTexture(bc);bt.colorSpace=THREE.SRGBColorSpace;
  const front=new THREE.MeshStandardMaterial({map:ft,alphaTest:.5,roughness:.88,metalness:0,envMapIntensity:.3});const back=new THREE.MeshStandardMaterial({map:bt,alphaTest:.5,roughness:.92,envMapIntensity:.25,color:'#d8d8d8'});
  const grp=new THREE.Group();const mf=new THREE.Mesh(geo,front);const mb=new THREE.Mesh(geo,back);mb.scale.z=-1;mb.rotation.y=0;grp.add(mf,mb);grp.userData.mats=[front,back];return grp}
+function cv2(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')]}
 function cvsP(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d',{willReadFrequently:true})]}
 function disposeG(o){o.userData.mats?.forEach(m=>{m.map?.dispose();m.bumpMap?.dispose();m.dispose()})}
 
@@ -175,12 +178,12 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 await document.fonts.load(F(64),'qazaq republic әөүұқғңіһ');await document.fonts.load('500 12px "JetBrains Mono"');
 const frameYield=()=>new Promise(r=>requestAnimationFrame(()=>r()));
 
-await Promise.all(P.filter(p=>p.id<100).map(ensure));
+for(const p of P.filter(p=>p.id<100)){await ensure(p);await new Promise(r=>setTimeout(r,0))}
 /* ───────── catalog ───────── */
 const cats=['все',...new Set(P.map(p=>p.cat))];let cat='все',shown=12;
 function rShop(){const L=P.filter(p=>cat==='все'||p.cat===cat);$('#more').hidden=L.length<=shown;$('#more').textContent=`показать ещё · ${L.length-shown}`;$('#grid').innerHTML=L.slice(0,shown).map(p=>{const v=sel[p.id]||0;const off=Math.round((1-p.p/p.o)*100);
  return `<article class="pc" id="p-${p.id}"><div class="ph"><div class="bd">${p.nw?'<span>новинка</span>':''}<span class="s">-${off}%</span></div><span class="h3 mono">3D</span>
-  <canvas class="g3" data-id="${p.id}" aria-label="3D-модель: ${p.n}, ${p.c[v][2]}. Тяните, чтобы повернуть"></canvas>
+  <img class="pi" src="img/qazaqrepublic/${p.img}.webp" alt="${p.n}" loading="lazy" decoding="async" draggable="false"><canvas class="g3" data-id="${p.id}" aria-label="3D-модель: ${p.n}, ${p.c[v][2]}. Тяните, чтобы повернуть"></canvas>
   <div class="q">${szOf(p).map(s=>`<button type="button" data-add="${p.id}" data-s="${s}" aria-label="Добавить ${p.n}, размер ${s}">${s}</button>`).join('')}</div></div>
   <div class="nm">${p.n} ${p.c[v][2]}</div><div class="pr"><b>${money(p.p)}</b><s>${money(p.o)}</s></div>
   <div class="sw">${p.c.length<2?'':p.c.map((c,i)=>`<button type="button" style="--c:${c[0]}" data-sw="${p.id}" data-v="${i}" aria-pressed="${i===v}" aria-label="Цвет: ${c[2]}"></button>`).join('')}</div></article>`}).join('');shop3d()}
@@ -194,16 +197,22 @@ $('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(
 const gState=new Map();let gList=[];
 const gio=new IntersectionObserver(es=>es.forEach(e=>{const g=gList.find(q=>q.cv===e.target);if(g)g.vis=e.isIntersecting}));
 function shop3d(){gList.forEach(g=>gio.unobserve(g.cv));gList=[...document.querySelectorAll('canvas.g3')].map(cv=>{const id=+cv.dataset.id;const p=P.find(q=>q.id===id);
- const st=gState.get(id)||{ry:0,v:0,drag:false,lx:0,hov:0,tx:0};gState.set(id,st);
- cv.onpointerdown=e=>{st.drag=true;st.lx=e.clientX;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{const r=cv.getBoundingClientRect();st.tx=(e.clientX-r.left)/r.width-.5;if(st.drag){st.v=(e.clientX-st.lx)*.012;st.ry+=st.v;st.lx=e.clientX}};
- cv.onpointerup=()=>st.drag=false;cv.onpointerenter=()=>st.hov=1;cv.onpointerleave=()=>{st.hov=0;st.drag=false};
- const g={cv,ctx:cv.getContext('2d'),obj:mk(p),st,ph:id*1.7,vis:true};if(!g.obj)ensure(p).then(o=>g.obj=o);return g});gList.forEach(g=>gio.observe(g.cv))}
-function gLoop(t){requestAnimationFrame(gLoop);const dpr=Math.min(devicePixelRatio,2);
- for(const g of gList){if(!g.vis||!g.obj)continue;const r=g.cv.getBoundingClientRect();const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(w<2)continue;
+ const st=gState.get(id)||{ry:-.25,v:0,drag:false,lx:0,hov:0,tx:0};gState.set(id,st);const ph=cv.parentElement;
+ const g={cv,ctx:null,obj:mk(p),st,vis:true,live:false};
+ const wake=()=>{if(g.live)return;g.live=true;ensure(p).then(o=>{g.obj=o;g.ctx=g.ctx||cv.getContext('2d');ph.classList.add('live')})};
+ cv.onpointerdown=e=>{wake();st.drag=true;st.lx=e.clientX;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{const r=cv.getBoundingClientRect();st.tx=(e.clientX-r.left)/r.width-.5;if(st.drag){st.v=(e.clientX-st.lx)*.012;st.ry+=st.v;st.lx=e.clientX}};
+ cv.onpointerup=()=>st.drag=false;cv.onpointerenter=e=>{if(e.pointerType==='mouse'){wake();st.hov=1}};cv.onpointerleave=()=>{st.hov=0;st.drag=false};
+ return g});gList.forEach(g=>gio.observe(g.cv))}
+// a card stays a flat photo until touched or hovered; then it turns into the live 3D model
+function gLoop(t){requestAnimationFrame(gLoop);const _t=performance.now();try{gLoop0(t)}finally{pf('cards',_t)}}
+function gLoop0(t){const dpr=Math.min(devicePixelRatio,1.5);
+ for(const g of gList){if(!g.live||!g.vis||!g.obj||!g.ctx)continue;const s=g.st;const tgt=s.hov?s.tx*1.1:-.25;
+  if(!s.drag){s.v*=.9;s.ry+=s.v;if(Math.abs(s.v)<.002)s.ry+=(tgt-s.ry)*.14}
+  const r=g.cv.getBoundingClientRect();const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(w<2)continue;const resized=g.cv.width!==w||g.cv.height!==h;
+  if(!(s.drag||Math.abs(s.v)>.0015||Math.abs(tgt-s.ry)>.004||resized||!g.drawn))continue;g.drawn=true;
   if(w!==gw||h!==gh){gw=w;gh=h;gR.setSize(w,h,false);gC.aspect=w/h;gC.updateProjectionMatrix()}
-  const s=g.st;if(!s.drag){s.v*=.93;s.ry+=s.v;const tgt=s.hov?s.tx*1.1:Math.sin(t/1600+g.ph)*.5;if(Math.abs(s.v)<.002)s.ry+=(tgt-s.ry)*.06}
-  gS.add(g.obj);g.obj.rotation.set(Math.sin(t/2100+g.ph)*.06,s.ry,0);g.obj.position.set(0,Math.sin(t/900+g.ph)*.05,0);gR.render(gS,gC);gS.remove(g.obj);
-  if(g.cv.width!==w||g.cv.height!==h){g.cv.width=w;g.cv.height=h}g.ctx.clearRect(0,0,w,h);g.ctx.drawImage(gR.domElement,0,0)}}
+  gS.add(g.obj);g.obj.rotation.set(.04,s.ry,0);g.obj.position.set(0,0,0);gR.render(gS,gC);gS.remove(g.obj);
+  if(resized){g.cv.width=w;g.cv.height=h}g.ctx.clearRect(0,0,w,h);g.ctx.drawImage(gR.domElement,0,0)}}
 rShop();requestAnimationFrame(gLoop);
 
 /* ───────── YURT showroom ───────── */
@@ -271,7 +280,8 @@ yc.addEventListener('pointerleave',()=>{hover=null;tip.style.opacity=0});
 function yrs(){const w=yc.clientWidth,h=yc.clientHeight;yR.setSize(w,h,false);yCam.aspect=w/h;yCam.updateProjectionMatrix()}yrs();addEventListener('resize',yrs);
 let yvis=true;new IntersectionObserver(e=>yvis=e[0].isIntersecting).observe(yc);
 const ysec=$('.yurt'),yt1=$('#yt1'),yt2=$('#yt2'),yprog=$('#yprog');const look=new THREE.Vector3();let YT=0;
-function yFrame(dt){YT+=dt;const r=ysec.getBoundingClientRect();const p=clamp(-r.top/(r.height-innerHeight));const e=ss(.28,.95,p);
+function yFrame(dt){const _t=performance.now();yFrame0(dt);pf('yurt',_t)}
+function yFrame0(dt){YT+=dt;const r=ysec.getBoundingClientRect();const p=clamp(-r.top/(r.height-innerHeight));const e=ss(.28,.95,p);
  if(!drag){rv*=.95;ry+=rv+(reduce?0:dt*.16)}ring.rotation.y=ry;
  pickables.forEach(h=>{const u=h.userData;h.children[0].position.y=Math.sin(YT*1.3+u.ph)*.06;h.children[0].rotation.y=(h===hover?Math.sin(YT*3)*.25:0)});
  const z0=portrait?6.6:6.5,orbit=-mx*.35+p*.9;const rad=lerp(z0,portrait?4.4:4.4,e);
@@ -292,7 +302,8 @@ const AT=[['#f3f2ee','белая'],['#e1251b','красная'],['#d9a441','зо
 let ac0=0,at0=0,aObj=null,ary=-.35,arv=0,adrag=false,alx=0;
 $('#acol').innerHTML=AC.map(([c,n],i)=>`<button type="button" style="--c:${c}" data-i="${i}" aria-pressed="${i===0}"><i></i>${n}</button>`).join('');
 $('#athr').innerHTML=AT.map(([c,n],i)=>`<button type="button" style="--c:${c}" data-i="${i}" aria-pressed="${i===0}"><i></i>${n}</button>`).join('');
-function aBuild(){const t=($('#atx').value||'').toLowerCase().trim()||'qazaq';let c=AC[ac0][0],a=AT[at0][0];if(lum(c)>.6&&lum(a)>.6)a='#1d2a48';if(lum(c)<.15&&lum(a)<.15)a='#f3f2ee';
+function aBuild(){const _t=performance.now();aBuild0();pf('atelierBuild',_t)}
+function aBuild0(){const t=($('#atx').value||'').toLowerCase().trim()||'qazaq';let c=AC[ac0][0],a=AT[at0][0];if(lum(c)>.6&&lum(a)>.6)a='#1d2a48';if(lum(c)<.15&&lum(a)<.15)a='#f3f2ee';
  const o=garment('hoodie',c,a,t);if(aObj){aS.remove(aObj);disposeG(aObj)}aObj=o;aS.add(o)}
 let atm;$('#atx').addEventListener('input',()=>{clearTimeout(atm);atm=setTimeout(aBuild,180)});
 const chip=(id,set)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.i);$(id).querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b));aBuild()});
@@ -300,10 +311,9 @@ chip('#acol',i=>ac0=i);chip('#athr',i=>at0=i);
 ac.addEventListener('pointerdown',e=>{adrag=true;alx=e.clientX;ac.setPointerCapture(e.pointerId)});ac.addEventListener('pointermove',e=>{if(adrag){arv=(e.clientX-alx)*.01;ary+=arv;alx=e.clientX}});addEventListener('pointerup',()=>adrag=false);
 $('#aadd').onclick=()=>{const t=($('#atx').value||'qazaq').toLowerCase();aObj.rotation.set(0,-.3,0);const img=snap(aObj,144,176,-.3);aS.add(aObj);addItem({n:`худи с вышивкой «${t}»`,s:`${AC[ac0][1]} · нить ${AT[at0][1]}`,p:27990,img})};
 function ars(){const w=ac.clientWidth,h=ac.clientHeight;aR.setSize(w,h,false);aCam.aspect=w/h;aCam.updateProjectionMatrix()}ars();addEventListener('resize',ars);
-let avis=false;new IntersectionObserver(e=>avis=e[0].isIntersecting).observe(ac);
-aBuild();let AT0=0;
+let avis=false;new IntersectionObserver(e=>{avis=e[0].isIntersecting;if(avis&&!aObj)aBuild()},{rootMargin:'300px'}).observe(ac);let AT0=0;
 (function aloop(t){requestAnimationFrame(aloop);if(!avis||!aObj)return;if(!adrag){arv*=.94;ary+=arv;if(Math.abs(arv)<.001)ary+=(Math.sin(t/2400)*.45-ary)*.02}
- aObj.rotation.set(Math.sin(t/2000)*.05,ary,0);aObj.position.y=Math.sin(t/900)*.06;aR.render(aS,aCam)})(0);
+ const _t=performance.now();aObj.rotation.set(Math.sin(t/2000)*.05,ary,0);aObj.position.y=Math.sin(t/900)*.06;aR.render(aS,aCam);pf('atelier',_t)})(0);
 
 /* ───────── GIFT BOX ───────── */
 const gc=$('#gc');const bR=mkR(gc);bR.setPixelRatio(DPR);const bS=new THREE.Scene();bS.environment=envMap(bR);bS.environmentIntensity=.6;lights(bS);
@@ -339,7 +349,8 @@ $('#gadd').onclick=()=>{const g=GS[gsel];addItem({n:g.n,s:g.d,p:g.p,img:''})};se
 function brs(){const w=gc.clientWidth,h=gc.clientHeight;bR.setSize(w,h,false);bCam.aspect=w/h;bCam.updateProjectionMatrix()}brs();addEventListener('resize',brs);
 let bvis=false;new IntersectionObserver(e=>bvis=e[0].isIntersecting).observe(gc);
 const gsec=$('#gift'),steps=[...document.querySelectorAll('.gsteps i')];let BT=0;
-function bFrame(dt){BT+=dt;const r=gsec.getBoundingClientRect();const p=clamp(-r.top/(r.height-innerHeight));
+function bFrame(dt){const _t=performance.now();bFrame0(dt);pf('gift',_t)}
+function bFrame0(dt){BT+=dt;const r=gsec.getBoundingClientRect();const p=clamp(-r.top/(r.height-innerHeight));
  const untie=ss(.02,.16,p),opn=ss(.14,.48,p),rise=ss(.42,.86,p);
  ribbon.scale.setScalar(1-untie*.999);baseRib.scale.set(1,1-untie*.999,1);ribbon.visible=baseRib.visible=untie<.99;
  lidP.rotation.x=-opn*1.95;lidP.position.y=BH+opn*.25;
@@ -352,18 +363,20 @@ const bclock=new THREE.Clock();(function bloop(){requestAnimationFrame(bloop);co
 
 /* ───────── LOOKBOOK posters (canvas + 3D snaps) ───────── */
 const LK=[['street','#d9d5cc',4,'#111'],['graphic','#e6b545',1,'#1d2a48'],['top','#1d2a48',5,'#fff'],['basic','#ecebe7',2,'#111'],['collective','#e1251b',3,'#fff']];
-const posters=LK.map(([name,bg,id,ink],i)=>{const [c,x]=cvs(720,960);const g=x.createLinearGradient(0,0,0,960);g.addColorStop(0,shade(bg,.08));g.addColorStop(1,shade(bg,-.12));x.fillStyle=g;x.fillRect(0,0,720,960);
+function mkPosters(){const _t=performance.now();mkPosters0();pf('posters',_t)}
+function mkPosters0(){const posters=LK.map(([name,bg,id,ink],i)=>{const [c,x]=cvs(720,960);const g=x.createLinearGradient(0,0,0,960);g.addColorStop(0,shade(bg,.08));g.addColorStop(1,shade(bg,-.12));x.fillStyle=g;x.fillRect(0,0,720,960);
  x.globalAlpha=.08;orn(x,360,430,4.2,ink,10);x.globalAlpha=1;
  x.fillStyle=ink;x.font=F(150);x.textBaseline='alphabetic';x.textAlign='left';x.fillText(name,36,190);x.font='500 22px "JetBrains Mono"';x.fillText('QAZAQ REPUBLIC · LOOKBOOK 0'+(i+1),40,236);
  const p=P.find(q=>q.id===id);const im=new Image();const src=snap(mk(p),620,720,-.3+i*.12);
  return new Promise(res=>{im.onload=()=>{const sh=x.createRadialGradient(360,880,10,360,880,260);sh.addColorStop(0,'rgba(0,0,0,.35)');sh.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=sh;x.fillRect(80,820,560,120);
   x.drawImage(im,50,230,620,720);x.fillStyle='#e1251b';x.beginPath();x.arc(610,840,62,0,7);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font=F(30);x.fillText('-'+Math.round((1-p.p/p.o)*100)+'%',610,852);
   noise(x,720,960,14);res(c.toDataURL('image/jpeg',.86))};im.src=src})});
-Promise.all(posters).then(srcs=>{$('#lbk').innerHTML=srcs.map((s,i)=>`<figure><img src="${s}" alt="Лукбук ${LK[i][0]}" loading="lazy"></figure>`).join('');window.__ready=true});
+Promise.all(posters).then(srcs=>{$('#lbk').innerHTML=srcs.map((s,i)=>`<figure><img src="${s}" alt="Лукбук ${LK[i][0]}" loading="lazy"></figure>`).join('');window.__look=true})}
+const lio=new IntersectionObserver(e=>{if(e[0].isIntersecting){lio.disconnect();setTimeout(mkPosters,50)}},{rootMargin:'700px'});lio.observe($('#look'));window.__ready=true;
 
 /* ───────── save photos from the console: savePhotos() / saveScene() ───────── */
 const dl=(url,name)=>{const a=document.createElement('a');a.download=name;a.href=url;document.body.appendChild(a);a.click();a.remove()};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 window.savePhotos=async(w=1200,h=1500)=>{let n=0;for(const p of P)for(let v=0;v<p.c.length;v++){const url=snap(mk(p,v),w,h,-.35);dl(url,`qr-${p.id}-${p.n.replace(/\s+/g,'-')}-${p.c[v][2].replace(/[\s.]+/g,'-')}.png`);n++;await wait(450)}gw=gh=0;return n+' фото сохранено'};
 window.saveScene=()=>{yFrame(0);dl(yR.domElement.toDataURL('image/png'),'qr-yurt.png');bFrame(0);dl(bR.domElement.toDataURL('image/png'),'qr-giftbox.png');aR.render(aS,aCam);dl(aR.domElement.toDataURL('image/png'),'qr-atelier.png');return 'юрта, гифтбокс, вышивка сохранены'};
-window.saveLookbook=async()=>{const im=[...document.querySelectorAll('#lbk img')];for(let i=0;i<im.length;i++){dl(im[i].src,`qr-lookbook-${i+1}.jpg`);await wait(450)}return im.length+' постеров'};
+window.saveLookbook=async()=>{if(!window.__look){mkPosters();await wait(1500)}const im=[...document.querySelectorAll('#lbk img')];for(let i=0;i<im.length;i++){dl(im[i].src,`qr-lookbook-${i+1}.jpg`);await wait(450)}return im.length+' постеров'};
