@@ -13,7 +13,7 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 function shade(hex,p){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=p<0?0:255,q=Math.abs(p);r=Math.round((t-r)*q+r);g=Math.round((t-g)*q+g);b=Math.round((t-b)*q+b);return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
 const lum=hex=>{const n=parseInt(hex.slice(1),16);return ((n>>16)*.299+(n>>8&255)*.587+(n&255)*.114)/255};
 const portrait=innerWidth<innerHeight*.9;
-const DPR=Math.min(devicePixelRatio,portrait?1:1.25);
+const DPR=Math.min(devicePixelRatio,1)*(portrait?.85:1);
 
 /* ───────── data ───────── */
 const W='#f3f2ee',N='#1d2a48',INK='#111111';
@@ -138,7 +138,7 @@ function envMap(r){const s=new THREE.Scene();s.add(new THREE.Mesh(new THREE.BoxG
  const pm=new THREE.PMREMGenerator(r);const t=pm.fromScene(s,.04).texture;pm.dispose();return t}
 function lights(s){s.add(new THREE.AmbientLight(0xffffff,.7));s.add(new THREE.HemisphereLight(0xffffff,0x332211,.7));
  [[-3,4,6,2.4],[5,-1,-3,1.1],[4,0,5,.6],[-5,2,-4,1.2]].forEach(([x,y,z,i])=>{const l=new THREE.DirectionalLight(0xffffff,i);l.position.set(x,y,z);s.add(l)})}
-function mkR(canvas,alpha=true){const r=new THREE.WebGLRenderer({canvas:canvas||undefined,antialias:true,alpha,preserveDrawingBuffer:!canvas});r.toneMapping=THREE.ACESFilmicToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;if(alpha)r.setClearColor(0,0);return r}
+function mkR(canvas,alpha=true){const r=new THREE.WebGLRenderer({canvas:canvas||undefined,antialias:false,powerPreference:'high-performance',alpha,preserveDrawingBuffer:!canvas});r.toneMapping=THREE.ACESFilmicToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;if(alpha)r.setClearColor(0,0);return r}
 const gR=mkR(null);let gw=0,gh=0;const gS=new THREE.Scene();gS.environment=envMap(gR);gS.environmentIntensity=.55;lights(gS);
 const gC=new THREE.PerspectiveCamera(30,4/5,.1,50);gC.position.set(0,0,10.4);
 const cache=new Map();
@@ -191,7 +191,7 @@ $('#grid').addEventListener('click',e=>{const a=e.target.closest('[data-add]');i
  const s=e.target.closest('[data-sw]');if(s){sel[+s.dataset.sw]=+s.dataset.v;rShop()}});
 $('#more').onclick=()=>{shown+=12;rShop()};
 // category circles — rendered 3D thumbnails
-$('#cats').innerHTML=cats.map(c=>{const p=P.find(q=>q.cat===c);return `<button class="cat" type="button" data-c="${c}" aria-pressed="${c===cat}"><i class="${p?'':'all'}">${p?`<img alt="" src="img/qazaqrepublic/${p.img}.webp" loading="lazy">`:'qr'}</i>${c}</button>`}).join('');
+$('#cats').innerHTML=cats.map(c=>{const p=P.find(q=>q.cat===c);return `<button class="cat" type="button" data-c="${c}" aria-pressed="${c===cat}"><i class="${p?'':'all'}">${p?`<img alt="" src="img/qazaqrepublic/${p.img}.webp" loading="lazy">`:'QR'}</i>${c}</button>`}).join('');
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;shown=12;document.querySelectorAll('.cat').forEach(q=>q.setAttribute('aria-pressed',q===b));rShop();$('#shop').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 
 const gState=new Map();let gList=[];
@@ -255,7 +255,7 @@ const shan=new THREE.Group();shan.position.y=TOP;yS.add(shan);
 const sky=new THREE.Mesh(new THREE.CircleGeometry(4,48),new THREE.MeshBasicMaterial({map:skyTex(),fog:false}));sky.rotation.x=Math.PI/2;sky.position.y=TOP+2.2;yS.add(sky);
 const shaft=new THREE.Mesh(new THREE.CylinderGeometry(SR*.92,2.9,TOP,48,1,true),new THREE.MeshBasicMaterial({map:shaftTex(),transparent:true,opacity:.2,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));shaft.position.y=TOP/2;yS.add(shaft);
 // snow through the shaңyraq
-const SN=reduce?0:700;const snowG=new THREE.BufferGeometry();const sp=new Float32Array(SN*3),sv=new Float32Array(SN);
+const SN=reduce?0:portrait?120:220;const snowG=new THREE.BufferGeometry();const sp=new Float32Array(SN*3),sv=new Float32Array(SN);
 for(let i=0;i<SN;i++){const r=Math.sqrt(Math.random())*2.2,a=Math.random()*7;sp[i*3]=Math.cos(a)*r;sp[i*3+1]=Math.random()*(TOP+2.5);sp[i*3+2]=Math.sin(a)*r;sv[i]=.25+Math.random()*.45}
 snowG.setAttribute('position',new THREE.BufferAttribute(sp,3));const snow=new THREE.Points(snowG,new THREE.PointsMaterial({size:.06,map:dotTex(),transparent:true,depthWrite:false,opacity:.9,fog:false}));yS.add(snow);
 // podium + garments ring
@@ -291,8 +291,11 @@ function yFrame0(dt){YT+=dt;const r=ysec.getBoundingClientRect();const p=clamp(-
  yt1.style.opacity=1-ss(.05,.28,p);yt1.style.transform=`translateY(${-p*80}px)`;yt2.style.opacity=ss(.7,.92,p);yprog.style.width=p*100+'%';
  yR.render(yS,yCam)}
 window.__step=n=>{for(let i=0;i<n;i++)yFrame(1/60)};
-const clock=new THREE.Clock();
-(function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),1/30);if(yvis)yFrame(dt)})();
+// 30 fps cap + auto quality: if frames take too long, the yurt renders at lower resolution
+const clock=new THREE.Clock();let yacc=0,yq=1,yslow=0;
+(function loop(){requestAnimationFrame(loop);const d=clock.getDelta();if(!yvis||document.hidden)return;yacc+=d;if(yacc<1/31)return;const dt=Math.min(yacc,1/20);yacc=0;
+ const t0=performance.now();yFrame(dt);const ms=performance.now()-t0;yslow=yslow*.9+(ms>22?1:0)*.1;
+ if(yslow>.5&&yq>.55){yq-=.15;yslow=0;yR.setPixelRatio(DPR*yq);yrs()}})();
 
 /* ───────── ATELIER: live embroidery ───────── */
 const ac=$('#ac');const aR=mkR(ac);aR.setPixelRatio(DPR);const aS=new THREE.Scene();aS.environment=envMap(aR);aS.environmentIntensity=.55;lights(aS);
@@ -312,7 +315,7 @@ ac.addEventListener('pointerdown',e=>{adrag=true;alx=e.clientX;ac.setPointerCapt
 $('#aadd').onclick=()=>{const t=($('#atx').value||'qazaq').toLowerCase();aObj.rotation.set(0,-.3,0);const img=snap(aObj,144,176,-.3);aS.add(aObj);addItem({n:`худи с вышивкой «${t}»`,s:`${AC[ac0][1]} · нить ${AT[at0][1]}`,p:27990,img})};
 function ars(){const w=ac.clientWidth,h=ac.clientHeight;aR.setSize(w,h,false);aCam.aspect=w/h;aCam.updateProjectionMatrix()}ars();addEventListener('resize',ars);
 let avis=false;new IntersectionObserver(e=>{avis=e[0].isIntersecting;if(avis&&!aObj)aBuild()},{rootMargin:'300px'}).observe(ac);let AT0=0;
-(function aloop(t){requestAnimationFrame(aloop);if(!avis||!aObj)return;if(!adrag){arv*=.94;ary+=arv;if(Math.abs(arv)<.001)ary+=(Math.sin(t/2400)*.45-ary)*.02}
+let aacc=0,alt=0;(function aloop(t){requestAnimationFrame(aloop);if(!avis||!aObj||document.hidden)return;aacc+=t-alt;alt=t;if(aacc<32)return;aacc=0;if(!adrag){arv*=.94;ary+=arv;if(Math.abs(arv)<.001)ary+=(Math.sin(t/2400)*.45-ary)*.02}
  const _t=performance.now();aObj.rotation.set(Math.sin(t/2000)*.05,ary,0);aObj.position.y=Math.sin(t/900)*.06;aR.render(aS,aCam);pf('atelier',_t)})(0);
 
 /* ───────── GIFT BOX ───────── */
@@ -359,7 +362,7 @@ function bFrame0(dt){BT+=dt;const r=gsec.getBoundingClientRect();const p=clamp(-
  bCam.position.set(0,lerp(4.4,3.3,p),portrait?13:lerp(9.4,10.6,p));bCam.lookAt(0,lerp(.7,1.5,p),0);
  steps.forEach((s,i)=>s.classList.toggle('on',[untie,opn,rise][i]>.5));bR.render(bS,bCam)}
 window.__gift=n=>bFrame(n);
-const bclock=new THREE.Clock();(function bloop(){requestAnimationFrame(bloop);const dt=Math.min(bclock.getDelta(),1/30);if(bvis)bFrame(dt)})();
+const bclock=new THREE.Clock();let bacc=0;(function bloop(){requestAnimationFrame(bloop);const d=bclock.getDelta();if(!bvis||document.hidden)return;bacc+=d;if(bacc<1/31)return;const dt=Math.min(bacc,1/20);bacc=0;bFrame(dt)})();
 
 /* ───────── LOOKBOOK posters (canvas + 3D snaps) ───────── */
 const LK=[['street','#d9d5cc',4,'#111'],['graphic','#e6b545',1,'#1d2a48'],['top','#1d2a48',5,'#fff'],['basic','#ecebe7',2,'#111'],['collective','#e1251b',3,'#fff']];
@@ -367,9 +370,9 @@ function mkPosters(){const _t=performance.now();mkPosters0();pf('posters',_t)}
 function mkPosters0(){const posters=LK.map(([name,bg,id,ink],i)=>{const [c,x]=cvs(720,960);const g=x.createLinearGradient(0,0,0,960);g.addColorStop(0,shade(bg,.08));g.addColorStop(1,shade(bg,-.12));x.fillStyle=g;x.fillRect(0,0,720,960);
  x.globalAlpha=.08;orn(x,360,430,4.2,ink,10);x.globalAlpha=1;
  x.fillStyle=ink;x.font=F(150);x.textBaseline='alphabetic';x.textAlign='left';x.fillText(name,36,190);x.font='500 22px "JetBrains Mono"';x.fillText('QAZAQ REPUBLIC · LOOKBOOK 0'+(i+1),40,236);
- const p=P.find(q=>q.id===id);const im=new Image();const src=snap(mk(p),620,720,-.3+i*.12);
+ const p=P.find(q=>q.id===id);const im=new Image();const src=`img/qazaqrepublic/${p.img}.webp`;
  return new Promise(res=>{im.onload=()=>{const sh=x.createRadialGradient(360,880,10,360,880,260);sh.addColorStop(0,'rgba(0,0,0,.35)');sh.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=sh;x.fillRect(80,820,560,120);
-  x.drawImage(im,50,230,620,720);x.fillStyle='#e1251b';x.beginPath();x.arc(610,840,62,0,7);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font=F(30);x.fillText('-'+Math.round((1-p.p/p.o)*100)+'%',610,852);
+  {const k=Math.min(560/im.width,640/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,360-w/2,270+(640-h)/2,w,h)}x.fillStyle='#e1251b';x.beginPath();x.arc(610,840,62,0,7);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font=F(30);x.fillText('-'+Math.round((1-p.p/p.o)*100)+'%',610,852);
   noise(x,720,960,14);res(c.toDataURL('image/jpeg',.86))};im.src=src})});
 Promise.all(posters).then(srcs=>{$('#lbk').innerHTML=srcs.map((s,i)=>`<figure><img src="${s}" alt="Лукбук ${LK[i][0]}" loading="lazy"></figure>`).join('');window.__look=true})}
 const lio=new IntersectionObserver(e=>{if(e[0].isIntersecting){lio.disconnect();setTimeout(mkPosters,50)}},{rootMargin:'700px'});lio.observe($('#look'));window.__ready=true;

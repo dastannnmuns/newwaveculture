@@ -22,8 +22,8 @@ img{display:block;max-width:100%}
 
 .cbar{background:#111;color:#fff;text-align:center;font-size:12px;padding:7px 12px;position:relative;z-index:60}
 .cbar a{text-decoration:underline;font-weight:600;margin-left:8px}
-.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:28px;height:58px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .lg{font:900 20px/1 Onest;letter-spacing:-.04em}
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:28px;height:58px;background:rgba(255,255,255,.92);backdrop-filter:none;border-bottom:1px solid var(--line)}
+.nav .lg{display:flex;align-items:baseline;gap:8px;font:900 26px/1 Onest;letter-spacing:-.03em}.nav .lg small{font:600 11px/1 'JetBrains Mono';letter-spacing:.02em;color:#777}@media(max-width:700px){.nav .lg small{display:none}}
 .nav nav{display:flex;gap:22px;font-size:14px}.nav nav a:hover{color:var(--red)}
 .nav .r{margin-left:auto;display:flex;gap:10px;align-items:center}
 .lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}.lang button{padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600}.lang button[aria-pressed=true]{background:#111;color:#fff}
@@ -156,7 +156,7 @@ img{display:block;max-width:100%}
 <body>
 <div class="cbar">Концепт сайта от newwave — не официальный сайт Qazaq Republic<a href="https://t.me/munsyzbayy19?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%2C%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%82%20Qazaq%20Republic" target="_blank" rel="noopener">Обсудить</a></div>
 <header class="nav pad">
- <a class="lg" href="#top" aria-label="qazaq republic — наверх">qazaq republic</a>
+ <a class="lg" href="#top" aria-label="QR — qazaq republic, наверх"><b>QR</b><small>qazaq republic</small></a>
  <nav><a href="#shop" data-kz="дүкен">магазин</a><a href="#atelier" data-kz="кесте">вышивка</a><a href="#gift" data-kz="сыйлық қорап">гифтбоксы</a><a href="#look" data-kz="лукбук">лукбук</a></nav>
  <div class="r"><div class="lang" role="group" aria-label="Язык"><button type="button" data-l="kz" aria-pressed="false">қаз</button><button type="button" data-l="ru" aria-pressed="true">рус</button></div>
  <button class="cartb" id="cartBtn" type="button"><span data-kz="себет">корзина</span><b id="cartN">0</b></button></div>
@@ -167,7 +167,7 @@ img{display:block;max-width:100%}
  <div class="stage">
   <canvas id="yc" aria-label="3D-юрта с коллекцией на подиуме. Наведите на вещь — увидите цену, нажмите — откроется в каталоге."></canvas>
   <div class="yt" id="yt1"><span class="mono" data-kz="қош келдіңіз · үйге кіріңіз">добро пожаловать · заходите в юрту</span>
-   <h1>qazaq<br>republic</h1>
+   <h1>QR<span style="display:block;font-size:.42em;letter-spacing:-.03em;margin-top:.12em">qazaq republic</span></h1>
    <p data-kz="Шаңырақ астындағы шоурум: заттарды айналдырыңыз, бағасын көріңіз, басыңыз — каталогта ашылады.">Шоурум под шаңыраком: крутите вещи, наводите — видна цена, нажмите — откроется в каталоге.</p>
    <div class="brow"><a class="btn w" href="#shop" data-kz="дүкенге">в магазин</a><a class="btn o" style="color:#fff" href="#atelier" data-kz="өз атыңды кесте">вышей своё имя</a></div></div>
   <div class="yt yt2" id="yt2"><span class="mono">шаңырақ</span><h2 data-kz="шаңырақ — үйдің жүрегі">шаңырақ — сердце дома</h2><p style="color:#fff;opacity:.85" data-kz="Әр затта — біздің тарихтан бір белгі.">В каждой вещи — знак из нашей истории.</p></div>
@@ -234,7 +234,7 @@ img{display:block;max-width:100%}
 
 <footer class="ft pad">
  <div class="cols"><div><b>магазин</b><a href="#shop">новинки</a><a href="#shop">худи</a><a href="#shop">верх</a></div><div><b>сервис</b><a href="#atelier">вышивка</a><a href="#gift">гифтбоксы</a><a href="#look">лукбук</a></div><div><b>помощь</b><a href="#top">доставка</a><a href="#top">возврат</a><a href="#top">размеры</a></div><div><b>концепт</b><a href="https://newwave.website" target="_blank" rel="noopener">newwave.website</a><a href="https://t.me/munsyzbayy19" target="_blank" rel="noopener">telegram</a></div></div>
- <div class="big" aria-hidden="true">qazaq republic</div>
+ <div class="big" aria-hidden="true">QR · qazaq republic</div>
  <div class="row"><span>Концепт сайта для Qazaq Republic, разработанный студией newwave. Не официальный сайт. Товары, цены и оплата — демонстрационные.</span><span>© 2027</span></div>
 </footer>
 
@@ -247,6 +247,6 @@ img{display:block;max-width:100%}
 
 <script src="qr.min.js"></script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<script type="module" src="lib/qr3d.js?v=8"></script>
+<script type="module" src="lib/qr3d.js?v=10"></script>
 </body>
 </html>
