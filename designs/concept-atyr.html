@@ -207,7 +207,7 @@ footer.ft{background:var(--ink);color:var(--paper);padding:70px 0 30px;overflow:
 </section></div>
 
 <section class="sec" id="map"><div class="wrap">
- <div class="hd rv"><h2 class="s">Карта<br><em>ароматов</em></h2><p>Двигайте точку: свежий или тёплый, лёгкий или насыщенный. Сайт покажет ближайший аромат и его ноты.</p></div>
+ <div class="hd rv"><h2 class="s" data-h-kz="Хош иіс<br><em>картасы</em>" data-h-en="Scent<br><em>map</em>">Карта<br><em>ароматов</em></h2><p>Двигайте точку: свежий или тёплый, лёгкий или насыщенный. Сайт покажет ближайший аромат и его ноты.</p></div>
  <div class="mp">
   <div class="map" id="mapEl"><span class="ax" style="left:16px;top:50%;transform:translateY(-140%)">свежий</span><span class="ax" style="right:16px;top:50%;transform:translateY(-140%)">тёплый</span><span class="ax" style="left:50%;top:14px;transform:translateX(8px)">лёгкий</span><span class="ax" style="left:50%;bottom:14px;transform:translateX(8px)">насыщенный</span><i class="pt" id="pt"></i></div>
   <div class="mpi"><span class="cap" style="color:var(--mut)" id="mK">ваш аромат</span><div class="bx" id="mBx"></div><h3 class="s" id="mN"></h3><div class="pyr" id="mPy"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="mAdd" type="button">в корзину</button><a class="btn l" href="#set">взять пробник</a></div></div>
@@ -215,7 +215,7 @@ footer.ft{background:var(--ink);color:var(--paper);padding:70px 0 30px;overflow:
 </div></section>
 
 <section class="sec col" id="col"><div class="wrap">
- <div class="hd rv"><h2 class="s">Коллекция<br><em>шести</em> ароматов</h2><p>Каждый аромат — место в Казахстане. Объём 30, 50 или 100 мл. Цены в концепте условные.</p></div>
+ <div class="hd rv"><h2 class="s" data-h-kz="<em>Алты</em> хош иіс<br>коллекциясы" data-h-en="A collection<br>of <em>six</em> scents">Коллекция<br><em>шести</em> ароматов</h2><p>Каждый аромат — место в Казахстане. Объём 30, 50 или 100 мл. Цены в концепте условные.</p></div>
  <div class="cg" id="cg"></div>
 </div></section>
 
@@ -266,6 +266,7 @@ footer.ft{background:var(--ink);color:var(--paper);padding:70px 0 30px;overflow:
  <div class="ok"><i>✓</i><h4>Заказ принят</h4><p>Номер заказа #<span id="ordN"></span>. Трек-номер пришлём в Telegram.</p><br><button class="btn" id="mdX" type="button" style="width:100%">готово</button></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="qr.min.js"></script>
-<script src="lib/atyr.js?v=1"></script>
+<script src="lib/i18n.js?v=1"></script><script src="lib/i18n/atyr.js?v=1"></script>
+<script src="lib/atyr.js?v=2"></script>
 </body>
 </html>
